@@ -417,7 +417,8 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 * Freemius Checkout JS – MIT – [https://github.com/Freemius/freemius-checkout-js](https://github.com/Freemius/freemius-checkout-js) – the Help & Demos checkout
 == Changelog ==
 
-= 2.1.2 - 10 December, 2026 =
+= 2.1.2 - 2 December, 2026 =
+* New: AR on WooCommerce product pages in the free version: turn on Enable AR in the product's 3D box.
 * Fixed: Meshopt-compressed GLB files load in the Lite viewer.
 * Fixed: Autoptimize no longer combines or defers 3D Viewer's scripts on pages that show a viewer.
 * Fixed: A refused 3D upload names the file type and says where to turn it on, or that it needs Pro.
