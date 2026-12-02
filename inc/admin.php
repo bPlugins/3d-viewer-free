@@ -135,7 +135,10 @@ if (!class_exists('BP3DAdmin')) {
                 \BP3D\Base\EnqueueAssets::styleVersion('build/dashboard.css')
             );
 
-            if (!$this->dashboard_hook || $hook !== $this->dashboard_hook) {
+            // The Black Friday page (inc/Deal.php) is mounted by the same bundle.
+            $is_deal_page = class_exists('\BP3D\Deal') && '' !== \BP3D\Deal::hook() && $hook === \BP3D\Deal::hook();
+
+            if (!$is_deal_page && (!$this->dashboard_hook || $hook !== $this->dashboard_hook)) {
                 return;
             }
 
