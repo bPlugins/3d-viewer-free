@@ -85,7 +85,8 @@ class Settings
     ));
     $mime_options = array();
     foreach (\BP3D\Helper\Utils::getSupportedMimeTypes() as $ext) {
-      $mime_options[$ext] = strtoupper($ext) . ' (.' . $ext . ')';
+      // .stp uploads are accepted under the STEP checkbox.
+      $mime_options[$ext] = strtoupper($ext) . ' (.' . $ext . ($ext === 'step' ? ', .stp' : '') . ')';
     }
 
     \BP3D\Helper\Registrar::createSection($this->prefix, array(

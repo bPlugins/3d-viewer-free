@@ -1,6 +1,6 @@
 {
   "name": "bplugins/3d-viewer",
-  "version": "2.1.0",
+  "version": "2.1.2",
   "autoload": {
     "psr-4": {
       "BP3D\\": "inc/"
