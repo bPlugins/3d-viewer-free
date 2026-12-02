@@ -25,6 +25,16 @@ class ProductMeta
     /** Form-only keys mirrored into row 0 of bp3d_models and never stored top-level. */
     private const TRANSPORT_KEYS = ['bp3d_enable_ar' => 'enable_ar', 'bp3d_model_iso_src' => 'model_iso_src'];
 
+    /** Defaults a new row 0 gets, as the Dokan module and Pro's form seed it. */
+    private const ROW_SEED = [
+        'exposure' => '1',
+        'ar_placement' => 'floor',
+        'ar_mode' => 'webxr',
+        'environment_image_src' => '',
+        'skybox_image_src' => '',
+        'initial_view' => '[]',
+    ];
+
     /**
      * Register the metabox.
      */
@@ -169,28 +179,26 @@ class ProductMeta
             ],
         ]);
 
-        // Only products with a model row (Pro or Dokan vendor data) get the AR fields; the viewer reads AR from row 0.
-        $row0 = isset($models[0]) && is_array($models[0]) ? $models[0] : null;
-        if ($row0 !== null) {
-            $fields[] = [
-                'id' => 'bp3d_enable_ar',
-                'icon' => 'phone',
-                'type' => 'switcher',
-                'title' => esc_html__('Enable AR', '3d-viewer'),
-                'desc' => esc_html__('Let visitors view the model in their own space on supported devices.', '3d-viewer'),
-                'default' => in_array($row0['enable_ar'] ?? '', ['1', 1, true, 'true', 'yes'], true),
-            ];
-            $fields[] = [
-                'id' => 'bp3d_model_iso_src',
-                'icon' => 'link',
-                'type' => 'upload',
-                'title' => esc_html__('USDZ model (iOS AR)', '3d-viewer'),
-                'desc' => esc_html__('Optional .usdz file used for AR on iPhone and iPad.', '3d-viewer'),
-                'default' => $url($row0['model_iso_src'] ?? ''),
-                'sanitize' => [Utils::class, 'safeMediaUrl'],
-                'dependency' => ['bp3d_enable_ar', '==', '1'],
-            ];
-        }
+        // The viewer reads AR from row 0; a product without one gets it on the first save with AR on (preserveProData).
+        $row0 = isset($models[0]) && is_array($models[0]) ? $models[0] : [];
+        $fields[] = [
+            'id' => 'bp3d_enable_ar',
+            'icon' => 'phone',
+            'type' => 'switcher',
+            'title' => esc_html__('Enable AR', '3d-viewer'),
+            'desc' => esc_html__('Let visitors view the model in their own space on supported devices.', '3d-viewer'),
+            'default' => in_array($row0['enable_ar'] ?? '', ['1', 1, true, 'true', 'yes'], true),
+        ];
+        $fields[] = [
+            'id' => 'bp3d_model_iso_src',
+            'icon' => 'link',
+            'type' => 'upload',
+            'title' => esc_html__('USDZ model (iOS AR)', '3d-viewer'),
+            'desc' => esc_html__('Optional .usdz file used for AR on iPhone and iPad.', '3d-viewer'),
+            'default' => $url($row0['model_iso_src'] ?? ''),
+            'sanitize' => [Utils::class, 'safeMediaUrl'],
+            'dependency' => ['bp3d_enable_ar', '==', '1'],
+        ];
 
         $position_options = [
             'none' => esc_html__('None', '3d-viewer'),
@@ -261,7 +269,7 @@ class ProductMeta
         $stored = get_post_meta((int) $post_id, $this->prefix, true);
 
         if (!is_array($stored) || !$stored) {
-            return array_diff_key($data, self::TRANSPORT_KEYS);
+            return $this->withArRow(array_diff_key($data, self::TRANSPORT_KEYS), $data, $unslash);
         }
 
         $merged = $slashed ? wp_slash($stored) : $stored;
@@ -312,7 +320,48 @@ class ProductMeta
             }
         }
 
-        return array_diff_key($merged, self::TRANSPORT_KEYS);
+        $merged = array_diff_key($merged, self::TRANSPORT_KEYS);
+
+        return $row0 === null ? $this->withArRow($merged, $data, $unslash) : $merged;
+    }
+
+    /**
+     * Turning AR on for a product without model rows creates row 0 from its model, in the shape Pro and the
+     * Dokan module use, so the setting also carries over to Pro. Products that never turn AR on keep their meta as is.
+     *
+     * @param array<string, mixed> $meta    Meta about to be saved, without the form-only keys
+     * @param array<string, mixed> $data    Posted form data
+     * @param callable             $unslash Unslashes a posted value (identity for bfields)
+     * @return array<string, mixed>
+     */
+    private function withArRow(array $meta, array $data, callable $unslash): array
+    {
+        if (!empty($meta['bp3d_models']) || !$this->transportPosted()
+            || !in_array($unslash($data['bp3d_enable_ar'] ?? ''), ['1', 1, true], true)) {
+            return $meta;
+        }
+
+        $model = $meta['bp3d_model_src'] ?? '';
+        $model_url = is_array($model) ? ($model['url'] ?? '') : $model;
+
+        // No row without a model.
+        if (!is_scalar($model_url) || trim((string) $model_url) === '') {
+            return $meta;
+        }
+
+        // Same value as the flat key, so the viewer's "AR model is the shown model" check matches.
+        $meta['bp3d_models'] = [array_merge([
+            'model_src' => $model,
+            'poster_src' => $meta['bp3d_poster_src'] ?? '',
+            'enable_ar' => '1',
+            'model_iso_src' => Utils::safeMediaUrl($unslash($data['bp3d_model_iso_src'] ?? '')),
+        ], self::ROW_SEED)];
+
+        if (!array_key_exists('currentViewer', $meta)) {
+            $meta['currentViewer'] = 'modelViewer';
+        }
+
+        return $meta;
     }
 
     /**
