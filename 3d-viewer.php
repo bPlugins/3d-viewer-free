@@ -61,6 +61,10 @@ if (function_exists('bp3d_fs')) {
     if (file_exists(dirname(__FILE__) . '/inc/admin.php')) {
         require_once(dirname(__FILE__) . '/inc/admin.php');
     }
+    // Black Friday sale page and the sale facts Promo reads.
+    if (file_exists(dirname(__FILE__) . '/inc/Deal.php')) {
+        require_once(dirname(__FILE__) . '/inc/Deal.php');
+    }
 
     if (defined('WP_DEBUG') && WP_DEBUG === true) {
         define('BP3D_VERSION', time());

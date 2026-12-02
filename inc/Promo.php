@@ -7,11 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 if ( ! class_exists( __NAMESPACE__ . '\Promo' ) ) {
 
     class Promo {
+        // End date, discount, Pro check and the sale page address come from Deal (inc/Deal.php).
         const DISMISSED_KEY   = 'bp3d_promo_banner_dismissed_permanent_2026';
-        const EXPIRATION_DATE = '2026-12-05 23:59:59';
-
-        /** Target landing URL */
-        const COUPON_URL      = 'https://bplugins.com/products/3d-viewer/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026';
 
         public function __construct() {
             add_action( 'admin_notices',                     [ $this, 'render' ] );
@@ -61,12 +58,10 @@ if ( ! class_exists( __NAMESPACE__ . '\Promo' ) ) {
         }
 
         /**
-         * Check if current date is past December 5, 2026
+         * Whether the sale runs and the site is not on Pro.
          */
-        private function is_expired(): bool {
-            $expiry_timestamp = strtotime( self::EXPIRATION_DATE );
-            $current_time     = time();
-            return ( $current_time > $expiry_timestamp );
+        private function is_sale_active(): bool {
+            return class_exists( __NAMESPACE__ . '\Deal' ) && Deal::isActive();
         }
 
         /**
@@ -90,18 +85,18 @@ if ( ! class_exists( __NAMESPACE__ . '\Promo' ) ) {
                 return true;
             }
             
-            // 2. Automatically remove after Dec 5, 2026
-            if ( $this->is_expired() ) {
+            // 2. Only while the sale runs, and never for Pro users
+            if ( ! $this->is_sale_active() ) {
                 return true;
             }
-            
-            // 3. Never display again once dismissed by the user
+
+            // 3. Not on the sale page itself, which the banner links to
+            if ( Deal::isPage() ) {
+                return true;
+            }
+
+            // 4. Never display again once dismissed by the user
             if ( $this->is_dismissed() ) {
-                return true;
-            }
-            
-            // 4. Hide for Pro / Premium users
-            if ( bp3d_fs()->can_use_premium_code() ) {
                 return true;
             }
 
@@ -120,14 +115,18 @@ if ( ! class_exists( __NAMESPACE__ . '\Promo' ) ) {
          */
         public function action_links( array $links ): array {
             // Only show during the promo window and for free users.
-            if ( ! current_user_can( 'manage_options' ) || $this->is_expired() || bp3d_fs()->can_use_premium_code() ) {
+            if ( ! current_user_can( 'manage_options' ) || ! $this->is_sale_active() ) {
                 return $links;
             }
 
             $links['bp3d_bfcm'] = sprintf(
-                '<a href="%s" target="_blank" rel="noopener noreferrer" style="color:#d63638;font-weight:700;">%s</a>',
-                esc_url( self::COUPON_URL ),
-                esc_html__( 'Upgrade to Pro & Save 45% This Black Friday!', '3d-viewer' )
+                '<a href="%s" style="color:#d63638;font-weight:700;">%s</a>',
+                esc_url( Deal::url() ),
+                esc_html( sprintf(
+                    /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                    __( 'Upgrade to Pro & Save %s This Black Friday!', '3d-viewer' ),
+                    Deal::offText()
+                ) )
             );
 
             return $links;
@@ -414,7 +413,12 @@ if ( ! class_exists( __NAMESPACE__ . '\Promo' ) ) {
             if ( $this->should_skip() ) { return; }
 
             $icon_url = BP3D_DIR . 'admin/images/logo.svg';
-            $chip     = '<span class="bp3d-discount-chip">' . esc_html__( 'FLAT 45% OFF!', '3d-viewer' ) . '</span>';
+            $off      = Deal::isUpTo()
+                /* translators: %d: Lifetime discount percentage. */
+                ? sprintf( __( 'UP TO %d%% OFF!', '3d-viewer' ), Deal::UP_TO )
+                /* translators: %s: The discount, e.g. "45%". */
+                : sprintf( __( 'FLAT %s OFF!', '3d-viewer' ), Deal::offText() );
+            $chip     = '<span class="bp3d-discount-chip">' . esc_html( $off ) . '</span>';
             ?>
             <div id="bp3d-promo-banner" class="notice">
 
@@ -442,12 +446,11 @@ if ( ! class_exists( __NAMESPACE__ . '\Promo' ) ) {
                             <span><strong class="check-icon">✓</strong> <?php esc_html_e( 'Real-Time 3D Product Configuration', '3d-viewer' ); ?></span>
                             <span><strong class="check-icon">✓</strong> <?php esc_html_e( 'WooCommerce 3D Gallery', '3d-viewer' ); ?></span>
                             <span><strong class="check-icon">✓</strong> <?php esc_html_e( 'More 3D Formats', '3d-viewer' ); ?></span>
-                            <span><strong class="check-icon">✓</strong> <?php esc_html_e( 'AR on Product Pages', '3d-viewer' ); ?></span>
                         </div>
                     </div>
 
                     <!-- Right CTA Button -->
-                    <a href="<?php echo esc_url( self::COUPON_URL ); ?>" target="_blank" rel="noopener noreferrer" class="bp3d-btn-unlock">
+                    <a href="<?php echo esc_url( Deal::url() ); ?>" class="bp3d-btn-unlock">
                         <?php esc_html_e( 'Unlock PRO Features →', '3d-viewer' ); ?>
                     </a>
                 </div>

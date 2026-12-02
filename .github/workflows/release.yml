@@ -23,8 +23,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: bPlugins/bpl-tools
-          # Pinned: main has moved on (Device API). Bump when the local ../bpl-tools moves.
-          ref: 5074778ffea37637349dbebc6c3efc35bf0af821
+          # Pinned to the commit the local ../bpl-tools builds with (has Admin/DealPage with secondaryBtn). Bump when it moves.
+          ref: 4f63ee38fec0034621560829b70966cdf3fb2592
           path: bpl-tools
 
       - name: Tag must match plugin version
