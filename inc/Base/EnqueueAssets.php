@@ -150,8 +150,9 @@ class EnqueueAssets
     }
 
     /**
-     * Points model-viewer at the meshopt decoder only once its WebAssembly is ready: model-viewer awaits the
-     * decoder for every model, so a blocked file or a CSP without 'wasm-unsafe-eval' must leave it unset.
+     * Points model-viewer at the meshopt decoder. model-viewer awaits the decoder for every model, so a blocked file
+     * or a CSP without 'wasm-unsafe-eval' must leave it unset. It also only picks the decoder up for models that start
+     * loading after it is set, so our own file is set at once when WebAssembly compiles; other URLs wait for the file.
      */
     public function printMeshoptDecoder(): void
     {
@@ -172,11 +173,16 @@ class EnqueueAssets
             return;
         }
 
+        // The bundled file ships next to model-viewer, so it loads wherever model-viewer does.
+        $own = strpos($url, esc_url_raw(BP3D_DIR . 'public/js/meshopt_decoder.js')) === 0;
+
         wp_print_inline_script_tag(
-            '(function (url) {'
+            '(function (url, own) {'
             . 'var w = window, cfg = w.ModelViewerElement;'
             // A site's own setting wins.
             . 'if (!url || (cfg && cfg.meshoptDecoderLocation)) return;'
+            // Before any model starts: model-viewer loads the file itself.
+            . 'if (own && document.body && wasmOk()) { apply(); return; }'
             . 'var s = document.createElement("script");'
             . 's.async = true;'
             . 's.src = url;'
@@ -192,6 +198,10 @@ class EnqueueAssets
             . 'var MV = w.customElements && w.customElements.get("model-viewer");'
             . 'if (MV && !MV.meshoptDecoderLocation) MV.meshoptDecoderLocation = url;'
             . '}'
+            // A CSP without 'wasm-unsafe-eval' makes a synchronous compile throw.
+            . 'function wasmOk() {'
+            . 'try { return typeof WebAssembly === "object" && new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])) instanceof WebAssembly.Module; } catch (e) { return false; }'
+            . '}'
             // model-viewer appends the decoder to document.body; the block editor iframe has none until React mounts it.
             . 'function whenBody(cb) {'
             . 'var doc = document, done = false, mo;'
@@ -206,7 +216,7 @@ class EnqueueAssets
             . 'check();'
             . '}'
             . '(document.head || document.documentElement).appendChild(s);'
-            . '})(' . wp_json_encode($url) . ');',
+            . '})(' . wp_json_encode($url) . ', ' . ($own ? 'true' : 'false') . ');',
             ['id' => 'bp3d-meshopt-decoder-js']
         );
     }
