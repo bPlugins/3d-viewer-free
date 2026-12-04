@@ -5,7 +5,7 @@
  * Plugin Name: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce
  * Plugin URI:  https://bplugins.com/
  * Description: Display interactive 3D models. Upload GLB, glTF, OBJ, 3DS, STL, FBX, DAE, WRL, 3MF and STEP (.step, .stp); the Advanced viewer also opens PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM from a URL.
- * Version: 2.1.2
+ * Version: 2.1.3
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Requires PHP: 7.4
@@ -20,40 +20,24 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * plugin is activated, deactivate the premium build automatically.
- */
-if (!function_exists('bp3d_deactivate_premium_version')) {
-    function bp3d_deactivate_premium_version()
-    {
-        if (!function_exists('is_plugin_active')) {
-            require_once ABSPATH . 'wp-admin/includes/plugin.php';
-        }
-
-        $premium = '3d-viewer-premium/3d-viewer-premium.php';
-
-        if (is_plugin_active($premium)) {
-            deactivate_plugins($premium);
-        }
-    }
-}
-register_activation_hook(__FILE__, 'bp3d_deactivate_premium_version');
-
-/**
- * Flag a fresh activation so admin_init can send the user to the guided setup
- * once. Gated on an option rather than on the absence of settings, so an
- * update never re-triggers it.
+ * Flag a single, explicit activation so the next admin page can open the guided setup once.
+ * Bulk, network-wide and WP-CLI activations never redirect; the flag holds the activation time.
  */
 if (!function_exists('bp3d_flag_onboarding_redirect')) {
-    function bp3d_flag_onboarding_redirect()
+    function bp3d_flag_onboarding_redirect($network_wide = false)
     {
-        add_option('bp3d_onboarding_redirect', 1);
+        // phpcs:ignore WordPress.Security.NonceVerification -- Read-only check; WordPress verified the activation request.
+        $bulk = isset($_REQUEST['action']) && in_array($_REQUEST['action'], ['activate-selected', 'activate-multi'], true);
+        if ($network_wide || $bulk || (defined('WP_CLI') && WP_CLI) || wp_doing_ajax()) {
+            return;
+        }
+        update_option('bp3d_onboarding_redirect', time(), false);
     }
 }
 register_activation_hook(__FILE__, 'bp3d_flag_onboarding_redirect');
 
-if (function_exists('bp3d_fs')) {
-    bp3d_fs()->set_basename(true, __FILE__);
-} else {
+// 3D Viewer Premium loaded first and provides everything; stay idle and never deactivate it.
+if (!function_exists('bp3d_fs')) {
 
     if (file_exists(dirname(__FILE__) . '/vendor/autoload.php')) {
         require_once(dirname(__FILE__) . '/vendor/autoload.php');
@@ -69,7 +53,7 @@ if (function_exists('bp3d_fs')) {
     if (defined('WP_DEBUG') && WP_DEBUG === true) {
         define('BP3D_VERSION', time());
     } else {
-        define('BP3D_VERSION', '2.1.2');
+        define('BP3D_VERSION', '2.1.3');
     }
 
     defined('BP3D_DIR') or define('BP3D_DIR', plugin_dir_url(__FILE__));
@@ -118,8 +102,8 @@ if (function_exists('bp3d_fs')) {
         require_once BP3D_PATH . 'vendor/codestar-framework/codestar-framework.php';
     }
     // bfields, the new admin interface (inc/Base/AdminUi.php picks it or Codestar per screen).
-    if (file_exists(__DIR__ . '/lib/bfields/php/bootstrap.php')) {
-        require_once __DIR__ . '/lib/bfields/php/bootstrap.php';
+    if (file_exists(__DIR__ . '/vendor/bfields/php/bootstrap.php')) {
+        require_once __DIR__ . '/vendor/bfields/php/bootstrap.php';
     }
 
 
@@ -153,15 +137,8 @@ if (function_exists('bp3d_fs')) {
 
             public function load_plugin_textdomain()
             {
-                // Try the NEW slug first (for future translations from WordPress.org)
                 // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- bundled /languages files.
-                $loaded = load_plugin_textdomain('3d-viewer', false, dirname(plugin_basename(__FILE__)) . '/languages');
-
-                // If that fails, fall back to the OLD domain (for existing user translations)
-                if (!$loaded) {
-                    // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- legacy model-viewer domain.
-                    load_plugin_textdomain('model-viewer', false, dirname(plugin_basename(__FILE__)) . '/languages');
-                }
+                load_plugin_textdomain('3d-viewer', false, dirname(plugin_basename(__FILE__)) . '/languages');
             }
 
             function plugins_loaded()
@@ -174,29 +151,6 @@ if (function_exists('bp3d_fs')) {
         BP3D::get_instance();
     }
 
-    $bp3d_bpem_bootstrap = BP3D_PATH . 'vendor/bp-extension-manager/bootstrap.php';
-    if (file_exists($bp3d_bpem_bootstrap)) {
-        require_once $bp3d_bpem_bootstrap;
-    }
-
-
-    add_action('bpem_loaded', function () {
-        if (class_exists('\\BPEM\\Manager')) {
-            \BPEM\Manager::boot(array(
-                'slug' => '3d-viewer',           // unique; namespaces everything
-                'name' => '3D Viewer',
-                'version' => (string) BP3D_VERSION,
-                'menu_parent' => 'edit.php?post_type=bp3d-model-viewer',
-                'freemius' => function_exists('bp3d_fs') ? bp3d_fs() : null,
-                'max_plan_id' => 'max',
-                'catalog_file' => __DIR__ . '/public/extensions.php', // Explicit PHP path
-                'menu_badge' => true,
-                'menu_badge_persist' => true,
-                'enable_modules' => false,
-                'enable_freemius_checkout' => true
-            ));
-        }
-    });
 
 }
 

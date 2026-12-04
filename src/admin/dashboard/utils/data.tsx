@@ -14,38 +14,17 @@ interface OnboardingState {
     percent: number;
 }
 
+/** An add-on listed on the Extensions tab (public/extensions.php): display data only. */
 export interface ExtensionItem {
     id: string;
     name: string;
-    version: string;
-    status: 'active' | 'disabled' | 'incompatible' | 'missing_dependency' | 'unlicensed' | 'error';
-    installed: boolean;
-    enabled: boolean;
-    compatible: boolean;
-    plugin_present?: boolean;
-    plugin_active?: boolean;
-    missing_plugins: { name: string; slug: string; installed: boolean; action: 'activate' | 'install' | ''; url: string }[];
-    is_paid: boolean;
-    premium_host_only: boolean;
-    licensed: boolean;
-    max_plan: boolean;
-    reload: '' | 'notice' | 'auto';
-    // An empty object serialises as [] from PHP.
-    checkout: { plugin_id?: string; public_key?: string; plan_id?: string; pricing_id?: number } | [];
-    meta: { icon_url?: string; short_description?: string; homepage_url?: string; author?: string; author_url?: string };
-    available: { installable: boolean; price_label: string };
+    description: string;
+    url: string;
+    icon: string;
 }
 
 export interface ExtensionsData {
     items: ExtensionItem[];
-    restPath: string;
-    ajaxUrl: string;
-    ajaxNonce: string;
-    licenseAction: string;
-    isMaxPlan: boolean;
-    canInstall: boolean;
-    checkoutEnabled: boolean;
-    buyer: { email: string; first: string; last: string };
 }
 
 interface DashboardInfoInput {
@@ -75,7 +54,6 @@ export interface DashboardInfo {
         newViewer: string;
         viewers: string;
         settings: string;
-        extensions: string;
     };
     freemius: {
         product_id: number;
@@ -109,7 +87,6 @@ export const dashboardInfo = (info: DashboardInfoInput): DashboardInfo => {
             newViewer: newViewerUrl(cleanAdminUrl),
             viewers: `${cleanAdminUrl}/edit.php?post_type=bp3d-model-viewer`,
             settings: `${cleanAdminUrl}/edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings`,
-            extensions: `${cleanAdminUrl}/edit.php?post_type=bp3d-model-viewer&page=bpem-3d-viewer-extensions`,
         },
         freemius: {
             product_id: productId

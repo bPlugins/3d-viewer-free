@@ -247,7 +247,7 @@ final class AdminUi
                 ? __('The interface is set by the BP3D_ADMIN_UI constant in wp-config.php.', '3d-viewer')
                 : __('The interface is set by the bp3d_admin_ui filter.', '3d-viewer');
         } elseif (!$modern && !self::bfieldsReady()) {
-            // lib/bfields/ did not load, so switching would change nothing.
+            // vendor/bfields/ did not load, so switching would change nothing.
             $subtitle = __('The new interface could not be loaded on this site, so the classic one is used.', '3d-viewer');
         }
 

@@ -125,7 +125,7 @@ final class Assets
 
 	/**
 	 * The catalogue is named for `build/index.js`; an embedded copy
-	 * (lib/bfields/) would otherwise look for md5 of its own longer path.
+	 * (vendor/bfields/) would otherwise look for md5 of its own longer path.
 	 *
 	 * @param string|false $relative Script path relative to its plugin.
 	 * @param string       $src      Script URL.

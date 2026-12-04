@@ -152,8 +152,24 @@ class ProductMeta
                 'type' => 'content',
                 'title' => esc_html__('Support', '3d-viewer'),
                 'content' => esc_html__('Please leave a message if you encounter any issues on the product page.', '3d-viewer') . ' '
-                    . '<a href="https://bplugins.com/support" target="_blank"><b>' . esc_html__('Support Center', '3d-viewer') . '</b></a><br />'
-                    . '<cite style="color:#2271b1; font-weight: bold">' . esc_html__('The free product viewer displays GLB and GLTF models. Premium adds OBJ, STL, 3DM, 3DS, 3MF, AMF, BIM, BREP, DAE, FBX, FCSTD, IFC, IGES, STEP, OFF, PLY and WRL.', '3d-viewer') . '</cite>',
+                    . '<a href="https://bplugins.com/support" target="_blank"><b>' . esc_html__('Support Center', '3d-viewer') . '</b></a>',
+            ],
+
+            // Same key and values as the viewer post type and FluentCart; products saved without it stay on Lite.
+            [
+                'id' => 'currentViewer',
+                'icon' => 'layers',
+                'option_meta' => \BP3D\Base\AdminUi::viewerModes(),
+                'layout' => 'mode-grid',
+                'type' => 'button_set',
+                'title' => esc_html__('Viewer', '3d-viewer'),
+                'desc' => esc_html__('Lite shows GLB and glTF models and supports AR. Advanced also opens OBJ, STL, FBX, STEP, 3DS, DAE, 3MF, WRL, PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM.', '3d-viewer'),
+                'multiple' => false,
+                'options' => [
+                    'modelViewer' => esc_html__('Lite', '3d-viewer'),
+                    'O3DViewer' => esc_html__('Advanced', '3d-viewer'),
+                ],
+                'default' => 'modelViewer',
             ],
 
             [
@@ -163,7 +179,7 @@ class ProductMeta
                 'library' => \BP3D\Helper\Utils::modelLibraryTypes(),
                 'title' => esc_html__('3D Source', '3d-viewer'),
                 'subtitle' => esc_html__('Upload Model Or Input Valid Model url', '3d-viewer'),
-                'desc' => esc_html__('Upload or paste a model URL. GLB and GLTF are supported; other formats need Premium.', '3d-viewer'),
+                'desc' => esc_html__('Upload or paste a model URL. Use GLB or glTF with the Lite viewer; the Advanced viewer also opens the other 3D formats.', '3d-viewer'),
                 'placeholder' => __('Paste a URL or upload a file', '3d-viewer'),
                 'default' => $url($models[0]['model_src'] ?? ''),
             ],
@@ -188,6 +204,7 @@ class ProductMeta
             'title' => esc_html__('Enable AR', '3d-viewer'),
             'desc' => esc_html__('Let visitors view the model in their own space on supported devices.', '3d-viewer'),
             'default' => in_array($row0['enable_ar'] ?? '', ['1', 1, true, 'true', 'yes'], true),
+            'dependency' => ['currentViewer', '==', 'modelViewer'],
         ];
         $fields[] = [
             'id' => 'bp3d_model_iso_src',
@@ -197,7 +214,7 @@ class ProductMeta
             'desc' => esc_html__('Optional .usdz file used for AR on iPhone and iPad.', '3d-viewer'),
             'default' => $url($row0['model_iso_src'] ?? ''),
             'sanitize' => [Utils::class, 'safeMediaUrl'],
-            'dependency' => ['bp3d_enable_ar', '==', '1'],
+            'dependency' => ['bp3d_enable_ar|currentViewer', '==|==', '1|modelViewer'],
         ];
 
         $position_options = [
@@ -208,11 +225,11 @@ class ProductMeta
             'merge_with_first_image' => esc_html__('Show 3D on First Image of Woocommerce Gallery', '3d-viewer'),
         ];
 
-        // List a Premium-only stored value (tab, custom_selector) so the select doesn't fall back to "None"; saving keeps it.
+        // List a stored position this box has no option for (tab, custom_selector) so the select doesn't fall back to "None"; saving keeps it.
         $stored_position = $meta('viewer_position', '');
         if (is_string($stored_position) && $stored_position !== '' && !isset($position_options[$stored_position])) {
             /* translators: %s: stored viewer position key. */
-            $position_options[$stored_position] = sprintf(esc_html__('%s (Premium)', '3d-viewer'), ucwords(str_replace('_', ' ', $stored_position)));
+            $position_options[$stored_position] = sprintf(esc_html__('%s (saved earlier)', '3d-viewer'), ucwords(str_replace('_', ' ', $stored_position)));
         }
 
         $fields = array_merge($fields, [
@@ -269,7 +286,11 @@ class ProductMeta
         $stored = get_post_meta((int) $post_id, $this->prefix, true);
 
         if (!is_array($stored) || !$stored) {
-            return $this->withArRow(array_diff_key($data, self::TRANSPORT_KEYS), $data, $unslash);
+            $fresh = array_diff_key($data, self::TRANSPORT_KEYS);
+            if (!in_array($unslash($fresh['currentViewer'] ?? ''), ['modelViewer', 'O3DViewer'], true)) {
+                unset($fresh['currentViewer']);
+            }
+            return $this->withArRow($fresh, $data, $unslash);
         }
 
         $merged = $slashed ? wp_slash($stored) : $stored;
@@ -277,6 +298,11 @@ class ProductMeta
 
         if (array_key_exists('bp_model_bg', $data)) {
             $merged['bp_model_bg'] = $data['bp_model_bg'];
+        }
+
+        $posted_viewer = $unslash($data['currentViewer'] ?? '');
+        if (in_array($posted_viewer, ['modelViewer', 'O3DViewer'], true)) {
+            $merged['currentViewer'] = $posted_viewer;
         }
 
         foreach (['bp3d_model_src' => 'model_src', 'bp3d_poster_src' => 'poster_src'] as $flat => $field) {
@@ -298,7 +324,7 @@ class ProductMeta
             }
         }
 
-        // An explicit free choice always applies; a Premium-only value (tab, custom_selector) or '' keeps what is stored.
+        // A listed position always applies; an unlisted stored value (tab, custom_selector) or '' keeps what is stored.
         $free_positions = ['none', 'top', 'bottom', 'replace', 'merge_with_first_image'];
         $posted_position = $data['viewer_position'] ?? '';
         if (is_string($posted_position) && in_array($posted_position, $free_positions, true)) {

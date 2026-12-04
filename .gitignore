@@ -15,10 +15,11 @@ bundled
 zip
 pricing-page
 /pricing-page
-# vendor/ is mostly Composer output; these two libraries are committed because they ship in the zip.
+# vendor/ is mostly Composer output; these libraries are committed because they ship in the zip.
 /vendor/*
 !/vendor/codestar-framework/
 !/vendor/bp-extension-manager/
+!/vendor/bfields/
 !/vendor/codestar-framework/languages/
 
 /build
@@ -55,3 +56,5 @@ tests/e2e/artifacts
 tests/e2e/fixtures/
 
 promo
+.playwright-mcp
+tests/wporg/out

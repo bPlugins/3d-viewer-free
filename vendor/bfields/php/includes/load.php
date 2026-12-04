@@ -75,11 +75,11 @@ final class Loader
 			define('BFIELDS_VERSION', self::VERSION);
 		}
 		if (!defined('BFIELDS_PATH')) {
-			// .../lib/bfields/ — the package root, one level above php/.
+			// .../vendor/bfields/ — the package root, one level above php/.
 			define('BFIELDS_PATH', dirname(__DIR__, 2) . '/');
 		}
 		if (!defined('BFIELDS_URL')) {
-			define('BFIELDS_URL', self::url(BFIELDS_PATH));
+			define('BFIELDS_URL', plugin_dir_url(BFIELDS_PATH . 'php'));
 		}
 		if (!defined('BFIELDS_SCHEMA')) {
 			define('BFIELDS_SCHEMA', self::SCHEMA);
@@ -104,7 +104,7 @@ final class Loader
 	/**
 	 * PSR-4 autoloader for BFields\ → php/includes, BFields\Compat\ → php/compat.
 	 *
-	 * Deliberately not Composer's: hosts unzip dist/bfields.zip into lib/bfields/
+	 * Deliberately not Composer's: hosts unzip dist/bfields.zip into vendor/bfields/
 	 * and never run `composer install` (plan 4.1).
 	 */
 	private function autoload(): void
@@ -126,26 +126,6 @@ final class Loader
 				require_once $file;
 			}
 		});
-	}
-
-	/**
-	 * Resolve a filesystem path inside wp-content to a URL.
-	 *
-	 * plugins_url() cannot be used: the package sits in an unknown host plugin,
-	 * and on some installs (mu-plugins, custom WP_CONTENT_DIR) the path is not
-	 * under WP_PLUGIN_DIR at all.
-	 */
-	private static function url(string $path): string
-	{
-		$content_dir = wp_normalize_path(WP_CONTENT_DIR);
-		$path        = wp_normalize_path($path);
-
-		if (strpos($path, $content_dir) === 0) {
-			return content_url(substr($path, strlen($content_dir)));
-		}
-
-		// Last resort: assume it is under the plugins directory.
-		return plugins_url('/', $path . 'php/bootstrap.php');
 	}
 }
 

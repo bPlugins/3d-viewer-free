@@ -55,7 +55,11 @@ if ( ! class_exists( __NAMESPACE__ . '\Deal' ) ) {
                 return false;
             }
 
-            return ! ( function_exists( 'bp3d_fs' ) && bp3d_fs()->can_use_premium_code() );
+            if ( ! function_exists( 'is_plugin_active' ) ) {
+                require_once ABSPATH . 'wp-admin/includes/plugin.php';
+            }
+
+            return ! is_plugin_active( '3d-viewer-premium/3d-viewer-premium.php' );
         }
 
         /**

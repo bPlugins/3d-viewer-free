@@ -249,19 +249,15 @@ const OurPlugins = ({ slug, links, pages, extensions, canManageOptions, canInsta
                     <div>
                         <h3 className='bp3d-dash-title'>{__('Looking for 3D Viewer extensions?', '3d-viewer')}</h3>
                         <p className='bp3d-dash-text'>
-                            {__('Premium add-ons for 3D Viewer, each with its own license.', '3d-viewer')}{' '}
+                            {__('Add-ons for 3D Viewer are separate plugins, available from bplugins.com.', '3d-viewer')}{' '}
                             <a href={pages.docs} {...openInNewTab}>{__('Read the documentation', '3d-viewer')}</a>
                         </p>
                     </div>
                 </div>
-                {extensions ? (
+                {extensions && (
                     <Link to='/extensions' className='bp3d-dash-btn bp3d-dash-btn--ghost'>
                         <span className='bp3d-dash-title'>{__('Open Extensions', '3d-viewer')}</span> <ArrowRight size={14} weight={1.5} />
                     </Link>
-                ) : canManageOptions && (
-                    <a href={links.extensions} className='bp3d-dash-btn bp3d-dash-btn--ghost'>
-                        <span className='bp3d-dash-title'>{__('Open Extensions', '3d-viewer')}</span> <ArrowRight size={14} weight={1.5} />
-                    </a>
                 )}
             </aside>
         </div>

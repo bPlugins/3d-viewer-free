@@ -84,14 +84,14 @@ interface QuickCard {
 }
 
 const QuickAccess = ({ links, pages, extensions, canManageOptions }: any) => {
-    // Help & Demos opens for edit_posts; Settings and the BPEM page need manage_options.
+    // Help & Demos opens for edit_posts; Settings needs manage_options.
     const cards = ([
         { title: __('Create 3D Viewer', '3d-viewer'), desc: __('Build a new 3D viewer for your product or model.', '3d-viewer'), href: links.newViewer, Icon: Rotate3d, bg: '#ece4ff', color: '#8b5cf6' },
         { title: __('View Demos', '3d-viewer'), desc: __('Explore ready-made demos and templates.', '3d-viewer'), to: '/demos', Icon: CursorSelect, bg: '#f2f6ff', color: '#1e60f2', descWidth: 194 },
         { title: __('Shortcodes', '3d-viewer'), desc: __("Copy any viewer's shortcode from the 3D Viewer list.", '3d-viewer'), href: links.viewers, Icon: CodeBrackets, bg: '#b5ffe7', color: '#046143', descWidth: 208 },
         canManageOptions && { title: __('Settings', '3d-viewer'), desc: __('Configure general settings and preferences.', '3d-viewer'), href: links.settings, Icon: Settings02, bg: '#f2f6ff', color: '#1e60f2', descWidth: 197 },
         { title: __('Help & Documentation', '3d-viewer'), desc: __('Get support and find helpful guides.', '3d-viewer'), href: pages.docs, external: true, Icon: File01, bg: '#ece4ff', color: '#8b5cf6', descWidth: 184 },
-        (extensions || canManageOptions) && { title: __('Extensions', '3d-viewer'), desc: __('Explore more features with premium extensions.', '3d-viewer'), ...(extensions ? { to: '/extensions' } : { href: links.extensions }), Icon: Plug01, bg: '#ffefe4', color: '#fd6700', isNew: true },
+        extensions && { title: __('Extensions', '3d-viewer'), desc: __('Explore add-ons that extend 3D Viewer.', '3d-viewer'), to: '/extensions', Icon: Plug01, bg: '#ffefe4', color: '#fd6700', isNew: true },
     ] as (QuickCard | false)[]).filter(Boolean) as QuickCard[];
 
     return <section className='bp3d-dash-quick'>

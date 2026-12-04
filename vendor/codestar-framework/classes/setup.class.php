@@ -306,20 +306,8 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
     // Set directory constants
     public static function constants() {
 
-      // We need this path-finder code for set URL of framework
-      $dirname        = str_replace( '//', '/', wp_normalize_path( dirname( dirname( self::$file ) ) ) );
-      $theme_dir      = str_replace( '//', '/', wp_normalize_path( get_parent_theme_file_path() ) );
-      $plugin_dir     = str_replace( '//', '/', wp_normalize_path( WP_PLUGIN_DIR ) );
-      $plugin_dir     = str_replace( '/opt/bitnami', '/bitnami', $plugin_dir );
-      $located_plugin = ( preg_match( '#'. self::sanitize_dirname( $plugin_dir ) .'#', self::sanitize_dirname( $dirname ) ) ) ? true : false;
-      $directory      = ( $located_plugin ) ? $plugin_dir : $theme_dir;
-      $directory_uri  = ( $located_plugin ) ? WP_PLUGIN_URL : get_parent_theme_file_uri();
-      $foldername     = str_replace( $directory, '', $dirname );
-      $protocol_uri   = ( is_ssl() ) ? 'https' : 'http';
-      $directory_uri  = set_url_scheme( $directory_uri, $protocol_uri );
-
-      self::$dir = $dirname;
-      self::$url = $directory_uri . $foldername;
+      self::$dir = str_replace( '//', '/', wp_normalize_path( dirname( dirname( self::$file ) ) ) );
+      self::$url = untrailingslashit( plugin_dir_url( dirname( self::$file ) ) );
 
     }
 
@@ -576,13 +564,9 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       wp_enqueue_style( 'wp-color-picker' );
       wp_enqueue_script( 'wp-color-picker' );
 
-      // Font awesome 4 and 5 loader
-      if ( apply_filters( 'csf_fa4', false ) ) {
-        wp_enqueue_style( 'csf-fa', 'https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css', array(), '4.7.0', 'all' );
-      } else {
-        wp_enqueue_style( 'csf-fa5', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css', array(), '5.15.5', 'all' );
-        wp_enqueue_style( 'csf-fa5-v4-shims', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/v4-shims.min.css', array(), '5.15.5', 'all' );
-      }
+      // Font Awesome 5 ships with the plugin (assets/fontawesome); nothing loads from a CDN.
+      wp_enqueue_style( 'csf-fa5', self::include_plugin_url( 'assets/fontawesome/css/all.min.css' ), array(), '5.15.4', 'all' );
+      wp_enqueue_style( 'csf-fa5-v4-shims', self::include_plugin_url( 'assets/fontawesome/css/v4-shims.min.css' ), array( 'csf-fa5' ), '5.15.4', 'all' );
 
       // Check for developer mode
       $min = ( self::$premium && SCRIPT_DEBUG ) ? '' : '.min';
@@ -632,58 +616,11 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     }
 
-    // Add typography enqueue styles to front page
-    public static function add_typography_enqueue_styles() {
-
-      if ( ! empty( self::$webfonts ) ) {
-
-        if ( ! empty( self::$webfonts['enqueue'] ) ) {
-
-          $query = array();
-          $fonts = array();
-
-          foreach ( self::$webfonts['enqueue'] as $family => $styles ) {
-            $fonts[] = $family . ( ( ! empty( $styles ) ) ? ':'. implode( ',', $styles ) : '' );
-          }
-
-          if ( ! empty( $fonts ) ) {
-            $query['family'] = implode( '%7C', $fonts );
-          }
-
-          if ( ! empty( self::$subsets ) ) {
-            $query['subset'] = implode( ',', self::$subsets );
-          }
-
-          $query['display'] = 'swap';
-
-          wp_enqueue_style( 'csf-google-web-fonts', esc_url( add_query_arg( $query, '//fonts.googleapis.com/css' ) ), array(), null );
-
-        }
-
-        if ( ! empty( self::$webfonts['async'] ) ) {
-
-          $fonts = array();
-
-          foreach ( self::$webfonts['async'] as $family => $styles ) {
-            $fonts[] = $family . ( ( ! empty( $styles ) ) ? ':'. implode( ',', $styles ) : '' );
-          }
-
-          wp_enqueue_script( 'csf-google-web-fonts', esc_url( '//ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js' ), array(), null );
-
-          wp_localize_script( 'csf-google-web-fonts', 'WebFontConfig', array( 'google' => array( 'families' => $fonts ) ) );
-
-        }
-
-      }
-
-    }
+    // Remote web fonts are not loaded; the plugin uses no typography field.
+    public static function add_typography_enqueue_styles() {}
 
     // Add admin body class
     public static function add_admin_body_class( $classes ) {
-
-      if ( apply_filters( 'csf_fa4', false ) ) {
-        $classes .= 'csf-fa5-shims';
-      }
 
       return $classes;
 

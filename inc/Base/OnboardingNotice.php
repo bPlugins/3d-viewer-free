@@ -96,29 +96,26 @@ class OnboardingNotice
     }
 
     /**
-     * Inline script that catches the core "X" dismiss click and reports it
+     * Footer script that catches the core "X" dismiss click and reports it
      * back so the notice does not return on the next page load.
      */
     private function print_dismiss_script(): void
     {
-        ?>
-        <script>
-            (function () {
-                var notice = document.querySelector('[data-bp3d-notice="<?php echo esc_js(self::DISMISS_ACTION); ?>"]');
-                if (!notice) {
-                    return;
-                }
-                notice.addEventListener('click', function (event) {
-                    if (!event.target.closest('.notice-dismiss')) {
-                        return;
-                    }
-                    var data = new FormData();
-                    data.append('action', notice.getAttribute('data-bp3d-notice'));
-                    data.append('nonce', notice.getAttribute('data-bp3d-nonce'));
-                    fetch(window.ajaxurl, { method: 'POST', body: data, credentials: 'same-origin', keepalive: true });
-                });
-            })();
-        </script>
-        <?php
+        $script = '(function () {'
+            . 'var notice = document.querySelector(' . wp_json_encode('[data-bp3d-notice="' . self::DISMISS_ACTION . '"]') . ');'
+            . 'if (!notice) { return; }'
+            . 'notice.addEventListener("click", function (event) {'
+            . 'if (!event.target.closest(".notice-dismiss")) { return; }'
+            . 'var data = new FormData();'
+            . 'data.append("action", notice.getAttribute("data-bp3d-notice"));'
+            . 'data.append("nonce", notice.getAttribute("data-bp3d-nonce"));'
+            . 'fetch(window.ajaxurl, { method: "POST", body: data, credentials: "same-origin", keepalive: true });'
+            . '});'
+            . '})();';
+
+        // admin_notices runs before the footer, so a footer handle enqueued here still prints.
+        wp_register_script('bp3d-onboarding-notice', false, [], BP3D_VERSION, true);
+        wp_enqueue_script('bp3d-onboarding-notice');
+        wp_add_inline_script('bp3d-onboarding-notice', $script);
     }
 }

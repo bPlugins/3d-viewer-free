@@ -147,25 +147,6 @@ class VendorModel
         return null;
     }
 
-    public function liveReadOnly(int $product_id, ?string $status = null): bool
-    {
-        if (!$this->policy->approveLive()) {
-            return false;
-        }
-
-        // Live if either the stored or the requested status is live, so saving as draft cannot bypass it.
-        $live = ['publish', 'future', 'private'];
-        if ($product_id > 0 && in_array((string) get_post_status($product_id), $live, true)) {
-            return true;
-        }
-
-        if ($status !== null && in_array($status, $live, true)) {
-            return true;
-        }
-
-        return $product_id > 0 && get_post_meta($product_id, '_bp3d_vendor_published_once', true) === '1';
-    }
-
     /**
      * R1: a well-formed `{v:1, ...}` envelope, or null (silent no-op). Missing field keys mean 'keep'.
      *
@@ -467,10 +448,6 @@ class VendorModel
             return $none;
         }
 
-        if ($this->liveReadOnly($product_id, $opts['status'] ?? null)) {
-            return $none;
-        }
-
         $resolved = $this->validate($env, $product_id, $vendor_id);
         if (is_wp_error($resolved)) {
             return $resolved;
@@ -513,10 +490,6 @@ class VendorModel
         $author = (int) get_post_field('post_author', $product_id);
         if (Marketplace::isMarketplaceVendor() || ($author > 0 && Marketplace::isMarketplaceVendor($author))) {
             update_post_meta($product_id, '_bp3d_vendor_written', '1');
-        }
-
-        if (get_post_status($product_id) === 'publish') {
-            update_post_meta($product_id, '_bp3d_vendor_published_once', '1');
         }
 
         do_action('bp3d_dokan_vendor_model_saved', $product_id, $plan['changed'] ?? []);
@@ -571,8 +544,7 @@ class VendorModel
         $bg_locked = $bg !== '' && !self::isVendorColor($bg);
 
         $lock = $read['lock'];
-        $live = $lock === null && $this->liveReadOnly($product_id);
-        $notice = $lock !== null ? self::lockMessage($lock) : ($live ? self::lockMessage('live') : '');
+        $notice = $lock !== null ? self::lockMessage($lock) : '';
 
         return array_merge([
             'model' => self::fileInfo($read['model']),
@@ -586,7 +558,7 @@ class VendorModel
             'has_model' => $read['has_effective_model'],
             'is_new' => $is_new,
             'lock' => $lock !== null ? ['code' => $lock, 'message' => self::lockMessage($lock)] : null,
-            'live_read_only' => $live,
+            'live_read_only' => false,
             'notice' => $notice,
         ], $this->policy->clientConfig());
     }
@@ -599,8 +571,6 @@ class VendorModel
         switch ($code) {
             case 'pending':
                 return __('An earlier change is awaiting review.', '3d-viewer');
-            case 'live':
-                return __('The 3D settings of published products are managed by the marketplace admin.', '3d-viewer');
             default:
                 return __('This product\'s 3D settings are managed by the marketplace admin.', '3d-viewer');
         }
@@ -662,7 +632,7 @@ class VendorModel
                 return $fail('bp3d_unsafe_file', $problem);
             }
 
-            // The React editor resends an untouched pick on every save; size and quota limit new files only.
+            // The React editor resends an untouched pick on every save; the size limit applies to new files only.
             if ($current_url !== '' && wp_get_attachment_url($id) === $current_url) {
                 return $current_url;
             }
@@ -670,11 +640,6 @@ class VendorModel
             if ((int) filesize($file) > $this->policy->maxBytes()) {
                 /* translators: %s: size in MB. */
                 return $fail('bp3d_too_big', sprintf(__('the file is larger than %s MB.', '3d-viewer'), $this->policy->maxMegabytes()));
-            }
-
-            $quota = $this->policy->quotaBytes();
-            if ($quota > 0 && $this->policy->usedBytes($vendor_id) > $quota) {
-                return $fail('bp3d_quota', __('your storage space for 3D files is full.', '3d-viewer'));
             }
         }
 

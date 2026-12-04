@@ -1142,7 +1142,7 @@
 
       var mapInit = L.map( $map.get(0), map_data);
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      L.tileLayer('', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(mapInit);
 
@@ -1183,7 +1183,7 @@
             return;
           }
 
-          $.get( 'https://nominatim.openstreetmap.org/search', {
+          $.get( '', {
             format: 'json',
             q: term,
           }, function( results ) {

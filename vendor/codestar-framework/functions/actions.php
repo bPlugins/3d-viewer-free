@@ -52,6 +52,32 @@ if ( ! function_exists( 'csf_get_icons' ) ) {
 
 /**
  *
+ * Backup access: only an options page registered with CSF, and only for users with its capability.
+ *
+ */
+if ( ! function_exists( 'csf_backup_allowed' ) ) {
+  function csf_backup_allowed( $unique ) {
+
+    $pages = ( class_exists( 'CSF' ) && ! empty( CSF::$args['admin_options'] ) ) ? CSF::$args['admin_options'] : array();
+
+    if ( empty( $unique ) || ! isset( $pages[ $unique ] ) ) {
+      return false;
+    }
+
+    $args       = $pages[ $unique ];
+    $capability = ( ! empty( $args['menu_capability'] ) ) ? $args['menu_capability'] : 'manage_options';
+
+    if ( ! empty( $args['database'] ) && $args['database'] === 'network' && ! current_user_can( 'manage_network_options' ) ) {
+      return false;
+    }
+
+    return current_user_can( $capability );
+
+  }
+}
+
+/**
+ *
  * Export
  *
  * @since 1.0.0
@@ -68,7 +94,7 @@ if ( ! function_exists( 'csf_export' ) ) {
       die( esc_html__( 'Error: Invalid nonce verification.', 'csf' ) );
     }
 
-    if ( empty( $unique ) ) {
+    if ( ! csf_backup_allowed( $unique ) ) {
       die( esc_html__( 'Error: Invalid key.', 'csf' ) );
     }
 
@@ -106,7 +132,7 @@ if ( ! function_exists( 'csf_import_ajax' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ) );
     }
 
-    if ( empty( $unique ) ) {
+    if ( ! csf_backup_allowed( $unique ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'csf' ) ) );
     }
 
@@ -139,6 +165,10 @@ if ( ! function_exists( 'csf_reset_ajax' ) ) {
 
     if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ) );
+    }
+
+    if ( ! csf_backup_allowed( $unique ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'csf' ) ) );
     }
 
     // Success

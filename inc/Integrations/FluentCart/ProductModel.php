@@ -263,7 +263,7 @@ final class ProductModel
             'bp_3d_fullscreen' => $on($store('bp_3d_fullscreen', '1', true)),
             'bp_3d_progressbar' => $on($store('bp_3d_progressbar', '1', true)),
             'bp_3d_loading' => $store('bp_3d_loading', 'lazy'),
-            '3d_shadow_intensity' => $store('3d_shadow_intensity', '1'),
+            '3d_shadow_intensity' => '1',
         ]), $id);
 
         $attributes['placement'] = $placement;

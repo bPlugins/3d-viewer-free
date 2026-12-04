@@ -4,7 +4,7 @@ Tags: 3d product viewer, 3d model viewer, woocommerce, augmented reality, glb
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -256,18 +256,18 @@ Contact us through [bPlugins support](https://bplugins.com/support/) for help, f
 
 == Source Code ==
 
-The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-wp) (this release is tag `v2.1.2`). To build it, clone [bpl-tools](https://github.com/bPlugins/bpl-tools) next to the plugin folder, then run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`.
+The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-wp) (this release is tag `v2.1.3`). To build it, clone [bpl-tools](https://github.com/bPlugins/bpl-tools) next to the plugin folder, then run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`, version in `3d-viewer-block/VERSION`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) with `npm run build` and copied in with `npm run embed:free`.
 
 == External Services ==
 
-3D Viewer connects to the services below. Only the decoder downloads (Google Hosted Libraries, jsDelivr) and the Android AR hand-off (Google Scene Viewer) can happen for site visitors; the others happen in wp-admin, for administrators. Like any web request, these reveal the browser's IP address and user agent.
+3D Viewer connects to the services below. Only the Android AR hand-off (Google Scene Viewer) can happen for site visitors; the others happen in wp-admin, for administrators. All viewer code and decoders ship with the plugin and load from your own site. Like any web request, these reveal the browser's IP address and user agent.
 
 = bPlugins =
 
 * **Service:** bPlugins product API – `https://api.bplugins.com` – and demo site – `https://3d-viewer.bplugins.com`
-* **What it does:** Loads 3D Viewer's plans and prices for the Pricing and Feature Comparison tabs of **3D Viewer → Help & Demos**, and shows a live demo when you click one on the Demos tab.
+* **What it does:** Loads 3D Viewer's plans and prices for the Pricing and Feature Comparison tabs of **3D Viewer → Help & Demos** and for the sale page while a sale runs, and shows a live demo when you click one on the Demos tab.
 * **What data is sent:** A request from the administrator's browser for the product ID or the demo page. No site content.
-* **When:** Only when an administrator opens those tabs or clicks a demo.
+* **When:** Only when an administrator opens those tabs or the sale page, or clicks a demo.
 * **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
 * **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
 
@@ -281,7 +281,7 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 = Freemius (opt-in usage data) =
 
-* **Service:** `https://api.freemius.com`
+* **Service:** `api.freemius.com`
 * **What it does:** After activation, offers an opt-in for update notices and diagnostic data, and an optional feedback form on deactivation.
 * **What data is sent:** Only after an administrator opts in: site address and title, WordPress, PHP, plugin and Freemius SDK versions, site language, the plugin's status, and that administrator's name and email address; the list of plugins and themes only if that permission stays on; and a deactivation reason, if one is submitted. [Details](https://freemius.com/wordpress/usage-tracking/8795/3d-viewer/)
 * **When:** Nothing is sent until an administrator clicks "Allow & Continue"; then on activation, deactivation and periodic syncs.
@@ -291,38 +291,20 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 = Freemius Checkout =
 
 * **Service:** `https://checkout.freemius.com`
-* **What it does:** Opens the checkout inside wp-admin to buy 3D Viewer Pro or an add-on. The **3D Viewer → Extensions** page loads Freemius's `checkout.min.js` when it opens.
-* **What data is sent:** Product, plan, license count, billing cycle and the wp-admin page address. Buying an add-on on the Extensions page, or on the Extensions tab of Help & Demos, also sends the administrator's name and email address to pre-fill the form. Payment details go only to Freemius.
-* **When:** When an administrator opens the Extensions page or clicks a buy or upgrade button.
+* **What it does:** Opens the checkout inside wp-admin to buy 3D Viewer Pro. The checkout library ships with the plugin.
+* **What data is sent:** Product, plan, license count, billing cycle and the wp-admin page address. Payment details go only to Freemius.
+* **When:** Only when an administrator clicks a buy or upgrade button on the Pricing or Feature Comparison tab of **3D Viewer → Help & Demos**.
 * **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
 * **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
 
 = YouTube =
 
-* **Service:** `https://www.youtube-nocookie.com` (privacy-enhanced mode)
+* **Service:** `www.youtube-nocookie.com` (privacy-enhanced mode)
 * **What it does:** Plays the tutorial video in the Guided Setup.
 * **What data is sent:** The player request from the administrator's browser; YouTube may set cookies once the video plays.
 * **When:** Only when an administrator clicks the tutorial video.
 * **Terms of Service:** [https://www.youtube.com/t/terms](https://www.youtube.com/t/terms)
 * **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
-
-= Google Hosted Libraries (Draco and Basis decoders) =
-
-* **Service:** `https://www.gstatic.com`
-* **What it does:** The bundled `<model-viewer>` library downloads the Draco mesh decoder and the Basis Universal texture decoder from Google's CDN, but only for models that use Draco compression or KTX2/Basis textures.
-* **What data is sent:** A plain file request. No site content.
-* **When:** On the front end and in editor previews, when such a model is shown in the Lite viewer.
-* **Terms of Service:** [https://developers.google.com/speed/libraries/terms](https://developers.google.com/speed/libraries/terms)
-* **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
-
-= jsDelivr =
-
-* **Service:** `https://cdn.jsdelivr.net`
-* **What it does:** The bundled Online 3D Viewer (the Advanced viewer) downloads the `occt-import-js`, `rhino3dm`, `web-ifc` and `draco3d` decoders for models that need them (STEP, IGES, BREP, 3DM, IFC or Draco-compressed). In the classic admin interface, the bundled Codestar Framework loads the Font Awesome 5.15.4 icon stylesheets.
-* **What data is sent:** A plain file request. No site content.
-* **When:** On the front end and in editor previews, when such a model is shown in the Advanced viewer; on 3D Viewer admin screens when the classic interface is selected.
-* **Terms of Service:** [https://www.jsdelivr.com/terms](https://www.jsdelivr.com/terms)
-* **Privacy Policy:** [https://www.jsdelivr.com/terms/privacy-policy](https://www.jsdelivr.com/terms/privacy-policy)
 
 = Google Scene Viewer (AR on Android) =
 
@@ -339,7 +321,7 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 = Google Model Viewer 4.2.0 =
 
-* **File:** `public/js/model-viewer.latest.min.js` – `dist/model-viewer.min.js` of `@google/model-viewer` 4.2.0, unchanged except that the source-map comment is removed
+* **File:** `public/js/model-viewer.latest.min.js` – `dist/model-viewer.min.js` of `@google/model-viewer` 4.2.0. Changes: the source-map comment is removed, and the default Draco and KTX2 decoder locations point to the bundled `public/js/libs/draco/` and `public/js/libs/basis/` instead of Google's CDN (the Lottie loader default is empty).
 * **Source:** [https://github.com/google/model-viewer](https://github.com/google/model-viewer)
 * **License:** Apache-2.0 – [https://github.com/google/model-viewer/blob/master/LICENSE](https://github.com/google/model-viewer/blob/master/LICENSE)
 * **Includes:** Three.js r182 – MIT – [https://github.com/mrdoob/three.js](https://github.com/mrdoob/three.js); Lit (lit-html 3.3.2, LitElement 4.2.2, @lit/reactive-element 2.1.2) – BSD-3-Clause – [https://github.com/lit/lit](https://github.com/lit/lit)
@@ -347,7 +329,7 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 = Online 3D Viewer 0.15.0 =
 
-* **File:** `public/js/o3dv.min.js` – `build/engine/o3dv.min.js` of release 0.15.0, plus a zoom on/off switch (`SetZoomStatus()`) for the Zoom setting
+* **File:** `public/js/o3dv.min.js` – `build/engine/o3dv.min.js` of release 0.15.0, plus a zoom on/off switch (`SetZoomStatus()`) for the Zoom setting, and the `occt-import-js`, `rhino3dm`, `web-ifc` and `draco3d` locations changed from jsDelivr to the bundled `public/js/libs/` folder
 * **Source:** [https://github.com/kovacsv/Online3DViewer](https://github.com/kovacsv/Online3DViewer)
 * **License:** MIT – [https://github.com/kovacsv/Online3DViewer/blob/master/LICENSE.md](https://github.com/kovacsv/Online3DViewer/blob/master/LICENSE.md)
 * **Includes:** Three.js r163 – MIT; fflate 0.8.2 – MIT – [https://github.com/101arrowz/fflate](https://github.com/101arrowz/fflate); Chevrotain 9.0.1 – Apache-2.0 – [https://github.com/Chevrotain/chevrotain](https://github.com/Chevrotain/chevrotain)
@@ -361,31 +343,37 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 * **License:** MIT, Copyright (c) 2016-2022 Arseny Kapoulkine – [https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md](https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md)
 * **Purpose:** Lets the "Lite" viewer open GLB files compressed with meshopt (`EXT_meshopt_compression`). Loaded from your own site, only on pages that show a Lite viewer.
 
+= Decoders (public/js/libs/) =
+
+Unmodified copies, loaded from your own site only for models that need them. Versions and sources are listed in `public/js/libs/README.txt`.
+
+* Draco decoder 1.5.6 (`draco/`) and draco3d 1.5.7 (`draco3d/`) – Apache-2.0 – [https://github.com/google/draco](https://github.com/google/draco) – Draco-compressed meshes
+* Basis Universal transcoder (`basis/`) – Apache-2.0 – [https://github.com/BinomialLLC/basis_universal](https://github.com/BinomialLLC/basis_universal) – KTX2 textures
+* occt-import-js 0.0.22 (`occt-import-js/`) – LGPL-2.1 – [https://github.com/kovacsv/occt-import-js](https://github.com/kovacsv/occt-import-js) – STEP, IGES and BREP
+* rhino3dm 8.4.0 (`rhino3dm/`) – MIT – [https://github.com/mcneel/rhino3dm](https://github.com/mcneel/rhino3dm) – 3DM
+* web-ifc 0.0.55 (`web-ifc/`) – MPL-2.0 – [https://github.com/ThatOpen/engine_web-ifc](https://github.com/ThatOpen/engine_web-ifc) – IFC
+
 = Codestar Framework 2.3.1 =
 
 * **Folder:** `vendor/codestar-framework/`
 * **Source:** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
 * **License:** GPLv2 – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
 * **Purpose:** The classic admin interface.
+* **Changes in this copy:** Font Awesome 5.15.4 ships in `assets/fontawesome/` (Font Awesome Free – icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; the framework URL comes from `plugin_dir_url()`. The unused map, typography, code editor and icon fields are not included.
 
 = bfields 1.1.1 =
 
-* **Folder:** `lib/bfields/`
-* **Source:** [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields), tag `v1.1.1` – [bfields 1.1.1 (zip)](https://github.com/bPlugins/bfields/releases/download/v1.1.1/bfields.zip). `lib/bfields/build/` is compiled from that tag's `ui/` folder with `npm ci && npm run build`. This copy adds a few layout rules directly to the readable `build/index.css` and `build/index-rtl.css`, plus coding-standards comments and input sanitizing in `php/`.
+* **Folder:** `vendor/bfields/`
+* **Source:** included – `vendor/bfields/build/` is compiled from `vendor/bfields/ui/` with `npm install && npm run build` in that folder. Project: [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields)
 * **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** The new admin interface for Settings, viewers and product boxes.
-
-= bp-extension-manager 1.0.0 =
-
-* **Folder:** `vendor/bp-extension-manager/`
-* **Source:** [https://github.com/bPlugins/bp-extension-manager](https://github.com/bPlugins/bp-extension-manager) (commit `028b866`); `build/` is compiled from its `src/` folder.
-* **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** The **3D Viewer → Extensions** page. Its add-on list is a local file (`public/extensions.php`); the page loads Freemius Checkout (see External Services).
+* **Text domain:** `bfields`, with its own translations in `vendor/bfields/languages/`
+* **Changes in this copy:** a few layout rules added directly to the readable `build/index.css` and `build/index-rtl.css`, input sanitizing in `php/`, and the library URL from `plugin_dir_url()`.
+* **Purpose:** An admin settings framework (fields, options pages and metaboxes), used for the new admin interface for Settings, viewers and product boxes.
 
 = bpl-tools =
 
 * **Used in:** `build/blocks/3d-viewer/index.js` and `build/dashboard.js` (compiled in)
-* **Source:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools) (commit `5074778`)
+* **Source:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools) (commit `4f63ee3`)
 * **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Purpose:** Shared block editor controls and the Help & Demos checkout.
 
@@ -398,7 +386,7 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 = Inter (font) =
 
-* **Files:** `build/fonts/inter-*.woff2`, `lib/bfields/build/fonts/inter-*.woff2`
+* **Files:** `build/fonts/inter-*.woff2`, `vendor/bfields/build/fonts/inter-*.woff2`
 * **Author:** Rasmus Andersson – [https://github.com/rsms/inter](https://github.com/rsms/inter)
 * **License:** SIL Open Font License 1.1 – [https://github.com/rsms/inter/blob/master/LICENSE.txt](https://github.com/rsms/inter/blob/master/LICENSE.txt)
 * **Purpose:** The typeface of the Help & Demos, Guided Setup and new admin interface screens. Self-hosted; no requests to Google Fonts.
@@ -416,6 +404,14 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 * React Router 7.18.1 – MIT – [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router) – Help & Demos navigation
 * Freemius Checkout JS – MIT – [https://github.com/Freemius/freemius-checkout-js](https://github.com/Freemius/freemius-checkout-js) – the Help & Demos checkout
 == Changelog ==
+
+= 2.1.3 - 4 December, 2026 =
+* Improvement: Draco, KTX2, STEP, IGES, BREP, 3DM and IFC decoders ship with the plugin; nothing loads from a CDN.
+* Improvement: PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM files can be uploaded in the free version.
+* New: Lite or Advanced viewer choice for WooCommerce products.
+* Update: The Dokan module no longer applies vendor restrictions saved by Pro.
+* Update: The Extensions tab is now a plain list of add-ons.
+* Fixed: Activating 3D Viewer no longer deactivates 3D Viewer Premium.
 
 = 2.1.2 - 2 December, 2026 =
 * New: AR on WooCommerce product pages in the free version: turn on Enable AR in the product's 3D box.

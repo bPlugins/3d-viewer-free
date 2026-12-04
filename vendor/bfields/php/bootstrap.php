@@ -69,7 +69,7 @@ if (!function_exists('bfields_register_copy')) {
 // ------------------------------------------------------------------
 
 // Development override. At equal versions the copy that registers LAST wins
-// (plugin load order), so a checkout and a host's lib/bfields/ at the same
+// (plugin load order), so a checkout and a host's vendor/bfields/ at the same
 // version pick each other by folder name. Define BFIELDS_FORCE_PATH in
 // wp-config.php as one copy's package root (the folder holding php/) and that
 // copy wins outright. It registers under a version no release can reach.

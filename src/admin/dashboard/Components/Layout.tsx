@@ -15,7 +15,7 @@ interface NavTab {
 }
 
 const Layout = (props: any) => {
-    const { name, version, isPremium, links, extensions, canManageOptions, setupUrl, onboarding } = props;
+    const { name, version, isPremium, links, extensions, setupUrl, onboarding } = props;
     const { pathname } = useLocation();
     const current = pathname === '/' ? '/welcome' : pathname;
     const page = useRef<HTMLDivElement>(null);
@@ -30,8 +30,7 @@ const Layout = (props: any) => {
             { to: '/feature-comparison', label: __('Feature Comparison', '3d-viewer'), w: 138 },
         ] : []),
         { to: '/our-plugins', label: __('Our Plugins', '3d-viewer') },
-        // In the dashboard when the extension manager is loaded; its own page (admins only) otherwise.
-        ...(extensions || canManageOptions ? [{ ...(extensions ? { to: '/extensions' } : { href: links.extensions }), label: __('Extensions', '3d-viewer'), w: 75, isNew: true }] : []),
+        ...(extensions ? [{ to: '/extensions', label: __('Extensions', '3d-viewer'), w: 75, isNew: true }] : []),
         // Until the wizard has been run to the end; no badge at 0%, which reads like a broken counter.
         ...(setupUrl && !onboarding?.completed ? [{ href: setupUrl, label: __('Guided Setup', '3d-viewer'), badge: onboarding?.percent > 0 ? `${onboarding.percent}%` : undefined }] : []),
     ];

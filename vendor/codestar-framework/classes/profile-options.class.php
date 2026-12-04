@@ -145,6 +145,11 @@ if ( ! class_exists( 'CSF_Profile_Options' ) ) {
         return $user_id;
       }
 
+      // A nonce is not authorization.
+      if ( ! current_user_can( 'edit_user', $user_id ) ) {
+        return $user_id;
+      }
+
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach.
       $request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array();

@@ -14,7 +14,7 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
 }
 
 // Premium shares this data, so keep it while premium is installed, even inactive.
-if (file_exists(WP_PLUGIN_DIR . '/3d-viewer-premium/3d-viewer-premium.php')) {
+if (file_exists(dirname(__DIR__) . '/3d-viewer-premium/3d-viewer-premium.php')) {
     return;
 }
 

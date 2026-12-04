@@ -63,9 +63,12 @@ class Product
             'poster' => $poster,
         ];
 
+        $viewer = ($modelData['currentViewer'] ?? '') === 'O3DViewer' ? 'O3DViewer' : 'modelViewer';
+
         // AR lives on row 0 (Pro, Dokan vendors), so pair it only with row 0's own model; added only when on, so other products keep identical markup.
         $row0 = $modelData['bp3d_models'][0] ?? null;
-        $ar_enabled = is_array($row0)
+        $ar_enabled = $viewer === 'modelViewer'
+            && is_array($row0)
             && in_array($row0['enable_ar'] ?? '', ['1', 1, true, 'true', 'yes'], true)
             && trim($model_src) !== ''
             && trim($model_src) === trim(self::urlOf($row0['model_src'] ?? ''));
@@ -80,6 +83,7 @@ class Product
         $attributes = [
             'align' => 'center',
             'uniqueId' => 'model' . ($product_id ?: get_the_ID()),
+            'currentViewer' => $viewer,
             'O3DVSettings' => [
                 'isFullscreen' => true,
                 'mouseControl' => true,
@@ -182,7 +186,7 @@ class Product
         wp_enqueue_script('bp3d-public');
         wp_enqueue_style('bp3d-frontend');
 
-        if ($meta('currentViewer') === 'O3DViewer') {
+        if (($finalData['currentViewer'] ?? '') === 'O3DViewer') {
             wp_enqueue_script('bp3d-lib-o3dviewer');
         } else {
             wp_enqueue_script_module('bp3d-lib-model-viewer');

@@ -47,9 +47,7 @@ class SingleProduct
         $settings = Utils::getSettings('_bp3d_settings_');
 
         if (
-            $meta('force_to_change_position', false, true)
-            || $meta('is_custom_selector', false, true)
-            || in_array($meta('viewer_position'), ['none', 'merge_with_first_image', 'custom_selector'], true)
+            in_array($meta('viewer_position'), ['none', 'merge_with_first_image', 'custom_selector'], true)
             || !Utils::isCompatibleTheme()
         ) {
             return;

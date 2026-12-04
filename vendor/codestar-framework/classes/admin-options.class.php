@@ -203,6 +203,15 @@ if ( ! class_exists( 'CSF_Options' ) ) {
     // set options
     public function set_options( $ajax = false ) {
 
+      // A nonce is not authorization: saving needs the page's capability.
+      if ( ! current_user_can( $this->args['menu_capability'] ) ) {
+        return false;
+      }
+
+      if ( $this->args['database'] === 'network' && ! current_user_can( 'manage_network_options' ) ) {
+        return false;
+      }
+
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
       $response  = ( $ajax && ! empty( $_POST['data'] ) ) ? json_decode( wp_unslash( trim( $_POST['data'] ) ), true ) : $_POST;

@@ -60,7 +60,11 @@ class Onboarding
      */
     public static function is_available(): bool
     {
-        return !(function_exists('bp3d_fs') && bp3d_fs()->can_use_premium_code());
+        if (!function_exists('is_plugin_active')) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+
+        return !is_plugin_active('3d-viewer-premium/3d-viewer-premium.php');
     }
 
     /**
@@ -221,7 +225,14 @@ class Onboarding
      */
     public function maybe_redirect(): void
     {
-        if (!get_option(self::REDIRECT_KEY)) {
+        $flagged = (int) get_option(self::REDIRECT_KEY, 0);
+        if (!$flagged) {
+            return;
+        }
+
+        // Only right after the activation; a stale flag (or an old "1") never redirects a later visit.
+        if (time() - $flagged > 10 * MINUTE_IN_SECONDS) {
+            delete_option(self::REDIRECT_KEY);
             return;
         }
 

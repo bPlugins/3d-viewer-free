@@ -28,25 +28,6 @@ if (!class_exists('BP3DAdmin')) {
             add_action('admin_page_access_denied', [$this, 'redirect_legacy_setup_url']);
             // Last hook before admin-header.php prints the notices.
             add_action('in_admin_header', [$this, 'suppress_setup_notices'], PHP_INT_MAX);
-            add_action('admin_head', [$this, 'render_admin_styles']);
-        }
-
-        /**
-         * Output admin head styles for the Freemius Upgrade menu link.
-         */
-        public function render_admin_styles()
-        {
-            ?>
-            <style>
-                .fs-submenu-item.\33 d-viewer.pricing.upgrade-mode {
-                    background: #146ef5;
-                    border-radius: 3px;
-                    color: #fff;
-                    display: inline-block;
-                    padding: 9px 20px 9px 18px;
-                }
-            </style>
-            <?php
         }
 
         /**
@@ -127,7 +108,6 @@ if (!class_exists('BP3DAdmin')) {
                 return;
             }
 
-            // The stylesheet keeps its old scope: it also hides admin notices on these screens.
             wp_enqueue_style(
                 'bp3d-dashboard',
                 BP3D_DIR . 'build/dashboard.css',
@@ -267,54 +247,30 @@ if (!class_exists('BP3DAdmin')) {
             <?php
         }
 
-        /** The BPEM manager for this plugin, when the extension manager booted. */
-        private function extension_manager()
-        {
-            if (!class_exists('\\BPEM\\ExtensionRegistry', false)) {
-                return null;
-            }
-
-            $manager = \BPEM\ExtensionRegistry::instance()->get_manager('3d-viewer');
-
-            return $manager && $manager->extensions_enabled() ? $manager : null;
-        }
-
         /**
-         * What the dashboard's Extensions screen needs: the same list as BPEM's REST route, preloaded so
-         * the cards paint at once. Null when BPEM is absent or the user cannot manage extensions.
+         * Add-ons shown on the dashboard's Extensions screen: names, descriptions and links only.
+         * Each add-on is a separate plugin from bplugins.com; nothing here installs or licenses it.
          */
         private function extensions_data()
         {
-            $manager = $this->extension_manager();
+            $file = BP3D_PATH . 'public/extensions.php';
+            $catalog = file_exists($file) ? include $file : [];
+            $items = [];
 
-            if (!$manager || !current_user_can($manager->get_config('capability', 'manage_options'))) {
-                return null;
+            foreach ((array) ($catalog['extensions'] ?? []) as $ext) {
+                if (!is_array($ext) || empty($ext['id']) || empty($ext['name'])) {
+                    continue;
+                }
+                $items[] = [
+                    'id' => sanitize_key($ext['id']),
+                    'name' => sanitize_text_field($ext['name']),
+                    'description' => sanitize_text_field($ext['short_description'] ?? ''),
+                    'url' => esc_url_raw($ext['homepage_url'] ?? ''),
+                    'icon' => esc_url_raw($ext['icon_url'] ?? ''),
+                ];
             }
 
-            $slug = $manager->get_slug();
-            $user = wp_get_current_user();
-
-            try {
-                $items = array_values((array) $manager->catalog()->get_merged($manager));
-            } catch (\Throwable $e) {
-                $items = [];
-            }
-
-            return [
-                'items' => $items,
-                'restPath' => '/bpem/' . $slug . '/v1',
-                'ajaxUrl' => admin_url('admin-ajax.php'),
-                'ajaxNonce' => wp_create_nonce('bpem_' . $slug . '_admin'),
-                'licenseAction' => 'bpem_' . $slug . '_license',
-                'isMaxPlan' => (bool) $manager->is_max_plan(),
-                'canInstall' => current_user_can('install_plugins'),
-                'checkoutEnabled' => (bool) $manager->freemius_checkout_enabled(),
-                'buyer' => [
-                    'email' => $user->user_email,
-                    'first' => $user->user_firstname,
-                    'last' => $user->user_lastname,
-                ],
-            ];
+            return $items ? ['items' => $items] : null;
         }
 
         /**

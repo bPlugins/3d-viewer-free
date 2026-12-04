@@ -1,0 +1,121 @@
+name: WordPress.org compliance
+
+# Checks the built release zip the way wp.org reviews it, after the Dec 2026 closure:
+#   compliance     Plugin Check + bin/wporg-check.sh (CDN files, licence checks, paths, domains, readme)
+#   clean install  fresh WordPress (Playground) with WP_DEBUG on PHP 7.4 and 8.3: silent activation,
+#                  no requests to other hosts, decoders served by the site (tests/wporg/run.sh)
+
+# Every push to any branch, and pull requests into develop or main (which check the branch
+# merged into its base, and cover PRs from forks).
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wporg-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build release zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: 3d-viewer
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: bPlugins/bpl-tools
+          # Same pin as ci.yml and release.yml.
+          ref: 4f63ee38fec0034621560829b70966cdf3fb2592
+          path: bpl-tools
+          persist-credentials: false
+
+      - uses: ./3d-viewer/.github/actions/build-zip
+
+      - name: Unzip into dist/3d-viewer
+        run: |
+          mkdir -p dist/3d-viewer
+          unzip -q 3d-viewer/zip/3d-viewer.zip -d dist/3d-viewer
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wporg-build
+          path: dist
+          retention-days: 3
+
+  compliance:
+    name: Plugin Check and wp.org rules
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: wporg-build
+          path: dist
+
+      - name: wp.org rules (bin/wporg-check.sh)
+        run: bash bin/wporg-check.sh dist/3d-viewer --links
+
+      - name: Plugin Check
+        uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: ./dist/3d-viewer
+          slug: 3d-viewer
+
+  clean-install:
+    name: Clean install (PHP ${{ matrix.php }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The declared minimum (Requires PHP) and the version most sites run.
+        php: ['7.4', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package.json
+
+      - name: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: wporg-build
+          path: dist
+
+      - name: Activate on a fresh WordPress and browse it
+        env:
+          WPORG_OUT: ${{ github.workspace }}/tests/wporg/out
+        run: bash tests/wporg/run.sh dist/3d-viewer ${{ matrix.php }}
+
+      - name: Debug log and traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clean-install-php${{ matrix.php }}
+          path: tests/wporg/out
+          retention-days: 7

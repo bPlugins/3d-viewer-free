@@ -21,11 +21,8 @@ class ExtendMimeType
         add_filter('wp_handle_sideload_overrides', [$this, 'explainRefusal'], 20, 2);
     }
 
-    /** Formats the Pro build uploads and free doesn't; the Advanced viewer opens all but `bin` from a URL. */
-    private const PRO_ONLY_EXTENSIONS = ['bin', 'ply', 'off', '3dm', 'amf', 'ifc', 'brep', 'brp', 'iges', 'igs', 'fcstd', 'bim'];
-
     /**
-     * Names the format when core refuses a 3D file type: Pro-only, or unticked under Allowed Mime Types. Wraps the
+     * Names the format when core refuses a 3D file type unticked under Allowed Mime Types. Wraps the
      * upload error handler, so the text changes only when core itself refuses the file type.
      *
      * @param  mixed $overrides
@@ -47,8 +44,8 @@ class ExtendMimeType
         }
 
         $previous = $overrides['upload_error_handler'] ?? 'wp_handle_upload_error';
-        // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- Core's own string, compared with core's upload error.
-        $generic = __('Sorry, you are not allowed to upload this file type.');
+        // Core's own message, translated with core's catalogue, to recognise core's upload error.
+        $generic = get_translations_for_domain('default')->translate('Sorry, you are not allowed to upload this file type.');
         $overrides['upload_error_handler'] = static function (&$file, $error) use ($previous, $generic, $message) {
             $error = $error === $generic ? $message : $error;
             // Core defines wp_handle_upload_error() inside _wp_handle_upload(); same result if it is ever missing.
@@ -64,15 +61,6 @@ class ExtendMimeType
         $ext = strtolower((string) pathinfo($name, PATHINFO_EXTENSION));
         if ($ext === '') {
             return '';
-        }
-
-        if (in_array($ext, self::PRO_ONLY_EXTENSIONS, true)) {
-            /* translators: %s: file extension in capitals, e.g. "IGES" */
-            $message = sprintf(__('%s files can be uploaded with 3D Viewer Pro.', '3d-viewer'), strtoupper($ext));
-            if ($ext !== 'bin') {
-                $message .= ' ' . __('In the free plugin, the Advanced viewer can still open one from its URL.', '3d-viewer');
-            }
-            return $message;
         }
 
         // .stp is STEP under another name (no checkbox of its own).
@@ -97,9 +85,8 @@ class ExtendMimeType
      */
     public function restrictModelPickerUploads(): void
     {
-        $extensions = Utils::modelExtensions();
-        // The Advanced viewer's other formats too: the server still decides what may be uploaded, so this never blocks more than it does.
-        $accepted = array_values(array_unique(array_merge($extensions, ['ply', 'off', '3dm', 'amf', 'ifc', 'brep', 'brp', 'iges', 'igs', 'stp', 'fcstd', 'bim'])));
+        // .stp is accepted with STEP; the server still decides what may be uploaded.
+        $accepted = array_values(array_unique(array_merge(Utils::modelExtensions(), ['stp'])));
         $settings = [
             'extensions' => implode(',', $accepted),
             'accept' => '.' . implode(',.', $accepted),
