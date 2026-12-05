@@ -59,8 +59,8 @@ class Viewer
     if ('' !== $link) {
       $shown['bp_3d_src'] = self::mediaFromUrl($link);
     }
-    // Saved before these fields existed: the front end treats them as off / the custom image, not the field default.
-    $shown += ['bp_3d_zoom_in_out_btn' => '', 'bp_3d_progressbar' => ''];
+    // Saved before these fields existed: shown as the front end treats them (zoom buttons off, loader on).
+    $shown += ['bp_3d_zoom_in_out_btn' => '', 'bp_3d_progressbar' => '1'];
     if (!array_key_exists('bp_3d_environment_image_preset', $row) && !empty($row['bp_3d_environment_image'])) {
       $shown['bp_3d_environment_image_preset'] = 'custom';
     }
@@ -254,32 +254,6 @@ class Viewer
         'title' => __('3D Source', '3d-viewer'),
         'subtitle' => __('Choose 3D Model', '3d-viewer'),
         'desc' => __("Specifies the URL of the 3D model file to be displayed in the viewer.", "3d-viewer"),
-      ),
-      // use decoder
-      array(
-        'id' => 'bp_3d_decoder',
-        'icon' => 'box',
-        'type' => 'select',
-        'title' => __('Decoder', '3d-viewer'),
-        'subtitle' => __('Choose Decoder', '3d-viewer'),
-        'desc' => __("Choose Decoder to decode the 3D model.", "3d-viewer"),
-        'options' => array(
-          'none' => __('None', '3d-viewer'),
-          'draco' => __('Draco', '3d-viewer'),
-        ),
-        'default' => 'none',
-        'dependency' => array('currentViewer', '==', 'modelViewer'),
-      ),
-      // upload field if decoder is draco
-      array(
-        'id' => 'bp_3d_decoder_draco_file',
-        'icon' => 'upload',
-        'type' => 'media',
-        'button_title' => __('Upload Decoder File', '3d-viewer'),
-        'title' => __('Draco File', '3d-viewer'),
-        'subtitle' => __('Upload Decoder File', '3d-viewer'),
-        'desc' => __("Upload Decoder File to decode the 3D model.", "3d-viewer"),
-        'dependency' => array('bp_3d_decoder|currentViewer', '==|==', 'draco|modelViewer'),
       ),
       array(
         'id' => 'bp_3d_poster',

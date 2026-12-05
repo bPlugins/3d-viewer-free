@@ -564,9 +564,9 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       wp_enqueue_style( 'wp-color-picker' );
       wp_enqueue_script( 'wp-color-picker' );
 
-      // Font Awesome 5 ships with the plugin (assets/fontawesome); nothing loads from a CDN.
-      wp_enqueue_style( 'csf-fa5', self::include_plugin_url( 'assets/fontawesome/css/all.min.css' ), array(), '5.15.4', 'all' );
-      wp_enqueue_style( 'csf-fa5-v4-shims', self::include_plugin_url( 'assets/fontawesome/css/v4-shims.min.css' ), array( 'csf-fa5' ), '5.15.4', 'all' );
+      // Font Awesome 7 (keeps the v5 class names) ships with the plugin (assets/fontawesome); nothing loads from a CDN.
+      wp_enqueue_style( 'csf-fa5', self::include_plugin_url( 'assets/fontawesome/css/all.min.css' ), array(), '7.3.1', 'all' );
+      wp_enqueue_style( 'csf-fa5-v4-shims', self::include_plugin_url( 'assets/fontawesome/css/v4-shims.min.css' ), array( 'csf-fa5' ), '7.3.1', 'all' );
 
       // Check for developer mode
       $min = ( self::$premium && SCRIPT_DEBUG ) ? '' : '.min';

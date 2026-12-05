@@ -1,52 +1,34 @@
-import { useEffect, useState, type RefObject } from 'react';
-
-interface BP3DSelectors {
-    gallery_trigger?: string;
-    [key: string]: string | undefined;
-}
-
-interface ProductStylesAttributes {
-    position?: string;
-    [key: string]: unknown;
-}
-
-interface UseProductStylesReturn {
-    css: string | null;
-}
+import { useEffect, type RefObject } from 'react';
 
 /**
- * Custom hook that manages CSS styles for WooCommerce product 3D viewers.
- * Adjusts gallery trigger positioning based on container height.
+ * In "Top" mode Woo's zoom trigger sits in the same gallery; push it below the viewer.
+ * The default trigger follows --bp3d-viewer-h in CSS; a custom Gallery Trigger Selector gets the same offset inline.
  */
-const useProductStyles = (
-    viewerRef: RefObject<HTMLElement | null>,
-    attributes: ProductStylesAttributes
-): UseProductStylesReturn => {
-    const [css, setCSS] = useState<string | null>(null);
-    const selectors = (window as any).bp3dBlock?.selectors as BP3DSelectors | undefined;
-    const gallery_trigger = selectors?.gallery_trigger;
-    const { position } = attributes;
-
+const useProductStyles = (containerRef: RefObject<HTMLElement | null>, position?: string): void => {
     useEffect(() => {
-        if (!viewerRef.current) return;
-        const computedCSS = '';
+        const el = containerRef.current;
+        const gallery = el?.closest('.woocommerce-product-gallery') as HTMLElement | null;
+        if (position !== 'top' || !el || !gallery || typeof ResizeObserver === 'undefined') return;
 
-        const containerEl = viewerRef.current?.closest('.modelViewerBlock') as HTMLElement | null;
-        if (!containerEl || !gallery_trigger) {
-            return;
+        const selector = (window as any).bp3dBlock?.selectors?.gallery_trigger;
+        let trigger: HTMLElement | null = null;
+        try {
+            trigger = selector ? (gallery.querySelector(selector) || document.querySelector(selector)) : null;
+        } catch {
+            trigger = null; // invalid selector saved in Settings
         }
 
-        const triggerEl = document.querySelector(gallery_trigger) as HTMLElement | null;
-        if (triggerEl && containerEl && position === 'top') {
-            triggerEl.style.cssText = 'top: ' + containerEl.offsetHeight + 'px !important;';
-        }
+        const update = () => {
+            const offset = Math.max(0, Math.round(el.getBoundingClientRect().bottom - gallery.getBoundingClientRect().top));
+            gallery.style.setProperty('--bp3d-viewer-h', `${offset}px`);
+            trigger?.style.setProperty('top', `calc(${offset}px + .875em)`, 'important');
+        };
+        const observer = new ResizeObserver(update);
+        observer.observe(el);
+        update();
 
-        setCSS(computedCSS);
-    }, [attributes, viewerRef.current]);
-
-    if (!viewerRef.current) return { css: null };
-
-    return { css };
+        return () => observer.disconnect();
+    }, [containerRef.current, position]);
 };
 
 export default useProductStyles;

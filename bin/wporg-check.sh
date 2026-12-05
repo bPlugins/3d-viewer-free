@@ -144,6 +144,28 @@ for key in 'Requires at least' 'Requires PHP'; do
 	[[ "$r" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || annotate error "$README" 1 "$key must be a plain version, found \"$r\""
 	[ -z "$h" ] || [ "$r" = "$h" ] || annotate error "$MAIN" 1 "$key differs: readme $r, header $h"
 done
+if [ -f "$DIR/composer.json" ]; then
+	composer_v=$(grep -m1 -oE '"version"[[:space:]]*:[[:space:]]*"[^"]+"' "$DIR/composer.json" | sed -E 's/.*"([^"]+)"$/\1/')
+	[ -z "$composer_v" ] || [ "$composer_v" = "$version" ] || annotate error "$DIR/composer.json" 1 "composer.json version ($composer_v) differs from Version ($version)"
+fi
+grep -qF "\`v$version\`" "$README" || annotate error "$README" 1 "Readme must name this release's git tag \`v$version\` (public source of the compiled files)"
+for section in 'External Services' 'Third-Party Libraries' 'Source Code'; do
+	grep -qE "^== $section ==" "$README" || annotate error "$README" 1 "Readme section == $section == is missing"
+done
+codestar=$(field "$DIR/vendor/codestar-framework/codestar-framework.php" 'Version' 2>/dev/null)
+[ -z "$codestar" ] || grep -qE "^= Codestar Framework $codestar =" "$README" || annotate error "$README" 1 "Third-Party Libraries must list the bundled Codestar Framework $codestar"
+# wp.org appends unknown sections to the Description, then cuts the whole at 2,500 words from the end,
+# where the External Services disclosures sit.
+words=$(awk '
+	/^== / { s = $0; sub(/^== */, "", s); sub(/ *==.*$/, "", s); next }
+	s != "" && s !~ /^(Installation|Frequently Asked Questions|Screenshots|Changelog|Upgrade Notice)$/ { n += NF }
+	END { print n + 0 }' "$README")
+if [ "$words" -gt 2500 ]; then
+	annotate error "$README" 1 "Description + custom sections are $words words; wp.org cuts everything past 2,500 (the disclosures at the end go first)"
+elif [ "$words" -gt 2470 ]; then
+	annotate warning "$README" 1 "Description + custom sections are $words of 2,500 words; trim before adding text"
+fi
+echo "   Description + custom sections: $words / 2500 words"
 
 echo "== Blocks (apiVersion 3 is required from WordPress 7.0)"
 while IFS= read -r json; do

@@ -496,7 +496,7 @@ class Utils
             'cameraBtn' => $meta('bp_3d_camera_btn', '0', true),
             'downloadBtn' => $meta('bp_3d_download_btn', '0', true),
             'loadingPercentage' => $meta('bp_model_progress_percent', '0', true),
-            'progressBar' => $meta('bp_3d_progressbar', '0', true),
+            'progressBar' => $meta('bp_3d_progressbar', '1', true),
             'environmentImage' => self::resolveEnvironmentImage($meta('bp_3d_environment_image_preset'), $meta('bp_3d_environment_image')),
             'exposure' => $meta('3d_exposure', '1'),
             'shadow' => (float) $meta('3d_shadow_intensity', '1', false),

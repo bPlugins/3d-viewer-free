@@ -264,10 +264,10 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 = bPlugins =
 
-* **Service:** bPlugins product API – `https://api.bplugins.com` – and demo site – `https://3d-viewer.bplugins.com`
-* **What it does:** Loads 3D Viewer's plans and prices for the Pricing and Feature Comparison tabs of **3D Viewer → Help & Demos**, and shows a live demo when you click one on the Demos tab.
-* **What data is sent:** A request from the browser for the product ID or the demo page. No site content.
-* **When:** Only when someone opens those tabs or clicks a demo.
+* **Service:** bPlugins product API – `https://api.bplugins.com`
+* **What it does:** Loads 3D Viewer's plans and prices for the Pricing and Feature Comparison tabs of **3D Viewer → Help & Demos**. Demos open on bplugins.com in a new tab.
+* **What data is sent:** A request from the browser for the product ID. No site content.
+* **When:** Only when someone opens those tabs.
 * **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
 * **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
 
@@ -297,15 +297,6 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 * **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
 * **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
 
-= YouTube =
-
-* **Service:** `www.youtube-nocookie.com` (privacy-enhanced mode)
-* **What it does:** Plays the tutorial video in the Guided Setup.
-* **What data is sent:** The player request from the administrator's browser; YouTube may set cookies once the video plays.
-* **When:** Only when an administrator clicks the tutorial video.
-* **Terms of Service:** [https://www.youtube.com/t/terms](https://www.youtube.com/t/terms)
-* **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
-
 = Google Scene Viewer (AR on Android) =
 
 * **Service:** Scene Viewer, part of the Google app on Android
@@ -319,38 +310,38 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 3D Viewer bundles the libraries below.
 
-= Google Model Viewer 4.2.0 =
+= Google Model Viewer 4.4.0 =
 
-* **File:** `public/js/model-viewer.latest.min.js` – `dist/model-viewer.min.js` of `@google/model-viewer` 4.2.0. Changes: the source-map comment is removed, and the default Draco and KTX2 decoder locations point to the bundled `public/js/libs/draco/` and `public/js/libs/basis/` instead of Google's CDN (the Lottie loader default is empty).
+* **File:** `public/js/model-viewer.latest.min.js` – `dist/model-viewer.min.js` of `@google/model-viewer` 4.4.0. Changes: the source-map comment is removed, and the default Draco and KTX2 decoder locations point to the bundled `public/js/libs/draco/` and `public/js/libs/basis/` instead of Google's CDN (the Lottie loader default is empty).
 * **Source:** [https://github.com/google/model-viewer](https://github.com/google/model-viewer)
 * **License:** Apache-2.0 – [https://github.com/google/model-viewer/blob/master/LICENSE](https://github.com/google/model-viewer/blob/master/LICENSE)
-* **Includes:** Three.js r182 – MIT – [https://github.com/mrdoob/three.js](https://github.com/mrdoob/three.js); Lit (lit-html 3.3.2, LitElement 4.2.2, @lit/reactive-element 2.1.2) – BSD-3-Clause – [https://github.com/lit/lit](https://github.com/lit/lit)
+* **Includes:** Three.js r183 – MIT – [https://github.com/mrdoob/three.js](https://github.com/mrdoob/three.js); Lit (lit-html 3.3.3, LitElement 4.2.2, @lit/reactive-element 2.1.2) – BSD-3-Clause – [https://github.com/lit/lit](https://github.com/lit/lit)
 * **Purpose:** The `<model-viewer>` web component behind the Lite viewer, AR and WooCommerce product display.
 
-= Online 3D Viewer 0.15.0 =
+= Online 3D Viewer 0.18.0 =
 
-* **File:** `public/js/o3dv.min.js` – `build/engine/o3dv.min.js` of release 0.15.0, plus a zoom on/off switch (`SetZoomStatus()`) for the Zoom setting, and the `occt-import-js`, `rhino3dm`, `web-ifc` and `draco3d` locations changed from jsDelivr to the bundled `public/js/libs/` folder
+* **File:** `public/js/o3dv.min.js` – `build/engine/o3dv.min.js` of release 0.18.0, plus a zoom on/off switch (`SetZoomStatus()`) for the Zoom setting, and the `occt-import-js`, `rhino3dm`, `web-ifc` and `draco3d` locations changed from jsDelivr to the bundled `public/js/libs/` folder
 * **Source:** [https://github.com/kovacsv/Online3DViewer](https://github.com/kovacsv/Online3DViewer)
 * **License:** MIT – [https://github.com/kovacsv/Online3DViewer/blob/master/LICENSE.md](https://github.com/kovacsv/Online3DViewer/blob/master/LICENSE.md)
-* **Includes:** Three.js r163 – MIT; fflate 0.8.2 – MIT – [https://github.com/101arrowz/fflate](https://github.com/101arrowz/fflate); Chevrotain 9.0.1 – Apache-2.0 – [https://github.com/Chevrotain/chevrotain](https://github.com/Chevrotain/chevrotain)
+* **Includes:** Three.js r176 – MIT; fflate 0.8.2 – MIT – [https://github.com/101arrowz/fflate](https://github.com/101arrowz/fflate); Chevrotain 9.0.1 – Apache-2.0 – [https://github.com/Chevrotain/chevrotain](https://github.com/Chevrotain/chevrotain)
 * **Purpose:** The Advanced viewer.
 
-= meshoptimizer decoder =
+= meshoptimizer decoder 1.3.0 =
 
-* **File:** `public/js/meshopt_decoder.js` (unmodified copy of `meshopt_decoder.js` from meshoptimizer 0.18.1)
+* **File:** `public/js/meshopt_decoder.js` (unmodified copy of `meshopt_decoder.cjs` from meshoptimizer 1.3.0, renamed)
 * **Source:** [https://github.com/zeux/meshoptimizer](https://github.com/zeux/meshoptimizer)
-* **License:** MIT, Copyright (c) 2016-2022 Arseny Kapoulkine – [https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md](https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md)
+* **License:** MIT, Copyright (c) 2016-2026 Arseny Kapoulkine – [https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md](https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md)
 * **Purpose:** Lets the "Lite" viewer open GLB files compressed with meshopt (`EXT_meshopt_compression`). Loaded locally, only with a Lite viewer.
 
 = Decoders (public/js/libs/) =
 
 Unmodified copies, loaded from your own site only for models that need them. Versions and sources are listed in `public/js/libs/README.txt`.
 
-* Draco decoder 1.5.6 (`draco/`) and draco3d 1.5.7 (`draco3d/`) – Apache-2.0 – [https://github.com/google/draco](https://github.com/google/draco) – Draco-compressed meshes
-* Basis Universal transcoder (`basis/`) – Apache-2.0 – [https://github.com/BinomialLLC/basis_universal](https://github.com/BinomialLLC/basis_universal) – KTX2 textures
-* occt-import-js 0.0.22 (`occt-import-js/`) – LGPL-2.1 – [https://github.com/kovacsv/occt-import-js](https://github.com/kovacsv/occt-import-js) – STEP, IGES and BREP
-* rhino3dm 8.4.0 (`rhino3dm/`) – MIT – [https://github.com/mcneel/rhino3dm](https://github.com/mcneel/rhino3dm) – 3DM
-* web-ifc 0.0.55 (`web-ifc/`) – MPL-2.0 – [https://github.com/ThatOpen/engine_web-ifc](https://github.com/ThatOpen/engine_web-ifc) – IFC
+* Draco decoder 1.5.9 (`draco/`) and draco3d 1.5.9 (`draco3d/`) – Apache-2.0 – [https://github.com/google/draco](https://github.com/google/draco) – Draco-compressed meshes
+* Basis Universal transcoder 1.50, as in three.js r183 (`basis/`) – Apache-2.0 – [https://github.com/BinomialLLC/basis_universal](https://github.com/BinomialLLC/basis_universal) – KTX2 textures
+* occt-import-js 0.0.23 (`occt-import-js/`) – LGPL-2.1 – [https://github.com/kovacsv/occt-import-js](https://github.com/kovacsv/occt-import-js) – STEP, IGES and BREP
+* rhino3dm 8.35.0 (`rhino3dm/`) – MIT – [https://github.com/mcneel/rhino3dm](https://github.com/mcneel/rhino3dm) – 3DM
+* web-ifc 0.0.81 (`web-ifc/`) – MPL-2.0 – [https://github.com/ThatOpen/engine_web-ifc](https://github.com/ThatOpen/engine_web-ifc) – IFC
 
 = Codestar Framework 2.3.1 =
 
@@ -358,7 +349,7 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * **Source:** Premium edition from [https://codestarframework.com/](https://codestarframework.com/); readable code ships in this folder. Free edition: [GitHub](https://github.com/Codestar/codestar-framework)
 * **License:** GPLv2 – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
 * **Purpose:** The classic admin interface.
-* **Changes in this copy:** Font Awesome 5.15.4 ships in `assets/fontawesome/` (Font Awesome Free – icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; the framework URL comes from `plugin_dir_url()`; AJAX and backup handlers check capability and nonce. Unused map, typography, code editor, icon and link fields are left out.
+* **Changes in this copy:** Font Awesome 7.3.1 ships in `assets/fontawesome/` (Font Awesome Free – icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; the framework URL comes from `plugin_dir_url()`; AJAX and backup handlers check capability and nonce. Unused map, typography, code editor, icon and link fields are left out.
 
 = bfields 1.1.1 =
 
@@ -417,6 +408,10 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * New: Show Loading Percentage option for classic viewers and WooCommerce products.
 * Fixed: The loading percentage counts up while the model loads (it stayed at 0%).
 * Fixed: The "Merge with first image" position respects the WooCommerce on/off switch.
+* Fixed: The Progress bar switch shows or hides the loader.
+* Fixed: Zoom on/off works for the Advanced viewer in the Elementor widget.
+* Update: The unused Decoder and WooCommerce gallery item selector settings are removed; Draco models still load.
+* Update: Model Viewer 4.4.0, Online 3D Viewer 0.18.0, their decoders, meshoptimizer 1.3.0 and Font Awesome 7.3.1.
 * Update: The 3D Viewer menu sits below Settings, and viewer posts can hold other blocks; the shortcode shows only the 3D Viewer block.
 
 = 2.1.2 - 2 December, 2026 =

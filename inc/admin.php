@@ -26,23 +26,6 @@ if (!class_exists('BP3DAdmin')) {
             add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_scripts']);
             add_action('admin_menu', [$this, 'register_admin_menus'], 15);
             add_action('admin_page_access_denied', [$this, 'redirect_legacy_setup_url']);
-            // Last hook before admin-header.php prints the notices.
-            add_action('in_admin_header', [$this, 'suppress_setup_notices'], PHP_INT_MAX);
-        }
-
-        /**
-         * Keep the setup screen to our own content: no notices from WordPress,
-         * Freemius or other plugins.
-         */
-        public function suppress_setup_notices()
-        {
-            if (!self::onboarding_available() || !$this->is_setup_screen()) {
-                return;
-            }
-
-            foreach (['admin_notices', 'all_admin_notices', 'network_admin_notices', 'user_admin_notices'] as $action) {
-                remove_all_actions($action);
-            }
         }
 
         /**
@@ -161,9 +144,8 @@ if (!class_exists('BP3DAdmin')) {
                 $version
             );
 
-            // Fallback for notices injected after load (JS or late hooks) that suppress_setup_notices() can't reach.
-            // The footer goes too, with the padding wp-admin reserves for it.
-            wp_add_inline_style('bp3d-onboarding', '#wpbody-content > :not(#bp3dOnboarding), #wpfooter { display: none !important; } #wpbody-content { padding-bottom: 0; }');
+            // Hide only the footer and the padding wp-admin reserves for it; notices stay visible.
+            wp_add_inline_style('bp3d-onboarding', '#wpfooter { display: none !important; } #wpbody-content { padding-bottom: 0; }');
 
             wp_enqueue_script(
                 'bp3d-onboarding-script',

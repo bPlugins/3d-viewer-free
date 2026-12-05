@@ -108,7 +108,7 @@ export const welcomeInfo = (cleanAdminUrl: string) => {
                     label: 'Gutenberg',
                     steps: [
                         { title: __('Add the Block', '3d-viewer'), body: __('In the block editor, click <strong>+</strong> or type <strong>/3D Model Viewer</strong> to insert the block.', '3d-viewer'), link: { url: `${cleanAdminUrl}/post-new.php?post_type=page`, label: __('Open Editor', '3d-viewer') } },
-                        { title: __('Upload & Configure', '3d-viewer'), body: __('Add your 3D file (<code>.glb</code>, <code>.gltf</code>, <code>.obj</code>, and more) and adjust size, camera controls, auto-rotate, and lighting right in the block sidebar.', '3d-viewer') },
+                        { title: __('Upload & Configure', '3d-viewer'), body: __('Add your 3D file (<code>.glb</code>, <code>.gltf</code>, <code>.obj</code>, and more) and adjust size, camera controls, and lighting right in the block sidebar.', '3d-viewer') },
                         { title: __('Publish', '3d-viewer'), body: __('Preview the interactive model, then publish your post or page.', '3d-viewer') }
                     ]
                 },
@@ -117,7 +117,7 @@ export const welcomeInfo = (cleanAdminUrl: string) => {
                     label: 'Elementor',
                     steps: [
                         { title: __('Add the Widget', '3d-viewer'), body: __('Edit any page with Elementor, search the widget panel for <strong>Model Viewer</strong>, and drag it onto your layout.', '3d-viewer') },
-                        { title: __('Upload & Configure', '3d-viewer'), body: __('Add your 3D file (<code>.glb</code>, <code>.gltf</code>, <code>.obj</code>, and more) and adjust size, camera controls, and auto-rotate in the widget settings.', '3d-viewer') },
+                        { title: __('Upload & Configure', '3d-viewer'), body: __('Add your 3D file (<code>.glb</code>, <code>.gltf</code>, <code>.obj</code>, and more) and adjust size and camera controls in the widget settings.', '3d-viewer') },
                         { title: __('Publish', '3d-viewer'), body: __('Fine-tune the layout, then click <strong>Publish</strong>.', '3d-viewer') }
                     ]
                 },
@@ -171,17 +171,17 @@ interface DemoInfo {
 
 const demoUrl = (path: string) => `https://3d-viewer.bplugins.com/${path}/`;
 
-// Mirrors https://3d-viewer.bplugins.com/3d-viewer-demos/ (order, titles, Free/Pro).
+// Mirrors https://3d-viewer.bplugins.com/3d-viewer-demos/ (order, titles); HDR lighting and AR are free here.
 export const demoInfo: DemoInfo = {
     demos: [
         { title: __('Add a 3D Model Viewer to WordPress with One Block', '3d-viewer'), desc: __('Add one block, pick one model file, and visitors can spin it right away.', '3d-viewer'), tag: __('Getting started', '3d-viewer'), url: demoUrl('3d-model-viewer-for-wordpress'), image: 'getting-started', tone: 'green', group: 'more', pro: false },
         { title: __('Camera Controls: Starting View, Reset and Lock', '3d-viewer'), desc: __('Choose the angle a model opens on and stop visitors flipping it upside down.', '3d-viewer'), tag: __('Camera & controls', '3d-viewer'), url: demoUrl('3d-viewer-camera-controls'), image: 'camera-controls', tone: 'blue', group: 'camera', pro: true },
         { title: __('Customise Your 3D Viewer Control Layout', '3d-viewer'), desc: __('Rename, resize, reorder and move all seven viewer buttons.', '3d-viewer'), tag: __('Camera & controls', '3d-viewer'), url: demoUrl('3d-viewer-controls'), image: 'viewer-controls', tone: 'blue', group: 'camera', pro: true },
-        { title: __('HDR Lighting for 3D Models: Compare Four Setups', '3d-viewer'), desc: __('See one toy car under four lighting setups, from default light to studio HDR.', '3d-viewer'), tag: __('Lighting', '3d-viewer'), url: demoUrl('3d-model-lighting'), image: 'hdr-lighting', tone: 'orange', group: 'lighting', pro: true },
+        { title: __('HDR Lighting for 3D Models: Compare Four Setups', '3d-viewer'), desc: __('See one toy car under four lighting setups, from default light to studio HDR.', '3d-viewer'), tag: __('Lighting', '3d-viewer'), url: demoUrl('3d-model-lighting'), image: 'hdr-lighting', tone: 'orange', group: 'lighting', pro: false },
         { title: __('Choose a Style for Your 3D Model Hotspots', '3d-viewer'), desc: __('Compare four hotspot styles on the same chair, from plain text tags to hover cards.', '3d-viewer'), tag: __('Hotspots', '3d-viewer'), url: demoUrl('3d-model-hotspots'), image: 'hotspots', tone: 'violet', group: 'hotspots', pro: true },
         { title: __('Show Image and Video Hotspots on a 3D Model', '3d-viewer'), desc: __('Click pins on a watch to open a close-up photo, play a video or follow a link.', '3d-viewer'), tag: __('Hotspots', '3d-viewer'), url: demoUrl('image-and-video-hotspots'), image: 'media-hotspots', tone: 'violet', group: 'hotspots', pro: true },
         { title: __('Create an Interactive 3D Product Tour in WordPress', '3d-viewer'), desc: __('Click numbered stops and the camera glides to each close-up in the order you set.', '3d-viewer'), tag: __('Hotspots', '3d-viewer'), url: demoUrl('interactive-3d-product-tour'), image: 'product-tour', tone: 'violet', group: 'hotspots', pro: true },
-        { title: __('AR Product Viewer for WordPress: See It in Your Room', '3d-viewer'), desc: __('Check the sofa’s size with a ruler, then place it true to size on your floor.', '3d-viewer'), tag: __('Augmented reality', '3d-viewer'), url: demoUrl('ar-product-viewer'), image: 'ar', tone: 'blue', group: 'more', pro: true },
+        { title: __('AR Product Viewer for WordPress: See It in Your Room', '3d-viewer'), desc: __('Check the sofa’s size with a ruler, then place it true to size on your floor.', '3d-viewer'), tag: __('Augmented reality', '3d-viewer'), url: demoUrl('ar-product-viewer'), image: 'ar', tone: 'blue', group: 'more', pro: false },
         { title: __('3D Product Configurator for WordPress With 5 Colourways', '3d-viewer'), desc: __('Switch a sofa between five colourways with no page reloads, all from one 3.1 MB file.', '3d-viewer'), tag: __('Variants & textures', '3d-viewer'), url: demoUrl('3d-product-configurator'), image: 'configurator', tone: 'red', group: 'variants', pro: true },
         { title: __('Play Animated 3D Models With Clickable Pins', '3d-viewer'), desc: __('Watch a bee animate, switch its animations from a dropdown, or click a pin to play one.', '3d-viewer'), tag: __('Variants & textures', '3d-viewer'), url: demoUrl('animated-3d-models-wordpress'), image: 'animated', tone: 'red', group: 'variants', pro: true },
         { title: __('Change 3D Model Colours Without Re-exporting the File', '3d-viewer'), desc: __('Give one model three different colours from inside WordPress, with no Blender needed.', '3d-viewer'), tag: __('Variants & textures', '3d-viewer'), url: demoUrl('change-3d-model-colours'), image: 'colours', tone: 'red', group: 'variants', pro: true },

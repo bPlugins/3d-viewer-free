@@ -1,6 +1,7 @@
 name: WordPress.org compliance
 
 # Checks the built release zip the way wp.org reviews it, after the Dec 2026 closure:
+#   source         bin/source-check.sh on the checkout (guards, handlers, REST, trialware, text domains)
 #   compliance     Plugin Check + bin/wporg-check.sh (CDN files, licence checks, paths, domains, readme)
 #   clean install  fresh WordPress (Playground) with WP_DEBUG on PHP 7.4 and 8.3: silent activation,
 #                  no requests to other hosts, decoders served by the site (tests/wporg/run.sh)
@@ -23,6 +24,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The CLAUDE.md rules checked on the source, with line numbers: ABSPATH guards, nonce + capability in every
+  # AJAX/admin-post handler, REST permission_callback, request-chosen keys, trialware, text domains in src/,
+  # viewer runtime rules, bpl-tools pin. No build needed, so it reports first.
+  source:
+    name: Source rules (wp.org + security)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: none
+
+      - name: bin/source-check.sh
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            bash bin/source-check.sh --diff-base "$BASE_SHA"
+          else
+            bash bin/source-check.sh
+          fi
+
   build:
     name: Build release zip
     runs-on: ubuntu-latest

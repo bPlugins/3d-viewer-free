@@ -8,7 +8,6 @@ export const helpText: Record<string, string> = {
     modelPoster: __('Sets a placeholder image that is shown before the 3D model finishes loading.', '3d-viewer'),
     environmentImage: __('Sets an environment image to improve lighting and reflections on the model.', '3d-viewer'),
     skyboxImage: __('Sets a skybox image that appears as the background and provides environmental lighting for the model. Accepts .hdr as well as JPG and PNG.', '3d-viewer'),
-    useDecoder: __('Selects which decoder to use for loading the model. Choose Draco if your model is compressed, or None for standard models.', '3d-viewer'),
     zoom: __('Lets visitors zoom the model with the mouse wheel, trackpad or pinch.', '3d-viewer'),
     zoomInOutBtn: __('Displays zoom in and zoom out buttons on the viewer interface.', '3d-viewer'),
     mouseControl: __('Allows users to rotate, pan, and interact with the model using a mouse or touch input.', '3d-viewer'),

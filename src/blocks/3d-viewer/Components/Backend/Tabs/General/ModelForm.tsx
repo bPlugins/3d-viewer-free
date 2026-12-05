@@ -116,25 +116,6 @@ const ModelForm = ({ attributes, setAttributes }: ModelFormProps) => {
 
           <BInfoControl Component={InlineMediaUpload} value={model?.skyboxImage} placeholder={__("HDR Image URL", "3d-viewer")} onChange={(skyboxImage) => setAttributes({ model: { ...model, skyboxImage } })} types={["image"]} label={__("HDR Skybox Image", "3d-viewer")} info={helpText.skyboxImage} />
 
-
-          <BInfoControl Component={SelectControl} options={[
-            { label: "None", value: "none" },
-            { label: "Draco", value: "Draco" }
-          ]}
-            value={model?.decoder}
-            onChange={(decoder) => setAttributes({ model: { ...model, decoder } })}
-            label={__("Use Decoder", "3d-viewer")}
-            info={helpText.useDecoder}
-            __next40pxDefaultSize={true}
-            __nextHasNoMarginBottom={true}
-          />
-
-          {model?.decoder === "Draco" && (
-            <>
-              <InlineMediaUpload value={model?.binFile} placeholder={__("Bin File", "3d-viewer")} onChange={(binFile: string) => setAttributes({ model: { ...model, binFile } })} types={["application/octet-stream"]} label={__("Bin File", "3d-viewer")} />
-            </>
-          )}
-
         </>
       )}
 

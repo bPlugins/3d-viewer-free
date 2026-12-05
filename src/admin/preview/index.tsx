@@ -125,7 +125,6 @@ function readAttributes(): Record<string, any> {
             modelUrl: fieldVal('bp_3d_src', 'url'),
             poster: fieldVal('bp_3d_poster', 'url'),
             skyboxImage: fieldVal('bp_3d_skybox_image'),
-            decoder: fieldVal('bp_3d_decoder') || 'none',
             arEnabled: boolVal('bp_3d_enable_ar', false),
             arMode: fieldVal('ar_mode') || 'webxr scene-viewer quick-look',
             arPlacement: fieldVal('ar_placement') || 'floor',

@@ -56,7 +56,7 @@ const useResolvableImage = (url: string): string => {
 };
 
 const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
-    const { loadingPercentage = false, uniqueId, model, loading, activeIndex = 0, mouseControl, isBackend } = attributes;
+    const { loadingPercentage = false, progressBar = true, uniqueId, model, loading, activeIndex = 0, mouseControl, isBackend } = attributes;
     const currentModel = model;
     const [loadFailed, setLoadFailed] = useState(false);
 
@@ -213,7 +213,7 @@ const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
 
     return (
         <>
-            <model-viewer loading={loading ? loading : "auto"} camera-controls ref={attachViewer} data-js-focus-visible data-decoder={model?.decoder} poster={modelPoster} src={matchProtocol(modelSrc)} alt="A 3D model" environment-image={environmentImage || undefined} skybox-image={skyboxImage || undefined} skybox-height={skyboxImage ? (currentModel?.skyboxHeight || '0m') : undefined} ar={currentModel.arEnabled || false} ar-placement={currentModel.arPlacement || 'floor'} >
+            <model-viewer loading={loading ? loading : "auto"} camera-controls ref={attachViewer} data-js-focus-visible poster={modelPoster} src={matchProtocol(modelSrc)} alt="A 3D model" environment-image={environmentImage || undefined} skybox-image={skyboxImage || undefined} skybox-height={skyboxImage ? (currentModel?.skyboxHeight || '0m') : undefined} ar={currentModel.arEnabled || false} ar-placement={currentModel.arPlacement || 'floor'} >
 
                 <span slot="interaction-prompt" style={{ display: 'none' }}></span>
                 <span slot="ar-button"></span>
@@ -228,7 +228,7 @@ const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
                             <span className="percentage">0%</span>
                         </div>
                     )}
-                {!viewerRef.current?.loaded && !loadingPercentage && !loadFailed && <div className="bp3d_loader" slot="progress-bar">
+                {progressBar && !viewerRef.current?.loaded && !loadingPercentage && !loadFailed && <div className="bp3d_loader" slot="progress-bar">
                     <div className="overlay"></div>
                     <img style={{ width: '100px', background: 'white', borderRadius: '5px', height: 'auto' }} src={loadingImgSrc} />
                 </div>}

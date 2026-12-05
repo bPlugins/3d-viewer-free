@@ -67,7 +67,7 @@ export const COMPARE_ROWS: (Feature & { free: boolean })[] = [
     { key: 'hotspots', free: false, title: __('Hotspots and annotations', '3d-viewer'), desc: __('Point out product details.', '3d-viewer') },
     { key: 'gallery', free: false, title: __('Several 3D models in one viewer gallery', '3d-viewer'), desc: '' },
     { key: 'variations', free: false, title: __('A different 3D model for each WooCommerce variation', '3d-viewer'), desc: '' },
-    { key: 'autorotate', free: false, title: __('Auto-rotate and autoplay', '3d-viewer'), desc: '' },
+    { key: 'autoplay', free: false, title: __('Autoplay', '3d-viewer'), desc: '' },
     { key: 'camera', free: false, title: __('A custom camera angle for the first view', '3d-viewer'), desc: '' },
     { key: 'elementor-full', free: false, title: __('Full viewer settings in the Elementor widget', '3d-viewer'), desc: '' },
     { key: 'tone-mapping', free: false, title: __('Tone mapping and textures', '3d-viewer'), desc: '' },

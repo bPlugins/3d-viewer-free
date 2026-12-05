@@ -1,5 +1,4 @@
-import type { CSSProperties, ReactNode, RefObject } from 'react';
-import { useEffect, useRef } from '@wordpress/element';
+import type { CSSProperties, ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
 import { RefreshCw, ZoomIn, ZoomOut, Search, IconProps } from './icons';
 
@@ -76,48 +75,3 @@ export const PlanTags = () => (
         <Tag className='bp3d-dash-tag--pill' color='#475569'>{__('Free Plan', '3d-viewer')}</Tag>
     </div>
 );
-
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
-
-/* Modal focus: moves in on mount only, Tab stays inside, Escape closes, focus returns to the opener on unmount. */
-export const useModalFocus = (panel: RefObject<HTMLElement | null>, onClose: () => void, initial?: RefObject<HTMLElement | null>) => {
-    const close = useRef(onClose);
-    close.current = onClose;
-
-    useEffect(() => {
-        const opener = document.activeElement as HTMLElement | null;
-        const items = () => Array.from(panel.current?.querySelectorAll<HTMLElement>(FOCUSABLE) || []).filter((el) => el.getClientRects().length > 0);
-        (initial?.current || items()[0])?.focus();
-
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') {
-                e.preventDefault();
-                close.current();
-                return;
-            }
-            if (e.key !== 'Tab' || !panel.current) return;
-            const list = items();
-            if (!list.length) return;
-            const active = document.activeElement;
-            const outside = !panel.current.contains(active);
-            if (e.shiftKey && (outside || active === list[0])) {
-                e.preventDefault();
-                list[list.length - 1].focus();
-            } else if (!e.shiftKey && (outside || active === list[list.length - 1])) {
-                e.preventDefault();
-                list[0].focus();
-            }
-        };
-        const onFocusIn = (e: FocusEvent) => {
-            if (panel.current && !panel.current.contains(e.target as Node)) items()[0]?.focus();
-        };
-
-        document.addEventListener('keydown', onKey);
-        document.addEventListener('focusin', onFocusIn);
-        return () => {
-            document.removeEventListener('keydown', onKey);
-            document.removeEventListener('focusin', onFocusIn);
-            if (opener && document.contains(opener)) opener.focus();
-        };
-    }, []);
-};

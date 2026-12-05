@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import Stepper from '../components/Stepper';
 import Highlights from '../components/Highlights';
 import { ArrowRightIcon, PlayIcon } from '../components/icons';
-import VideoModal, { youtubeEmbedUrl } from '../components/VideoModal';
 import { asset, config } from '../lib/config';
 
 interface StepModelProps {
@@ -12,8 +11,6 @@ interface StepModelProps {
 
 const StepModel: React.FC<StepModelProps> = ({ onNext }) => {
     const { userName, urls } = config();
-    const embedUrl = youtubeEmbedUrl(urls.tutorial);
-    const [videoOpen, setVideoOpen] = useState(false);
 
     // A JSX comment would be stripped before `wp i18n make-pot` scans the bundle,
     // so the translators note has to sit next to the call as a real comment.
@@ -56,12 +53,6 @@ const StepModel: React.FC<StepModelProps> = ({ onNext }) => {
                     href={urls.tutorial}
                     target="_blank"
                     rel="noreferrer noopener"
-                    onClick={(e) => {
-                        // Modifier/middle clicks still open YouTube in a new tab.
-                        if (!embedUrl || e.metaKey || e.ctrlKey || e.shiftKey) return;
-                        e.preventDefault();
-                        setVideoOpen(true);
-                    }}
                 >
                     <span className="bp3d-ob-help__play">
                         <PlayIcon />
@@ -71,6 +62,7 @@ const StepModel: React.FC<StepModelProps> = ({ onNext }) => {
                         <span className="bp3d-ob-help__sub">
                             {__('Watch the 2-minute tutorial', '3d-viewer')}
                         </span>
+                        <span className="screen-reader-text">{__('(opens in a new tab)', '3d-viewer')}</span>
                     </span>
                 </a>
 
@@ -79,10 +71,6 @@ const StepModel: React.FC<StepModelProps> = ({ onNext }) => {
                     <ArrowRightIcon />
                 </button>
             </div>
-
-            {videoOpen && embedUrl && (
-                <VideoModal embedUrl={embedUrl} onClose={() => setVideoOpen(false)} />
-            )}
         </>
     );
 };

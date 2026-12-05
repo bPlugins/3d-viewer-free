@@ -75,7 +75,7 @@ const features = (): Feature[] => [
         tone: 'mint',
         title: __('And much more', '3d-viewer'),
         body: __('Lighting, shadow and exposure control, axis locking, auto-rotate and fullscreen options.', '3d-viewer'),
-        freeBody: __('Axis locking, auto-rotate, custom camera angle and hotspot annotations.', '3d-viewer'),
+        freeBody: __('Axis locking, custom camera angle and hotspot annotations.', '3d-viewer'),
         freeTier: 'pro',
     },
 ];

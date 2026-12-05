@@ -12,7 +12,7 @@
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/plugin.php'; activate_plugin('hello.php'); $url = home_url('/wp-content/uploads/ci/cube.glb'); $id = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Viewer', 'post_name' => 'viewer', 'post_content' => '<!-- wp:tdvb/td-viewer {\"model\":{\"url\":\"' . esc_url_raw($url) . '\"}} /-->']); file_put_contents('/wordpress/wp-content/ci-out/seed.txt', 'page=' . $id . \"\\n\");"
+			"code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/plugin.php'; activate_plugin('hello.php'); $url = home_url('/wp-content/uploads/ci/cube.glb'); $id = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Viewer', 'post_name' => 'viewer', 'post_content' => '<!-- wp:tdvb/td-viewer {\"model\":{\"url\":\"' . esc_url_raw($url) . '\"}} /-->']); file_put_contents('/wordpress/wp-content/ci-out/seed.txt', 'page=' . $id . \"\\nphp=\" . PHP_VERSION . \"\\n\");"
 		}
 	]
 }

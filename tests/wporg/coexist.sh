@@ -17,7 +17,9 @@ run() { # order folder
 	local order="$1" folder="$2" bp="$OUT/blueprint-$1.json"
 	cat > "$bp" <<JSON
 {
+  "preferredVersions": { "php": "$PHP", "wp": "latest" },
   "steps": [
+    { "step": "runPHP", "code": "<?php file_put_contents('/ci-out/php-$order.txt', PHP_VERSION);" },
     { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/plugin.php'; activate_plugin('3d-viewer/3d-viewer.php', '', false, true); activate_plugin('$folder/3d-viewer-premium.php', '', false, true);" },
     { "step": "runPHP", "code": "<?php define('COEXIST_LABEL', '$order-both'); require '/coexist-inspect.php';" },
     { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/plugin.php'; deactivate_plugins('$folder/3d-viewer-premium.php', true);" },
@@ -45,6 +47,9 @@ run pro-first 3d-viewer-premium      # "3d-viewer-premium/" sorts before "3d-vie
 run free-first zz-3d-viewer-premium  # a renamed folder that sorts after it
 
 for order in pro-first free-first; do
+	# Playground ignores --php unless the blueprint pins it; fail if it ran another version.
+	ran="$(cat "$OUT/php-$order.txt" 2>/dev/null || echo none)"
+	case "$ran" in "$PHP".*) echo "ok   $order php=$ran" ;; *) echo "::error::$order: expected PHP $PHP, got $ran"; FAIL=1 ;; esac
 	expect "$order-both" stub_loaded true
 	for k in free_booted shortcode block cpt; do expect "$order-both" "$k" false; done
 	for k in free_booted shortcode block cpt; do expect "$order-free" "$k" true; done
