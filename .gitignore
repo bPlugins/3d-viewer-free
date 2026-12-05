@@ -38,6 +38,7 @@ build
 !/vendor/bp-extension-manager/build/
 tsconfig.json
 !/tsconfig.json
+!/vendor/bfields/tsconfig.json
 todo.txt
 temp.txt
 skills-lock.json

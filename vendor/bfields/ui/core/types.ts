@@ -130,6 +130,8 @@ export type FieldProps = {
 	label?: string;
 	library?: string | string[];
 	buttonTitle?: string;
+	/** media: draw the card as `upload`'s URL input + button; the stored array is unchanged. */
+	urlInput?: boolean;
 	addTitle?: string;
 	titlePrefix?: string;
 	titleNumber?: boolean;

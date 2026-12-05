@@ -19,7 +19,7 @@
  */
 
 import { __, sprintf } from '@wordpress/i18n';
-import { Check, resolveIcon } from '../core/icons';
+import { Check, Info, resolveIcon } from '../core/icons';
 import type { FieldComponentProps } from '../core/registry';
 import Checklist, { isChecklist } from './Checklist';
 import SourceSelect from './SourceSelect';
@@ -347,6 +347,14 @@ export default function Choice(props: FieldComponentProps) {
 						);
 					})}
 				</div>
+
+				{/* Codestar prints `after` under the checkboxes; here it is the grid's info callout. */}
+				{field.after ? (
+					<div className="bfields-infobar bfields-subcard__note">
+						<Info size={16} />
+						<span dangerouslySetInnerHTML={{ __html: field.after }} />
+					</div>
+				) : null}
 			</div>
 		);
 	}

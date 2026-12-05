@@ -11,6 +11,7 @@ import { createRoot } from '@wordpress/element';
 import './theme/index.css';
 
 import { createStore } from './core/store';
+import { fieldEquality } from './core/pristine';
 import { announceReady, attachStore, bfields } from './core/runtime';
 import { registerBuiltinFields } from './fields';
 import AdminShell from './layout/AdminShell';
@@ -60,12 +61,18 @@ function mount(node: HTMLElement): void {
 		);
 	}
 
-	const store = createStore(boot.values);
+	const store = createStore(boot.values, fieldEquality(boot.schema.sections));
 
 	attachStore(unique, store);
 
 	// The server-rendered escape hatch goes only now, when the screen is about
 	// to render. From here on the error boundary carries the same URL.
+	// The skeleton's page width (Mount::skeleton()) leaves with it; hold it until EditorShell sets its own.
+	const html = document.documentElement;
+	const skeletonWidth = getComputedStyle(html).getPropertyValue('--bfields-page-width').trim();
+	if (skeletonWidth && !html.style.getPropertyValue('--bfields-page-width')) {
+		html.style.setProperty('--bfields-page-width', skeletonWidth);
+	}
 	node.querySelector(':scope > .bfields-fallback')?.remove();
 
 	const editor = node.dataset.frame === 'page' ? pageEditor(node.dataset.editor) : undefined;

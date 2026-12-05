@@ -318,9 +318,11 @@ export default function FieldRenderer({
 					) : null}
 				</h4>
 
-				{field.subtitle ? <p className="bfields-row__desc">{field.subtitle}</p> : null}
+				{/* One line under the title, as in Figma: the newer `desc` when there is one. */}
 				{field.desc ? (
 					<p className="bfields-row__desc" dangerouslySetInnerHTML={{ __html: field.desc }} />
+				) : field.subtitle ? (
+					<p className="bfields-row__desc">{field.subtitle}</p>
 				) : null}
 			</div>
 
@@ -348,7 +350,7 @@ export default function FieldRenderer({
 		return (
 			<div className="bfields-danger-card" data-field={field.id}>
 				<span className="bfields-danger-card__icon">
-					<Trash size={22} />
+					<Trash size={18} />
 				</span>
 				{body}
 			</div>

@@ -836,6 +836,8 @@ export function noticeKey(node: Element): string {
 
 	const clone = node.cloneNode(true) as Element;
 	clone.querySelectorAll('.notice-dismiss, .bfields-notice__more, script, style').forEach((item) => item.remove());
+	// wp-emoji swaps emoji for images on the live copy only.
+	clone.querySelectorAll('img.emoji').forEach((img) => img.replaceWith(img.getAttribute('alt') ?? ''));
 
 	return `${node.tagName}|${(clone.textContent ?? '').replace(/\s+/g, ' ').trim()}`;
 }

@@ -11,20 +11,20 @@
  * Values in the wild are hex, rgba(…), `transparent`, or '' meaning "use the
  * default" (3.1). The swatch paints whatever is stored, rgba included, and the
  * value is only ever REPLACED by a pick — never rewritten on load — so a stored
- * `rgba(0, 0, 0, 0.4)` survives being looked at. `transparent` and '' show the
- * checkerboard rather than the brand blue the design's swatch falls back to.
+ * `rgba(0, 0, 0, 0.4)` survives being looked at. `transparent` shows the checkerboard,
+ * '' shows the default, or a slashed "nothing set" chip when there is none.
  */
 
 import { useCallback, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import type { FieldComponentProps } from '../core/registry';
-import ColorPanel from './ColorPanel';
+import ColorPanel, { swatchFor } from './ColorPanel';
 
 export default function Color({ field, value, onChange, locked, id }: FieldComponentProps) {
 	const [open, setOpen] = useState(false);
 	const button = useRef<HTMLSpanElement>(null);
 	const text = typeof value === 'string' ? value : '';
-	const empty = text === '' || text.toLowerCase() === 'transparent';
+	const swatch = swatchFor(text, typeof field.default === 'string' ? field.default : '');
 	const panelId = `${id}-panel`;
 
 	const toggle = (): void => {
@@ -63,8 +63,8 @@ export default function Color({ field, value, onChange, locked, id }: FieldCompo
 				}}
 			>
 				<span
-					className={`bfields-colorpick__swatch${empty ? ' bfields-colorpick__swatch--empty' : ''}`}
-					style={empty ? undefined : { background: text }}
+					className={`bfields-colorpick__swatch${swatch.mod ? ` bfields-colorpick__swatch--${swatch.mod}` : ''}`}
+					style={swatch.paint ? { background: swatch.paint } : undefined}
 				/>
 				{__('Select Color', 'bfields')}
 			</span>

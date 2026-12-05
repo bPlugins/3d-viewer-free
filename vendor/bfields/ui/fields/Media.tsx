@@ -121,7 +121,9 @@ export default function Media({ field, value, onChange, locked, card, id }: Fiel
 	// block — thumbnail, file name, a line of guidance and a primary button.
 	// Both need the full width of a card, which is why they are not the row
 	// default rather than an improvement nobody applied there.
-	if (card && isUrlShape) {
+	// `url_input` gives a media field the same row. A typed URL replaces the picked
+	// attachment, so its id and size go and the thumbnail follows the URL.
+	if (card && (isUrlShape || field.props.urlInput)) {
 		return (
 			<div className="bfields-field-row">
 				<input
@@ -131,7 +133,10 @@ export default function Media({ field, value, onChange, locked, card, id }: Fiel
 					value={current.url}
 					placeholder={placeholderText(field.props.placeholder) ?? 'https://'}
 					disabled={locked}
-					onChange={(event) => emit({ ...current, url: event.target.value })}
+					onChange={(event) => {
+						const url = event.target.value;
+						emit(isUrlShape ? { ...current, url } : { ...EMPTY, url, thumbnail: url });
+					}}
 				/>
 
 				<button

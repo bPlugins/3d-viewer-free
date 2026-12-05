@@ -12,19 +12,9 @@
 
 import { __ } from '@wordpress/i18n';
 import type { FieldComponentProps } from '../core/registry';
+import { truthy } from '../core/pristine';
 
-/** The truth table every reader in the plugin already tolerates (7.6). */
-export function truthy(value: unknown): boolean {
-	if (typeof value === 'boolean') {
-		return value;
-	}
-
-	if (typeof value === 'number') {
-		return value === 1;
-	}
-
-	return ['1', 'true', 'yes', 'on'].includes(String(value).toLowerCase());
-}
+export { truthy };
 
 export default function Toggle({ field, value, onChange, locked, id }: FieldComponentProps) {
 	const on = truthy(value);

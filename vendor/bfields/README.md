@@ -8,6 +8,42 @@ It replaces Codestar (CSF) on settings pages and classic meta boxes across
 bPlugins products. See `CODESTAR-MIGRATION-PLAN.md` for the full plan; the
 section numbers in the source comments refer to it.
 
+## Source code for the copy inside a plugin
+
+bfields is not installed on its own. Plugins vendor it: **3D Viewer**
+(`3d-viewer` on WordPress.org) at `vendor/bfields/`, and 3D Viewer Premium at
+`lib/bfields/`. This repository is the human-readable source of that copy. Each vendored
+release is tagged here (`v1.1.2`, …); the version is `const VERSION` in
+`php/includes/load.php`, so you can check out the matching tag.
+
+**Download:** [`bfields.zip`](https://github.com/bPlugins/bfields/releases/latest/download/bfields.zip)
+(latest release) — exactly what a plugin unzips into its bfields folder: `php/`,
+`build/`, `languages/`, `README.md`, `LICENSE` and `composer.json`. Every
+version, with its source archive and checksum, is on the
+[Releases](https://github.com/bPlugins/bfields/releases) page; a specific one is
+`https://github.com/bPlugins/bfields/releases/download/v1.1.2/bfields.zip`.
+
+| Shipped in the plugin's bfields folder | Built from |
+| --- | --- |
+| `php/` | itself — plain PHP, not compiled |
+| `build/index.js`, `build/index.css`, `build/index-rtl.css` | `ui/index.tsx` and everything it imports from `ui/core/`, `ui/fields/`, `ui/layout/` and `ui/theme/` |
+| `build/notices.js`, `build/notices.css`, `build/notices-rtl.css` | `ui/notices.ts` and `ui/theme/notices.css` |
+| `build/fonts/` | `ui/theme/fonts/` (Inter, copied unchanged with its OFL licence) |
+| `languages/` | `bfields.pot` from `npm run i18n`; the `.po` files are the translations' source |
+
+To rebuild the compiled files (Node 20 or later):
+
+```bash
+git checkout v1.1.2        # the version the plugin ships
+npm ci
+npm run build              # wp-scripts (webpack) → build/
+```
+
+The output is byte-for-byte the `build/` committed at that tag, which is the
+`build/` the plugin ships. The bundle contains no third-party npm code: React
+and the `@wordpress/*` packages it imports are loaded from WordPress core, not
+compiled in (`build/index.asset.php` lists the script handles).
+
 ## The one rule
 
 **Zero data loss.** bfields keeps Codestar's storage contract byte for byte:
@@ -213,6 +249,19 @@ device values, unless the host gives Codestar a field type that posts them.
   The bundle is enqueued only for boxes the editor will draw: one taken off
   with `remove_meta_box()`, or by `filter_block_editor_meta_boxes` in the block
   editor, loads nothing.
+- **`'page' => ['update_in_place' => true]`** (opt-in, page frame only) makes
+  Update on a published post save without a reload. The same `#post` form is
+  sent to the same `post.php` with `fetch`, plus a `bfields_in_place` marker,
+  so core's nonce, `edit_post()`, every `save_post` hook and `Metabox::save()`
+  run as today. `Metabox::redirect_location()` (on `redirect_post_location`,
+  `PHP_INT_MAX`) then answers with JSON between `BFIELDS-UIP-BEGIN` and
+  `BFIELDS-UIP-END` instead of the 302. Anything unusual navigates or uses the
+  native submit, and a save is never retried on its own
+  (`ui/layout/updateInPlace.ts`). `update_in_place_boxes` lists extra POST
+  names that may travel in place. Filters: `bfields_update_in_place` (host
+  switch) and `bfields_update_in_place_values`. Heartbeat renews the box nonce
+  on opted-in screens. Not seen: a plugin that rewrites an existing hidden
+  input from a native `submit` or `click` listener (jQuery ones are).
 - **Register your screens in bfields' REST requests too.** The save route
   (`bfields/v1/options/<unique>`) and the option search
   (`bfields/v1/choices/<unique>`) find the field on the *registered* screen.
@@ -427,6 +476,8 @@ is layout only and holds no value:
     'desc'        => '',         // optional HTML, at the top of the body
     'collapsible' => true,       // default true; false draws a plain heading
     'collapsed'   => false,      // default false: the initial state
+    'layout'      => 'card',     // 'row': title + subtitle in a row's label column, the card beside them
+    'card_title'  => '',         // 'row' only: the card head's label; empty repeats the title
     'dependency'  => [...],      // optional: hides the whole card (ANDed onto each field)
     'fields'      => [ /* ordinary fields */ ],
 ],
@@ -599,3 +650,9 @@ Regenerate the inputs (in the same context) with `tests/php/dump-inventory.php`,
   (https://rsms.me/inter/), bundled as `build/fonts/inter-latin*.woff2` from
   `ui/theme/fonts/`. Licensed under the SIL Open Font License 1.1; the licence
   text ships beside the fonts as `build/fonts/OFL.txt`.
+
+## License
+
+bfields is © bPlugins and licensed under the GNU General Public License,
+version 2 or (at your option) any later version — see `LICENSE`. The bundled
+Inter font is under the SIL Open Font License 1.1 (above).

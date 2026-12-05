@@ -20,6 +20,8 @@
 	--bfields-bg: #f8f9fa;
 	--bfields-card: #ffffff;
 	--bfields-border: #e5e7eb;
+	/* Text inputs and selects (Figma's field fill). */
+	--bfields-input-bg: #f9fafb;
 	--bfields-radius: 10px;
 	/* Every value control in a row matches the text field; a card's match its 44px one. */
 	--bfields-control-h: 40px;
@@ -32,7 +34,8 @@
 	/* ---- brand (host-overridable) ---- */
 	--bfields-primary: #1b5cf0;
 	--bfields-primary-hover: #1450d8;
-	--bfields-save: #3b52f6;
+	--bfields-save: #1b5cf0;
+	--bfields-save-hover: #1450d8;
 	--bfields-strip: #f5f8ff;
 
 	/* ---- text ---- */
@@ -45,12 +48,13 @@
 
 	/* ---- state ----
 	   Darkened from the export's hues to WCAG AA (Raju, 2 Oct 2026): 4.5:1 for
-	   text (*-fg) and 3:1 for tracks, ticks and borders, on their backgrounds. */
+	   text (*-fg) and 3:1 for tracks, ticks and borders, on their backgrounds.
+	   Off is back on Figma's softer red (Raju, 11 Oct 2026). */
 	--bfields-on: #0ea473;
 	--bfields-on-fg: #0b835c;
 	--bfields-off: #ef4444;
-	--bfields-off-fg: #e41414;
-	--bfields-off-soft: #fb5f72;
+	--bfields-off-fg: #ef4444;
+	--bfields-off-soft: #fda4af;
 	--bfields-warn-bg: #fdf4e3;
 	--bfields-warn-fg: #996607;
 	--bfields-reset-bg: #e5fff1;
@@ -66,6 +70,7 @@
 
 	/* Checked MIME tile. Also its own green, not --bfields-on. */
 	--bfields-check: #00a36a;
+	--bfields-tile-on-border: #d6e5f9;
 
 	/* An unchecked box or radio's ring (3:1 on white). */
 	--bfields-control-border: #7f97b5;

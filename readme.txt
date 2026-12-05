@@ -256,7 +256,7 @@ Contact us through [bPlugins support](https://bplugins.com/support/) for help, f
 
 == Source Code ==
 
-The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.3`). To build it, clone [bpl-tools](https://github.com/bPlugins/bpl-tools) next to the plugin folder, then run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`, version in `3d-viewer-block/VERSION`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) with `npm run build` and copied in with `npm run embed:free`.
+The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.3`). To build it, clone [bpl-tools](https://github.com/bPlugins/bpl-tools) next to the plugin folder, then run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`, version in `3d-viewer-block/VERSION`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) (tag `v` plus that version), with the same bpl-tools next to its folder, by `npm install` and `npm run build`, then copied in with `npm run embed:free`.
 
 == External Services ==
 
@@ -351,13 +351,12 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * **Purpose:** The classic admin interface.
 * **Changes in this copy:** Font Awesome 7.3.1 ships in `assets/fontawesome/` (Font Awesome Free – icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; the framework URL comes from `plugin_dir_url()`; AJAX and backup handlers check capability and nonce. Unused map, typography, code editor, icon and link fields are left out.
 
-= bfields 1.1.1 =
+= bfields 1.1.2 =
 
-* **Folder:** `vendor/bfields/`
-* **Source:** included – `vendor/bfields/build/` is compiled from `vendor/bfields/ui/` with `npm install && npm run build` in that folder. Project: [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields)
+* **Folder:** `vendor/bfields/`, unchanged from the release
+* **Source:** included – `vendor/bfields/build/` is compiled from `vendor/bfields/ui/` with `npm install && npm run build` in that folder. Project: [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields) (tag `v1.1.2`)
 * **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Text domain:** `bfields`, with its own translations in `vendor/bfields/languages/`
-* **Changes in this copy:** a few layout rules added directly to the readable `build/index.css` and `build/index-rtl.css`, input sanitizing in `php/`, and the library URL from `plugin_dir_url()`.
 * **Purpose:** The settings framework behind the new admin interface.
 
 = bpl-tools =

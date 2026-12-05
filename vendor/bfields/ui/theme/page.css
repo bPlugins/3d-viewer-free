@@ -102,6 +102,23 @@ body.bfields-page-editor #poststuff {
 	padding: 0;
 }
 
+/* The card ends after the stage and its status band; the demo keeps the frame's fixed 673px. */
+.bfields-app .bfields-stagecard--host {
+	min-height: 0;
+}
+
+.bfields-app .bfields-stagecard--host .bfields-stagecard__body {
+	padding-bottom: 17px;
+}
+
+.bfields-app .bfields-stagecard--host .bfields-stagecard__note {
+	height: auto;
+	min-height: 47px;
+	margin-bottom: -17px;
+	padding-block: 8px;
+	line-height: 1.5;
+}
+
 .bfields-app .bfields-stagecard--host .bfields-stagecard__actions {
 	display: flex;
 	gap: 14px;
@@ -113,7 +130,7 @@ body.bfields-page-editor #poststuff {
 	order: -1;
 }
 
-/* ---- shortcode chip: drawn at the title's end and under Publish until one is picked ---- */
+/* ---- shortcode chip: at the title's end ---- */
 
 /* The field box moves from the input to the wrapper so the chip sits inside it. */
 .bfields-app .bfields-title-field {
@@ -152,20 +169,16 @@ body.bfields-page-editor #poststuff {
 	outline: 0;
 }
 
-.bfields-app .bfields-shortcode__chip--title,
-.bfields-app .bfields-shortcode__chip--side {
+.bfields-app .bfields-shortcode__chip--title {
 	justify-content: flex-start;
 	gap: 10px;
-	border: 1px solid var(--bfields-border);
-	background: var(--bfields-field);
-	color: var(--bfields-row-title);
+	border: 1px solid var(--bfields-primary);
+	background: var(--bfields-primary);
+	color: #fff;
 	font-size: 13px;
 	font-weight: 500;
 	text-align: start;
 	cursor: pointer;
-}
-
-.bfields-app .bfields-shortcode__chip--title {
 	flex: none;
 	max-width: 50%;
 	height: 36px;
@@ -175,38 +188,21 @@ body.bfields-page-editor #poststuff {
 .bfields-app .bfields-shortcode__chip--title .bfields-shortcode__icon {
 	width: 26px;
 	height: 26px;
+	background: rgba(255, 255, 255, 0.18);
+	color: #fff;
 }
 
-/* Grey so the primary button stays the column's only blue; the hint is its tooltip. */
-.bfields-app .bfields-shortcode__chip--side {
-	width: 100%;
-	height: auto;
-	min-height: 45px;
-	padding: 6px 7px 6px 12px;
+.bfields-app .bfields-shortcode__chip--title:hover {
+	border-color: var(--bfields-primary-hover);
+	background: var(--bfields-primary-hover);
 }
 
-.bfields-app .bfields-shortcode__chip--title:hover,
-.bfields-app .bfields-shortcode__chip--side:hover {
-	border-color: var(--bfields-primary);
-}
-
-.bfields-app .bfields-shortcode__chip--title:focus-visible,
-.bfields-app .bfields-shortcode__chip--side:focus-visible {
+.bfields-app .bfields-shortcode__chip--title:focus-visible {
 	outline: 2px solid var(--bfields-primary);
 	outline-offset: 1px;
 }
 
-.bfields-app .bfields-shortcode__label {
-	flex: none;
-	font-size: 11px;
-	font-weight: 600;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	color: var(--bfields-row-desc);
-}
-
-.bfields-app .bfields-shortcode__chip--title code,
-.bfields-app .bfields-shortcode__chip--side code {
+.bfields-app .bfields-shortcode__chip--title code {
 	flex: 1;
 	min-width: 0;
 	padding: 0;
@@ -214,11 +210,6 @@ body.bfields-page-editor #poststuff {
 	font-family: var(--bfields-font-mono);
 	font-size: 12.5px;
 	color: inherit;
-	overflow-wrap: anywhere;
-	white-space: normal;
-}
-
-.bfields-app .bfields-shortcode__chip--title code {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -287,7 +278,7 @@ body.bfields-page-editor #poststuff {
 .bfields-app .bfields-toast {
 	position: fixed;
 	z-index: 100000;
-	bottom: 24px;
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + 16px);
 	left: 50%;
 	max-width: min(480px, calc(100vw - 32px));
 	box-sizing: border-box;
@@ -307,7 +298,7 @@ body.bfields-page-editor #poststuff {
 @keyframes bfields-toast-in {
 	from {
 		opacity: 0;
-		transform: translate(-50%, 12px);
+		transform: translate(-50%, -12px);
 	}
 }
 

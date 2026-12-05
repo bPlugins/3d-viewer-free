@@ -21,7 +21,7 @@
  * success/error feedback.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from '@wordpress/element';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { saveOptions, SaveError } from '../core/api';
 import { resolveIcon, Search, Save, RotateCcw, Trash } from '../core/icons';
@@ -289,9 +289,17 @@ export default function AdminShell({ boot, store }: Props) {
 	const matchedGroups = new Set(
 		needle !== '' ? (groups ?? []).filter((group) => groupMatches(group, needle)).map((group) => group.id) : []
 	);
-	const visibleFields = (needle !== '' ? allFields(schema.sections) : section.fields).filter(
-		(field) => matches(field, needle) || (field.fieldGroup !== undefined && matchedGroups.has(field.fieldGroup))
-	);
+	const visible = (field: Field): boolean =>
+		matches(field, needle) || (field.fieldGroup !== undefined && matchedGroups.has(field.fieldGroup));
+	const visibleFields = (needle !== '' ? allFields(schema.sections) : section.fields).filter(visible);
+
+	// Search results are listed under the section each one comes from.
+	const results =
+		needle !== ''
+			? schema.sections
+					.map((item) => ({ item, fields: item.fields.filter((field) => field.layout !== 'danger' && visible(field)) }))
+					.filter((result) => result.fields.length > 0)
+			: [];
 
 	// Either every row in the section gets an icon tile or none does — see
 	// FieldRenderer's `showIcons`.
@@ -334,7 +342,7 @@ export default function AdminShell({ boot, store }: Props) {
 
 					{schema.args.showSearch ? (
 						<div className="bfields-search">
-							<Search size={20} />
+							<Search size={24} />
 							<input
 								type="search"
 								value={search}
@@ -378,7 +386,8 @@ export default function AdminShell({ boot, store }: Props) {
 					>
 						{schema.sections.map((item) => {
 							const Icon = resolveIcon(item.icon);
-							const current = item.id === section.id;
+							// No tab is current while results from every section are listed.
+							const current = needle === '' && item.id === section.id;
 
 							return (
 								<button
@@ -389,6 +398,7 @@ export default function AdminShell({ boot, store }: Props) {
 									className={`bfields-tab${current ? ' bfields-tab--active' : ''}`}
 									onClick={(event) => {
 										setActive(item.id);
+										setSearch('');
 
 										if (schema.args.stickyTabs) {
 											revealPanel(event.currentTarget.parentElement);
@@ -415,7 +425,7 @@ export default function AdminShell({ boot, store }: Props) {
 							// unless they open with the full-width tile card
 							// (General → Allowed MIME Types), which carries its
 							// own padding.
-							['tiles', 'images'].includes(rows[0]?.props.presentation ?? '')
+							needle === '' && ['tiles', 'images'].includes(rows[0]?.props.presentation ?? '')
 								? ''
 								: ' bfields-settings-body--flush'
 						}`}
@@ -430,14 +440,29 @@ export default function AdminShell({ boot, store }: Props) {
 							</p>
 						) : null}
 
-						{renderFields(rows, groups, {
-							unique: schema.unique,
-							values,
-							showIcons,
-							layout: section.layout,
-							onChange,
-							forceOpen: needle !== '',
-							invalid,
+						{/* Keyed by section, so a row keeps its state when a search starts or ends. */}
+						{(needle !== '' ? results : [{ item: section, fields: rows }]).map(({ item, fields }) => {
+							const SectionIcon = resolveIcon(item.icon);
+
+							return (
+								<Fragment key={item.id}>
+									{needle !== '' ? (
+										<h3 className="bfields-search-group__title">
+											<SectionIcon size={16} />
+											{item.title}
+										</h3>
+									) : null}
+									{renderFields(fields, needle !== '' ? item.groups : groups, {
+										unique: schema.unique,
+										values,
+										showIcons: needle !== '' ? item.fields.some((field) => field.icon !== '') : showIcons,
+										layout: item.layout,
+										onChange,
+										forceOpen: needle !== '',
+										invalid,
+									})}
+								</Fragment>
+							);
 						})}
 
 						{cards.map((field, index) => (

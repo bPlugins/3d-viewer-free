@@ -1,6 +1,6 @@
 /**
  * bfields — the colour field's panel: swatch preview, the value as text, an
- * opacity slider, and Transparent / Default / Clear.
+ * opacity slider, and Transparent / Default / Clear (Default only when the field has a colour default).
  *
  * Opens from the designed button in ./Color.tsx. The OS picker behind the
  * swatch makes opaque hex only; the panel adds what Codestar's picker has and
@@ -88,6 +88,23 @@ type Props = Pick<FieldComponentProps, 'field' | 'locked' | 'onChange'> & {
 	/** `true` when focus should go back to the opener (Escape). */
 	onClose: (returnFocus: boolean) => void;
 };
+
+/**
+ * What a swatch shows. '' means "use the default", so it paints the default; with no
+ * default it is "nothing set" (`none`), which must never look like `transparent` (`empty`).
+ */
+export const swatchFor = (text: string, fallback: string): { paint?: string; mod: '' | 'empty' | 'none' } => {
+	const shown = text !== '' ? text : fallback;
+
+	if (shown === '') {
+		return { mod: 'none' };
+	}
+
+	return shown.toLowerCase() === 'transparent' ? { mod: 'empty' } : { mod: '', paint: shown };
+};
+
+/** A default worth a button: a real colour, not '' or `transparent` (Transparent already writes that). */
+export const hasDefaultColour = (fallback: string): boolean => fallback !== '' && fallback.toLowerCase() !== 'transparent';
 
 export default function ColorPanel({ id, field, locked, onChange, text, onClose }: Props) {
 	const panel = useRef<HTMLDivElement>(null);
@@ -182,7 +199,7 @@ export default function ColorPanel({ id, field, locked, onChange, text, onClose 
 	};
 
 	const alpha = parsed ? Math.round(parsed.a * 100) : 100;
-	const empty = text === '' || text.toLowerCase() === 'transparent';
+	const swatch = swatchFor(text, fallback);
 
 	return (
 		<div
@@ -195,8 +212,8 @@ export default function ColorPanel({ id, field, locked, onChange, text, onClose 
 			onKeyDown={onKeyDown}
 		>
 			<div className="bfields-colorpanel__row">
-				<span className={`bfields-colorpanel__preview${empty ? ' bfields-colorpanel__preview--empty' : ''}`}>
-					<span className="bfields-colorpanel__fill" style={empty ? undefined : { background: text }} />
+				<span className={`bfields-colorpanel__preview${swatch.mod ? ` bfields-colorpanel__preview--${swatch.mod}` : ''}`}>
+					<span className="bfields-colorpanel__fill" style={swatch.paint ? { background: swatch.paint } : undefined} />
 					<input
 						type="color"
 						className="bfields-colorpanel__native"
@@ -260,29 +277,29 @@ export default function ColorPanel({ id, field, locked, onChange, text, onClose 
 				>
 					{__('Transparent', 'bfields')}
 				</button>
-				<button
-					type="button"
-					className="bfields-colorpanel__action"
-					disabled={locked || text === fallback}
-					title={fallback ? sprintf(
-						/* translators: %s: the field's default colour, e.g. "#ffffff". */
-						__('Back to %s', 'bfields'),
-						fallback
-					) : undefined}
-					onClick={() => act(fallback)}
-				>
-					{__('Default', 'bfields')}
-				</button>
-				{fallback !== '' ? (
+				{hasDefaultColour(fallback) ? (
 					<button
 						type="button"
 						className="bfields-colorpanel__action"
-						disabled={locked || text === ''}
-						onClick={() => act('')}
+						disabled={locked || text === fallback}
+						title={sprintf(
+							/* translators: %s: the field's default colour, e.g. "#ffffff". */
+							__('Back to %s', 'bfields'),
+							fallback
+						)}
+						onClick={() => act(fallback)}
 					>
-						{__('Clear', 'bfields')}
+						{__('Default', 'bfields')}
 					</button>
 				) : null}
+				<button
+					type="button"
+					className="bfields-colorpanel__action"
+					disabled={locked || text === ''}
+					onClick={() => act('')}
+				>
+					{__('Clear', 'bfields')}
+				</button>
 			</div>
 		</div>
 	);

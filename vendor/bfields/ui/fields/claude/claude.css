@@ -53,6 +53,8 @@
    zero and stacked the label on top of its own control. */
 .bfields-app .bfields-row--wide > .bfields-row__control {
 	flex: 1 0 100%;
+	min-width: 0;
+	flex-wrap: wrap;
 	margin-top: 12px;
 }
 
@@ -115,6 +117,14 @@
 	min-width: 180px;
 }
 
+/* On the Settings page and in the editor the text keeps about half the row,
+   up to Figma's ~360px column, so a wide control (segmented, slider) wraps
+   under it instead of squeezing it to a few words a line. The slope keeps a
+   180px select beside its title in the 1280px editor. Rows that fit are unchanged. */
+.bfields-app :is(.bfields-editor, .bfields-admin:not(.bfields-admin--metabox)) :not(.bfields-fieldset):not(.bfields-repeater-row__fields) > .bfields-row:not(.bfields-row--fill):not(.bfields-row--wide):not(.bfields-row--display):not(.bfields-row--selector) > .bfields-row__main {
+	min-width: clamp(180px, 70% - 100px, 360px);
+}
+
 /* A control wider than the whole row (six long radio labels) wraps inside
    the line instead of spilling past its start edge. */
 .bfields-app :not(.bfields-fieldset) > .bfields-row:not(.bfields-row--fill):not(.bfields-row--wide):not(.bfields-row--display):not(.bfields-row--selector) > .bfields-row__control {
@@ -127,7 +137,7 @@
 	row-gap: 10px;
 }
 
-/* Every selector chip has one width, up to 560px, so a stack of them lines
+/* Every selector chip has one width, Figma's 320px, so a stack of them lines
    up at any page width; a longer value clips with an ellipsis (Text.tsx adds
    the title). It stays beside its title rather than wrapping. */
 .bfields-app .bfields-row--selector > .bfields-row__main {
@@ -135,7 +145,7 @@
 }
 
 .bfields-app .bfields-row--selector > .bfields-row__control {
-	flex: 0 1 560px;
+	flex: 0 1 320px;
 	min-width: min(320px, 100%);
 }
 

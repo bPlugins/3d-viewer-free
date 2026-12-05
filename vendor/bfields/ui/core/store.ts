@@ -75,8 +75,13 @@ export function identical(a: unknown, b: unknown): boolean {
 
 /**
  * Create a store seeded from the hydrated values PHP sent.
+ *
+ * `same` decides isDirty()/dirtyIds() only; writes still compare bytes.
  */
-export function createStore(initial: Values): Store {
+export function createStore(
+	initial: Values,
+	same: (id: string, a: unknown, b: unknown) => boolean = (_id, a, b) => identical(a, b)
+): Store {
 	// `baseline` is what the server last confirmed; `values` is what the user
 	// sees. A failed save must leave both alone (4.4).
 	let baseline: Values = { ...initial };
@@ -148,9 +153,9 @@ export function createStore(initial: Values): Store {
 			emit(Object.keys(baseline));
 		},
 
-		isDirty: () => Object.keys(values).some((id) => !identical(values[id], baseline[id])),
+		isDirty: () => Object.keys(values).some((id) => !same(id, values[id], baseline[id])),
 
-		dirtyIds: () => Object.keys(values).filter((id) => !identical(values[id], baseline[id])),
+		dirtyIds: () => Object.keys(values).filter((id) => !same(id, values[id], baseline[id])),
 
 		subscribe(listener) {
 			listeners.add(listener);

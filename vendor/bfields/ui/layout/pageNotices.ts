@@ -12,12 +12,19 @@ const BASE = ':is(.notice, div.updated, div.error, div.update-nag, .tutor-user-r
 const NOTICES = `#wpbody-content ${BASE}:not(.hidden, .hide-if-js, .inline)`;
 const TEXT = ':is(p, h1, h2, h3, h4, li, div)';
 const EXPANDED = 'bfields-notice--expanded';
+const STACKED = 'bfields-notice--stacked';
 const TOGGLE = 'bfields-notice__more';
 
 let started = false;
 
 const isClipped = (node: HTMLElement): boolean =>
 	node.scrollWidth > node.clientWidth + 1 && getComputedStyle(node).textOverflow === 'ellipsis';
+
+// A heading and paragraphs (not a button row) read top to bottom; notices.css stacks them once the notice wraps.
+const isProse = (notice: HTMLElement): boolean =>
+	Array.from(notice.querySelectorAll(':scope > :is(p, h1, h2, h3, h4)')).filter(
+		(block) => !block.querySelector('.button, button, .e-button')
+	).length > 1;
 
 function toggleFor(notice: HTMLElement): HTMLButtonElement {
 	const existing = notice.querySelector<HTMLButtonElement>(`:scope > .${TOGGLE}`);
@@ -47,6 +54,8 @@ function toggleFor(notice: HTMLElement): HTMLButtonElement {
 
 function run(): void {
 	document.querySelectorAll<HTMLElement>(NOTICES).forEach((notice) => {
+		notice.classList.toggle(STACKED, isProse(notice));
+
 		if (notice.classList.contains(EXPANDED)) {
 			return;
 		}

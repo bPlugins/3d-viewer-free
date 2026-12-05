@@ -10,7 +10,7 @@
  *     .bfields-tabs--fixed           the tab strip
  *     .bfields-editor
  *       main                         the section (cards | one rows card | stage)
- *       aside.bfields-side           host slot, heading, Publish, shortcode chip
+ *       aside.bfields-side           host slot, heading, Publish
  *
  * It is still WordPress's editor underneath: the root sits inside `#post`
  * (Metabox::render_page()), and every button that saves is a real submit
@@ -22,11 +22,12 @@
  * preview): `#bfields-side-<unique>`. Other plugins' side meta boxes are moved
  * into its last block, still inside `#post`, so they keep posting; only the
  * Publish box (#submitdiv) stays hidden. A section with a `callback` field is
- * the stage: its server output is rendered inside the stage card.
+ * the stage: its server output is rendered inside the stage card. The host
+ * reports its state with a bubbling `bfields:stage-status` event (StageStatus).
  */
 
 import type { CSSProperties, MouseEvent } from 'react';
-import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import copyText from '../core/clipboard';
 import { Check, Copy, Monitor, Phone, Send, Tablet, resolveIcon } from '../core/icons';
@@ -68,6 +69,9 @@ export type EditorBoot = {
 	/** `page.update_in_place_boxes`: extra POST names that may travel in place. */
 	inPlaceNames?: string[];
 };
+
+/** The detail of the `bfields:stage-status` event a host dispatches from inside the stage. */
+export type StageStatus = { state: 'idle' | 'loading' | 'ready' | 'error'; message?: string };
 
 type Props = {
 	boot: BootPayload;
@@ -135,10 +139,26 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 
 	const [values, setValues] = useState<Values>(() => store.get());
 	const [dirty, setDirty] = useState(false);
-	const [active, setActive] = useState<string>(() => schema.sections[0]?.id ?? '');
+	// Per post and browser tab, so a reload or a full-page Update reopens the same tab.
+	const tabKey = `bfields-tab:${schema.unique}:${(document.getElementById('post_ID') as HTMLInputElement | null)?.value ?? editor.postId ?? ''}`;
+	const [active, setActive] = useState<string>(() => {
+		try {
+			const saved = window.sessionStorage.getItem(tabKey);
+
+			if (saved && schema.sections.some((item) => item.id === saved)) {
+				return saved;
+			}
+		} catch {
+			// Storage blocked: start on the first tab.
+		}
+
+		return schema.sections[0]?.id ?? '';
+	});
 	const [title, setTitle] = useState(editor.title);
 	const [copied, setCopied] = useState(false);
 	const [device, setDeviceState] = useState<Device>(getDevice);
+	const [status, setStatus] = useState<StageStatus | null>(null);
+	const stageRef = useRef<HTMLDivElement>(null);
 	const page = useRef<HTMLDivElement>(null);
 	const editorRef = useRef<HTMLDivElement>(null);
 	const tabList = useRef<HTMLDivElement>(null);
@@ -164,9 +184,17 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 
 	useEffect(() => onDeviceChange(setDeviceState), []);
 
-	// The column is WordPress's .wrap, outside this root, so its width travels
-	// as a custom property page.css reads.
 	useEffect(() => {
+		try {
+			window.sessionStorage.setItem(tabKey, active);
+		} catch {
+			// Storage blocked: the tab just isn't remembered.
+		}
+	}, [tabKey, active]);
+
+	// The column is WordPress's .wrap, outside this root, so its width travels
+	// as a custom property page.css reads. Layout effect: the first frame already has the right width.
+	useLayoutEffect(() => {
 		const root = document.documentElement.style;
 
 		if (pageWidth === null) {
@@ -310,6 +338,30 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 		[schema.sections, active]
 	);
 
+	// Cleared on leaving the stage, so a status from an earlier visit never shows before the host reports again.
+	useEffect(() => {
+		const node = stageRef.current;
+
+		if (!node) {
+			return undefined;
+		}
+
+		const listen = (event: Event): void => {
+			const detail = (event as CustomEvent<StageStatus>).detail;
+
+			if (detail && ['idle', 'loading', 'ready', 'error'].includes(detail.state)) {
+				setStatus({ state: detail.state, message: detail.message });
+			}
+		};
+
+		node.addEventListener('bfields:stage-status', listen);
+
+		return () => {
+			node.removeEventListener('bfields:stage-status', listen);
+			setStatus(null);
+		};
+	}, [section?.id]);
+
 	if (!section) {
 		return null;
 	}
@@ -402,21 +454,18 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 		</>
 	);
 
-	// Drawn in two places (title row, under Publish) until one is picked.
-	const shortcodeChip = (place: 'title' | 'side') =>
-		editor.shortcode ? (
-			<button
-				type="button"
-				className={`bfields-shortcode__chip bfields-shortcode__chip--${place}`}
-				onClick={copy}
-				aria-label={`${__('Copy shortcode', 'bfields')}: ${editor.shortcode}`}
-				title={copied ? __('Copied', 'bfields') : editor.hint}
-			>
-				{'side' === place ? <span className="bfields-shortcode__label">{__('Shortcode', 'bfields')}</span> : null}
-				<code>{editor.shortcode}</code>
-				<span className="bfields-shortcode__icon">{copied ? <Check size={14} /> : <Copy size={14} />}</span>
-			</button>
-		) : null;
+	const shortcodeChip = editor.shortcode ? (
+		<button
+			type="button"
+			className="bfields-shortcode__chip bfields-shortcode__chip--title"
+			onClick={copy}
+			aria-label={`${__('Copy shortcode', 'bfields')}: ${editor.shortcode}`}
+			title={copied ? __('Copied', 'bfields') : editor.hint}
+		>
+			<code>{editor.shortcode}</code>
+			<span className="bfields-shortcode__icon">{copied ? <Check size={14} /> : <Copy size={14} />}</span>
+		</button>
+	) : null;
 
 	const publishLabel = labels.primary;
 
@@ -470,8 +519,6 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 				</button>
 			)}
 
-			{shortcodeChip('side')}
-
 			{editor.trashUrl ? (
 				<a
 					className="bfields-publish__trash"
@@ -506,13 +553,22 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 	});
 
 	const width = DEVICES.find((item) => item.id === device)?.width ?? '100%';
+	const pill = {
+		idle: '',
+		loading: __('Loading…', 'bfields'),
+		ready: __('Ready', 'bfields'),
+		error: __('Error', 'bfields'),
+	}[status?.state ?? 'idle'];
 
 	const stageCard = (
-		<div className="bfields-stagecard bfields-stagecard--host">
+		<div className="bfields-stagecard bfields-stagecard--host" ref={stageRef}>
 			<div className="bfields-stagecard__head">
 				<span className="bfields-stagecard__left">
 					<span className="bfields-dot" />
 					{section.title}
+					<span className="bfields-stagecard__status" role="status">
+						{pill ? <span className={`bfields-stage-status bfields-stage-status--${status?.state}`}>{pill}</span> : null}
+					</span>
 				</span>
 
 				<div className="bfields-devices">
@@ -534,6 +590,10 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 				<div className="bfields-stagecard__stage" style={{ maxWidth: width }}>
 					{rows}
 				</div>
+
+				{status?.message ? (
+					<p className={`bfields-stagecard__note bfields-stagecard__note--${status.state}`}>{status.message}</p>
+				) : null}
 			</div>
 
 			{showReset || dirty ? <div className="bfields-stagecard__actions">{actions}</div> : null}
@@ -576,7 +636,7 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 						setNote((current) => ('saved' === current ? '' : current));
 					}}
 				/>
-				{shortcodeChip('title')}
+				{shortcodeChip}
 			</div>
 
 			<div

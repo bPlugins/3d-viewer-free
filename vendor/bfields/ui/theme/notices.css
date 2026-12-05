@@ -231,6 +231,37 @@ body.bfields-notices:not(.bfields-screen, .bfields-page-editor) #wpbody-content 
 	overflow: visible;
 	text-overflow: clip;
 	white-space: normal;
+	/* A long path or command breaks instead of widening the page. */
+	overflow-wrap: break-word;
+}
+
+/* A heading and paragraphs stack instead of each squeezing into a column
+   (pageNotices.ts adds the class); the mark and the dismiss button stay at the top. */
+:is(body.bfields-page-editor, body.bfields-screen, body.bfields-notices) #wpbody-content :is(.notice, div.updated, div.error, div.update-nag, .tutor-user-registration-notice):not(.hidden, .hide-if-js, .inline):is(:has(form, input:not([type="hidden"]), select, textarea, .button, .button-primary, .button-secondary, p > a:last-child), .bfields-notice--expanded).bfields-notice--stacked {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 4px;
+	padding-top: 12px;
+	padding-bottom: 12px;
+}
+
+:is(body.bfields-page-editor, body.bfields-screen, body.bfields-notices) #wpbody-content :is(.notice, div.updated, div.error, div.update-nag, .tutor-user-registration-notice):not(.hidden, .hide-if-js, .inline):is(:has(form, input:not([type="hidden"]), select, textarea, .button, .button-primary, .button-secondary, p > a:last-child), .bfields-notice--expanded).bfields-notice--stacked:not(:has(img, svg, .dashicons, [class*="icon"])) {
+	padding-left: 52px;
+}
+
+:is(body.bfields-page-editor, body.bfields-screen, body.bfields-notices) #wpbody-content :is(.notice, div.updated, div.error, div.update-nag, .tutor-user-registration-notice):not(.hidden, .hide-if-js, .inline):is(:has(form, input:not([type="hidden"]), select, textarea, .button, .button-primary, .button-secondary, p > a:last-child), .bfields-notice--expanded).bfields-notice--stacked::before {
+	position: absolute;
+	top: 12px;
+	left: 16px;
+}
+
+:is(body.bfields-page-editor, body.bfields-screen, body.bfields-notices) #wpbody-content :is(.notice, div.updated, div.error, div.update-nag, .tutor-user-registration-notice):not(.hidden, .hide-if-js, .inline):is(:has(form, input:not([type="hidden"]), select, textarea, .button, .button-primary, .button-secondary, p > a:last-child), .bfields-notice--expanded).bfields-notice--stacked :is(.notice-dismiss, .e-notice__dismiss) {
+	top: 6px;
+	transform: none;
+}
+
+:is(body.bfields-page-editor, body.bfields-screen, body.bfields-notices) #wpbody-content :is(.notice, div.updated, div.error, div.update-nag, .tutor-user-registration-notice):not(.hidden, .hide-if-js, .inline):is(:has(form, input:not([type="hidden"]), select, textarea, .button, .button-primary, .button-secondary, p > a:last-child), .bfields-notice--expanded).bfields-notice--stacked > .bfields-notice__more {
+	align-self: flex-start;
 }
 
 :is(body.bfields-page-editor, body.bfields-screen, body.bfields-notices) #wpbody-content :is(.notice, div.updated, div.error, div.update-nag, .tutor-user-registration-notice):not(.hidden, .hide-if-js, .inline):is(:has(form, input:not([type="hidden"]), select, textarea, .button, .button-primary, .button-secondary, p > a:last-child), .bfields-notice--expanded) :is(div, form, ul):has(> :is(div, p, h1, h2, h3, h4, ul, form, li)) {

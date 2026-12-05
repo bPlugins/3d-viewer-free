@@ -19,6 +19,7 @@ npm run wporg                         # unzip, source + wporg checks, tests/wpor
 bash bin/source-check.sh                  # source rules: guards, handlers, REST, trialware, text domains
 bash bin/wporg-check.sh <unzipped-dir>    # compliance checks on a built copy
 bash tests/wporg/coexist.sh <unzipped-dir> 7.4   # free stays idle beside Premium, both load orders
+bash bin/release-tag-check.sh             # versions agree; block + bfields tags public (tag.yml tags main with it)
 ```
 
 `../bpl-tools` must sit next to this folder. CI (`.github/workflows/wporg.yml`) runs on every push:
