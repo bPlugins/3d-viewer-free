@@ -17,7 +17,7 @@ import type { FieldComponentProps } from '../core/registry';
 import NumberInput from './NumberInput';
 
 export default function NumberField(props: FieldComponentProps) {
-	const { field, value, onChange, locked, id } = props;
+	const { field, value, onChange, id } = props;
 	const { min, max, step, presentation } = field.props;
 
 	if (presentation !== 'slider') {
@@ -39,7 +39,6 @@ export default function NumberField(props: FieldComponentProps) {
 				min={lo}
 				max={hi}
 				step={step ?? 1}
-				disabled={locked}
 				aria-label={field.title || undefined}
 				style={{ '--bfields-range-pct': `${Math.max(0, Math.min(100, pct))}%` } as React.CSSProperties}
 				onChange={(event) => onChange(event.target.value)}

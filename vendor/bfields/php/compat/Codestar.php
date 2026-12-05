@@ -57,7 +57,7 @@ final class Codestar
 	 * Codestar's CSF::createSection().
 	 *
 	 * Field arrays are passed through verbatim. Codestar reads only the keys it
-	 * knows, and bfields' extra keys (`pro`, `icon`, `layout`, `adornments`,
+	 * knows, and bfields' extra keys (`icon`, `layout`, `adornments`,
 	 * the optional section `id`) are ignored by it — which is what makes one
 	 * array serve both renderers (4.2).
 	 */

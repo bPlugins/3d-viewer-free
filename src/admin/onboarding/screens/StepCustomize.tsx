@@ -21,10 +21,8 @@ interface Feature {
     tone: Tone;
     title: string;
     body: string;
-    /** Badge shown when the licence is not active. AR is free, so it is not Pro. */
-    freeTier: 'included' | 'pro';
-    /** Body used when the licence is not active, where the Pro items must be split out. */
-    freeBody?: string;
+    /** Included: the code ships in this plugin. Pro: only 3D Viewer Pro has it. AR is free. */
+    tier: 'included' | 'pro';
 }
 
 const features = (): Feature[] => [
@@ -33,50 +31,49 @@ const features = (): Feature[] => [
         tone: 'blue',
         title: __('Wide Format Support', '3d-viewer'),
         body: __('GLB, GLTF, OBJ, STL, FBX, DAE, 3DS, and more — upload the file you already have.', '3d-viewer'),
-        freeTier: 'included',
+        tier: 'included',
     },
     {
         Icon: LayoutTemplateIcon,
         tone: 'violet',
         title: __('Gutenberg & Elementor', '3d-viewer'),
         body: __('Place a model with a block, the Elementor widget, or a shortcode anywhere.', '3d-viewer'),
-        freeTier: 'included',
+        tier: 'included',
     },
     {
         Icon: CartIcon,
         tone: 'mint',
         title: __('WooCommerce Viewers', '3d-viewer'),
         body: __('Show a rotatable 3D model above, below, or instead of the product gallery.', '3d-viewer'),
-        freeTier: 'included',
+        tier: 'included',
     },
     {
         Icon: PhoneIcon,
         tone: 'rose',
         title: __('Responsive & Mobile Ready', '3d-viewer'),
         body: __('Adapts to any screen, with touch controls and a poster image while loading.', '3d-viewer'),
-        freeTier: 'included',
+        tier: 'included',
     },
     {
         Icon: GlassesIcon,
         tone: 'lavender',
         title: __('Augmented Reality', '3d-viewer'),
         body: __('View models in the room with WebXR, Scene Viewer, and iOS Quick Look.', '3d-viewer'),
-        freeTier: 'included',
+        tier: 'included',
     },
     {
         Icon: CameraIcon,
         tone: 'sky',
         title: __('Hotspots & Initial View', '3d-viewer'),
         body: __('Annotate parts of the model and choose the exact camera angle it opens on.', '3d-viewer'),
-        freeTier: 'pro',
+        tier: 'pro',
     },
     {
         Icon: SparklesIcon,
         tone: 'mint',
         title: __('And much more', '3d-viewer'),
-        body: __('Lighting, shadow and exposure control, axis locking, auto-rotate and fullscreen options.', '3d-viewer'),
-        freeBody: __('Axis locking, custom camera angle and hotspot annotations.', '3d-viewer'),
-        freeTier: 'pro',
+        body: __('Axis locking, custom camera angle and hotspot annotations.', '3d-viewer'),
+        tier: 'pro',
     },
 ];
 
@@ -97,16 +94,13 @@ const StepCustomize: React.FC<StepCustomizeProps> = ({ onBack, onNext, onExit })
             <h2 className="bp3d-ob-title">{__("What's included with 3D Viewer?", '3d-viewer')}</h2>
             <p className="bp3d-ob-lede">
                 {__(
-                    'Everything marked Included works right now on the free version. Pro unlocks the rest whenever you need it.',
+                    'Everything marked Included works right now in the free version. The rest comes with 3D Viewer Pro.',
                     '3d-viewer'
                 )}
             </p>
 
             <div className="bp3d-ob-features">
-                {features().map(({ Icon, tone, title, body, freeBody, freeTier }) => {
-                    const tier = freeTier;
-                    const text = freeBody ?? body;
-
+                {features().map(({ Icon, tone, title, body, tier }) => {
                     return (
                         <article className="bp3d-ob-feature" key={title}>
                             <span className={`bp3d-ob-feature__icon bp3d-ob-feature__icon--${tone}`}>
@@ -116,7 +110,7 @@ const StepCustomize: React.FC<StepCustomizeProps> = ({ onBack, onNext, onExit })
                                 <div className="bp3d-ob-feature__head">
                                     <h4 className="bp3d-ob-feature__title">{title}</h4>
                                 </div>
-                                <p className="bp3d-ob-feature__body">{text}</p>
+                                <p className="bp3d-ob-feature__body">{body}</p>
                                 <span className={`bp3d-ob-badge bp3d-ob-badge--${tier}`}>
                                     {tier === 'included' ? __('Included', '3d-viewer') : __('Pro', '3d-viewer')}
                                 </span>

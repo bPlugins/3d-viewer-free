@@ -42,12 +42,12 @@ import type { FieldComponentProps } from '../core/registry';
 import { rowIds } from '../core/path';
 import type { Field, FieldValue, Values } from '../core/types';
 
-/** The blank row a schema describes: every sub-field at its default, except locked `pro` ones, which are never saved. */
+/** The blank row a schema describes: every sub-field at its default, except display-only ones, which hold no value. */
 export function blankRow(fields: Field[]): Values {
 	const row: Values = {};
 
 	fields.forEach((child) => {
-		if (child.id === '' || child.display || child.pro) {
+		if (child.id === '' || child.display) {
 			return;
 		}
 
@@ -213,7 +213,7 @@ type DragTrack = {
 
 type FocusTarget = { id: string; part: 'handle' | 'toggle' | 'up' | 'down' } | { id: ''; part: 'add' };
 
-export default function Repeater({ unique, id, field, value, values, row: parentRow, onChange, locked, path, latest }: FieldComponentProps) {
+export default function Repeater({ unique, id, field, value, values, row: parentRow, onChange, path, latest }: FieldComponentProps) {
 	const children = field.fields ?? [];
 	const rows: Values[] = Array.isArray(value) ? (value as Values[]) : [];
 	const here = path ?? [field.id];
@@ -224,9 +224,9 @@ export default function Repeater({ unique, id, field, value, values, row: parent
 	// remove only: rows already stored are never trimmed or padded.
 	const maxRows = Number(field.props.maxRows ?? 0) || 0;
 	const minRows = Number(field.props.minRows ?? 0) || 0;
-	const canAdd = !locked && (maxRows === 0 || rows.length < maxRows);
-	const canRemove = !locked && rows.length > minRows;
-	const canMove = !locked && rows.length > 1;
+	const canAdd = (maxRows === 0 || rows.length < maxRows);
+	const canRemove = rows.length > minRows;
+	const canMove = rows.length > 1;
 
 	const idOf = useRef(rowIds);
 	const lastIds = useRef<string[]>([]);
@@ -294,9 +294,7 @@ export default function Repeater({ unique, id, field, value, values, row: parent
 	};
 
 	const emit = (next: Values[]): void => {
-		if (!locked) {
-			onChange(serializeRows(next));
-		}
+		onChange(serializeRows(next));
 	};
 
 	// The rows as the store holds them when called, not as they were drawn.
@@ -326,7 +324,7 @@ export default function Repeater({ unique, id, field, value, values, row: parent
 		const index = findRow(list, rowId);
 		const source = list[index];
 
-		if (locked || !source) {
+		if (!source) {
 			return;
 		}
 
@@ -602,7 +600,6 @@ export default function Repeater({ unique, id, field, value, values, row: parent
 		'bfields-repeater',
 		nested ? 'bfields-repeater--nested' : '',
 		collapsible ? '' : 'bfields-repeater--plain',
-		locked ? 'bfields-repeater--locked' : '',
 	]
 		.filter(Boolean)
 		.join(' ');
@@ -840,7 +837,6 @@ export default function Repeater({ unique, id, field, value, values, row: parent
 										<fieldset
 											id={`${base}-panel`}
 											className="bfields-repeater-row__fields"
-											disabled={locked}
 											role={tabs ? 'tabpanel' : undefined}
 											aria-labelledby={tabs ? `${base}-tab-${tabAt}` : undefined}
 										>

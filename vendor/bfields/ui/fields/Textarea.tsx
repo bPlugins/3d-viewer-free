@@ -35,7 +35,7 @@ function fit(area: HTMLTextAreaElement | null): void {
 	area.style.overflowY = Number.isFinite(max) && needed > max ? 'auto' : 'hidden';
 }
 
-export default function Textarea({ field, value, onChange, locked, id, inherited }: FieldComponentProps) {
+export default function Textarea({ field, value, onChange, id, inherited }: FieldComponentProps) {
 	const { attributes, maxLength } = field.props;
 	const placeholder = placeholderOf(inherited) ?? placeholderText(field.props.placeholder);
 	const text = typeof value === 'string' ? value : '';
@@ -72,7 +72,6 @@ export default function Textarea({ field, value, onChange, locked, id, inherited
 			className="bfields-textarea"
 			value={text}
 			placeholder={placeholder}
-			disabled={locked}
 			maxLength={maxLength}
 			rows={rows}
 			aria-label={field.title || undefined}

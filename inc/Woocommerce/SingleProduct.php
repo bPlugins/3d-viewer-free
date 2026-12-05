@@ -185,8 +185,8 @@ class SingleProduct
                         $html .= '</div>';
                     }
 
-                    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound, WordPress.Security.EscapeOutput.OutputNotEscaped -- Core WooCommerce hook; output escaped by WooCommerce.
-                    echo apply_filters('woocommerce_single_product_image_thumbnail_html', $html, $post_thumbnail_id);
+                    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WooCommerce hook, must keep its name for compatibility.
+                    echo wp_kses(apply_filters('woocommerce_single_product_image_thumbnail_html', $html, $post_thumbnail_id), self::galleryImageHtml());
                     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WooCommerce hook, must keep its name for compatibility.
                     do_action('woocommerce_product_thumbnails');
                     ?>
@@ -209,5 +209,22 @@ class SingleProduct
     {
         
         Product::instance()->get_3d_model_html(false, 'product-gallery');
+    }
+
+    /** Allowed markup for the gallery image: post HTML plus the img attributes WooCommerce prints. */
+    private static function galleryImageHtml(): array
+    {
+        $allowed = wp_kses_allowed_html('post');
+        $allowed['img'] = array_merge($allowed['img'] ?? [], [
+            'srcset' => true,
+            'sizes' => true,
+            'decoding' => true,
+            'fetchpriority' => true,
+            'loading' => true,
+            'class' => true,
+            'title' => true,
+        ]);
+
+        return $allowed;
     }
 }

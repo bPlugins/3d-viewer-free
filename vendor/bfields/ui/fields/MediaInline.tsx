@@ -26,7 +26,6 @@ type Props = {
 	label?: string;
 	placeholder?: string;
 	buttonTitle?: string;
-	locked?: boolean;
 	onUrl: (url: string) => void;
 	onOpen: () => void;
 	onRemove: () => void;
@@ -52,7 +51,6 @@ export default function MediaInline({
 	label,
 	placeholder,
 	buttonTitle,
-	locked,
 	onUrl,
 	onOpen,
 	onRemove,
@@ -73,7 +71,6 @@ export default function MediaInline({
 		<button
 			type="button"
 			className="bfields-media__remove"
-			disabled={locked}
 			/* translators: %s: field title, e.g. "Spinner Image". */
 			aria-label={sprintf(__('Remove %s', 'bfields'), what)}
 			onClick={remove}
@@ -97,7 +94,6 @@ export default function MediaInline({
 					className="bfields-input bfields-media__input"
 					value={current.url}
 					placeholder={placeholder ?? __('Not selected', 'bfields')}
-					disabled={locked}
 					spellCheck={false}
 					aria-label={label || undefined}
 					onChange={(event) => onUrl(event.target.value)}
@@ -107,7 +103,6 @@ export default function MediaInline({
 					ref={upload}
 					type="button"
 					className="bfields-btn bfields-btn--soft bfields-media__upload"
-					disabled={locked}
 					onClick={onOpen}
 				>
 					<UploadCloud size={16} />
@@ -149,7 +144,6 @@ export default function MediaInline({
 				id={id}
 				type="button"
 				className="bfields-btn bfields-btn--soft bfields-media__upload"
-				disabled={locked}
 				aria-describedby={hasValue ? nameId : undefined}
 				/* translators: %s: field title, e.g. "Spinner Image". */
 				aria-label={hasValue ? sprintf(__('Replace %s', 'bfields'), what) : undefined}

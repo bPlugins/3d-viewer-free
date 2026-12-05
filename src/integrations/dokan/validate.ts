@@ -84,7 +84,7 @@ const toStringList = (value: unknown): string[] | null => {
     return null;
 };
 
-const toLockMessage = (lock: unknown, message: unknown, liveReadOnly: unknown, fallback: string): string => {
+const toLockMessage = (lock: unknown, message: unknown, fallback: string): string => {
     if (typeof message === 'string' && message) {
         return message;
     }
@@ -94,7 +94,7 @@ const toLockMessage = (lock: unknown, message: unknown, liveReadOnly: unknown, f
         }
         return lock.code ? fallback : '';
     }
-    if ((typeof lock === 'string' && lock) || lock === true || liveReadOnly === true || liveReadOnly === '1') {
+    if ((typeof lock === 'string' && lock) || lock === true) {
         return fallback;
     }
     return '';
@@ -129,7 +129,7 @@ export const normalizeState = (sources: unknown[], lockFallback: string): Editor
         bgLocked: [true, 1, '1'].includes(pick(list, ['bgLocked', 'bg_locked']) as never),
         lockMessage: typeof ownLock === 'string'
             ? ownLock
-            : toLockMessage(pick(list, ['lock']), pick(list, ['notice', 'lock_message']), pick(list, ['liveReadOnly', 'live_read_only']), lockFallback),
+            : toLockMessage(pick(list, ['lock']), pick(list, ['notice', 'lock_message']), lockFallback),
         allowedFields: allowed ?? ['model', 'poster', 'usdz', 'ar', 'position', 'background'],
         positions: toPositions(pick(list, ['positions'])),
         defaultPosition: String(pick(list, ['defaultPosition', 'default_position']) ?? 'top'),

@@ -42,7 +42,7 @@ if ( ! class_exists( 'CSF_Field_group' ) ) {
 
       } else {
 
-        echo $this->field_before();
+        echo wp_kses( $this->field_before(), CSF::allowed_html() );
 
         echo '<div class="csf-cloneable-item csf-cloneable-hidden" data-depend-id="'. esc_attr( $this->field['id'] ) .'">';
 
@@ -140,9 +140,9 @@ if ( ! class_exists( 'CSF_Field_group' ) ) {
 
         echo '<div class="csf-cloneable-alert csf-cloneable-max">'. esc_html__( 'You cannot add more.', 'csf' ) .'</div>';
         echo '<div class="csf-cloneable-alert csf-cloneable-min">'. esc_html__( 'You cannot remove more.', 'csf' ) .'</div>';
-        echo '<a href="#" class="button button-primary csf-cloneable-add">'. $args['button_title'] .'</a>';
+        echo wp_kses( '<a href="#" class="button button-primary csf-cloneable-add">'. $args['button_title'] .'</a>', CSF::allowed_html() );
 
-        echo $this->field_after();
+        echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
       }
 

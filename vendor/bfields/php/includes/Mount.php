@@ -52,25 +52,22 @@ final class Mount
 		}
 
 		$fallback = self::fallback_url($unique);
-		$attrs    = '';
 
 		$data = array_merge(array('unique' => $unique, 'kind' => $kind, 'fallback' => $fallback), $data);
-
-		foreach ($data as $name => $value) {
-			if ('' === (string) $value) {
-				continue;
-			}
-			$attrs .= sprintf(' data-%s="%s"', sanitize_key($name), esc_attr((string) $value));
-		}
 
 		// `bfields-app` is the token + reset scope every bfields stylesheet is
 		// written under (theme/base.css rule 1); `bfields-root` is the mount
 		// hook the bundle looks for. The root element carries both.
-		printf(
-			'<div class="bfields-root bfields-app"%1$s%2$s>',
-			$attrs, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built above.
-			'' === $style ? '' : ' style="' . esc_attr($style) . '"'
-		);
+		echo '<div class="bfields-root bfields-app"';
+		foreach ($data as $name => $value) {
+			if ('' !== (string) $value) {
+				echo ' data-' . esc_attr(sanitize_key($name)) . '="' . esc_attr((string) $value) . '"';
+			}
+		}
+		if ('' !== $style) {
+			echo ' style="' . esc_attr($style) . '"';
+		}
+		echo '>';
 
 		// The escape hatch has two states. The bundle removes the whole
 		// `.bfields-fallback` when it mounts. Until then it shows a skeleton, because
@@ -87,7 +84,14 @@ final class Mount
 
 		echo '<div class="bfields-fallback__loading" role="status">';
 		echo '<span class="screen-reader-text">' . esc_html('metabox' === $kind ? __('Loading these settings…', 'bfields') : __('Loading the settings…', 'bfields')) . '</span>';
-		echo self::skeleton($kind, $schema, $data); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup; $kind is escaped inside.
+		// The real column goes full width by setting this on <html>; the rule leaves with the fallback.
+		if ('page' === (string) ($data['frame'] ?? '') && 'full' === ($schema['args']['pageWidth'] ?? '')) {
+			echo '<style>:root{--bfields-page-width:none}</style>';
+		}
+		echo wp_kses(self::skeleton($kind, $schema, $data), array(
+			'div'  => array('class' => true, 'aria-hidden' => true),
+			'span' => array('class' => true, 'style' => true),
+		));
 		echo '</div>';
 
 		echo '<div class="bfields-fallback__stuck"><div class="notice notice-warning inline"><p>';
@@ -157,10 +161,7 @@ final class Mount
 
 			$body = '<div class="bfields-skel__editor"><div class="bfields-skel__main">' . $cards . '</div><div class="bfields-skel__side">' . $side . '</div></div>';
 
-			// The real column goes full width by setting this on <html>; the rule leaves with the fallback.
-			$width = 'full' === ($schema['args']['pageWidth'] ?? '') ? '<style>:root{--bfields-page-width:none}</style>' : '';
-
-			return $width . '<div class="bfields-skel bfields-skel--page" aria-hidden="true">'
+			return '<div class="bfields-skel bfields-skel--page" aria-hidden="true">'
 				. '<div class="bfields-skel__head">' . $bar('bfields-skel__heading') . (!empty($schema['args']['tabsSwitcher']) ? $bar('bfields-skel__switch') : '') . '</div>'
 				. '<div class="bfields-skel__input">' . $chip . '</div>'
 				. '<div class="bfields-skel__panel' . ($left ? ' bfields-skel__panel--left' : '') . '">' . $strip . $body . '</div></div>';

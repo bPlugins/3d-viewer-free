@@ -295,6 +295,15 @@ class Utils
         return is_array($allowed) ? $allowed : [];
     }
 
+    /** Escapes a translated admin notice: only <strong> and links survive. */
+    public static function noticeHtml(string $html): string
+    {
+        return wp_kses($html, [
+            'strong' => [],
+            'a' => ['href' => true, 'target' => true, 'rel' => true],
+        ]);
+    }
+
     /** The formats note under a model picker once any default format is switched off; '' otherwise. */
     public static function enabledFormatsNote(): string
     {
@@ -304,12 +313,12 @@ class Utils
             return '';
         }
 
-        return sprintf(
+        return self::noticeHtml(sprintf(
             /* translators: 1: comma-separated file extensions, 2: URL to the settings page. */
             __('Enabled for upload: %1$s. You can change this in the <a href="%2$s" target="_blank">3D Viewer Settings</a>.', '3d-viewer'),
             esc_html(strtoupper(implode(', ', $enabled))),
             esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
-        );
+        ));
     }
 
     /** Meshopt decoder script for model-viewer, or '' when it is off (`bp3d_meshopt_decoder_url`) or missing. */

@@ -25,7 +25,7 @@ if ( ! class_exists( 'CSF_Field_upload' ) ) {
         'remove_title'   => esc_html__( 'Remove', 'csf' ),
       ) );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), CSF::allowed_html() );
 
       $library = ( is_array( $args['library'] ) ) ? $args['library'] : array_filter( (array) $args['library'] );
       $library = ( ! empty( $library ) ) ? implode(',', $library ) : '';
@@ -41,7 +41,7 @@ if ( ! class_exists( 'CSF_Field_upload' ) ) {
         $preview_hidden = ( empty( $preview_src ) ) ? ' hidden' : '';
 
         echo '<div class="csf--preview'. esc_attr( $preview_hidden ) .'">';
-        echo '<div class="csf-image-preview"'. $preview_style .'>';
+        echo wp_kses( '<div class="csf-image-preview"'. $preview_style .'>', CSF::allowed_html() );
         echo '<i class="csf--remove fas fa-times"></i><span><img src="'. esc_url( $preview_src ) .'" class="csf--src" /></span>';
         echo '</div>';
         echo '</div>';
@@ -49,12 +49,12 @@ if ( ! class_exists( 'CSF_Field_upload' ) ) {
       }
 
       echo '<div class="csf--wrap">';
-      echo '<input type="text" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .'/>';
-      echo '<a href="#" class="button button-primary csf--button" data-library="'. esc_attr( $library ) .'">'. $args['button_title'] .'</a>';
-      echo '<a href="#" class="button button-secondary csf-warning-primary csf--remove'. esc_attr( $hidden ) .'">'. $args['remove_title'] .'</a>';
+      echo wp_kses( '<input type="text" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .'/>', CSF::allowed_html() );
+      echo wp_kses( '<a href="#" class="button button-primary csf--button" data-library="'. esc_attr( $library ) .'">'. $args['button_title'] .'</a>', CSF::allowed_html() );
+      echo wp_kses( '<a href="#" class="button button-secondary csf-warning-primary csf--remove'. esc_attr( $hidden ) .'">'. $args['remove_title'] .'</a>', CSF::allowed_html() );
       echo '</div>';
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
     }
   }

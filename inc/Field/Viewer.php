@@ -189,22 +189,22 @@ class Viewer
 
     if (empty($allowed_mimes)) {
       $show_notice = true;
-      $notice_content = sprintf(
+      $notice_content = \BP3D\Helper\Utils::noticeHtml(sprintf(
         /* translators: %s: URL to the settings page. */
         __('<strong>Notice:</strong> All 3D file formats are currently disabled for upload. Please enable the formats you need in the <a href="%s" target="_blank">3D Viewer Settings</a>.', '3d-viewer'),
-        admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings')
-      );
+        esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
+      ));
     } elseif (!empty($model_url)) {
       $ext = strtolower(pathinfo($model_url, PATHINFO_EXTENSION));
       $supported = \BP3D\Helper\Utils::getSupportedMimeTypes();
       if (in_array($ext, $supported, true) && !in_array($ext, $allowed_mimes, true)) {
         $show_notice = true;
-        $notice_content = sprintf(
+        $notice_content = \BP3D\Helper\Utils::noticeHtml(sprintf(
           /* translators: 1: 3D file extension, 2: URL to the settings page. */
           __('<strong>Warning:</strong> The uploaded 3D model format (.%1$s) is currently disabled. Please enable it in the <a href="%2$s" target="_blank">3D Viewer Settings</a> to ensure it loads properly.', '3d-viewer'),
-          strtoupper($ext),
-          admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings')
-        );
+          esc_html(strtoupper($ext)),
+          esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
+        ));
       }
     }
 
@@ -218,11 +218,11 @@ class Viewer
       $fields[] = array(
         'type' => 'notice',
         'style' => 'info',
-        'content' => \BP3D\Helper\Utils::enabledFormatsNote() ?: sprintf(
+        'content' => \BP3D\Helper\Utils::enabledFormatsNote() ?: \BP3D\Helper\Utils::noticeHtml(sprintf(
           /* translators: %s: URL to the settings page. */
           __('All supported 3D formats (GLB, GLTF, OBJ, STL, FBX, HDR, etc.) are enabled for upload by default. You can turn any of them off in the <a href="%s" target="_blank">3D Viewer Settings</a>.', '3d-viewer'),
-          admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings')
-        ),
+          esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
+        )),
       );
     }
 

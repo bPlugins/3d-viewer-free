@@ -25,8 +25,6 @@ export type FieldComponentProps = {
 	values: Values;
 	/** Row values, when the field is inside a group row. */
 	row?: Values;
-	/** Rendered locked, and never sent on save (3.3). */
-	locked?: boolean;
 	/**
 	 * True when the section's layout is `cards`.
 	 *

@@ -20,7 +20,7 @@ import { placeholderOf, placeholderText } from '../core/responsive';
 import Textarea from './Textarea';
 
 export default function Text(props: FieldComponentProps) {
-	const { field, value, onChange, locked, id, inherited } = props;
+	const { field, value, onChange, id, inherited } = props;
 	const { attributes, multiline, secret, maxLength } = field.props;
 	// A responsive field on tablet or mobile shows what it inherits.
 	const placeholder = placeholderOf(inherited) ?? placeholderText(field.props.placeholder);
@@ -75,7 +75,6 @@ export default function Text(props: FieldComponentProps) {
 					type="text"
 					value={text}
 					placeholder={placeholder}
-					disabled={locked}
 					spellCheck={false}
 					title={clipped ? text : undefined}
 					size={Math.max(1, (text || placeholder || '').length)}
@@ -101,7 +100,6 @@ export default function Text(props: FieldComponentProps) {
 			className="bfields-input"
 			value={text}
 			placeholder={placeholder}
-			disabled={locked}
 			maxLength={maxLength}
 			aria-label={field.title || undefined}
 			onChange={(event) => onChange(event.target.value)}

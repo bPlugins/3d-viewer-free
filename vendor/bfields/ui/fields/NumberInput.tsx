@@ -89,7 +89,7 @@ function safeAttributes(attributes: Record<string, string | number> | undefined)
 	return out;
 }
 
-export default function NumberInput({ field, value, onChange, locked, id, inherited }: FieldComponentProps) {
+export default function NumberInput({ field, value, onChange, id, inherited }: FieldComponentProps) {
 	const { unit, presentation, attributes } = field.props;
 	const stepper = presentation === 'stepper';
 	const input = useRef<HTMLInputElement>(null);
@@ -111,7 +111,7 @@ export default function NumberInput({ field, value, onChange, locked, id, inheri
 	const shown = from.trim() === '' ? undefined : Number(from);
 
 	const nudge = (direction: number): void => {
-		const next = locked ? null : stepValue(from, direction, bounds);
+		const next = stepValue(from, direction, bounds);
 
 		if (next !== null && next !== text) {
 			onChange(next);
@@ -148,7 +148,7 @@ export default function NumberInput({ field, value, onChange, locked, id, inheri
 				aria-label={name}
 				aria-controls={id}
 				title={name}
-				disabled={locked || (direction > 0 ? atMax : atMin)}
+				disabled={direction > 0 ? atMax : atMin}
 				// Keep focus where it is; the input takes it on click.
 				onPointerDown={(event) => event.preventDefault()}
 				onClick={() => {
@@ -186,7 +186,6 @@ export default function NumberInput({ field, value, onChange, locked, id, inheri
 				aria-valuemax={stepper ? bounds.max : undefined}
 				aria-label={field.title || undefined}
 				aria-describedby={unitId}
-				disabled={locked}
 				onKeyDown={onKeyDown}
 				onChange={(event) => onChange(event.target.value)}
 				{...safeAttributes(attributes)}

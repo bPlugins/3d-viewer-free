@@ -223,7 +223,7 @@ const ProCard = ({ proFeatures }: any) => (
             <h2 className='bp3d-dash-title'>{__('Go 3D Viewer Pro!', '3d-viewer')}</h2>
             <Crown />
         </header>
-        <p className='bp3d-dash-pro__sub'>{__('Unlock advanced rendering & custom features.', '3d-viewer')}</p>
+        <p className='bp3d-dash-pro__sub'>{__('Hotspots, galleries, variation models and more.', '3d-viewer')}</p>
         <ul className='bp3d-dash-pro__list'>
             {proFeatures.map((f: string) => (
                 <li key={f} className='bp3d-dash-text'>

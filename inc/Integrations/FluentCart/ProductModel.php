@@ -262,6 +262,7 @@ final class ProductModel
             'bp_camera_control' => $on($store('bp_camera_control', '1', true)),
             'bp_3d_fullscreen' => $on($store('bp_3d_fullscreen', '1', true)),
             'bp_3d_progressbar' => $on($store('bp_3d_progressbar', '1', true)),
+            'bp_model_progress_percent' => $on($store('bp_model_progress_percent', '0', true)),
             'bp_3d_loading' => $store('bp_3d_loading', 'lazy'),
             '3d_shadow_intensity' => '1',
         ]), $id);

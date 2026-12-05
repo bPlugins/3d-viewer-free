@@ -38,7 +38,7 @@ if (!class_exists('BP3DAdmin')) {
 
         /**
          * Whether the setup screen exists; the class is absent when an older
-         * build is running. A licensed site can open it, but is never sent there.
+         * build is running.
          */
         private static function onboarding_available()
         {

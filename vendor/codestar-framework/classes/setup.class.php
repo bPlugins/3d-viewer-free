@@ -75,7 +75,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       add_action( 'switch_theme', array( 'CSF', 'setup' ) );
       add_action( 'admin_enqueue_scripts', array( 'CSF', 'add_admin_enqueue_scripts' ) );
       add_action( 'wp_enqueue_scripts', array( 'CSF', 'add_typography_enqueue_styles' ), 80 );
-      add_action( 'wp_head', array( 'CSF', 'add_custom_css' ), 80 );
+      add_action( 'wp_enqueue_scripts', array( 'CSF', 'add_custom_css' ), 80 );
       add_filter( 'admin_body_class', array( 'CSF', 'add_admin_body_class' ) );
 
     }
@@ -312,6 +312,42 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
     }
 
     // Include file helper
+    /**
+     * Markup a field or screen may print: post HTML plus form controls, with the
+     * attributes Codestar renders. Every output point runs through wp_kses() with it.
+     */
+    public static function allowed_html() {
+
+      static $allowed = null;
+
+      if ( null !== $allowed ) {
+        return $allowed;
+      }
+
+      $common = array(
+        'class' => true, 'id' => true, 'style' => true, 'title' => true, 'name' => true, 'value' => true,
+        'type' => true, 'placeholder' => true, 'checked' => true, 'selected' => true, 'multiple' => true,
+        'disabled' => true, 'readonly' => true, 'required' => true, 'min' => true, 'max' => true, 'step' => true,
+        'rows' => true, 'cols' => true, 'size' => true, 'maxlength' => true, 'autocomplete' => true, 'for' => true,
+        'href' => true, 'target' => true, 'rel' => true, 'src' => true, 'alt' => true, 'width' => true,
+        'height' => true, 'tabindex' => true, 'role' => true, 'label' => true, 'data-*' => true,
+        'aria-label' => true, 'aria-hidden' => true, 'aria-expanded' => true, 'aria-describedby' => true,
+      );
+
+      $allowed = wp_kses_allowed_html( 'post' );
+
+      foreach ( array( 'input', 'select', 'option', 'optgroup', 'textarea', 'button', 'label', 'form', 'fieldset', 'legend' ) as $tag ) {
+        $allowed[ $tag ] = array();
+      }
+
+      foreach ( $allowed as $tag => $attributes ) {
+        $allowed[ $tag ] = array_merge( is_array( $attributes ) ? $attributes : array(), $common );
+      }
+
+      return $allowed;
+
+    }
+
     public static function include_plugin_file( $file, $load = true ) {
 
       $path     = '';
@@ -588,6 +624,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'color_palette'     => apply_filters( 'csf_color_palette', array() ),
         'i18n'              => array(
           'confirm'         => esc_html__( 'Are you sure?', 'csf' ),
+          /* translators: %s: minimum number of characters to type. */
           'typing_text'     => esc_html__( 'Please enter %s or more characters', 'csf' ),
           'searching_text'  => esc_html__( 'Searching...', 'csf' ),
           'no_results_text' => esc_html__( 'No results found.', 'csf' ),
@@ -626,11 +663,13 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     }
 
-    // Add custom css to front page
+    // Add custom css to front page, as an inline style (collected on wp_enqueue_scripts at priority 10)
     public static function add_custom_css() {
 
       if ( ! empty( self::$css ) ) {
-        echo '<style type="text/css">'. wp_strip_all_tags( self::$css ) .'</style>';
+        wp_register_style( 'csf-output', false, array(), self::$version );
+        wp_enqueue_style( 'csf-output' );
+        wp_add_inline_style( 'csf-output', wp_strip_all_tags( self::$css ) );
       }
 
     }
@@ -690,14 +729,14 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       }
 
       // These attributes has been sanitized above.
-      echo '<div class="csf-field csf-field-'. $field_type . $is_pseudo . $class . $visible .'"'. $depend .'>';
+      echo wp_kses( '<div class="csf-field csf-field-'. $field_type . $is_pseudo . $class . $visible .'"'. $depend .'>', CSF::allowed_html() );
 
       if ( ! empty( $field_type ) ) {
 
         if ( ! empty( $field['title'] ) ) {
           echo '<div class="csf-title">';
-          echo '<h4>'. $field['title'] .'</h4>';
-          echo ( ! empty( $field['subtitle'] ) ) ? '<div class="csf-subtitle-text">'. $field['subtitle'] .'</div>' : '';
+          echo wp_kses( '<h4>'. $field['title'] .'</h4>', CSF::allowed_html() );
+          echo wp_kses( ( ! empty( $field['subtitle'] ) ) ? '<div class="csf-subtitle-text">'. $field['subtitle'] .'</div>' : '', CSF::allowed_html() );
           echo '</div>';
         }
 

@@ -24,7 +24,7 @@ if ( ! class_exists( 'CSF_Field_gallery' ) ) {
 
       $hidden = ( empty( $this->value ) ) ? ' hidden' : '';
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), CSF::allowed_html() );
 
       echo '<ul>';
       if ( ! empty( $this->value ) ) {
@@ -39,12 +39,12 @@ if ( ! class_exists( 'CSF_Field_gallery' ) ) {
       }
       echo '</ul>';
 
-      echo '<a href="#" class="button button-primary csf-button">'. $args['add_title'] .'</a>';
-      echo '<a href="#" class="button csf-edit-gallery'. esc_attr( $hidden ) .'">'. $args['edit_title'] .'</a>';
-      echo '<a href="#" class="button csf-warning-primary csf-clear-gallery'. esc_attr( $hidden ) .'">'. $args['clear_title'] .'</a>';
-      echo '<input type="hidden" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .'/>';
+      echo wp_kses( '<a href="#" class="button button-primary csf-button">'. $args['add_title'] .'</a>', CSF::allowed_html() );
+      echo wp_kses( '<a href="#" class="button csf-edit-gallery'. esc_attr( $hidden ) .'">'. $args['edit_title'] .'</a>', CSF::allowed_html() );
+      echo wp_kses( '<a href="#" class="button csf-warning-primary csf-clear-gallery'. esc_attr( $hidden ) .'">'. $args['clear_title'] .'</a>', CSF::allowed_html() );
+      echo wp_kses( '<input type="hidden" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .'/>', CSF::allowed_html() );
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
     }
 

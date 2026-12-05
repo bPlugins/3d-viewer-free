@@ -13,14 +13,14 @@
 import { Check } from '../../core/icons';
 import type { FieldComponentProps } from '../../core/registry';
 
-type Props = Pick<FieldComponentProps, 'field' | 'locked' | 'id'> & {
+type Props = Pick<FieldComponentProps, 'field' | 'id'> & {
 	options: Array<{ key: string; label: string }>;
 	selected: string[];
 	multiple: boolean;
 	pick: (key: string) => void;
 };
 
-export default function ImageTiles({ field, locked, id, options, selected, multiple, pick }: Props) {
+export default function ImageTiles({ field, id, options, selected, multiple, pick }: Props) {
 	return (
 		<div className="bfields-subcard">
 			<div className="bfields-subcard__head">
@@ -47,7 +47,6 @@ export default function ImageTiles({ field, locked, id, options, selected, multi
 							type="button"
 							role={multiple ? 'checkbox' : 'radio'}
 							aria-checked={on}
-							disabled={locked}
 							onClick={() => pick(option.key)}
 							className={`bfields-mime${on ? ' bfields-mime--on' : ''}`}
 						>

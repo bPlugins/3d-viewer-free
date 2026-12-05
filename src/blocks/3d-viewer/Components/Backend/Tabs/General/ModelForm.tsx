@@ -153,7 +153,7 @@ const ModelForm = ({ attributes, setAttributes }: ModelFormProps) => {
           </>
         )}
         <hr />
-        <PremiumPanel title={__('Premium Features', '3d-viewer')} description={__('Multiple models, tone mapping and applying textures are available in the premium version', '3d-viewer')} pricingUrl={pricingUrl}><></></PremiumPanel>
+        <PremiumPanel title={__('Premium Features', '3d-viewer')} description={__('Multiple models, tone mapping and textures come with 3D Viewer Pro.', '3d-viewer')} pricingUrl={pricingUrl}><></></PremiumPanel>
       </>}
 
     </PanelBody>

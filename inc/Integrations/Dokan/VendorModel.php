@@ -70,26 +70,18 @@ class VendorModel
             'enable_ar' => $effective['enable_ar'] === '1',
             'position' => $effective['viewer_position'],
             'bg_color' => $effective['bg_color'],
-            'lock' => self::lockReason($stored, $product_id),
+            'lock' => self::lockReason($stored),
             'has_effective_model' => $effective['model_src'] !== '',
         ];
     }
 
     /**
-     * R7 lock reason, or null when the vendor may edit.
+     * Why the vendor form can't edit this product's 3D settings without losing data, or null.
      *
      * @param mixed $stored Raw `_bp3d_product_` meta.
-     * @param array{admin_lock?: mixed, pending?: mixed}|null $flags Product flags; read from post meta when null.
      */
-    public static function lockReason($stored, int $product_id, ?array $flags = null): ?string
+    public static function lockReason($stored): ?string
     {
-        if ($flags === null) {
-            $flags = $product_id > 0 ? [
-                'admin_lock' => get_post_meta($product_id, '_bp3d_admin_lock', true),
-                'pending' => get_post_meta($product_id, '_bp3d_vendor_pending_', true),
-            ] : [];
-        }
-
         if ($stored !== '' && !is_array($stored)) {
             return 'malformed';
         }
@@ -113,12 +105,6 @@ class VendorModel
             }
         }
 
-        if (!empty($flags['admin_lock'])) {
-            return 'admin_lock';
-        }
-        if (!empty($flags['pending'])) {
-            return 'pending';
-        }
         if (count($rows) > 1) {
             return 'multi_rows';
         }
@@ -443,8 +429,7 @@ class VendorModel
         }
 
         $stored = $product_id > 0 ? get_post_meta($product_id, self::META_KEY, true) : '';
-        $flags = $product_id > 0 ? null : [];
-        if (self::lockReason($stored, $product_id, $flags) !== null) {
+        if (self::lockReason($stored) !== null) {
             return $none;
         }
 
@@ -558,7 +543,6 @@ class VendorModel
             'has_model' => $read['has_effective_model'],
             'is_new' => $is_new,
             'lock' => $lock !== null ? ['code' => $lock, 'message' => self::lockMessage($lock)] : null,
-            'live_read_only' => false,
             'notice' => $notice,
         ], $this->policy->clientConfig());
     }
@@ -568,12 +552,7 @@ class VendorModel
      */
     public static function lockMessage(string $code): string
     {
-        switch ($code) {
-            case 'pending':
-                return __('An earlier change is awaiting review.', '3d-viewer');
-            default:
-                return __('This product\'s 3D settings are managed by the marketplace admin.', '3d-viewer');
-        }
+        return __('This product\'s 3D settings use options the vendor form does not show, so the store owner edits them.', '3d-viewer');
     }
 
     protected function ownsProduct(int $product_id, int $vendor_id): bool

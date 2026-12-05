@@ -94,7 +94,7 @@ final class Choices
 
 	/**
 	 * Permission: the field exists on a registered screen, lists a supported
-	 * source, is not a locked `pro` field, and the user can save that screen.
+	 * source, and the user can save that screen.
 	 *
 	 * The capability comes from the raw registration, so a refused request
 	 * (a logged-out visitor, a subscriber) never builds the schema, which
@@ -270,7 +270,7 @@ final class Choices
 
 		$find = static function (array $fields) use (&$find, $id): ?array {
 			foreach ($fields as $field) {
-				if ($id === $field['id'] && empty($field['pro']) && !empty($field['props']['optionsSource']) && self::supports($field['props']['optionsSource'])) {
+				if ($id === $field['id'] && !empty($field['props']['optionsSource']) && self::supports($field['props']['optionsSource'])) {
 					return $field;
 				}
 				if (!empty($field['fields'])) {

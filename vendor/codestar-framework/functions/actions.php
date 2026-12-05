@@ -40,12 +40,13 @@ if ( ! function_exists( 'csf_export' ) ) {
     $nonce  = ( ! empty( $_GET[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ 'nonce' ] ) ) : '';
     $unique = ( ! empty( $_GET[ 'unique' ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ 'unique' ] ) ) : '';
 
-    if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' ) ) {
-      die( esc_html__( 'Error: Invalid nonce verification.', 'csf' ) );
+    // Capability first (csf_backup_allowed() ends in current_user_can()); a nonce is not authorization.
+    if ( ! csf_backup_allowed( $unique ) ) {
+      wp_die( esc_html__( 'Error: You do not have permission to do that.', 'csf' ), '', array( 'response' => 403 ) );
     }
 
-    if ( ! csf_backup_allowed( $unique ) ) {
-      die( esc_html__( 'Error: Invalid key.', 'csf' ) );
+    if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' ) ) {
+      wp_die( esc_html__( 'Error: Invalid nonce verification.', 'csf' ), '', array( 'response' => 403 ) );
     }
 
     // Export
@@ -78,12 +79,13 @@ if ( ! function_exists( 'csf_import_ajax' ) ) {
     $unique = ( ! empty( $_POST[ 'unique' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'unique' ] ) ) : '';
     $data   = ( ! empty( $_POST[ 'data' ] ) ) ? wp_kses_post_deep( json_decode( wp_unslash( trim( $_POST[ 'data' ] ) ), true ) ) : array();
 
-    if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ) );
+    // Capability first (csf_backup_allowed() ends in current_user_can()); a nonce is not authorization.
+    if ( ! csf_backup_allowed( $unique ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'csf' ) ), 403 );
     }
 
-    if ( ! csf_backup_allowed( $unique ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'csf' ) ) );
+    if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ), 403 );
     }
 
     if ( empty( $data ) || ! is_array( $data ) ) {
@@ -113,12 +115,13 @@ if ( ! function_exists( 'csf_reset_ajax' ) ) {
     $nonce  = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
     $unique = ( ! empty( $_POST[ 'unique' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'unique' ] ) ) : '';
 
-    if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ) );
+    // Capability first (csf_backup_allowed() ends in current_user_can()); a nonce is not authorization.
+    if ( ! csf_backup_allowed( $unique ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'csf' ) ), 403 );
     }
 
-    if ( ! csf_backup_allowed( $unique ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'csf' ) ) );
+    if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ), 403 );
     }
 
     // Success

@@ -20,7 +20,7 @@ import { __ } from '@wordpress/i18n';
 import type { FieldComponentProps } from '../core/registry';
 import ColorPanel, { swatchFor } from './ColorPanel';
 
-export default function Color({ field, value, onChange, locked, id }: FieldComponentProps) {
+export default function Color({ field, value, onChange, id }: FieldComponentProps) {
 	const [open, setOpen] = useState(false);
 	const button = useRef<HTMLSpanElement>(null);
 	const text = typeof value === 'string' ? value : '';
@@ -28,9 +28,7 @@ export default function Color({ field, value, onChange, locked, id }: FieldCompo
 	const panelId = `${id}-panel`;
 
 	const toggle = (): void => {
-		if (!locked) {
-			setOpen(!open);
-		}
+		setOpen(!open);
 	};
 
 	const close = useCallback((returnFocus: boolean): void => {
@@ -46,11 +44,11 @@ export default function Color({ field, value, onChange, locked, id }: FieldCompo
 				ref={button}
 				id={id}
 				role="button"
-				tabIndex={locked ? -1 : 0}
+				tabIndex={0}
 				aria-haspopup="dialog"
 				aria-expanded={open}
 				aria-controls={open ? panelId : undefined}
-				aria-disabled={locked || undefined}
+				aria-disabled={undefined}
 				aria-label={field.title || __('Colour', 'bfields')}
 				className="bfields-colorpick"
 				title={text || __('Default', 'bfields')}
@@ -69,7 +67,7 @@ export default function Color({ field, value, onChange, locked, id }: FieldCompo
 				{__('Select Color', 'bfields')}
 			</span>
 			{open ? (
-				<ColorPanel id={panelId} field={field} locked={locked} onChange={onChange} text={text} onClose={close} />
+				<ColorPanel id={panelId} field={field} onChange={onChange} text={text} onClose={close} />
 			) : null}
 		</span>
 	);

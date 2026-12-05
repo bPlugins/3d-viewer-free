@@ -1,7 +1,7 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "version": "1.2.2",
+  "version": "1.2.3",
   "name": "tdvb/td-viewer",
   "title": "3D Viewer",
   "description": "Display interactive 3D models on the web.",

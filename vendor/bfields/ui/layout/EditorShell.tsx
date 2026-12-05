@@ -85,7 +85,7 @@ const isStage = (section: Section): boolean => section.fields.some((field) => fi
 
 /** Every storable field in a section, nested ones excluded: they reset with their parent. */
 const resettable = (fields: Field[]): Field[] =>
-	fields.filter((field) => field.id !== '' && !field.display && !field.pro && 'default' in field);
+	fields.filter((field) => field.id !== '' && !field.display && 'default' in field);
 
 /**
  * Core's Publish box labels (post_submit_meta_box()): the primary button and,

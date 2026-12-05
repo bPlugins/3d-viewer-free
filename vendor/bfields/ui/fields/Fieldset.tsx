@@ -40,7 +40,7 @@ export function blankFieldset(fields: Field[]): Values {
 	return out;
 }
 
-export default function Fieldset({ unique, id, field, value, values, row, onChange, locked, path, rowId, latest }: FieldComponentProps) {
+export default function Fieldset({ unique, id, field, value, values, row, onChange, path, rowId, latest }: FieldComponentProps) {
 	const children = field.fields ?? [];
 	const keys = fieldKeys(children);
 	const current: Values = isObject(value) ? value : blankFieldset(children);
@@ -52,16 +52,13 @@ export default function Fieldset({ unique, id, field, value, values, row, onChan
 	};
 
 	const patch = (key: string, next: FieldValue): void => {
-		if (!locked) {
-			onChange({ ...fresh(), [key]: next });
-		}
+		onChange({ ...fresh(), [key]: next });
 	};
 
 	return (
 		<fieldset
 			className="bfields-fieldset"
 			aria-label={field.title || undefined}
-			disabled={locked}
 			style={{ '--bfields-fieldset-cols': columns } as CSSProperties}
 		>
 			{children.map((child, index) => (

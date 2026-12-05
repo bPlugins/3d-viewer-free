@@ -28,7 +28,7 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
 
       $this->value = ( is_array( $this->value ) ) ? $this->value : array_filter( (array) $this->value );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), CSF::allowed_html() );
 
       if ( isset( $this->field['options'] ) ) {
 
@@ -64,7 +64,7 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
 
           if ( ! empty( $args['chosen'] ) && ! empty( $args['multiple'] ) ) {
 
-            echo '<select name="'. $field_name .'" class="csf-hide-select hidden"'. $multiple_attr . $field_attr .'>';
+            echo wp_kses( '<select name="'. esc_attr( $field_name ) .'" class="csf-hide-select hidden"'. $multiple_attr . $field_attr .'>', CSF::allowed_html() );
             foreach ( $this->value as $option_key ) {
               echo '<option value="'. esc_attr( $option_key ) .'" selected>'. esc_attr( $option_key ) .'</option>';
             }
@@ -76,7 +76,7 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
           }
 
           // These attributes has been serialized above.
-          echo '<select name="'. esc_attr( $field_name ) .'"'. $field_class . $multiple_attr . $placeholder_attr . $field_attr . $chosen_data_attr .'>';
+          echo wp_kses( '<select name="'. esc_attr( $field_name ) .'"'. $field_class . $multiple_attr . $placeholder_attr . $field_attr . $chosen_data_attr .'>', CSF::allowed_html() );
 
           if ( $args['placeholder'] && empty( $args['multiple'] ) ) {
             if ( ! empty( $args['chosen'] ) ) {
@@ -116,7 +116,7 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
 
       }
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
     }
 

@@ -181,7 +181,7 @@ final class Option
 				continue;
 			}
 			foreach ($section['fields'] as $field) {
-				if ('' === $field['id'] || $field['display'] || $field['pro']) {
+				if ('' === $field['id'] || $field['display']) {
 					continue;
 				}
 				$stored[$field['id']] = Csf::seed_value($field);

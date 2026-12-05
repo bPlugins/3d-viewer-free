@@ -102,14 +102,6 @@ $tdvb_mv_attrs = [
 	'exposure'         => $tdvb_number( $attributes['exposure'] ?? 1, 1 ),
 	'shadow-intensity' => $tdvb_number( $attributes['shadowIntensity'] ?? 0, 0 ),
 ];
-$tdvb_mv_html = '';
-foreach ( $tdvb_mv_attrs as $tdvb_name => $tdvb_value ) {
-	if ( null === $tdvb_value ) {
-		continue;
-	}
-	$tdvb_escaped = ( 'src' === $tdvb_name || 'poster' === $tdvb_name ) ? esc_url( $tdvb_value ) : esc_attr( $tdvb_value );
-	$tdvb_mv_html .= '' === $tdvb_value ? ' ' . $tdvb_name : ' ' . $tdvb_name . '="' . $tdvb_escaped . '"';
-}
 
 $tdvb_labels = [
 	'zoomIn'     => __( 'Zoom in', '3d-viewer' ),
@@ -133,9 +125,22 @@ $tdvb_wrapper_attributes = get_block_wrapper_attributes( [
 	'style' => 'text-align:' . $tdvb_choice( $attributes['alignment'] ?? 'center', [ 'left', 'center', 'right' ], 'center' ) . ';',
 ] );
 ?>
-<div <?php echo $tdvb_wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo wp_kses_data( $tdvb_wrapper_attributes ); ?>>
 	<div class="<?php echo esc_attr( implode( ' ', $tdvb_classes ) ); ?>" style="<?php echo esc_attr( $tdvb_style ); ?>">
-		<model-viewer<?php echo $tdvb_mv_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped per attribute above ?>>
+		<model-viewer<?php
+		foreach ( $tdvb_mv_attrs as $tdvb_name => $tdvb_value ) {
+			if ( null === $tdvb_value ) {
+				continue;
+			}
+			if ( '' === $tdvb_value ) {
+				echo ' ' . esc_attr( $tdvb_name );
+			} elseif ( 'src' === $tdvb_name || 'poster' === $tdvb_name ) {
+				echo ' ' . esc_attr( $tdvb_name ) . '="' . esc_url( $tdvb_value ) . '"';
+			} else {
+				echo ' ' . esc_attr( $tdvb_name ) . '="' . esc_attr( $tdvb_value ) . '"';
+			}
+		}
+		?>>
 			<?php if ( !empty( $attributes['loadingPercentage'] ) ) : ?>
 				<div slot="progress-bar" class="tdvbProgress" role="progressbar" aria-label="<?php esc_attr_e( 'Loading 3D model', '3d-viewer' ); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="tdvbProgress__pct" aria-hidden="true">0%</span></div>
 			<?php endif; ?>

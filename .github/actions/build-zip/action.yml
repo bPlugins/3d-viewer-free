@@ -26,6 +26,11 @@ runs:
       working-directory: 3d-viewer
       run: npm install --legacy-peer-deps --no-audit --no-fund
 
+    # bin/i18n-po.sh merges the translations with msgmerge/msgattrib.
+    - name: gettext
+      shell: bash
+      run: command -v msgmerge >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq gettext; }
+
     # Same script as a local release: build, i18n, zip.
     - name: Build zip
       shell: bash

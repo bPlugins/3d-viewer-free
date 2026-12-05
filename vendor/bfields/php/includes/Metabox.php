@@ -597,17 +597,20 @@ final class Metabox
 			header('X-Content-Type-Options: nosniff');
 		}
 
-		echo self::encode_response($data); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a text/plain reply.
+		echo '<BFIELDS-UIP>';
+		echo wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP);
+		echo '</BFIELDS-UIP>';
 		exit;
 	}
 
-	/** Plain-text sentinels let the client skip PHP notices before and shutdown output after. */
+	/**
+	 * The reply redirect_location() prints: plain-text sentinels let the client skip PHP notices before
+	 * and shutdown output after. JSON_HEX_TAG writes every < inside the JSON as \u003C, so a saved value
+	 * can never hold a sentinel.
+	 */
 	public static function encode_response(array $data): string
 	{
-		// A saved value can hold the sentinel text; \u002d keeps it out of the JSON (only strings can contain it).
-		$json = str_replace('BFIELDS-UIP-', 'BFIELDS\u002dUIP-', (string) wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP));
-
-		return 'BFIELDS-UIP-BEGIN' . $json . 'BFIELDS-UIP-END';
+		return '<BFIELDS-UIP>' . wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP) . '</BFIELDS-UIP>';
 	}
 
 	/**

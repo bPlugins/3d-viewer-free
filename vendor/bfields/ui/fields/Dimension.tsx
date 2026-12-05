@@ -30,7 +30,7 @@ import { placeholderOf } from '../core/responsive';
 import { staleLabel } from './Choice';
 import type { DimensionValue } from '../core/types';
 
-export default function Dimension({ field, value, onChange, locked, id, inherited }: FieldComponentProps) {
+export default function Dimension({ field, value, onChange, id, inherited }: FieldComponentProps) {
 	const [linked, setLinked] = useState(false);
 
 	const current: DimensionValue =
@@ -79,7 +79,6 @@ export default function Dimension({ field, value, onChange, locked, id, inherite
 					className="bfields-input"
 					value={current.width ?? ''}
 					placeholder={placeholderOf(fallback.width)}
-					disabled={locked}
 					aria-label={bothAxes ? __('Width', 'bfields') : field.title || __('Width', 'bfields')}
 					onChange={(event) => setAxis('width', event.target.value)}
 				/>
@@ -92,7 +91,6 @@ export default function Dimension({ field, value, onChange, locked, id, inherite
 					className="bfields-input"
 					value={current.height ?? ''}
 					placeholder={placeholderOf(fallback.height)}
-					disabled={locked}
 					aria-label={bothAxes ? __('Height', 'bfields') : field.title || __('Height', 'bfields')}
 					onChange={(event) => setAxis('height', event.target.value)}
 				/>
@@ -102,7 +100,6 @@ export default function Dimension({ field, value, onChange, locked, id, inherite
 				<select
 					className="bfields-select"
 					value={current.unit ?? ''}
-					disabled={locked}
 					aria-label={`${field.title} unit`}
 					onChange={(event) => patch({ unit: event.target.value })}
 				>
@@ -120,9 +117,8 @@ export default function Dimension({ field, value, onChange, locked, id, inherite
 					type="button"
 					className="bfields-dim__link"
 					aria-pressed={linked}
-					aria-disabled={locked ? true : undefined}
 					title={__('Keep width and height in proportion', 'bfields')}
-					onClick={() => !locked && setLinked(!linked)}
+					onClick={() => setLinked(!linked)}
 				>
 					<Chain size={14} />
 				</button>

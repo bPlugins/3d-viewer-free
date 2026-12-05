@@ -69,7 +69,7 @@ export function sidePlaceholder(field: Field, side: Side, inherited: SpacingValu
 	);
 }
 
-export default function Spacing({ field, value, onChange, locked, id, inherited }: FieldComponentProps) {
+export default function Spacing({ field, value, onChange, id, inherited }: FieldComponentProps) {
 	const current: SpacingValue =
 		value && typeof value === 'object' && !Array.isArray(value) ? (value as SpacingValue) : {};
 	const fallback: SpacingValue =
@@ -133,7 +133,6 @@ export default function Spacing({ field, value, onChange, locked, id, inherited 
 							className="bfields-number__input bfields-spacing__input"
 							value={(current[side.key] as string) ?? ''}
 							placeholder={sidePlaceholder(field, side.key, fallback)}
-							disabled={locked}
 							aria-label={sideLabel(field, side.key, side.label)}
 							onChange={(event) => setSide(side.key, event.target.value)}
 						/>
@@ -151,7 +150,6 @@ export default function Spacing({ field, value, onChange, locked, id, inherited 
 					className="bfields-select bfields-spacing__unit"
 					aria-label={`${field.title} ${__('unit', 'bfields')}`}
 					value={current.unit ?? ''}
-					disabled={locked}
 					onChange={(event) => onChange({ ...current, unit: event.target.value })}
 				>
 					{staleUnit ? <option value={staleUnit}>{staleLabel(staleUnit)}</option> : null}
@@ -167,7 +165,6 @@ export default function Spacing({ field, value, onChange, locked, id, inherited 
 				type="button"
 				className="bfields-spacing__link"
 				aria-pressed={linked}
-				disabled={locked}
 				title={linked ? __('Unlink sides', 'bfields') : __('Link sides', 'bfields')}
 				aria-label={__('Link sides', 'bfields')}
 				onClick={() => setLinked(!linked)}

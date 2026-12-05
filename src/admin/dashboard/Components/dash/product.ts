@@ -1,6 +1,5 @@
 import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import FS from '../../../../../../bpl-tools/Admin/lib/fs';
 
 export type Cycle = 'monthly' | 'annual' | 'lifetime';
 
@@ -77,12 +76,10 @@ export const cycleLabel = (c: Cycle): string => ({
     lifetime: __('Lifetime', '3d-viewer'),
 }[c]);
 
-export const openCheckout = (product: Product, plan: Plan, licenses: number | null, cycle: Cycle, extra: Record<string, unknown> = {}) => {
-    new (FS as any).Checkout({
-        plugin_id: product.id,
-        plan_id: plan.id,
-        public_key: product.public_key,
-    }).open({ licenses, billing_cycle: cycle, ...extra });
+/* Freemius' hosted checkout, opened in a new tab: no checkout script or iframe runs inside wp-admin. */
+export const checkoutUrl = (product: Product, plan: Plan, licenses: number | null, cycle: Cycle): string => {
+    const query = new URLSearchParams({ licenses: licenses === null ? 'unlimited' : String(licenses), billing_cycle: cycle });
+    return `https://checkout.freemius.com/product/${encodeURIComponent(String(product.id))}/plan/${encodeURIComponent(String(plan.id))}/?${query}`;
 };
 
 const decode = (html: string): string => {

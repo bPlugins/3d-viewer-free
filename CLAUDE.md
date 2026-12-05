@@ -44,7 +44,8 @@ wp.org closed this plugin on 4 Dec 2026, and closed sibling bPlugins plugins for
   - no Pro-only CSS, JS or PHP (hotspot, gallery or slider CSS, for example);
   - no lock helpers (`'pro' => true` fields, `bp3d-readonly`, `'tier'` values) **[check]**.
 - Import bpl-tools ProControls one component at a time (`bpl-tools/ProControls/PremiumPanel`). The index import pulls the Pro-lock CSS into the bundle **[check]**.
-- Upsell notices may name only features whose code is not in free. Never call a free feature "premium", and never use "locked".
+- Upsell notices may name only features whose code is not in free. Never call a free feature "premium", and never use "locked" or "unlock" **[check]**. The readme's Pro list never names a format free supports **[check]**.
+- Translations hold only strings the code still has **[check]**: `npm run i18n` merges each .po into the new .pot (`bin/i18n-po.sh`, needs gettext) and rebuilds every JSON.
 - Free must not read Pro-saved settings to restrict free behaviour (the Dokan case).
 - Every render path must honour every setting the block supports and the matching settings screen: shortcode, classic viewer, WooCommerce (Lite **and** Advanced) and Elementor. Never hardcode a switch such as `loadingPercentage => false` or Woo `O3DVSettings` `isFullscreen/mouseControl => true` **[check]**. Every WooCommerce position, Merge included, honours the WooCommerce on/off switch (`3d_woo_switcher`).
 - Don't lock a post type to one block (`template_lock`) **[check]**.
@@ -72,6 +73,7 @@ wp.org closed this plugin on 4 Dec 2026, and closed sibling bPlugins plugins for
 - Values that reach inline CSS go through `Utils::safeStyleAttributes()` in PHP and `src/utils/safeStyles.ts` in JS. Limit `uniqueId` to `[A-Za-z0-9_-]`, and always quote attributes.
 - A request never picks an option or transient key, a TTL, or a method name (key and method **[check]**).
 - Escape output, and use the literal text domain `'3d-viewer'` (vendored libraries keep their own) **[check]**.
+- Escape at the echo itself ("escape late"), in our code and in vendored Codestar, bfields and the legacy block: reviewers read `vendor/` even though Plugin Check skips it. CI runs PHPCS `WordPress.Security.EscapeOutput` with `--ignore-annotations` over every shipped PHP file **[check]**. Codestar output goes through `wp_kses( …, CSF::allowed_html() )`; saved values use `esc_textarea`/`esc_attr` first.
 - Put `if (!defined('ABSPATH')) { exit; }` first in every PHP file. Plugin Check rejects a guard that `return`s, or one combined with other conditions **[check]**. Put any extra `return` condition on its own line after that guard (`inc/uninstall.php`).
 - Don't include core files directly (`ABSPATH . WPINC . …`) **[check]**. `wp-admin/includes/*.php` inside a function is fine.
 

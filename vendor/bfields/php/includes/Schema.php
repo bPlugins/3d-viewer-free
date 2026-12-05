@@ -636,9 +636,6 @@ final class Schema
 			'before'   => isset($field['before']) ? (string) $field['before'] : '',
 			'after'    => isset($field['after']) ? (string) $field['after'] : '',
 			'class'    => isset($field['class']) ? (string) $field['class'] : '',
-			// `pro` renders the locked upsell treatment AND excludes the field
-			// from save, so free-mode placeholder ids never reach the data (3.3).
-			'pro'      => !empty($field['pro']),
 			'display'  => $display,
 			'layout'   => isset($field['layout']) ? (string) $field['layout'] : '',
 			'icon'     => isset($field['icon']) ? (string) $field['icon'] : '',
@@ -1001,7 +998,7 @@ final class Schema
 		$out = array();
 
 		foreach ($fields as $field) {
-			if ('' === $field['id'] || $field['display'] || $field['pro']) {
+			if ('' === $field['id'] || $field['display']) {
 				continue;
 			}
 
@@ -1291,9 +1288,8 @@ final class Schema
 
 		foreach ($schema['sections'] as $section) {
 			foreach ($section['fields'] as $field) {
-				// Display types hold no value; `pro` fields are rendered locked
-				// and excluded from save so placeholder ids stay out of the data.
-				if ('' === $field['id'] || $field['display'] || $field['pro']) {
+				// Display types hold no value.
+				if ('' === $field['id'] || $field['display']) {
 					continue;
 				}
 				$ids[] = $field['id'];
@@ -1316,7 +1312,7 @@ final class Schema
 
 		foreach ($schema['sections'] as $section) {
 			foreach ($section['fields'] as $field) {
-				if ('' !== $field['id'] && !$field['display'] && !$field['pro']) {
+				if ('' !== $field['id'] && !$field['display']) {
 					$index[$field['id']] = $field;
 					$index += self::device_fields($field);
 				}

@@ -59,7 +59,7 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
 
       $this->value = wp_parse_args( $this->value, $default_value );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), CSF::allowed_html() );
 
       echo '<div class="csf--background-colors">';
 
@@ -284,7 +284,7 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
 
       echo '</div>';
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
     }
 

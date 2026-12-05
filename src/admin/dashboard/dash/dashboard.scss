@@ -1493,6 +1493,11 @@
   filter: brightness(0.94);
 }
 
+/* The buy buttons are links to the hosted checkout; core's a:hover/a:focus colours must not win. */
+a.bp3d-dash-plan__buy:is(:hover, :focus, :active) {
+  color: #fff;
+}
+
 .bp3d-dash-after {
   display: flex;
   flex-direction: column;
@@ -1736,6 +1741,14 @@
 
 .bp3d-dash-tier--pro .bp3d-dash-tier__cta:hover {
   background: #f1f5ff;
+}
+
+a.bp3d-dash-tier__cta:is(:hover, :focus, :active) {
+  color: var(--bp3d-dash-green-ink);
+}
+
+.bp3d-dash-tier--pro a.bp3d-dash-tier__cta:is(:hover, :focus, :active) {
+  color: var(--bp3d-dash-blue-2);
 }
 
 .bp3d-dash-matrix {

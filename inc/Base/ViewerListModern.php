@@ -272,7 +272,7 @@ class ViewerListModern
     public function saveView(): void
     {
         // phpcs:disable WordPress.Security.NonceVerification.Recommended -- display preference, like core's list `mode`.
-        if (!PostTypeModelViewer::isModernList() || !isset($_GET['bp3d_view'])) {
+        if (!PostTypeModelViewer::isModernList() || !isset($_GET['bp3d_view']) || !current_user_can('edit_posts')) {
             return;
         }
 
@@ -349,7 +349,10 @@ class ViewerListModern
                 esc_url(add_query_arg('bp3d_view', $view, $base)),
                 esc_attr($labels[$view]),
                 $active ? ' aria-current="true"' : '',
-                $icons[$view] // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup above.
+                wp_kses($icons[$view], [
+                    'path' => ['d' => true],
+                    'rect' => ['x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true],
+                ])
             );
         }
 

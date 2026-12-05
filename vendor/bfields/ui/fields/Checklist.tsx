@@ -21,7 +21,7 @@ export function isChecklist(field: Field): boolean {
 	return field.layout === 'checklist';
 }
 
-type Props = Pick<FieldComponentProps, 'field' | 'locked'> & {
+type Props = Pick<FieldComponentProps, 'field'> & {
 	options: Array<{ key: string; label: string }>;
 	selected: string[];
 	pick: (key: string) => void;
@@ -30,7 +30,7 @@ type Props = Pick<FieldComponentProps, 'field' | 'locked'> & {
 /** Above this many options the list takes two columns. */
 export const CHECKLIST_COLUMNS_AT = 8;
 
-export default function Checklist({ field, locked, options, selected, pick }: Props) {
+export default function Checklist({ field, options, selected, pick }: Props) {
 	const columns = options.length > CHECKLIST_COLUMNS_AT ? ' bfields-checklist--columns' : '';
 
 	return (
@@ -44,7 +44,6 @@ export default function Checklist({ field, locked, options, selected, pick }: Pr
 						type="button"
 						role="checkbox"
 						aria-checked={on}
-						disabled={locked}
 						onClick={() => pick(option.key)}
 						className={`bfields-checklist__item${on ? ' bfields-checklist__item--on' : ''}`}
 					>

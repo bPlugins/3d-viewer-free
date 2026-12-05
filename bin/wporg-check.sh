@@ -84,11 +84,23 @@ report error "Pro-lock CSS (import bpl-tools ProControls per component, not the 
 	'\.(bplProIdentifier|labelPro|bplProGroupBtn|bplProModal|bPlProAds|bPlAdvertiseCard|radioControlRadioControlPro)\b' '*.css'
 report error "Plan flag in shipped code" '\b(isPremium|isPro)\b' '*.php' '*.js'
 report error "Plan tier value" "'tier'[[:space:]]*=>" '*.php'
+report error "Locked Pro row or badge (bfields 1.1.3 removed the pro lock)" \
+	"bfields-row--locked|bfields-badge--pro|bfields-repeater--locked|'pro'[[:space:]]*=>[[:space:]]*(true|!empty)" '*.php' '*.js' '*.css'
+
+echo "== Upsell text and translations (Guideline 5: no stale \"needs Pro\" strings, no free feature called Pro)"
+# python3 prints "level|file|message" lines; translations must hold only strings the .pot (the code) has.
+while IFS='|' read -r level file msg; do
+	[ -n "$level" ] && annotate "$level" "$file" 1 "$msg"
+done < <(python3 -I "$(dirname "$0")/wporg-strings.py" "$DIR")
 
 echo "== Remote media (Guideline 8: no hosted images, video or icons in bundles)"
 report error "Remote media host" \
 	'https?://([a-z0-9-]+\.)*(unsplash\.com|picsum\.photos|ibb\.co|imgur\.com|pexels\.com|placehold\.co|placeholder\.com|ps\.w\.org|cdn\.plyr\.io|interactive-examples\.mdn\.mozilla\.net)[^"'"'"' )]*' \
 	'*.php' '*.js' '*.css' '*.json'
+
+echo "== Freemius checkout opens in a new tab (its page loads Google Analytics; nothing of it runs in wp-admin)"
+report error "Bundled Freemius Checkout JS (link to checkout.freemius.com in a new tab instead)" \
+	'FS\.Checkout|freemius-checkout-js|matchesPluginID|fs-checkout-iframe' '*.js'
 
 echo "== Admin and post type (menu below Settings, no single-block lock, no core includes)"
 while IFS= read -r hit; do
@@ -129,6 +141,10 @@ echo "== Excluded library parts"
 for f in map typography code_editor icon link; do
 	[ -d "$DIR/vendor/codestar-framework/fields/$f" ] && annotate error "$DIR/vendor/codestar-framework/fields/$f" 1 "Unused Codestar $f field ships (CDN or core-file include); exclude it from the zip"
 done
+for c in comment customize nav-menu profile shortcode taxonomy widget; do
+	[ -f "$DIR/vendor/codestar-framework/classes/$c-options.class.php" ] && annotate error "$DIR/vendor/codestar-framework/classes/$c-options.class.php" 1 "Unused Codestar $c options class ships; exclude it from the zip"
+done
+[ -f "$DIR/vendor/codestar-framework/functions/customize.php" ] && annotate error "$DIR/vendor/codestar-framework/functions/customize.php" 1 "Codestar Customizer functions ship without the Customizer class; exclude them from the zip"
 
 echo "== Readme and headers"
 README="$DIR/readme.txt"

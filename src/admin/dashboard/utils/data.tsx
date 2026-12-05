@@ -195,15 +195,12 @@ export const demoInfo: DemoInfo = {
 };
 
 interface PricingInfo {
-    logo: string;
     pluginId: number;
     planIds: number[];
     licenses: (number | null)[];
 }
 
 export const pricingInfo: PricingInfo = {
-    // Local copy of the plugin icon, so no request goes to ps.w.org.
-    logo: `${(window as any).bp3dDashboard?.dir || ''}vendor/freemius/wordpress-sdk/assets/img/3d-viewer.png`,
     pluginId: productId,
     planIds: [proPlanId],
     licenses: [1, 3, null]

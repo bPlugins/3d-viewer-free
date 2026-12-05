@@ -112,6 +112,25 @@ done < <(files "${JS[@]}" | xargs -0 -r perl -0777 -ne '
 		print "$ARGV\t$line\tText domain must be the literal \x273d-viewer\x27: $call\n";
 	}')
 
+echo "== Translation calls in JS source (real wp.i18n functions, literal text)"
+while IFS=$'\t' read -r file line msg; do
+	[ -z "$file" ] && continue
+	annotate error "$file" "$line" "$msg"
+done < <(files "${JS[@]}" | xargs -0 -r perl -0777 -ne '
+	my $s = qr/(?:\x27(?:\\.|[^\x27\\])*\x27|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\\x24]|\x24(?!\{))*`)/;
+	while (/(?:\bfunction\s+(__|_x|_n|_nx)\s*\(|\b(?:const|let|var)\s+(__|_x|_n|_nx)\s*=)/g) {
+		my $line = 1 + (substr($_, 0, $-[0]) =~ tr/\n//);
+		print "$ARGV\t$line\tDo not define a local $+(): import it from \@wordpress/i18n so the text is translated\n";
+	}
+	while (/(?<![\w.])(__|_x|_n|_nx)\(((?:[^()]|\((?2)\))*)\)/g) {
+		my ($fn, $args, $pos) = ($1, $2, $-[0]);
+		next if substr($_, 0, $pos) =~ /(function|const|let|var)\s*$/ || $args =~ /^\s*\w+\s*[:?]/;
+		next if $args =~ /^\s*$s/;
+		my $line = 1 + (substr($_, 0, $pos) =~ tr/\n//);
+		(my $call = substr("$fn($args)", 0, 90)) =~ s/\s+/ /g;
+		print "$ARGV\t$line\tTranslated text must be a string literal (gettext cannot extract a variable): $call\n";
+	}')
+
 echo "== Pinned bpl-tools commit (workflows and readme agree)"
 pins=$(grep -hoE "ref: [0-9a-f]{40}" .github/workflows/*.yml | sort -u)
 [ "$(echo "$pins" | grep -c .)" -le 1 ] || annotate error ".github/workflows" 1 "bpl-tools is pinned to different commits: $(echo $pins)"

@@ -23,7 +23,7 @@ if ( ! class_exists( 'CSF_Field_radio' ) ) {
 
       $inline_class = ( $args['inline'] ) ? ' class="csf--inline-list"' : '';
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), CSF::allowed_html() );
 
       if ( isset( $this->field['options'] ) ) {
 
@@ -32,7 +32,7 @@ if ( ! class_exists( 'CSF_Field_radio' ) ) {
 
         if ( is_array( $options ) && ! empty( $options ) ) {
 
-          echo '<ul'. $inline_class .'>';
+          echo wp_kses( '<ul'. $inline_class .'>', CSF::allowed_html() );
 
           foreach ( $options as $option_key => $option_value ) {
 
@@ -45,7 +45,7 @@ if ( ! class_exists( 'CSF_Field_radio' ) ) {
                     $checked = ( $sub_key == $this->value ) ? ' checked' : '';
                     echo '<li>';
                     echo '<label>';
-                    echo '<input type="radio" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $sub_key ) .'"'. $this->field_attributes() . esc_attr( $checked ) .'/>';
+                    echo wp_kses( '<input type="radio" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $sub_key ) .'"'. $this->field_attributes() . esc_attr( $checked ) .'/>', CSF::allowed_html() );
                     echo '<span class="csf--text">'. esc_attr( $sub_value ) .'</span>';
                     echo '</label>';
                     echo '</li>';
@@ -59,7 +59,7 @@ if ( ! class_exists( 'CSF_Field_radio' ) ) {
 
               echo '<li>';
               echo '<label>';
-              echo '<input type="radio" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $option_key ) .'"'. $this->field_attributes() . esc_attr( $checked ) .'/>';
+              echo wp_kses( '<input type="radio" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $option_key ) .'"'. $this->field_attributes() . esc_attr( $checked ) .'/>', CSF::allowed_html() );
               echo '<span class="csf--text">'. esc_attr( $option_value ) .'</span>';
               echo '</label>';
               echo '</li>';
@@ -79,13 +79,13 @@ if ( ! class_exists( 'CSF_Field_radio' ) ) {
       } else {
 
         $label = ( isset( $this->field['label'] ) ) ? $this->field['label'] : '';
-        echo '<label><input type="radio" name="'. esc_attr( $this->field_name() ) .'" value="1"'. $this->field_attributes() . esc_attr( checked( $this->value, 1, false ) ) .'/>';
+        echo wp_kses( '<label><input type="radio" name="'. esc_attr( $this->field_name() ) .'" value="1"'. $this->field_attributes() . esc_attr( checked( $this->value, 1, false ) ) .'/>', CSF::allowed_html() );
         echo ( ! empty( $this->field['label'] ) ) ? '<span class="csf--text">'. esc_attr( $this->field['label'] ) .'</span>' : '';
         echo '</label>';
 
       }
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
     }
 

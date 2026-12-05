@@ -43,7 +43,6 @@ class Onboarding
 
     public function register(): void
     {
-        // Licensed sites can still open the screen by URL, so progress saves for them too.
         add_action('wp_ajax_' . self::AJAX_ACTION, [$this, 'handle']);
 
         if (self::is_available()) {

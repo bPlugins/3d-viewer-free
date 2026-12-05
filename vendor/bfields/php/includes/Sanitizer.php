@@ -144,8 +144,7 @@ final class Sanitizer
 		$children = array();
 
 		foreach ((array) (isset($field['fields']) ? $field['fields'] : array()) as $child) {
-			// A `pro` sub-field's stored value is kses'd like an undeclared key, never reshaped.
-			if ('' !== $child['id'] && empty($child['pro'])) {
+			if ('' !== $child['id']) {
 				$children[$child['id']] = $child;
 				// A responsive sub-field's `{id}_tablet` / `{id}_mobile` keys
 				// are sanitized as the sub-field is.
@@ -179,7 +178,7 @@ final class Sanitizer
 	/**
 	 * Sanitize and validate a whole value set against a schema.
 	 *
-	 * Only declared, non-display, non-`pro` fields are returned; the caller
+	 * Only declared, non-display fields are returned; the caller
 	 * merges the result over what is already stored (7.3).
 	 *
 	 * A field whose `validate` callback returns a message is not taken from

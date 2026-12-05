@@ -17,7 +17,7 @@ import type { LinkValue } from '../../core/types';
 
 const EMPTY: LinkValue = { url: '', text: '', target: '' };
 
-export default function Link({ field, value, onChange, locked, id }: FieldComponentProps) {
+export default function Link({ field, value, onChange, id }: FieldComponentProps) {
 	const current: LinkValue =
 		value && typeof value === 'object' && !Array.isArray(value)
 			? ({ ...EMPTY, ...(value as LinkValue) } as LinkValue)
@@ -36,7 +36,6 @@ export default function Link({ field, value, onChange, locked, id }: FieldCompon
 				className="bfields-input"
 				value={current.url}
 				placeholder={placeholderText(field.props.placeholder) ?? 'https://'}
-				disabled={locked}
 				aria-label={__('URL', 'bfields')}
 				onChange={(event) => patch('url', event.target.value)}
 			/>
@@ -46,7 +45,6 @@ export default function Link({ field, value, onChange, locked, id }: FieldCompon
 				className="bfields-input"
 				value={current.text}
 				placeholder={__('Link text', 'bfields')}
-				disabled={locked}
 				aria-label={__('Link text', 'bfields')}
 				onChange={(event) => patch('text', event.target.value)}
 			/>
@@ -55,7 +53,6 @@ export default function Link({ field, value, onChange, locked, id }: FieldCompon
 				<input
 					type="checkbox"
 					checked={current.target === '_blank'}
-					disabled={locked}
 					onChange={(event) => patch('target', event.target.checked ? '_blank' : '')}
 				/>
 				{__('New tab', 'bfields')}

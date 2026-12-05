@@ -61,7 +61,7 @@ export function thumbnailOf(attachment: Attachment): string {
 	);
 }
 
-export default function Media({ field, value, onChange, locked, card, id }: FieldComponentProps) {
+export default function Media({ field, value, onChange, card, id }: FieldComponentProps) {
 	const isUrlShape = field.type === 'upload';
 
 	const current: MediaValue = isUrlShape
@@ -132,7 +132,6 @@ export default function Media({ field, value, onChange, locked, card, id }: Fiel
 					className="bfields-input"
 					value={current.url}
 					placeholder={placeholderText(field.props.placeholder) ?? 'https://'}
-					disabled={locked}
 					onChange={(event) => {
 						const url = event.target.value;
 						emit(isUrlShape ? { ...current, url } : { ...EMPTY, url, thumbnail: url });
@@ -143,7 +142,6 @@ export default function Media({ field, value, onChange, locked, card, id }: Fiel
 					type="button"
 					className="bfields-btn bfields-btn--soft"
 					onClick={openFrame}
-					disabled={locked}
 				>
 					<UploadCloud size={17} />
 					{field.props.buttonTitle ?? __('Upload', 'bfields')}
@@ -189,7 +187,6 @@ export default function Media({ field, value, onChange, locked, card, id }: Fiel
 					type="button"
 					className="bfields-btn bfields-btn--primary"
 					onClick={openFrame}
-					disabled={locked}
 				>
 					<UploadCloud size={17} />
 					{field.props.buttonTitle ?? __('Upload', 'bfields')}
@@ -199,7 +196,6 @@ export default function Media({ field, value, onChange, locked, card, id }: Fiel
 					<button
 						type="button"
 						className="bfields-btn bfields-btn--link"
-						disabled={locked}
 						onClick={() => onChange(removedValue(false))}
 					>
 						{__('Remove', 'bfields')}
@@ -217,14 +213,9 @@ export default function Media({ field, value, onChange, locked, card, id }: Fiel
 			label={field.title}
 			placeholder={placeholderText(field.props.placeholder)}
 			buttonTitle={field.props.buttonTitle}
-			locked={locked}
 			onUrl={(url) => emit({ ...current, url })}
 			onOpen={openFrame}
-			onRemove={() => {
-				if (!locked) {
-					onChange(removedValue(isUrlShape));
-				}
-			}}
+			onRemove={() => onChange(removedValue(isUrlShape))}
 		/>
 	);
 }

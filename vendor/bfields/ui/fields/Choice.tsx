@@ -73,7 +73,7 @@ export function staleLabel(key: string): string {
 }
 
 export default function Choice(props: FieldComponentProps) {
-	const { field, value, onChange, locked, id } = props;
+	const { field, value, onChange, id } = props;
 
 	// A Codestar string source (`'options' => 'posts'`, with `query_args` /
 	// `ajax`) is chosen by search when bfields can list it (Choices.php).
@@ -127,7 +127,7 @@ export default function Choice(props: FieldComponentProps) {
 	};
 
 	if (multiple && isChecklist(field)) {
-		return <Checklist field={field} locked={locked} options={options} selected={selected} pick={pick} />;
+		return <Checklist field={field} options={options} selected={selected} pick={pick} />;
 	}
 
 	if (presentation === 'select') {
@@ -154,7 +154,6 @@ export default function Choice(props: FieldComponentProps) {
 				id={id}
 				className="bfields-select"
 				multiple={multiple}
-				disabled={locked}
 				aria-label={field.title || undefined}
 				value={multiple ? selected : single}
 				onChange={(event) =>
@@ -186,7 +185,6 @@ export default function Choice(props: FieldComponentProps) {
 						key={option.key}
 						type="button"
 						aria-pressed={isSelected(option.key)}
-						disabled={locked}
 						onClick={() => pick(option.key)}
 					>
 						{option.label}
@@ -227,7 +225,6 @@ export default function Choice(props: FieldComponentProps) {
 							type="button"
 							role={multiple ? 'checkbox' : 'radio'}
 							aria-checked={on}
-							disabled={locked}
 							onClick={() => pick(option.key)}
 							className={[
 								'bfields-mode',
@@ -268,7 +265,6 @@ export default function Choice(props: FieldComponentProps) {
 		return (
 			<ImageTiles
 				field={field}
-				locked={locked}
 				id={id}
 				options={options}
 				selected={selected}
@@ -301,7 +297,6 @@ export default function Choice(props: FieldComponentProps) {
 							<button
 								type="button"
 								className="bfields-linkbtn"
-								disabled={locked}
 								onClick={() => onChange(options.map((option) => option.key))}
 							>
 								{__('Select All', 'bfields')}
@@ -309,7 +304,6 @@ export default function Choice(props: FieldComponentProps) {
 							<button
 								type="button"
 								className="bfields-linkbtn bfields-linkbtn--muted"
-								disabled={locked}
 								onClick={() => onChange([])}
 							>
 								{__('Deselect All', 'bfields')}
@@ -334,7 +328,6 @@ export default function Choice(props: FieldComponentProps) {
 								type="button"
 								role={multiple ? 'checkbox' : 'radio'}
 								aria-checked={on}
-								disabled={locked}
 								onClick={() => pick(option.key)}
 								className={`bfields-mime${on ? ' bfields-mime--on' : ''}`}
 							>
@@ -360,7 +353,7 @@ export default function Choice(props: FieldComponentProps) {
 	}
 
 	if (multiple) {
-		return <Checklist field={field} locked={locked} options={options} selected={selected} pick={pick} />;
+		return <Checklist field={field} options={options} selected={selected} pick={pick} />;
 	}
 
 	// radio — `RadioGroup` from the design: the custom dot, not a native
@@ -378,7 +371,6 @@ export default function Choice(props: FieldComponentProps) {
 						type="button"
 						role="radio"
 						aria-checked={on}
-						disabled={locked}
 						onClick={() => pick(option.key)}
 						className={`bfields-radio${on ? ' bfields-radio--on' : ''}`}
 					>

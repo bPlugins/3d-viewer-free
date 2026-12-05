@@ -16,7 +16,7 @@ import { truthy } from '../core/pristine';
 
 export { truthy };
 
-export default function Toggle({ field, value, onChange, locked, id }: FieldComponentProps) {
+export default function Toggle({ field, value, onChange, id }: FieldComponentProps) {
 	const on = truthy(value);
 
 	// A bare checkbox stores '' when off; a switcher stores '0'.
@@ -43,7 +43,6 @@ export default function Toggle({ field, value, onChange, locked, id }: FieldComp
 			role="switch"
 			aria-checked={on}
 			aria-label={field.title || undefined}
-			disabled={locked}
 			onClick={() => onChange(on ? offValue : '1')}
 		>
 			<span className="bfields-toggle__track" />

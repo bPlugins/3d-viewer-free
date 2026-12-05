@@ -16,7 +16,7 @@ if ( ! class_exists( 'CSF_Field_fieldset' ) ) {
 
     public function render() {
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), CSF::allowed_html() );
 
       echo '<div class="csf-fieldset-content" data-depend-id="'. esc_attr( $this->field['id'] ) .'">';
 
@@ -33,7 +33,7 @@ if ( ! class_exists( 'CSF_Field_fieldset' ) ) {
 
       echo '</div>';
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
     }
 

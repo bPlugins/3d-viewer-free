@@ -20,8 +20,8 @@ import { hideToast, plainText, showToast } from './toast';
 
 export const MARKER = 'bfields_in_place';
 export const SETTLE = 'bfields_settle';
-export const BEGIN = 'BFIELDS-UIP-BEGIN';
-export const END = 'BFIELDS-UIP-END';
+export const BEGIN = '<BFIELDS-UIP>';
+export const END = '</BFIELDS-UIP>';
 
 /** What Metabox::in_place_response() sends. */
 export type Payload = {
@@ -482,7 +482,7 @@ export function parse(text: string): Payload | null {
 
 	let data: unknown = null;
 
-	// The server escapes the sentinel inside values; the last END is the fallback if one slips through.
+	// The server's JSON never holds a raw <, so values cannot contain END; the last END is the fallback if one slips through.
 	for (const end of first === last ? [first] : [first, last]) {
 		try {
 			data = JSON.parse(text.slice(start + BEGIN.length, end));

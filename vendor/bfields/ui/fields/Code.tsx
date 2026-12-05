@@ -62,8 +62,7 @@ function leave(editor: CodeMirrorLike, forward: boolean): void {
 /** The settings handed to wp.codeEditor.initialize(): core's defaults, the field's mode and options. */
 export function editorSettings(
 	defaults: EditorSettings | undefined,
-	own: Record<string, unknown> | undefined,
-	readOnly: boolean
+	own: Record<string, unknown> | undefined
 ): EditorSettings {
 	const mode = typeof own?.mode === 'string' && own.mode !== '' ? own.mode : 'css';
 	const codemirror: Record<string, unknown> = { ...(defaults?.codemirror ?? {}) };
@@ -75,7 +74,6 @@ export function editorSettings(
 	});
 
 	codemirror.mode = mode;
-	codemirror.readOnly = readOnly ? 'nocursor' : false;
 
 	// Core lints only what it enqueued, and Assets.php asks for CSS.
 	if (!/css$/i.test(mode)) {
@@ -96,7 +94,7 @@ function codeEditor(): WpCodeEditor | undefined {
 	return typeof editor?.initialize === 'function' ? editor : undefined;
 }
 
-export default function Code({ field, value, onChange, locked, id }: FieldComponentProps) {
+export default function Code({ field, value, onChange, id }: FieldComponentProps) {
 	const text = typeof value === 'string' ? value : '';
 	const area = useRef<HTMLTextAreaElement>(null);
 	const wrap = useRef<HTMLDivElement>(null);
@@ -118,7 +116,7 @@ export default function Code({ field, value, onChange, locked, id }: FieldCompon
 		let instance: CodeMirrorLike;
 
 		try {
-			instance = editor.initialize(node, editorSettings(editor.defaultSettings, field.props.settings, Boolean(locked)))
+			instance = editor.initialize(node, editorSettings(editor.defaultSettings, field.props.settings))
 				.codemirror;
 		} catch {
 			return undefined;
@@ -171,13 +169,9 @@ export default function Code({ field, value, onChange, locked, id }: FieldCompon
 				// Already detached with its container.
 			}
 		};
-		// Mount once: later value and lock changes are synced below.
+		// Mount once: later value changes are synced below.
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
-
-	useEffect(() => {
-		mirror.current?.setOption('readOnly', locked ? 'nocursor' : false);
-	}, [locked]);
 
 	// A value from outside (Reset, a host's setValue) replaces the buffer without a write.
 	useEffect(() => {
@@ -189,14 +183,13 @@ export default function Code({ field, value, onChange, locked, id }: FieldCompon
 	}, [text]);
 
 	return (
-		<div ref={wrap} className={`bfields-code${rich ? ' bfields-code--rich' : ''}${locked ? ' is-locked' : ''}`}>
+		<div ref={wrap} className={`bfields-code${rich ? ' bfields-code--rich' : ''}`}>
 			<textarea
 				ref={area}
 				id={id}
 				className="bfields-code__input"
 				value={text}
 				placeholder={placeholderText(field.props.placeholder)}
-				disabled={locked}
 				spellCheck={false}
 				rows={12}
 				aria-label={field.title || undefined}

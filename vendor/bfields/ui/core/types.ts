@@ -176,8 +176,6 @@ export type Field = {
 	before: string;
 	after: string;
 	class: string;
-	/** Rendered locked and excluded from save (3.3). */
-	pro: boolean;
 	/** Holds no value and is never stored. */
 	display: boolean;
 	layout: string;

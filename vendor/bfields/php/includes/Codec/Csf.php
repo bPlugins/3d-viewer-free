@@ -425,10 +425,7 @@ final class Csf
 		$children = array();
 
 		foreach ($field['fields'] as $child) {
-			// A `pro` sub-field is never edited, so its stored value passes
-			// through untouched like an undeclared key (the UI's new rows
-			// leave it out), and the row keeps it through a licence lapse.
-			if ('' === $child['id'] || $child['display'] || !empty($child['pro'])) {
+			if ('' === $child['id'] || $child['display']) {
 				continue;
 			}
 			$children[$child['id']] = $child;

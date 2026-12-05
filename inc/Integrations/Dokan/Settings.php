@@ -116,7 +116,7 @@ class Settings
             sprintf(__('Maximum file size: %s MB.', '3d-viewer'), $policy->maxMegabytes()),
             __('Vendors can only use files they uploaded themselves.', '3d-viewer'),
             __('One 3D model per product.', '3d-viewer'),
-            __('Products with advanced 3D settings stay read-only for vendors.', '3d-viewer'),
+            __('Products using several models, the Advanced viewer, per-variation models or a preset are edited by the store owner, so the vendor form never overwrites those settings.', '3d-viewer'),
         ];
 
         $fields[] = [

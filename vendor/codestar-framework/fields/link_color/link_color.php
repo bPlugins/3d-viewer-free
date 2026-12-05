@@ -42,7 +42,7 @@ if ( ! class_exists( 'CSF_Field_link_color' ) ) {
 
       $value = wp_parse_args( $this->value, $default_values );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), CSF::allowed_html() );
 
       foreach ( $color_props as $color_prop_key => $color_prop_value ) {
 
@@ -52,14 +52,14 @@ if ( ! class_exists( 'CSF_Field_link_color' ) ) {
 
           echo '<div class="csf--left csf-field-color">';
           echo '<div class="csf--title">'. esc_attr( $color_prop_value ) .'</div>';
-          echo '<input type="text" name="'. esc_attr( $this->field_name( '['. $color_prop_key .']' ) ) .'" value="'. esc_attr( $value[$color_prop_key] ) .'" class="csf-color"'. $default_attr . $this->field_attributes() .'/>';
+          echo wp_kses( '<input type="text" name="'. esc_attr( $this->field_name( '['. $color_prop_key .']' ) ) .'" value="'. esc_attr( $value[$color_prop_key] ) .'" class="csf-color"'. $default_attr . $this->field_attributes() .'/>', CSF::allowed_html() );
           echo '</div>';
 
         }
 
       }
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
     }
 

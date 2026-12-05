@@ -1,6 +1,7 @@
 <?php
-if (!defined('ABSPATH'))
+if (!defined('ABSPATH')) {
     exit;
+}
 
 $bp3d_id = wp_unique_id('bp3d-viewer-');
 

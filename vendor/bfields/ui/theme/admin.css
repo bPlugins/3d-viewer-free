@@ -523,21 +523,6 @@
 	flex: none;
 }
 
-/* A field the current build cannot render, or one locked behind Pro. */
-.bfields-app .bfields-row--locked .bfields-row__control {
-	opacity: 0.65;
-}
-
-.bfields-app .bfields-badge--pro {
-	padding: 1px 7px;
-	border-radius: 999px;
-	background: var(--bfields-warn-bg);
-	color: var(--bfields-warn-fg);
-	font-size: 11px;
-	font-weight: 600;
-	text-transform: uppercase;
-}
-
 /* Display-only fields (content / notice / heading) span the full row. */
 .bfields-app .bfields-row--display {
 	display: block;
@@ -3568,10 +3553,6 @@ body.bfields-resizing * {
 
 .bfields-app .bfields-code .CodeMirror-matchingbracket {
 	color: color-mix(in srgb, var(--bfields-on), var(--bfields-heading) 40%);
-}
-
-.bfields-app .bfields-code.is-locked .CodeMirror {
-	opacity: 0.65;
 }
 
 /* ---- fieldset: the sub-fields as one grid, labels in small caps ---- */

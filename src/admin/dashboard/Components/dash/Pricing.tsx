@@ -1,7 +1,7 @@
 import { useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { Star, Check, ArrowRight, ShieldCheck, RefreshCw, Headset, Lock, ChevronUp, ChevronDown } from './icons';
-import { useProduct, cyclesOf, cycleLabel, annualSaving, openCheckout, num, money, Cycle, Plan, Product } from './product';
+import { useProduct, cyclesOf, cycleLabel, annualSaving, checkoutUrl, num, money, Cycle, Plan, Product } from './product';
 import { planFeatures, planBlurb } from './features';
 
 export const BillingToggle = ({ options, value, onChange, save }: { options: Cycle[]; value: Cycle; onChange: (c: Cycle) => void; save: number }) => {
@@ -31,7 +31,7 @@ export const sitesLabel = (licenses: number | null): string => {
 };
 
 // One card per licence size of the same plan, so each card repeats the plan's full feature list.
-const SiteCard = ({ product, plan, cycle, site, featured, logo }: { product: Product; plan: Plan; cycle: Cycle; site: number | null; featured: boolean; logo: string }) => {
+const SiteCard = ({ product, plan, cycle, site, featured }: { product: Product; plan: Plan; cycle: Cycle; site: number | null; featured: boolean }) => {
     const price = plan.pricing?.find((p) => (p.licenses ?? null) === site);
     const amount = num(price?.[cycle]);
     const monthlyYear = num(price?.monthly) * 12;
@@ -83,14 +83,15 @@ const SiteCard = ({ product, plan, cycle, site, featured, logo }: { product: Pro
             ))}
         </ul>
 
-        <button
-            type='button'
-            className='bp3d-dash-btn bp3d-dash-plan__buy'
-            disabled={!Number.isFinite(amount)}
-            onClick={() => openCheckout(product, plan, site, cycle, { image: logo || product.icon, title: product.title })}
-        >
-            {__('Buy Now', '3d-viewer')} <ArrowRight size={12.95} weight={1.85} />
-        </button>
+        {Number.isFinite(amount) ? (
+            <a className='bp3d-dash-btn bp3d-dash-plan__buy' href={checkoutUrl(product, plan, site, cycle)} target='_blank' rel='noopener noreferrer'>
+                {__('Buy Now', '3d-viewer')} <ArrowRight size={12.95} weight={1.85} />
+            </a>
+        ) : (
+            <button type='button' className='bp3d-dash-btn bp3d-dash-plan__buy' disabled>
+                {__('Buy Now', '3d-viewer')} <ArrowRight size={12.95} weight={1.85} />
+            </button>
+        )}
     </article>;
 };
 
@@ -151,7 +152,7 @@ const Pricing = ({ pricingInfo }: any) => {
             <span className='bp3d-dash-intro__badge'>{__('Pricing', '3d-viewer')}</span>
             <h1>{__('Pick the plan that fits your project', '3d-viewer')}</h1>
             <p className='bp3d-dash-text'>
-                {__('Unlock more features, get better control and take your 3D viewer experience to the next level. Choose a plan that works for you.', '3d-viewer')}
+                {__('Pro adds hotspots, galleries, variation models and more. Choose a plan that works for you.', '3d-viewer')}
             </p>
             {cycles.length > 1 && <BillingToggle options={cycles} value={cycle} onChange={setCycle} save={annualSaving(plans[0])} />}
         </header>
@@ -165,7 +166,6 @@ const Pricing = ({ pricingInfo }: any) => {
                     cycle={cycle}
                     site={site}
                     featured={site === null}
-                    logo={pricingInfo.logo}
                 />)}
             </div>
             : <PriceLoading loading={loading} />}

@@ -39,7 +39,7 @@ export const MIN_TERM = 2;
 
 type SearchState = { state: 'idle' | 'loading' | 'done' | 'error'; options: ChoiceOption[] };
 
-export default function SourceSelect({ unique, field, value, onChange, locked, id }: FieldComponentProps) {
+export default function SourceSelect({ unique, field, value, onChange, id }: FieldComponentProps) {
 	const multiple = Boolean(field.props.multiple);
 	const selected: string[] = (Array.isArray(value) ? value.map(String) : [String(value ?? '')]).filter((item) => item !== '');
 	const title = field.title || __('Search', 'bfields');
@@ -130,7 +130,7 @@ export default function SourceSelect({ unique, field, value, onChange, locked, i
 
 	const shown = search.state === 'done' ? search.options.filter((option) => !selected.includes(option.value)) : [];
 	const showInput = multiple || selected.length === 0 || editing;
-	const open = focused && showInput && !locked && (expanded || editing || term.trim() !== '');
+	const open = focused && showInput && (expanded || editing || term.trim() !== '');
 	const listId = `${id}-results`;
 	const optionId = (index: number): string => `${id}-option-${index}`;
 
@@ -151,10 +151,8 @@ export default function SourceSelect({ unique, field, value, onChange, locked, i
 	};
 
 	const startEditing = (): void => {
-		if (!locked) {
-			setEditing(true);
-			focusNext.current = 'input';
-		}
+		setEditing(true);
+		focusNext.current = 'input';
 	};
 
 	const stopEditing = (): void => {
@@ -259,7 +257,6 @@ export default function SourceSelect({ unique, field, value, onChange, locked, i
 							<button
 								type="button"
 								className="bfields-source__remove"
-								disabled={locked}
 								onClick={() => remove(item)}
 								aria-label={sprintf(
 									/* translators: %s: the chosen item, e.g. a product name. */
@@ -284,7 +281,6 @@ export default function SourceSelect({ unique, field, value, onChange, locked, i
 						type="search"
 						className="bfields-source__input"
 						value={term}
-						disabled={locked}
 						placeholder={placeholder}
 						aria-label={title}
 						aria-controls={open && shown.length > 0 ? listId : undefined}
@@ -306,7 +302,6 @@ export default function SourceSelect({ unique, field, value, onChange, locked, i
 						id={id}
 						type="button"
 						className="bfields-source__value"
-						disabled={locked}
 						aria-haspopup="listbox"
 						aria-expanded={false}
 						aria-label={`${title}: ${labelOf(selected[0] ?? '')}`}
@@ -324,7 +319,6 @@ export default function SourceSelect({ unique, field, value, onChange, locked, i
 					<button
 						type="button"
 						className="bfields-source__remove"
-						disabled={locked}
 						onClick={() => remove(selected[0] ?? '')}
 						aria-label={sprintf(
 							/* translators: %s: the chosen item, e.g. a product name. */

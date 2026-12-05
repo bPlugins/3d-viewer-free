@@ -143,7 +143,6 @@ export default function FieldRenderer({
 					? () => clearDevice(field, device, stored, onChange)
 					: undefined
 			}
-			disabled={field.pro}
 		/>
 	) : null;
 
@@ -165,7 +164,6 @@ export default function FieldRenderer({
 			values={values}
 			row={row}
 			id={inputId}
-			locked={field.pro}
 			card={card}
 			inherited={view.inherited}
 			path={path}
@@ -194,7 +192,6 @@ export default function FieldRenderer({
 		values,
 		row,
 		id: inputId,
-		locked: field.pro,
 		inherited: view.inherited,
 		path,
 		rowId,
@@ -237,9 +234,6 @@ export default function FieldRenderer({
 						<h4 className="bfields-card__title">
 							{field.title}
 							{switcher}
-							{field.pro ? (
-								<span className="bfields-badge--pro">{__('Pro', 'bfields')}</span>
-							) : null}
 						</h4>
 						{field.subtitle ? <p className="bfields-card__desc">{field.subtitle}</p> : null}
 					</div>
@@ -313,9 +307,6 @@ export default function FieldRenderer({
 				<h4 className="bfields-row__title">
 					{field.title}
 					{switcher}
-					{field.pro ? (
-						<span className="bfields-badge--pro">{__('Pro', 'bfields')}</span>
-					) : null}
 				</h4>
 
 				{/* One line under the title, as in Figma: the newer `desc` when there is one. */}
@@ -389,7 +380,6 @@ export default function FieldRenderer({
 		!wide && field.core === 'media' ? 'bfields-row--media' : '',
 		field.layout === 'selector' ? 'bfields-row--selector' : '',
 		below.length > 0 ? 'bfields-row--below' : '',
-		field.pro ? 'bfields-row--locked' : '',
 		field.class,
 	]
 		.filter(Boolean)

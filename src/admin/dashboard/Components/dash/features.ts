@@ -20,12 +20,12 @@ const COPY: [string, string][] = [
     [__('Elementor Widget/Addons', '3d-viewer'), __('Use with Elementor and more add-ons.', '3d-viewer')],
     [__('Show/Hide Fullscreen Button on the Viewer', '3d-viewer'), __('Toggle fullscreen button visibility.', '3d-viewer')],
     [__('Preset to save your preferred viewer configurations', '3d-viewer'), __('Save and reuse your settings.', '3d-viewer')],
-    [__('Auto-Rotation to view in 360° without interaction', '3d-viewer'), __('Enable automatic rotation.', '3d-viewer')],
-    [__('Full viewer settings on Elementor widget/addons', '3d-viewer'), __('Advanced viewer settings in Elementor.', '3d-viewer')],
+    [__('Auto-rotation in every viewer', '3d-viewer'), __('With speed and delay settings.', '3d-viewer')],
+    [__('Pro viewer settings in the Elementor widget', '3d-viewer'), __('Hotspots, galleries and the other Pro options in Elementor.', '3d-viewer')],
     [__('Add multiple 3D models into a single viewer gallery', '3d-viewer'), __('Create galleries with multiple models.', '3d-viewer')],
     [__('Add 3D models for each variant for the WooCommerce product', '3d-viewer'), __('Show different models for each variant.', '3d-viewer')],
     [__('Adjust lighting, shadow intensity, and exposure', '3d-viewer'), __('Control lighting and visual effects.', '3d-viewer')],
-    [__('Enable or disable auto-rotate, and autoplay', '3d-viewer'), __('More control over viewer behavior.', '3d-viewer')],
+    [__('Auto-rotate speed and delay, and animation autoplay', '3d-viewer'), __('More control over viewer behavior.', '3d-viewer')],
     [__('Set a custom camera angle for the perfect first impression', '3d-viewer'), __('Create the best initial view for your audience.', '3d-viewer')],
     [__('Includes all the premium extensions', '3d-viewer'), ''],
 ];
@@ -69,7 +69,6 @@ export const COMPARE_ROWS: (Feature & { free: boolean })[] = [
     { key: 'variations', free: false, title: __('A different 3D model for each WooCommerce variation', '3d-viewer'), desc: '' },
     { key: 'autoplay', free: false, title: __('Autoplay', '3d-viewer'), desc: '' },
     { key: 'camera', free: false, title: __('A custom camera angle for the first view', '3d-viewer'), desc: '' },
-    { key: 'elementor-full', free: false, title: __('Full viewer settings in the Elementor widget', '3d-viewer'), desc: '' },
     { key: 'tone-mapping', free: false, title: __('Tone mapping and textures', '3d-viewer'), desc: '' },
     { key: 'presets', free: false, title: __('Saved viewer presets', '3d-viewer'), desc: '' },
     { key: 'ar', free: true, title: __('Augmented reality', '3d-viewer'), desc: __('Visitors on supported phones place the model in their own room, and desktop visitors scan a QR code to open it on their phone.', '3d-viewer') },
@@ -83,7 +82,7 @@ export const COMPARE_ROWS: (Feature & { free: boolean })[] = [
     { key: 'lazy', free: true, title: __('Lazy loading', '3d-viewer'), desc: __('Models load only when they scroll into view.', '3d-viewer') },
     { key: 'external-url', free: true, title: __('Load models from an external URL', '3d-viewer'), desc: '' },
     { key: 'poster', free: true, title: __('A poster image while the model loads', '3d-viewer'), desc: '' },
-    { key: 'progress', free: true, title: __('Loading progress as a percentage', '3d-viewer'), desc: __('In the Gutenberg block and Elementor widget.', '3d-viewer') },
+    { key: 'progress', free: true, title: __('Loading progress as a percentage', '3d-viewer'), desc: __('In every viewer, WooCommerce and FluentCart included.', '3d-viewer') },
 ];
 
 /* Plan blurbs with the design's tense fix (P4); anything else shows Freemius' own. */

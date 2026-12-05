@@ -2,126 +2,126 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: bfields 1.1.2\n"
+"Project-Id-Version: bfields 1.1.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bfields\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-08T09:11:34+00:00\n"
+"POT-Creation-Date: 2026-12-05T13:04:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bfields\n"
 
-#: php/compat/Codestar.php:78
+#: php/compat/Codestar.php:79
 msgid "bfields does not implement Customizer options. Keep this screen on Codestar."
 msgstr ""
 
-#: php/compat/Codestar.php:90
+#: php/compat/Codestar.php:91
 msgid "bfields does not implement the shortcode generator. Keep this screen on Codestar."
 msgstr ""
 
-#: php/compat/Codestar.php:102
+#: php/compat/Codestar.php:103
 msgid "bfields does not implement widgets. Keep this screen on Codestar."
 msgstr ""
 
-#: php/includes/Choices.php:110
-#: php/includes/Choices.php:130
-#: php/includes/Choices.php:159
+#: php/includes/Choices.php:111
+#: php/includes/Choices.php:131
+#: php/includes/Choices.php:160
 msgid "Unknown field."
 msgstr ""
 
-#: php/includes/Choices.php:121
+#: php/includes/Choices.php:122
 msgid "You do not have permission to do that."
 msgstr ""
 
-#: php/includes/Metabox.php:349
+#: php/includes/Metabox.php:350
 msgid "Copy and paste this shortcode into your posts, pages and widget"
 msgstr ""
 
-#: php/includes/Metabox.php:358
+#: php/includes/Metabox.php:359
 msgid "Move to Trash"
 msgstr ""
 
-#: php/includes/Metabox.php:358
+#: php/includes/Metabox.php:359
 msgid "Delete permanently"
 msgstr ""
 
-#: php/includes/Metabox.php:387
+#: php/includes/Metabox.php:388
 #: build/index.js:20
 msgid "Post updated."
 msgstr ""
 
-#: php/includes/Metabox.php:441
+#: php/includes/Metabox.php:442
 #: build/index.js:20
 msgid "These settings were not saved: your account is not allowed to change them."
 msgstr ""
 
-#: php/includes/Metabox.php:452
+#: php/includes/Metabox.php:453
 msgid "These settings were not saved because the page was open too long. Make your changes again and click Update."
 msgstr ""
 
-#: php/includes/Mount.php:88
+#: php/includes/Mount.php:89
 msgid "Loading these settings…"
 msgstr ""
 
-#: php/includes/Mount.php:88
+#: php/includes/Mount.php:89
 msgid "Loading the settings…"
 msgstr ""
 
-#: php/includes/Mount.php:96
+#: php/includes/Mount.php:97
 msgid "These settings are taking longer than usual to load, or they could not load on this site. Nothing has changed: saving the post will not change them."
 msgstr ""
 
-#: php/includes/Mount.php:97
+#: php/includes/Mount.php:98
 msgid "This screen is taking longer than usual to load, or it could not load on this site. Your saved settings are safe and unchanged."
 msgstr ""
 
-#: php/includes/Mount.php:101
+#: php/includes/Mount.php:102
 #: build/index.js:20
 msgid "Switch to the classic interface"
 msgstr ""
 
-#: php/includes/OptionsPage.php:134
+#: php/includes/OptionsPage.php:135
 msgid "You do not have permission to edit these settings."
 msgstr ""
 
-#: php/includes/OptionsPage.php:194
-#: php/includes/OptionsPage.php:226
+#: php/includes/OptionsPage.php:195
+#: php/includes/OptionsPage.php:227
 msgid "Unknown settings screen."
 msgstr ""
 
-#: php/includes/OptionsPage.php:204
+#: php/includes/OptionsPage.php:205
 msgid "You do not have permission to save these settings."
 msgstr ""
 
-#: php/includes/OptionsPage.php:232
+#: php/includes/OptionsPage.php:233
 msgid "Malformed request."
 msgstr ""
 
-#: php/includes/OptionsPage.php:242
+#: php/includes/OptionsPage.php:243
 #: build/index.js:18
 msgid "This page is out of date. Reload and try again."
 msgstr ""
 
-#: php/includes/OptionsPage.php:253
-#: php/includes/OptionsPage.php:260
+#: php/includes/OptionsPage.php:254
+#: php/includes/OptionsPage.php:261
 msgid "Reset is not available on this screen."
 msgstr ""
 
-#: php/includes/OptionsPage.php:271
+#: php/includes/OptionsPage.php:272
 msgid "Nothing to save."
 msgstr ""
 
 #. translators: %s: Codestar `database` value.
-#: php/includes/Registry.php:121
+#: php/includes/Registry.php:122
 #, php-format
 msgid "bfields does not implement the \"%s\" database option. Keep this screen on Codestar."
 msgstr ""
 
 #. translators: %s: Codestar `data_type` value.
-#: php/includes/Registry.php:126
+#: php/includes/Registry.php:127
 #, php-format
 msgid "bfields does not implement data_type \"%s\" for meta boxes. Keep this screen on Codestar."
 msgstr ""
@@ -130,41 +130,41 @@ msgstr ""
 msgid "This value is not valid."
 msgstr ""
 
-#: php/includes/Schema.php:349
+#: php/includes/Schema.php:350
 msgid "A \"field_group\" holds no value: its \"default\" and \"responsive\" keys are ignored. Set them on its fields."
 msgstr ""
 
-#: php/includes/Schema.php:358
+#: php/includes/Schema.php:359
 msgid "A \"field_group\" inside another \"field_group\" is not drawn as its own card; its fields join the outer group."
 msgstr ""
 
-#: php/includes/Schema.php:364
+#: php/includes/Schema.php:365
 msgid "A \"field_group\" inside a repeater row or a fieldset is not drawn as a card; its fields are shown flat."
 msgstr ""
 
 #. translators: %s: field_group id.
-#: php/includes/Schema.php:452
+#: php/includes/Schema.php:453
 #, php-format
 msgid "The field_group id \"%s\" is also used by a field or another group on this screen. Group ids are never stored, but they must be unique."
 msgstr ""
 
-#: php/includes/Schema.php:532
+#: php/includes/Schema.php:533
 msgid "A \"field_group\" dependency and a field dependency inside it disagree on the global (4th) flag; Codestar applies one flag to both."
 msgstr ""
 
 #. translators: %s: field type.
-#: php/includes/Schema.php:613
+#: php/includes/Schema.php:614
 #, php-format
 msgid "bfields has no renderer for the field type \"%s\". Its stored value is preserved but it cannot be edited. Map it with the bfields_type_map filter."
 msgstr ""
 
 #. translators: %s: field type.
-#: php/includes/Schema.php:1087
+#: php/includes/Schema.php:1086
 #, php-format
 msgid "A \"%s\" field cannot be responsive. Make its sub-fields responsive instead."
 msgstr ""
 
-#: php/includes/Storage/PostMeta.php:157
+#: php/includes/Storage/PostMeta.php:158
 msgid "bfields only stores meta boxes with data_type \"serialize\". Nothing was saved."
 msgstr ""
 
@@ -364,10 +364,6 @@ msgstr ""
 #: build/index.js:16
 #, js-format
 msgid "“%s” cannot be edited in this interface yet. Its saved value is preserved."
-msgstr ""
-
-#: build/index.js:16
-msgid "Pro"
 msgstr ""
 
 #. translators: %d: the row's position in the list.
@@ -578,10 +574,6 @@ msgid "Copied"
 msgstr ""
 
 #: build/index.js:20
-msgid "Shortcode"
-msgstr ""
-
-#: build/index.js:20
 msgid "Updating…"
 msgstr ""
 
@@ -599,6 +591,18 @@ msgstr ""
 
 #: build/index.js:20
 msgid "Not saved — show message"
+msgstr ""
+
+#: build/index.js:20
+msgid "Loading…"
+msgstr ""
+
+#: build/index.js:20
+msgid "Ready"
+msgstr ""
+
+#: build/index.js:20
+msgid "Error"
 msgstr ""
 
 #: build/index.js:20

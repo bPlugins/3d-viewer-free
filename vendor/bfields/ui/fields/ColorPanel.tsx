@@ -82,7 +82,7 @@ export function normaliseTyped(typed: string): string | null {
 
 const FOCUSABLE = 'input:not(:disabled), button:not(:disabled)';
 
-type Props = Pick<FieldComponentProps, 'field' | 'locked' | 'onChange'> & {
+type Props = Pick<FieldComponentProps, 'field' | 'onChange'> & {
 	id: string;
 	text: string;
 	/** `true` when focus should go back to the opener (Escape). */
@@ -106,7 +106,7 @@ export const swatchFor = (text: string, fallback: string): { paint?: string; mod
 /** A default worth a button: a real colour, not '' or `transparent` (Transparent already writes that). */
 export const hasDefaultColour = (fallback: string): boolean => fallback !== '' && fallback.toLowerCase() !== 'transparent';
 
-export default function ColorPanel({ id, field, locked, onChange, text, onClose }: Props) {
+export default function ColorPanel({ id, field, onChange, text, onClose }: Props) {
 	const panel = useRef<HTMLDivElement>(null);
 	const valueInput = useRef<HTMLInputElement>(null);
 	const parsed = parseColor(text);
@@ -218,7 +218,6 @@ export default function ColorPanel({ id, field, locked, onChange, text, onClose 
 						type="color"
 						className="bfields-colorpanel__native"
 						value={parsed ? formatColor({ ...parsed, a: 1 }) : '#ffffff'}
-						disabled={locked}
 						aria-label={__('Pick a colour', 'bfields')}
 						// Keeps the alpha the value already had.
 						onChange={(event) => {
@@ -234,7 +233,6 @@ export default function ColorPanel({ id, field, locked, onChange, text, onClose 
 					type="text"
 					className="bfields-input bfields-colorpanel__text"
 					value={draft ?? text}
-					disabled={locked}
 					placeholder={fallback || __('Default', 'bfields')}
 					aria-label={__('Colour value', 'bfields')}
 					spellCheck={false}
@@ -260,7 +258,7 @@ export default function ColorPanel({ id, field, locked, onChange, text, onClose 
 					min={0}
 					max={100}
 					value={alpha}
-					disabled={locked || !parsed}
+					disabled={!parsed}
 					style={{ '--bfields-range-pct': `${parsed ? alpha : 0}%` } as Record<string, string>}
 					aria-valuetext={parsed ? `${alpha}%` : __('Not available', 'bfields')}
 					onChange={(event) => parsed && onChange(formatColor({ ...parsed, a: Number(event.target.value) / 100 }))}
@@ -272,7 +270,7 @@ export default function ColorPanel({ id, field, locked, onChange, text, onClose 
 				<button
 					type="button"
 					className="bfields-colorpanel__action"
-					disabled={locked || text === 'transparent'}
+					disabled={text === 'transparent'}
 					onClick={() => act('transparent')}
 				>
 					{__('Transparent', 'bfields')}
@@ -281,7 +279,7 @@ export default function ColorPanel({ id, field, locked, onChange, text, onClose 
 					<button
 						type="button"
 						className="bfields-colorpanel__action"
-						disabled={locked || text === fallback}
+						disabled={text === fallback}
 						title={sprintf(
 							/* translators: %s: the field's default colour, e.g. "#ffffff". */
 							__('Back to %s', 'bfields'),
@@ -295,7 +293,7 @@ export default function ColorPanel({ id, field, locked, onChange, text, onClose 
 				<button
 					type="button"
 					className="bfields-colorpanel__action"
-					disabled={locked || text === ''}
+					disabled={text === ''}
 					onClick={() => act('')}
 				>
 					{__('Clear', 'bfields')}
