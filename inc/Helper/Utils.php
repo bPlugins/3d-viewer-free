@@ -387,6 +387,44 @@ class Utils
     }
 
     /** A http(s) or site-relative media URL, else ''. model-viewer opens `ios-src` as a link on iOS, so other schemes must never reach it. */
+    /**
+     * Viewer attributes with `styles` and `uniqueId` made safe for the inline CSS the front end builds from them.
+     * A style value that could break out of its declaration is dropped; normal colours and sizes pass unchanged.
+     *
+     * @param array<string, mixed> $attributes
+     * @return array<string, mixed>
+     */
+    public static function safeStyleAttributes(array $attributes): array
+    {
+        if (isset($attributes['uniqueId']) && is_string($attributes['uniqueId'])) {
+            $attributes['uniqueId'] = preg_replace('/[^A-Za-z0-9_-]/', '', $attributes['uniqueId']);
+        }
+        if (isset($attributes['styles']) && is_array($attributes['styles'])) {
+            $attributes['styles'] = self::safeStyles($attributes['styles']);
+        }
+
+        return $attributes;
+    }
+
+    /**
+     * @param array<mixed> $styles
+     * @return array<mixed>
+     */
+    private static function safeStyles(array $styles): array
+    {
+        foreach ($styles as $key => $value) {
+            if (is_array($value)) {
+                $styles[$key] = self::safeStyles($value);
+            } elseif ('bgImage' === $key) {
+                $styles[$key] = is_string($value) ? esc_url_raw($value, ['http', 'https']) : '';
+            } elseif (is_string($value) && preg_match('#[^a-zA-Z0-9\#%.,()\s+\-/]|/\*|url\s*\(|expression\s*\(|image(-set)?\s*\(#i', $value)) {
+                $styles[$key] = '';
+            }
+        }
+
+        return $styles;
+    }
+
     public static function safeMediaUrl($url): string
     {
         $url = is_string($url) ? trim($url) : '';
@@ -429,7 +467,7 @@ class Utils
     {
         $modelUrl = self::viewerModelSrc($meta);
 
-        return [
+        return self::safeStyleAttributes([
             'model' => [
                 'modelUrl' => $modelUrl,
                 'poster' => self::viewerPoster($meta),
@@ -457,7 +495,7 @@ class Utils
             'zoomInOutBtn' => $meta('bp_3d_zoom_in_out_btn', '0', true),
             'cameraBtn' => $meta('bp_3d_camera_btn', '0', true),
             'downloadBtn' => $meta('bp_3d_download_btn', '0', true),
-            'loadingPercentage' => false,
+            'loadingPercentage' => $meta('bp_model_progress_percent', '0', true),
             'progressBar' => $meta('bp_3d_progressbar', '0', true),
             'environmentImage' => self::resolveEnvironmentImage($meta('bp_3d_environment_image_preset'), $meta('bp_3d_environment_image')),
             'exposure' => $meta('3d_exposure', '1'),
@@ -469,6 +507,6 @@ class Utils
                 'height' => $meta('bp_3d_height', '100', false, 'height') . $meta('bp_3d_height', '%', false, 'unit'),
                 'bgColor' => $meta('bp_model_bg'),
             ],
-        ];
+        ]);
     }
 }

@@ -232,7 +232,7 @@ final class Registrar
         return false;
     }
 
-    /** Modern-only, at any depth: per-device sizes keep their nested {tablet, mobile}; `bp3d-readonly` rows lock as `pro`, never saved; `modern_dependency` replaces `dependency`. */
+    /** Modern-only, at any depth: per-device sizes keep their nested {tablet, mobile}; `modern_dependency` replaces `dependency`. */
     private static function modernFields(array $fields): array
     {
         foreach ($fields as $i => $field) {
@@ -242,10 +242,6 @@ final class Registrar
 
             if (($field['type'] ?? '') === 'bp3d_responsive_dimensions') {
                 $fields[$i]['responsive'] = true;
-            }
-
-            if (isset($field['class']) && is_string($field['class']) && preg_match('/(^|\s)bp3d-readonly(\s|$)/', $field['class'])) {
-                $fields[$i]['pro'] = true;
             }
 
             if (isset($field['modern_dependency'])) {

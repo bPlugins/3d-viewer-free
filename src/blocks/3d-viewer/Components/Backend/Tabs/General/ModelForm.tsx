@@ -11,7 +11,7 @@ import Title from "../../../../../../components/Title";
 import BInfoControl from "../../../../../../components/BInfoControl";
 import { MODEL_MEDIA_TYPES } from "../../../../../../utils/modelMediaTypes";
 import { helpText, pricingUrl } from "../../../../../../utils/constant";
-import { PremiumPanel } from "../../../../../../../../bpl-tools/ProControls";
+import PremiumPanel from "../../../../../../../../bpl-tools/ProControls/PremiumPanel";
 
 
 interface ModelFormProps {

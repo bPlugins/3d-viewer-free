@@ -4,7 +4,6 @@ import Title from "../../../../../../components/Title";
 import SettingsIcon from "../../../../../../icons/SettingsIcon";
 import BInfoControl from "../../../../../../components/BInfoControl";
 import { helpText } from "../../../../../../utils/constant";
-import Notice from "../../../../../../../../bpl-tools/Components/Notice";
 
 interface OptionsProps {
   attributes: any;
@@ -13,7 +12,7 @@ interface OptionsProps {
 }
 
 const Options = ({ attributes, setAttributes }: OptionsProps) => {
-  const { fullscreen, cameraBtn, downloadBtn, lazyLoad, loadingPercentage, model, mouseControl, progressBar, zoomInOutBtn, exposure = 1, shadow = true } = attributes;
+  const { fullscreen, cameraBtn, downloadBtn, lazyLoad, loadingPercentage, model, mouseControl, progressBar, zoom = true, zoomInOutBtn, exposure = 1, shadow = true } = attributes;
 
   return (
     <>
@@ -34,16 +33,12 @@ const Options = ({ attributes, setAttributes }: OptionsProps) => {
 
             <BInfoControl Component={ToggleControl} className="mt10" label={__("Capture image", "3d-viewer")} checked={cameraBtn} onChange={() => setAttributes({ cameraBtn: !cameraBtn })} info={helpText.cameraBtn} />
             <BInfoControl Component={ToggleControl} className="mt10" label={__("3D File Download Button", "3d-viewer")} checked={downloadBtn} onChange={() => setAttributes({ downloadBtn: !downloadBtn })} info={helpText.downloadBtn} />
+            <BInfoControl Component={ToggleControl} className="mt10" label={__("Zoom", "3d-viewer")} checked={zoom} onChange={() => setAttributes({ zoom: !zoom })} info={helpText.zoom} />
             <BInfoControl Component={ToggleControl} className="mt10" label={__("Zoom In/Out Button", "3d-viewer")} checked={zoomInOutBtn} onChange={() => setAttributes({ zoomInOutBtn: !zoomInOutBtn })} info={helpText.zoomInOutBtn} />
 
             <BInfoControl Component={ToggleControl} className="mt5" label={__("Enable Shadow", "3d-viewer")} checked={shadow} onChange={() => setAttributes({ shadow: !shadow })} info={helpText.shadow} />
 
             <BInfoControl Component={RangeControl} labelPosition="side" label={__("Exposure", "3d-viewer")} value={exposure} onChange={(exposure: number) => setAttributes({ exposure })} min={0.1} step={0.1} max={5} info={__("Adjusts the brightness of the model scene. Higher values make the model brighter.", "3d-viewer")} />
-
-            <Notice status={"premium"} isIcon={true}>
-              {__("autoplay, variant selector, animation selector, lock left-right, up-down rotation, auto rotate, zoom, set initial zoom available in premium version", "3d-viewer")}
-            </Notice>
-
 
           </>
         )}

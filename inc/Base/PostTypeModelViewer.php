@@ -217,11 +217,12 @@ class PostTypeModelViewer
             'capability_type' => 'post',
             'has_archive' => false,
             'hierarchical' => false,
-            'menu_position' => 15,
+            // Below Settings, away from the core menus.
+            'menu_position' => 81,
             'supports' => ['title', 'editor'],
             'show_in_rest' => true,
+            // A new viewer starts with the 3D Viewer block; other blocks may be added (the shortcode renders only the viewer block).
             'template' => [['b3dviewer/modelviewer']],
-            'template_lock' => 'all',
         ]);
     }
 

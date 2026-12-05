@@ -23,12 +23,32 @@ if (!defined('ABSPATH')) {
  * Flag a single, explicit activation so the next admin page can open the guided setup once.
  * Bulk, network-wide and WP-CLI activations never redirect; the flag holds the activation time.
  */
+/**
+ * Whether 3D Viewer Premium is active (in any folder; its main file name never changes).
+ * Free then stays idle whatever the load order, so Premium always runs and free never deactivates it.
+ */
+if (!function_exists('bp3d_premium_is_active')) {
+    function bp3d_premium_is_active(): bool
+    {
+        $plugins = (array) get_option('active_plugins', []);
+        if (is_multisite()) {
+            $plugins = array_merge($plugins, array_keys((array) get_site_option('active_sitewide_plugins', [])));
+        }
+        foreach ($plugins as $plugin) {
+            if (is_string($plugin) && basename($plugin) === '3d-viewer-premium.php' && file_exists(dirname(__DIR__) . '/' . $plugin)) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
 if (!function_exists('bp3d_flag_onboarding_redirect')) {
     function bp3d_flag_onboarding_redirect($network_wide = false)
     {
         // phpcs:ignore WordPress.Security.NonceVerification -- Read-only check; WordPress verified the activation request.
         $bulk = isset($_REQUEST['action']) && in_array($_REQUEST['action'], ['activate-selected', 'activate-multi'], true);
-        if ($network_wide || $bulk || (defined('WP_CLI') && WP_CLI) || wp_doing_ajax()) {
+        if ($network_wide || $bulk || (defined('WP_CLI') && WP_CLI) || wp_doing_ajax() || bp3d_premium_is_active()) {
             return;
         }
         update_option('bp3d_onboarding_redirect', time(), false);
@@ -36,18 +56,14 @@ if (!function_exists('bp3d_flag_onboarding_redirect')) {
 }
 register_activation_hook(__FILE__, 'bp3d_flag_onboarding_redirect');
 
-// 3D Viewer Premium loaded first and provides everything; stay idle and never deactivate it.
-if (!function_exists('bp3d_fs')) {
+// 3D Viewer Premium provides everything; stay idle and never deactivate it.
+if (!function_exists('bp3d_fs') && !bp3d_premium_is_active()) {
 
     if (file_exists(dirname(__FILE__) . '/vendor/autoload.php')) {
         require_once(dirname(__FILE__) . '/vendor/autoload.php');
     }
     if (file_exists(dirname(__FILE__) . '/inc/admin.php')) {
         require_once(dirname(__FILE__) . '/inc/admin.php');
-    }
-    // Black Friday sale page and the sale facts Promo reads.
-    if (file_exists(dirname(__FILE__) . '/inc/Deal.php')) {
-        require_once(dirname(__FILE__) . '/inc/Deal.php');
     }
 
     if (defined('WP_DEBUG') && WP_DEBUG === true) {
@@ -84,6 +100,8 @@ if (!function_exists('bp3d_fs')) {
                     'support' => false,
                     'affiliation' => false,
                     'contact' => false,
+                    // Help & Demos has the Pricing tab; Freemius's own page loads remote scripts.
+                    'pricing' => false,
                 ),
             ));
         }
@@ -93,8 +111,19 @@ if (!function_exists('bp3d_fs')) {
 
     // Init Freemius.
     bp3d_fs();
+    // Freemius's own pricing page loads remote checkout scripts. A custom pricing URL stops Freemius from
+    // registering that page and sends its links to the Help & Demos Pricing tab instead.
+    bp3d_fs()->add_filter('pricing_url', function () {
+        return admin_url('edit.php?post_type=bp3d-model-viewer&page=3d-viewer#/pricing');
+    });
+    bp3d_fs()->add_filter('is_pricing_page_visible', '__return_false');
     // Signal that SDK was initiated.
     do_action('bp3d_fs_loaded');
+
+    // Never ship a root uninstall.php: WordPress would run it instead of Freemius' uninstall hook.
+    bp3d_fs()->add_action('after_uninstall', function () {
+        require_once BP3D_PATH . 'inc/uninstall.php';
+    });
 
 
     // External files Inclusion

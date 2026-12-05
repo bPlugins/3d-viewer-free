@@ -96,7 +96,7 @@ class ViewerListModern
         ];
     }
 
-    /** First block, as the shortcode renders it; the free block has one model. */
+    /** The 3D Viewer block, as the shortcode renders it; the free block has one model. */
     private static function fromBlock(int $post_id): array
     {
         $block = Block::getBlock($post_id);

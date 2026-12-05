@@ -1,4 +1,5 @@
 import jsonParse from '../utils/jsonParse';
+import { safeStyleAttributes } from '../utils/safeStyles';
 import FrontEnd, { FrontEndAttributes } from './Components/FrontEnd';
 
 const { createRoot } = (window as any).ReactDOM;
@@ -33,7 +34,7 @@ const initializeAddon = (dom: HTMLElement | null): void => {
     if (dom.getAttribute('data-rendered') === 'true') return;
 
     const dataset = dom.dataset;
-    const attributes = dataset.attributes ? jsonParse(dataset.attributes) as FrontEndAttributes : null;
+    const attributes = dataset.attributes ? safeStyleAttributes(jsonParse(dataset.attributes) as FrontEndAttributes) : null;
 
     if (!attributes) return;
     dom.removeAttribute('data-attributes');

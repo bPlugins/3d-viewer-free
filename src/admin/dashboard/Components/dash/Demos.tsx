@@ -25,13 +25,13 @@ const FILTERS = [
     { id: 'performance', label: __('Performance & Mobile', '3d-viewer'), w: 170 },
 ];
 
-const Hero = ({ isPremium, name, count }: { isPremium: boolean; name: string; count: number }) => {
+const Hero = ({ name, count }: { name: string; count: number }) => {
     const title = sprintf(/* translators: %s: plugin name. */ __('See the %s in action', '3d-viewer'), name);
     const countLabel = sprintf(/* translators: %d: number of demos. */ _n('%d Demo Example', '%d Demo Examples', count, '3d-viewer'), count);
 
     return <section className='bp3d-dash-hero bp3d-dash-hero--wide'>
         <div className='bp3d-dash-hero__copy'>
-            <PlanTags isPremium={isPremium} />
+            <PlanTags />
             <div className='bp3d-dash-hero__lede'>
                 <h1>{title}</h1>
                 <div>
@@ -63,14 +63,14 @@ const Hero = ({ isPremium, name, count }: { isPremium: boolean; name: string; co
     </section>;
 };
 
-const DemoCard = ({ demo, isPremium, onPreview }: { demo: DemoItem; isPremium: boolean; onPreview: () => void }) => {
+const DemoCard = ({ demo, onPreview }: { demo: DemoItem; onPreview: () => void }) => {
     const [bg, color] = TONES[demo.tone];
 
     return <article className='bp3d-dash-demo'>
         <div>
             <div className='bp3d-dash-demo__stage'>
                 <span className='bp3d-dash-demo__tag' style={{ background: bg, color }}>{demo.tag.toUpperCase()}</span>
-                {demo.pro && !isPremium && <span className='bp3d-dash-demo__pro'>{__('Pro', '3d-viewer').toUpperCase()}</span>}
+                {demo.pro && <span className='bp3d-dash-demo__pro'>{__('Pro', '3d-viewer').toUpperCase()}</span>}
                 <img src={imageUrl(`demo-${demo.image}`)} alt='' />
             </div>
             <div className='bp3d-dash-demo__copy'>
@@ -190,7 +190,7 @@ const DemoModal = ({ demos, index, setIndex }: { demos: DemoItem[]; index: numbe
 };
 
 const Demos = (props: any) => {
-    const { demoInfo, isPremium, name } = props;
+    const { demoInfo, name } = props;
     const demos: DemoItem[] = demoInfo.demos;
     const [filter, setFilter] = useState('all');
     const [query, setQuery] = useState('');
@@ -205,7 +205,7 @@ const Demos = (props: any) => {
     }, [demos, filter, query]);
 
     return <div className='bp3d-dash-wide'>
-        <Hero isPremium={isPremium} name={name} count={demos.length} />
+        <Hero name={name} count={demos.length} />
 
         <div className='bp3d-dash-filters'>
             <SearchField placeholder={__('Search demos...', '3d-viewer')} label={__('Search demos', '3d-viewer')} iconSize={16} weight={2} value={query} onChange={setQuery} />
@@ -239,7 +239,7 @@ const Demos = (props: any) => {
         </div>
 
         <div className='bp3d-dash-demos'>
-            {shown.map((d, i) => <DemoCard key={d.url} demo={d} isPremium={isPremium} onPreview={() => setOpen(i)} />)}
+            {shown.map((d, i) => <DemoCard key={d.url} demo={d} onPreview={() => setOpen(i)} />)}
             {!shown.length && <p className='bp3d-dash-text bp3d-dash-demos__empty'>{__('No demos match your search.', '3d-viewer')}</p>}
         </div>
 

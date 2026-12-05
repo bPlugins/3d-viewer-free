@@ -10,7 +10,6 @@ export interface WizardUrls {
 }
 
 export interface WizardConfig {
-    isPremium: boolean;
     ajaxAction: string;
     nonce: string;
     dir: string;
@@ -41,7 +40,6 @@ export const config = (): WizardConfig => {
     }
 
     cached = {
-        isPremium: !!raw.isPremium,
         ajaxAction: raw.ajaxAction || '',
         nonce: raw.nonce || '',
         dir: raw.dir || '',
@@ -52,8 +50,6 @@ export const config = (): WizardConfig => {
 
     return cached;
 };
-
-export const isPremium = (): boolean => config().isPremium;
 
 export const hasElementor = (): boolean => config().hasElementor;
 

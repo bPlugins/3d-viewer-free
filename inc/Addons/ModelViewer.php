@@ -12,8 +12,7 @@ if (!defined('ABSPATH')) {
  * 3D Model Viewer Elementor widget.
  *
  * Provides a full-featured Elementor widget for embedding 3D models
- * with controls for viewer type, rotation, shadows, animations,
- * dimensions, backgrounds, and more.
+ * with controls for viewer type, shadows, dimensions, backgrounds, and more.
  */
 class ModelViewer extends \Elementor\Widget_Base
 {
@@ -523,7 +522,7 @@ class ModelViewer extends \Elementor\Widget_Base
         Addons::enqueueViewerLibrary($finalData['currentViewer']);
         ?>
 
-        <div class="modelViewerBlock elementor" data-attributes='<?php echo esc_attr(wp_json_encode($finalData)); ?>'></div>
+        <div class="modelViewerBlock elementor" data-attributes='<?php echo esc_attr(wp_json_encode(\BP3D\Helper\Utils::safeStyleAttributes($finalData))); ?>'></div>
 
         <?php
     }

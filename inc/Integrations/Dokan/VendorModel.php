@@ -374,7 +374,7 @@ class VendorModel
             $requested = $resolved['viewer_position'] ?? 'keep';
             $new_position = null;
 
-            // A stored value outside the vendor's tier (tab, custom_selector) is never overwritten.
+            // A stored value outside these positions (tab, custom_selector) is never overwritten.
             if ($absent || $in_tier) {
                 if (!empty($ctx['position_editable']) && is_string($requested) && $requested !== 'keep' && in_array($requested, $positions, true)) {
                     $new_position = $requested;

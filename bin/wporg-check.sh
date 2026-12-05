@@ -79,6 +79,57 @@ done
 echo "== Public AJAX handlers (review each: no option/transient names or TTLs from the request)"
 report warning "wp_ajax_nopriv handler" "wp_ajax_nopriv_[A-Za-z0-9_]+" '*.php'
 
+echo "== Pro leftovers (Guideline 5: lock CSS, plan flags)"
+report error "Pro-lock CSS (import bpl-tools ProControls per component, not the index)" \
+	'\.(bplProIdentifier|labelPro|bplProGroupBtn|bplProModal|bPlProAds|bPlAdvertiseCard|radioControlRadioControlPro)\b' '*.css'
+report error "Plan flag in shipped code" '\b(isPremium|isPro)\b' '*.php' '*.js'
+report error "Plan tier value" "'tier'[[:space:]]*=>" '*.php'
+
+echo "== Remote media (Guideline 8: no hosted images, video or icons in bundles)"
+report error "Remote media host" \
+	'https?://([a-z0-9-]+\.)*(unsplash\.com|picsum\.photos|ibb\.co|imgur\.com|pexels\.com|placehold\.co|placeholder\.com|ps\.w\.org|cdn\.plyr\.io|interactive-examples\.mdn\.mozilla\.net)[^"'"'"' )]*' \
+	'*.php' '*.js' '*.css' '*.json'
+
+echo "== Admin and post type (menu below Settings, no single-block lock, no core includes)"
+while IFS= read -r hit; do
+	[ -z "$hit" ] && continue
+	pos="${hit##*=>}"; pos="${pos//[^0-9]/}"
+	[ -n "$pos" ] && [ "$pos" -lt 81 ] && annotate error "${hit%%:*}" "$(echo "$hit" | cut -d: -f2)" "menu_position $pos sits among the core menus; use 81 or more"
+done < <(grep -rnE --include='*.php' --exclude-dir=freemius --exclude-dir=vendor "'menu_position'[[:space:]]*=>[[:space:]]*[0-9]+" "$DIR" 2>/dev/null)
+report error "Post type locked to one block (template_lock)" "'template_lock'[[:space:]]*=>" '*.php'
+report error "Direct include of a WordPress core file" 'require(_once)?[[:space:](]*ABSPATH[[:space:]]*\.[[:space:]]*WPINC' '*.php'
+report warning "First parsed block used unchecked (render only the plugin's own block)" 'parse_blocks\([^;]*\)\[0\]|\$blocks\[0\]' '*.php'
+
+echo "== Freemius"
+grep -qE "'pricing'[[:space:]]*=>[[:space:]]*false" "$DIR/$SLUG.php" || annotate error "$DIR/$SLUG.php" 1 "Freemius menu needs 'pricing' => false (its pricing page loads Google Analytics and remote checkout)"
+grep -qE "add_filter\([[:space:]]*'pricing_url'" "$DIR/$SLUG.php" || annotate error "$DIR/$SLUG.php" 1 "Freemius needs a 'pricing_url' filter, or it still registers its own pricing page (reachable by URL)"
+[ -f "$DIR/uninstall.php" ] && annotate error "$DIR/uninstall.php" 1 "Freemius forbids a root uninstall.php (WordPress skips its uninstall hook); clean up from its 'after_uninstall' action"
+grep -qE "add_action\([[:space:]]*'after_uninstall'" "$DIR/$SLUG.php" || annotate error "$DIR/$SLUG.php" 1 "Uninstall cleanup must hook Freemius' 'after_uninstall' action"
+
+echo "== Free + Premium (free must stay idle while Premium is active, in any load order)"
+grep -qE "if \(!function_exists\('bp3d_fs'\) && !bp3d_premium_is_active\(\)\)" "$DIR/$SLUG.php" \
+	|| annotate error "$DIR/$SLUG.php" 1 "Boot guard must be: if (!function_exists('bp3d_fs') && !bp3d_premium_is_active())"
+
+echo "== Direct access guard (Plugin Check accepts only exit/die after an ABSPATH check)"
+while IFS= read -r hit; do
+	[ -z "$hit" ] && continue
+	annotate error "${hit%%:*}" "$(echo "$hit" | cut -d: -f2)" "ABSPATH guard returns instead of exiting: put if (!defined('ABSPATH')) { exit; } first"
+done < <(find "$DIR" -name '*.php' -not -path '*/vendor/freemius/*' -print0 | xargs -0 awk '
+	FNR == 1 { armed = 0 }
+	/defined\([[:space:]]*.ABSPATH.[[:space:]]*\)/ { if ($0 ~ /return[[:space:]]*;/) { print FILENAME ":" FNR; next } armed = 1; next }
+	armed && NF { if ($0 ~ /^[[:space:]]*\{?[[:space:]]*return[[:space:]]*;/) print FILENAME ":" FNR; armed = 0 }
+' 2>/dev/null)
+
+echo "== Settings parity (render paths read the settings screen, never hardcode a switch)"
+report error "Hardcoded viewer switch in a render path (read the setting instead)" \
+	"'(isFullscreen|mouseControl|loadingPercentage|progressBar|zoom)'[[:space:]]*=>[[:space:]]*(true|false)[[:space:]]*," '*.php'
+report error "Loading percentage truncated to 0/100 (use Math.round(totalProgress * 100))" 'parseInt\([^)]*totalProgress' '*.js'
+
+echo "== Excluded library parts"
+for f in map typography code_editor icon link; do
+	[ -d "$DIR/vendor/codestar-framework/fields/$f" ] && annotate error "$DIR/vendor/codestar-framework/fields/$f" 1 "Unused Codestar $f field ships (CDN or core-file include); exclude it from the zip"
+done
+
 echo "== Readme and headers"
 README="$DIR/readme.txt"
 MAIN="$DIR/$SLUG.php"

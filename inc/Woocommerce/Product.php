@@ -85,8 +85,8 @@ class Product
             'uniqueId' => 'model' . ($product_id ?: get_the_ID()),
             'currentViewer' => $viewer,
             'O3DVSettings' => [
-                'isFullscreen' => true,
-                'mouseControl' => true,
+                'isFullscreen' => $get_option('bp_3d_fullscreen', '1', true),
+                'mouseControl' => $get_option('bp_camera_control', '1', true),
                 'zoom' => $meta('bp_3d_zooming', $get_option('bp_3d_zooming', '1'), true),
             ],
             'model' => $model,
@@ -96,7 +96,7 @@ class Product
             'preload' => 'auto',
             'mouseControl' => $get_option('bp_camera_control', '1', true),
             'fullscreen' => $get_option('bp_3d_fullscreen', '1', true),
-            'loadingPercentage' => false,
+            'loadingPercentage' => $get_option('bp_model_progress_percent', '0', true),
             'progressBar' => $get_option('bp_3d_progressbar', '1', true),
             'styles' => [
                 'width' => '100%',
@@ -160,7 +160,7 @@ class Product
             return '';
         }
 
-        $finalData = self::getProductAttributes($modelData);
+        $finalData = Utils::safeStyleAttributes(self::getProductAttributes($modelData));
 
         $class = Utils::getThemeClass();
 

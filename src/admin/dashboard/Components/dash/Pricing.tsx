@@ -30,13 +30,12 @@ export const sitesLabel = (licenses: number | null): string => {
     return sprintf(/* translators: %d: number of sites a licence covers. */ _n('%d Site', '%d Sites', licenses, '3d-viewer'), licenses);
 };
 
-const PlanCard = ({ product, plan, cycle, licenses, featured, logo }: { product: Product; plan: Plan; cycle: Cycle; licenses: (number | null)[]; featured: boolean; logo: string }) => {
-    const [site, setSite] = useState<number | null>(licenses[0] ?? 1);
+// One card per licence size of the same plan, so each card repeats the plan's full feature list.
+const SiteCard = ({ product, plan, cycle, site, featured, logo }: { product: Product; plan: Plan; cycle: Cycle; site: number | null; featured: boolean; logo: string }) => {
     const price = plan.pricing?.find((p) => (p.licenses ?? null) === site);
     const amount = num(price?.[cycle]);
     const monthlyYear = num(price?.monthly) * 12;
     const perSite = site && site > 1 ? amount / site : 0;
-    const isMax = plan.name === 'max';
 
     const per = { monthly: __('/ mo', '3d-viewer'), annual: __('/ yr', '3d-viewer'), lifetime: __('one-time', '3d-viewer') }[cycle];
     const saveLabel = sprintf(/* translators: %s: amount saved, e.g. $12. */ __('Save %s', '3d-viewer'), `$${Math.round(monthlyYear - amount)}`);
@@ -48,29 +47,14 @@ const PlanCard = ({ product, plan, cycle, licenses, featured, logo }: { product:
         lifetime: __('One-time payment, pay once forever.', '3d-viewer'),
     }[cycle];
 
-    return <article className={isMax ? 'bp3d-dash-plan bp3d-dash-plan--max' : 'bp3d-dash-plan'}>
+    return <article className={featured ? 'bp3d-dash-plan bp3d-dash-plan--featured' : 'bp3d-dash-plan'}>
         <header className='bp3d-dash-plan__head'>
             {featured
-                ? <span className='bp3d-dash-plan__flag'><Star size={11.1} weight={1.5} /> {__('Most Popular', '3d-viewer')}</span>
+                ? <span className='bp3d-dash-plan__flag'><Star size={11.1} weight={1.5} /> {__('Best Value', '3d-viewer')}</span>
                 : <span className='bp3d-dash-plan__flag bp3d-dash-plan__flag--blank' aria-hidden='true' />}
-            <h2>{plan.title}</h2>
-            <p className='bp3d-dash-text'>{planBlurb(plan)}</p>
+            <h2>{sitesLabel(site)}</h2>
+            <p className='bp3d-dash-text'>{plan.title} · {planBlurb(plan)}</p>
         </header>
-
-        {licenses.length > 1 && <div className='bp3d-dash-sites' role='radiogroup' aria-label={__('Number of sites', '3d-viewer')}>
-            {licenses.map((l) => (
-                <button
-                    key={String(l)}
-                    type='button'
-                    role='radio'
-                    aria-checked={l === site}
-                    className={l === site ? 'bp3d-dash-sites__on' : undefined}
-                    onClick={() => setSite(l)}
-                >
-                    {sitesLabel(l)}
-                </button>
-            ))}
-        </div>}
 
         <div className='bp3d-dash-price'>
             <div className='bp3d-dash-price__main'>
@@ -83,7 +67,9 @@ const PlanCard = ({ product, plan, cycle, licenses, featured, logo }: { product:
                 <span>{__('if paid monthly', '3d-viewer')}</span>
                 <span className='bp3d-dash-price__save'>{saveLabel}</span>
             </div>}
-            <p className='bp3d-dash-text'>{note}{perSite > 0 && ` • ${perSiteLabel}`}</p>
+            <p className='bp3d-dash-text'>{note}</p>
+            {/* Reserved on every card so the three feature lists start at the same height. */}
+            <p className='bp3d-dash-text'>{perSite > 0 ? perSiteLabel : ' '}</p>
         </div>
 
         <div className='bp3d-dash-plan__rule' aria-hidden='true' />
@@ -172,13 +158,13 @@ const Pricing = ({ pricingInfo }: any) => {
 
         {product && plans.length
             ? <div className='bp3d-dash-plans'>
-                {plans.map((p) => <PlanCard
-                    key={p.id}
+                {(pricingInfo.licenses as (number | null)[]).map((site) => <SiteCard
+                    key={String(site)}
                     product={product}
-                    plan={p}
+                    plan={plans[0]}
                     cycle={cycle}
-                    licenses={pricingInfo.licenses}
-                    featured={p.name === 'pro'}
+                    site={site}
+                    featured={site === null}
                     logo={pricingInfo.logo}
                 />)}
             </div>

@@ -261,8 +261,6 @@ html[dir="rtl"] .bp3d-dash-rtl-flip { scale: -1 1; }
 }
 
 @media (max-width: 1180px) {
-  .bp3d-dash-plans { flex-wrap: wrap; }
-  .bp3d-dash-plan { flex-basis: 360px; }
   .bp3d-dash-assure { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -354,4 +352,9 @@ html[dir="rtl"] .bp3d-dash-rtl-flip { scale: -1 1; }
 
 .bp3d-dash-extcard__shot {
   border-radius: 9px 9px 0 0;
+}
+
+/* Three site cards side by side; stacked once a card would get too narrow for its price. */
+@media (max-width: 1100px) {
+  .bp3d-dash-plans { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; }
 }

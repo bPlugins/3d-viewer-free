@@ -5,6 +5,7 @@ import FrontEnd, { FrontEndAttributes } from './Components/FrontEnd';
 import manageIncompatibleTheme from '../utils/manageIncompatibleTheme';
 import './elementor';
 import jsonParse from '../utils/jsonParse';
+import { safeStyleAttributes } from '../utils/safeStyles';
 
 const { createRoot } = (window as any).ReactDOM;
 
@@ -43,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
             Object.keys(dom.dataset).forEach((key) => delete dom.dataset[key]);
         }, 10);
 
-        const attributes = jsonParse<FrontEndAttributes>(dataset.attributes);
+        const attributes = safeStyleAttributes(jsonParse<FrontEndAttributes>(dataset.attributes));
         if (!attributes) return;
 
         const { is_not_compatible, placement } = attributes;

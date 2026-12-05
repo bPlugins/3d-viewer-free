@@ -4,6 +4,7 @@ name: WordPress.org compliance
 #   compliance     Plugin Check + bin/wporg-check.sh (CDN files, licence checks, paths, domains, readme)
 #   clean install  fresh WordPress (Playground) with WP_DEBUG on PHP 7.4 and 8.3: silent activation,
 #                  no requests to other hosts, decoders served by the site (tests/wporg/run.sh)
+#   coexistence    free stays idle beside Premium in both load orders (tests/wporg/coexist.sh)
 
 # Every push to any branch, and pull requests into develop or main (which check the branch
 # merged into its base, and cover PRs from forks).
@@ -69,11 +70,16 @@ jobs:
       - name: wp.org rules (bin/wporg-check.sh)
         run: bash bin/wporg-check.sh dist/3d-viewer --links
 
+      # Every check at every severity; a warning fails the build too (all clean on 5 Dec 2026).
       - name: Plugin Check
         uses: WordPress/plugin-check-action@v1
         with:
           build-dir: ./dist/3d-viewer
           slug: 3d-viewer
+          include-experimental: true
+          include-low-severity-errors: true
+          include-low-severity-warnings: true
+          strict: true
 
   clean-install:
     name: Clean install (PHP ${{ matrix.php }})
@@ -118,4 +124,43 @@ jobs:
         with:
           name: clean-install-php${{ matrix.php }}
           path: tests/wporg/out
+          retention-days: 7
+
+  coexistence:
+    name: Free + Premium coexistence
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package.json
+
+      - name: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: wporg-build
+          path: dist
+
+      # A stub named 3d-viewer-premium.php stands in for Premium (private repo). Free must stay idle in both
+      # load orders and take over once Premium is deactivated.
+      - name: Both active, both load orders
+        env:
+          WPORG_OUT: ${{ github.workspace }}/tests/wporg/out
+        run: bash tests/wporg/coexist.sh dist/3d-viewer 7.4
+
+      - name: States and debug logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coexistence
+          path: tests/wporg/out/coexist
           retention-days: 7

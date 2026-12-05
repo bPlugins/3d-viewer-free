@@ -41,16 +41,35 @@ class Block
     }
 
     /**
-     * Parse and return the first block from a post's content.
+     * The first 3D Viewer block in a post's content, at any depth; other blocks are never returned.
      *
      * @param  int $id  Post ID
-     * @return array<string, mixed> Parsed block data
+     * @return array<string, mixed> Parsed block data, or [] when the post has no 3D Viewer block
      */
     public static function getBlock(int $id): array
     {
-        $blocks = parse_blocks(self::get($id));
+        return self::findViewerBlock(parse_blocks(self::get($id)));
+    }
 
-        return $blocks[0] ?? [];
+    /**
+     * @param array<int, array<string, mixed>> $blocks
+     * @return array<string, mixed>
+     */
+    private static function findViewerBlock(array $blocks): array
+    {
+        foreach ($blocks as $block) {
+            if (($block['blockName'] ?? '') === 'b3dviewer/modelviewer') {
+                return $block;
+            }
+            if (!empty($block['innerBlocks']) && is_array($block['innerBlocks'])) {
+                $inner = self::findViewerBlock($block['innerBlocks']);
+                if ($inner) {
+                    return $inner;
+                }
+            }
+        }
+
+        return [];
     }
 
     /**

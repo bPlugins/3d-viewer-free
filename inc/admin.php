@@ -115,10 +115,7 @@ if (!class_exists('BP3DAdmin')) {
                 \BP3D\Base\EnqueueAssets::styleVersion('build/dashboard.css')
             );
 
-            // The Black Friday page (inc/Deal.php) is mounted by the same bundle.
-            $is_deal_page = class_exists('\BP3D\Deal') && '' !== \BP3D\Deal::hook() && $hook === \BP3D\Deal::hook();
-
-            if (!$is_deal_page && (!$this->dashboard_hook || $hook !== $this->dashboard_hook)) {
+            if (!$this->dashboard_hook || $hook !== $this->dashboard_hook) {
                 return;
             }
 
@@ -192,6 +189,15 @@ if (!class_exists('BP3DAdmin')) {
                 '3d-viewer',
                 [$this, 'render_dashboard_page'],
                 9
+            );
+
+            // A link, not a page: opens the Pricing tab of Help & Demos (Freemius's own pricing page is off).
+            add_submenu_page(
+                'edit.php?post_type=bp3d-model-viewer',
+                __('Pricing - 3D Viewer', '3d-viewer'),
+                __('Pricing', '3d-viewer'),
+                'edit_posts',
+                'edit.php?post_type=bp3d-model-viewer&page=3d-viewer#/pricing'
             );
 
             if (!self::onboarding_available()) {
@@ -283,7 +289,6 @@ if (!class_exists('BP3DAdmin')) {
             }
 
             $info = wp_json_encode([
-                'isPremium' => !\BP3D\Base\Onboarding::is_available(),
                 'ajaxAction' => \BP3D\Base\Onboarding::AJAX_ACTION,
                 // Must be created for the same action the handler verifies.
                 'nonce' => wp_create_nonce(\BP3D\Base\Onboarding::AJAX_ACTION),

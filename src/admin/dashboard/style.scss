@@ -112,29 +112,3 @@ body.bp3d-resizing * {
     display: none;
   }
 }
-
-/* ---- Black Friday page (inc/Deal.php): the frame bpl-tools/Admin/style.scss gives .bPlDashboard ----
-   Not imported whole: it hides every .notice (the promo banner too) and loads Google Fonts. */
-.bPlDealPage {
-  font-family: "bp3d Dashboard Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  width: calc(100% + 20px);
-  max-width: calc(100% + 20px);
-  min-height: 100vh;
-  margin: 0 -20px;
-
-  :where(*) {
-    font-family: inherit;
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-    line-height: 1.5;
-  }
-}
-
-@media (max-width: 782px) {
-  .bPlDealPage {
-    width: calc(100% + 10px);
-    max-width: calc(100% + 10px);
-    margin: 0 -10px;
-  }
-}

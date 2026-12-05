@@ -1,57 +1,6 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
 /**
  *
- * Get icons from admin ajax
- *
- * @since 1.0.0
- * @version 1.0.0
- *
- */
-if ( ! function_exists( 'csf_get_icons' ) ) {
-  function csf_get_icons() {
-
-    $nonce = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
-
-    if ( ! wp_verify_nonce( $nonce, 'csf_icon_nonce' ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ) );
-    }
-
-    ob_start();
-
-    $icon_library = ( apply_filters( 'csf_fa4', false ) ) ? 'fa4' : 'fa5';
-
-    CSF::include_plugin_file( 'fields/icon/'. $icon_library .'-icons.php' );
-
-    $icon_lists = apply_filters( 'csf_field_icon_add_icons', csf_get_default_icons() );
-
-    if ( ! empty( $icon_lists ) ) {
-
-      foreach ( $icon_lists as $list ) {
-
-        echo ( count( $icon_lists ) >= 2 ) ? '<div class="csf-icon-title">'. esc_attr( $list['title'] ) .'</div>' : '';
-
-        foreach ( $list['icons'] as $icon ) {
-          echo '<i title="'. esc_attr( $icon ) .'" class="'. esc_attr( $icon ) .'"></i>';
-        }
-
-      }
-
-    } else {
-
-      echo '<div class="csf-error-text">'. esc_html__( 'No data available.', 'csf' ) .'</div>';
-
-    }
-
-    $content = ob_get_clean();
-
-    wp_send_json_success( array( 'content' => $content ) );
-
-  }
-  add_action( 'wp_ajax_csf-get-icons', 'csf_get_icons' );
-}
-
-/**
- *
  * Backup access: only an options page registered with CSF, and only for users with its capability.
  *
  */
@@ -67,7 +16,8 @@ if ( ! function_exists( 'csf_backup_allowed' ) ) {
     $args       = $pages[ $unique ];
     $capability = ( ! empty( $args['menu_capability'] ) ) ? $args['menu_capability'] : 'manage_options';
 
-    if ( ! empty( $args['database'] ) && $args['database'] === 'network' && ! current_user_can( 'manage_network_options' ) ) {
+    // The backup handlers read and write with *_option(), so only pages stored there qualify.
+    if ( ! empty( $args['database'] ) && $args['database'] !== 'options' ) {
       return false;
     }
 
@@ -105,7 +55,7 @@ if ( ! function_exists( 'csf_export' ) ) {
     header('Pragma: no-cache');
     header('Expires: 0');
 
-    echo json_encode( get_option( $unique ) );
+    echo wp_json_encode( get_option( $unique ) );
 
     die();
 

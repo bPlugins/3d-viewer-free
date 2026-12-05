@@ -95,7 +95,6 @@
     float: left;
   }
 
-  .slideController,
   .cameraBtn,
   .fullscreen-open {
     display: none;
@@ -128,10 +127,6 @@
     .fullscreen-open,
     .cameraBtn {
       display: block;
-    }
-
-    .slideController {
-      display: flex;
     }
   }
 

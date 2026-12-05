@@ -256,18 +256,18 @@ Contact us through [bPlugins support](https://bplugins.com/support/) for help, f
 
 == Source Code ==
 
-The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-wp) (this release is tag `v2.1.3`). To build it, clone [bpl-tools](https://github.com/bPlugins/bpl-tools) next to the plugin folder, then run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`, version in `3d-viewer-block/VERSION`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) with `npm run build` and copied in with `npm run embed:free`.
+The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.3`). To build it, clone [bpl-tools](https://github.com/bPlugins/bpl-tools) next to the plugin folder, then run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`, version in `3d-viewer-block/VERSION`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) with `npm run build` and copied in with `npm run embed:free`.
 
 == External Services ==
 
-3D Viewer connects to the services below. Only the Android AR hand-off (Google Scene Viewer) can happen for site visitors; the others happen in wp-admin, for administrators. All viewer code and decoders ship with the plugin and load from your own site. Like any web request, these reveal the browser's IP address and user agent.
+3D Viewer connects to the services below. Only the Android AR hand-off (Google Scene Viewer) can happen for site visitors; the others happen only in wp-admin. All viewer code and decoders ship with the plugin and load from your own site. Like any web request, these reveal the browser's IP address and user agent.
 
 = bPlugins =
 
 * **Service:** bPlugins product API – `https://api.bplugins.com` – and demo site – `https://3d-viewer.bplugins.com`
-* **What it does:** Loads 3D Viewer's plans and prices for the Pricing and Feature Comparison tabs of **3D Viewer → Help & Demos** and for the sale page while a sale runs, and shows a live demo when you click one on the Demos tab.
-* **What data is sent:** A request from the administrator's browser for the product ID or the demo page. No site content.
-* **When:** Only when an administrator opens those tabs or the sale page, or clicks a demo.
+* **What it does:** Loads 3D Viewer's plans and prices for the Pricing and Feature Comparison tabs of **3D Viewer → Help & Demos**, and shows a live demo when you click one on the Demos tab.
+* **What data is sent:** A request from the browser for the product ID or the demo page. No site content.
+* **When:** Only when someone opens those tabs or clicks a demo.
 * **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
 * **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
 
@@ -276,7 +276,7 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 * **Service:** `https://api.wordpress.org`, with plugin icons from `https://ps.w.org`
 * **What it does:** Lists other plugins by bPlugins (titles, icons, ratings, active installs) on the Our Plugins tab of **3D Viewer → Help & Demos**.
 * **What data is sent:** A public, read-only query (`https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[author]=bplugins`) and icon requests. No site content.
-* **When:** Only when an administrator opens that tab.
+* **When:** Only when someone opens that tab.
 * **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
 
 = Freemius (opt-in usage data) =
@@ -293,7 +293,7 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 * **Service:** `https://checkout.freemius.com`
 * **What it does:** Opens the checkout inside wp-admin to buy 3D Viewer Pro. The checkout library ships with the plugin.
 * **What data is sent:** Product, plan, license count, billing cycle and the wp-admin page address. Payment details go only to Freemius.
-* **When:** Only when an administrator clicks a buy or upgrade button on the Pricing or Feature Comparison tab of **3D Viewer → Help & Demos**.
+* **When:** Only when someone clicks a buy or upgrade button on the Pricing or Feature Comparison tab of **3D Viewer → Help & Demos**.
 * **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
 * **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
 
@@ -339,9 +339,8 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 * **File:** `public/js/meshopt_decoder.js` (unmodified copy of `meshopt_decoder.js` from meshoptimizer 0.18.1)
 * **Source:** [https://github.com/zeux/meshoptimizer](https://github.com/zeux/meshoptimizer)
-* **npm:** `meshoptimizer`
 * **License:** MIT, Copyright (c) 2016-2022 Arseny Kapoulkine – [https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md](https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md)
-* **Purpose:** Lets the "Lite" viewer open GLB files compressed with meshopt (`EXT_meshopt_compression`). Loaded from your own site, only on pages that show a Lite viewer.
+* **Purpose:** Lets the "Lite" viewer open GLB files compressed with meshopt (`EXT_meshopt_compression`). Loaded locally, only with a Lite viewer.
 
 = Decoders (public/js/libs/) =
 
@@ -356,10 +355,10 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 = Codestar Framework 2.3.1 =
 
 * **Folder:** `vendor/codestar-framework/`
-* **Source:** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
+* **Source:** Premium edition from [https://codestarframework.com/](https://codestarframework.com/); readable code ships in this folder. Free edition: [GitHub](https://github.com/Codestar/codestar-framework)
 * **License:** GPLv2 – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
 * **Purpose:** The classic admin interface.
-* **Changes in this copy:** Font Awesome 5.15.4 ships in `assets/fontawesome/` (Font Awesome Free – icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; the framework URL comes from `plugin_dir_url()`. The unused map, typography, code editor and icon fields are not included.
+* **Changes in this copy:** Font Awesome 5.15.4 ships in `assets/fontawesome/` (Font Awesome Free – icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; the framework URL comes from `plugin_dir_url()`; AJAX and backup handlers check capability and nonce. Unused map, typography, code editor, icon and link fields are left out.
 
 = bfields 1.1.1 =
 
@@ -368,7 +367,7 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Text domain:** `bfields`, with its own translations in `vendor/bfields/languages/`
 * **Changes in this copy:** a few layout rules added directly to the readable `build/index.css` and `build/index-rtl.css`, input sanitizing in `php/`, and the library URL from `plugin_dir_url()`.
-* **Purpose:** An admin settings framework (fields, options pages and metaboxes), used for the new admin interface for Settings, viewers and product boxes.
+* **Purpose:** The settings framework behind the new admin interface.
 
 = bpl-tools =
 
@@ -389,11 +388,11 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * **Files:** `build/fonts/inter-*.woff2`, `vendor/bfields/build/fonts/inter-*.woff2`
 * **Author:** Rasmus Andersson – [https://github.com/rsms/inter](https://github.com/rsms/inter)
 * **License:** SIL Open Font License 1.1 – [https://github.com/rsms/inter/blob/master/LICENSE.txt](https://github.com/rsms/inter/blob/master/LICENSE.txt)
-* **Purpose:** The typeface of the Help & Demos, Guided Setup and new admin interface screens. Self-hosted; no requests to Google Fonts.
+* **Purpose:** The admin screens' typeface. Self-hosted; no Google Fonts requests.
 
 = Fisherman's Bastion environment map =
 
-* **Files:** `build/images/posx|negx|posy|negy|posz|negz.*.jpg` (unchanged, taken from Online 3D Viewer's website assets)
+* **Files:** `build/images/posx|negx|posy|negy|posz|negz.*.jpg` (unchanged, from Online 3D Viewer)
 * **Author:** Emil Persson, aka Humus – [http://www.humus.name](http://www.humus.name)
 * **License:** CC BY 3.0 – [https://creativecommons.org/licenses/by/3.0/](https://creativecommons.org/licenses/by/3.0/)
 * **Purpose:** The reflections in the Advanced viewer.
@@ -412,6 +411,13 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * Update: The Dokan module no longer applies vendor restrictions saved by Pro.
 * Update: The Extensions tab is now a plain list of add-ons.
 * Fixed: Activating 3D Viewer no longer deactivates 3D Viewer Premium.
+* New: Zoom on/off in the 3D Viewer block.
+* Security: `[3d_viewer_product]` no longer shows draft, private or password-protected products.
+* Security: Viewer colours, sizes and background images are checked before they reach the page's CSS.
+* New: Show Loading Percentage option for classic viewers and WooCommerce products.
+* Fixed: The loading percentage counts up while the model loads (it stayed at 0%).
+* Fixed: The "Merge with first image" position respects the WooCommerce on/off switch.
+* Update: The 3D Viewer menu sits below Settings, and viewer posts can hold other blocks; the shortcode shows only the 3D Viewer block.
 
 = 2.1.2 - 2 December, 2026 =
 * New: AR on WooCommerce product pages in the free version: turn on Enable AR in the product's 3D box.

@@ -39,13 +39,13 @@ runs:
       working-directory: 3d-viewer
       run: |
         unzip -Z1 zip/3d-viewer.zip > files.txt
-        for f in 3d-viewer.php readme.txt uninstall.php vendor/autoload.php vendor/freemius/wordpress-sdk/start.php \
+        for f in 3d-viewer.php readme.txt inc/uninstall.php vendor/autoload.php vendor/freemius/wordpress-sdk/start.php \
                  vendor/codestar-framework/codestar-framework.php vendor/bfields/php/bootstrap.php public/js/libs/draco/draco_decoder.wasm \
                  3d-viewer-block/build/block.json build/blocks/3d-viewer/block.json languages/3d-viewer.pot; do
           grep -qxF "$f" files.txt || { echo "::error::$f missing from zip"; exit 1; }
         done
         # wp.org build: no extension manager, no CDN-only Codestar fields.
-        if grep -E '^vendor/bp-extension-manager/|^vendor/codestar-framework/fields/(map|typography|code_editor)/' files.txt; then
+        if grep -E '^vendor/bp-extension-manager/|^vendor/codestar-framework/fields/(map|typography|code_editor|icon|link)/' files.txt; then
           echo "::error::excluded library files in zip"; exit 1
         fi
         if grep -E '(^|/)(node_modules|\.git|src|tests)/|\.map$|\.DS_Store$' files.txt; then

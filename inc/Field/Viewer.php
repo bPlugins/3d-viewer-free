@@ -94,7 +94,7 @@ class Viewer
     return ['url' => $url, 'id' => '', 'width' => '', 'height' => '', 'thumbnail' => '', 'alt' => '', 'title' => '', 'description' => ''];
   }
 
-  /** Classic saves only the fields free declares; start from the stored row so Pro-only keys survive. */
+  /** Classic saves only the fields free declares; start from the stored row so other saved keys survive. */
   public function preserveProData($data, $post_id = 0, $instance = null)
   {
     $stored = get_post_meta((int) $post_id, $this->prefix, true);
@@ -139,7 +139,7 @@ class Viewer
     if (array_key_exists('bp_3d_src_link', $stored)) {
       $data['bp_3d_src_link'] = $new;
     }
-    // Free has one model: a new pick ends Cycle mode so it renders. The Cycle list stays for Pro.
+    // A new model pick ends Cycle mode so it renders; the stored Cycle list is kept as is.
     if (\BP3D\Helper\Utils::firstCycleModel(\BP3D\Helper\Utils::return_function($stored))) {
       $data['bp_3d_model_type'] = 'msimple';
     }
@@ -489,6 +489,18 @@ class Viewer
           'text_off' => __('No', '3d-viewer'),
           'text_width' => 60,
           'default' => true,
+          'dependency' => ['currentViewer', '==', 'modelViewer', 'all']
+        ),
+        array(
+          'id' => 'bp_model_progress_percent',
+          'icon' => 'loader',
+          'type' => 'switcher',
+          'title' => __('Show Loading Percentage', '3d-viewer'),
+          'desc' => __('Shows the loading percentage while the 3D model is being loaded.', '3d-viewer'),
+          'text_on' => __('Yes', '3d-viewer'),
+          'text_off' => __('No', '3d-viewer'),
+          'text_width' => 60,
+          'default' => false,
           'dependency' => ['currentViewer', '==', 'modelViewer', 'all']
         ),
         ...(\BP3D\Helper\Registrar::modern($this->prefix) ? array() : $this->lighting_fields()),

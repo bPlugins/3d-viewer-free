@@ -1289,8 +1289,9 @@
    Pricing
    ============================================================ */
 .bp3d-dash-plans {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   gap: 26.33px;
   padding: 13.17px 0;
 }
@@ -1313,6 +1314,10 @@
 
 .bp3d-dash-plan--max {
   box-shadow: inset 0 0 0 0.93px #e9e3fc;
+}
+
+.bp3d-dash-plan--featured {
+  box-shadow: inset 0 0 0 2.4px var(--bp3d-dash-blue-2);
 }
 
 .bp3d-dash-plan__head {

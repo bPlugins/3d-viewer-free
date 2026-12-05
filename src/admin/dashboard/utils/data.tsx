@@ -4,7 +4,6 @@ const slug = '3d-viewer';
 // Freemius IDs; Compare reads freemius.product_id and Pricing reads pricingInfo, so both shapes stay.
 const productId = 8795;
 const proPlanId = 14970;
-const publicKey = 'pk_5e6ce3f226c86e3b975b59ed84d6a';
 
 const newViewerUrl = (adminUrl: string) => `${adminUrl}/post-new.php?post_type=bp3d-model-viewer`;
 
@@ -29,7 +28,6 @@ export interface ExtensionsData {
 
 interface DashboardInfoInput {
     version: string;
-    isPremium?: boolean;
     adminUrl?: string;
     canManageOptions?: boolean;
     canInstallPlugins?: boolean;
@@ -43,7 +41,6 @@ export interface DashboardInfo {
     name: string;
     slug: string;
     version: string;
-    isPremium: boolean;
     pages: {
         docs: string;
         support: string;
@@ -68,14 +65,13 @@ export interface DashboardInfo {
 }
 
 export const dashboardInfo = (info: DashboardInfoInput): DashboardInfo => {
-    const { version, isPremium = false, adminUrl = '', canManageOptions = false, canInstallPlugins = false, canActivatePlugins = false, extensions = null, setupUrl = '', onboarding } = info;
+    const { version, adminUrl = '', canManageOptions = false, canInstallPlugins = false, canActivatePlugins = false, extensions = null, setupUrl = '', onboarding } = info;
     const cleanAdminUrl = adminUrl.replace(/\/+$/, '');
 
     return {
         name: '3D Viewer',
         slug,
         version,
-        isPremium,
         pages: {
             docs: `https://bplugins.com/docs/${slug}/`,
             // support: 'https://bplugins.com/support/',
@@ -206,67 +202,9 @@ interface PricingInfo {
 }
 
 export const pricingInfo: PricingInfo = {
-    logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
+    // Local copy of the plugin icon, so no request goes to ps.w.org.
+    logo: `${(window as any).bp3dDashboard?.dir || ''}vendor/freemius/wordpress-sdk/assets/img/3d-viewer.png`,
     pluginId: productId,
-    planIds: [proPlanId, 52950],
+    planIds: [proPlanId],
     licenses: [1, 3, null]
-};
-
-interface DealPageInput {
-    version?: string | number;
-    endTime?: number;
-    discount?: number;
-    upTo?: number;
-    coupon?: string;
-    dashboardUrl?: string;
-}
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BP3D\Deal).
-// dashboardInfo() carries no logo or plan id, so the Freemius ids are set here from the constants above.
-export const dealPageInfo = (info: DealPageInput) => {
-    const { version = '', endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-    const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-    const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-    return {
-        name: '3D Viewer',
-        version: String(version),
-        media: { logo: pricingInfo.logo },
-        freemius: { product_id: productId, plan_id: proPlanId, public_key: publicKey },
-        deal: {
-            endTime,
-            discount,
-            upTo,
-            coupon,
-            label: __('Black Friday · Cyber Monday', '3d-viewer'),
-            licenses: pricingInfo.licenses,
-            featured: 'unlimited',
-            hero: {
-                description: __('You are on the free version. Upgrade at our lowest price of the year and unlock the product configurator, hotspots, multi-model galleries and a 3D model for every WooCommerce variation.', '3d-viewer')
-            },
-            spotlight: {
-                licenses: 1,
-                cycle: 'lifetime',
-                items: [
-                    { title: __('3D Product Configurator for WooCommerce', '3d-viewer'), description: __('Switch a product between colourways with no page reload.', '3d-viewer') },
-                    { title: __('Hotspots and annotations', '3d-viewer'), description: __('Pin labels, images and videos to points on the model.', '3d-viewer') },
-                    { title: __('Several 3D models in one viewer gallery', '3d-viewer'), description: __('Show product variants in one viewer with a thumbnail strip.', '3d-viewer') },
-                    { title: __('A 3D model for each WooCommerce variation', '3d-viewer'), description: __('The viewer changes model when a shopper picks a variation.', '3d-viewer') },
-                    { title: __('Lighting, shadow and exposure controls', '3d-viewer'), description: __('Tune lighting, shadows, exposure, auto-rotate and the first camera angle.', '3d-viewer') },
-                    { title: __('Cloud storage extension', '3d-viewer'), description: __('Pick model files from S3, R2, Google Drive, Dropbox and more.', '3d-viewer') }
-                ]
-            },
-            // Replaces the hero's "Compare Plans"; another site, so it opens in a new tab.
-            secondaryBtn: { label: __('Explore 56 Industry Demos', '3d-viewer'), link: demoUrl('industry-demos') },
-            pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-            supportUrl: 'https://bplugins.com/support/',
-            dashboardUrl,
-            terms: sprintf(
-                /* translators: %s: Last day of the sale. */
-                __('Sale ends %s. Prices are in USD.', '3d-viewer'),
-                endDate
-            )
-        }
-    };
 };

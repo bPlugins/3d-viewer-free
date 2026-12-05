@@ -161,6 +161,10 @@ if ( ! class_exists( 'CSF_Shortcoder' ) ) {
 
     public function get_shortcode() {
 
+      if ( ! current_user_can( 'edit_posts' ) ) {
+        wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'csf' ) ) );
+      }
+
       ob_start();
 
       $nonce         = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';

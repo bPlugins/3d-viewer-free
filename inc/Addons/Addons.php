@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Elementor integration handler (Pro).
+ * Elementor integration handler.
  *
  * Registers Elementor widgets, scripts, and editor assets
  * for the 3D Viewer plugin's Elementor integration.

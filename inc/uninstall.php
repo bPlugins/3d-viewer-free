@@ -1,20 +1,20 @@
 <?php
-if (!defined('ABSPATH'))
-    exit;
 /**
- * Fired when the plugin is uninstalled.
- *
- * @link  https://developer.wordpress.org/plugins/plugin-basics/uninstall-methods/
- * @since 1.0.0
+ * Uninstall cleanup, loaded from Freemius' `after_uninstall` action in 3d-viewer.php.
+ * Never ship it as a root uninstall.php: WordPress would run that instead of Freemius' uninstall hook.
  */
 
-// Exit if not called by WordPress.
-if (!defined('WP_UNINSTALL_PLUGIN')) {
+if (!defined('ABSPATH')) {
     exit;
 }
 
-// Premium shares this data, so keep it while premium is installed, even inactive.
-if (file_exists(dirname(__DIR__) . '/3d-viewer-premium/3d-viewer-premium.php')) {
+// Only during a Freemius uninstall; `return`, not `exit`, so the delete request still completes.
+if (!defined('WP_FS__UNINSTALL_MODE')) {
+    return;
+}
+
+// Premium shares this data, so keep it while premium is installed (any folder name), even inactive.
+if (glob(dirname(__DIR__, 2) . '/*/3d-viewer-premium.php')) {
     return;
 }
 

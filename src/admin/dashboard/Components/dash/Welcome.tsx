@@ -27,10 +27,10 @@ const formatDate = (iso: string) => {
     }
 };
 
-const Hero = ({ isPremium, links }: any) => (
+const Hero = ({ links }: any) => (
     <section className='bp3d-dash-hero'>
         <div className='bp3d-dash-hero__copy'>
-            <PlanTags isPremium={isPremium} />
+            <PlanTags />
 
             <div className='bp3d-dash-hero__lede'>
                 <h1>{__('Welcome to 3D Viewer 👋', '3d-viewer')}</h1>
@@ -258,8 +258,6 @@ const Support = ({ pages }: any) => {
 };
 
 const Welcome = (props: any) => {
-    const { isPremium } = props;
-
     return <>
         <div className='bp3d-dash-home'>
             <div className='bp3d-dash-home__main'>
@@ -270,7 +268,7 @@ const Welcome = (props: any) => {
             <aside className='bp3d-dash-home__side'>
                 <GettingStarted {...props} />
                 <DocsCard {...props} />
-                {!isPremium && <ProCard {...props} />}
+                <ProCard {...props} />
             </aside>
         </div>
         <Support {...props} />

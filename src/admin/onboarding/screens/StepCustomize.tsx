@@ -12,7 +12,7 @@ import {
     ArrowRightIcon,
     ChevronLeftIcon,
 } from '../components/icons';
-import { config, isPremium } from '../lib/config';
+import { config } from '../lib/config';
 
 type Tone = 'blue' | 'violet' | 'mint' | 'rose' | 'lavender' | 'sky';
 
@@ -87,7 +87,6 @@ interface StepCustomizeProps {
 }
 
 const StepCustomize: React.FC<StepCustomizeProps> = ({ onBack, onNext, onExit }) => {
-    const premium = isPremium();
     const { urls } = config();
 
     return (
@@ -97,21 +96,16 @@ const StepCustomize: React.FC<StepCustomizeProps> = ({ onBack, onNext, onExit })
             <p className="bp3d-ob-eyebrow bp3d-ob-eyebrow--muted">{__('2nd step', '3d-viewer')}</p>
             <h2 className="bp3d-ob-title">{__("What's included with 3D Viewer?", '3d-viewer')}</h2>
             <p className="bp3d-ob-lede">
-                {premium
-                    ? __(
-                        'Everything you need to create interactive 3D experiences on your WordPress site. Your licence is active, so every feature below is unlocked.',
-                        '3d-viewer'
-                    )
-                    : __(
-                        'Everything marked Included works right now on the free version. Pro unlocks the rest whenever you need it.',
-                        '3d-viewer'
-                    )}
+                {__(
+                    'Everything marked Included works right now on the free version. Pro unlocks the rest whenever you need it.',
+                    '3d-viewer'
+                )}
             </p>
 
             <div className="bp3d-ob-features">
                 {features().map(({ Icon, tone, title, body, freeBody, freeTier }) => {
-                    const tier = premium ? 'included' : freeTier;
-                    const text = premium ? body : freeBody ?? body;
+                    const tier = freeTier;
+                    const text = freeBody ?? body;
 
                     return (
                         <article className="bp3d-ob-feature" key={title}>
@@ -141,11 +135,9 @@ const StepCustomize: React.FC<StepCustomizeProps> = ({ onBack, onNext, onExit })
                 </button>
 
                 <div className="bp3d-ob-footer__end">
-                    {!premium && (
-                        <a className="bp3d-ob-btn bp3d-ob-btn--link" href={urls.upgrade}>
-                            {__('Upgrade to Pro', '3d-viewer')}
-                        </a>
-                    )}
+                    <a className="bp3d-ob-btn bp3d-ob-btn--link" href={urls.upgrade}>
+                        {__('Upgrade to Pro', '3d-viewer')}
+                    </a>
                     <button type="button" className="bp3d-ob-btn bp3d-ob-btn--primary" onClick={onNext}>
                         {__('Next', '3d-viewer')}
                         <ArrowRightIcon />

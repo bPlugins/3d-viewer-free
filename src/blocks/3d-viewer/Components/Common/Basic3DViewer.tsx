@@ -29,6 +29,11 @@ const Basic3DViewer = (props: Basic3DViewerProps) => {
   const viewerRef = useRef<any>(null);
   const instanceRef = useRef<any>(null);
 
+  // The Zoom toggle applies to a viewer already on screen (the editor preview), not only on the next load.
+  useEffect(() => {
+    instanceRef.current?.viewer?.navigation?.SetZoomStatus?.(zoom);
+  }, [zoom]);
+
   useEffect(() => {
     const container = parentDiv.current;
 

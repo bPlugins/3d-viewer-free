@@ -109,7 +109,7 @@ class Settings
           'layout' => 'danger',
           'type' => 'switcher',
           'title' => __('Delete data on uninstall', '3d-viewer'),
-          // Matches uninstall.php: keep the two in step.
+          // Matches inc/uninstall.php: keep the two in step.
           'desc' => __('When you delete the plugin from the Plugins screen, this removes all 3D Viewer settings and viewers. Deactivating keeps everything. Nothing is removed while the Pro version is installed.', '3d-viewer'),
           'text_on' => __('Yes', '3d-viewer'),
           'text_off' => __('No', '3d-viewer'),
@@ -178,6 +178,17 @@ class Settings
           'text_off' => __('No', '3d-viewer'),
           'text_width' => 60,
           'default' => true,
+        ),
+        array(
+          'id' => 'bp_model_progress_percent',
+          'icon' => 'loader',
+          'type' => 'switcher',
+          'title' => __('Show Loading Percentage', '3d-viewer'),
+          'desc' => __('Shows the loading percentage while the model downloads.', '3d-viewer'),
+          'text_on' => __('Yes', '3d-viewer'),
+          'text_off' => __('No', '3d-viewer'),
+          'text_width' => 60,
+          'default' => false,
         ),
         array(
           'id' => 'bp_3d_fullscreen',

@@ -70,10 +70,10 @@ export const SearchField = ({ placeholder, label, iconSize, weight, value, onCha
 );
 
 /* The two pills every hero banner opens with. */
-export const PlanTags = ({ isPremium }: { isPremium: boolean }) => (
+export const PlanTags = () => (
     <div className='bp3d-dash-tags'>
         <Tag className='bp3d-dash-tag--pill' color='#047857'>{__('Plugin Active', '3d-viewer')}</Tag>
-        <Tag className='bp3d-dash-tag--pill' color='#475569'>{isPremium ? __('Pro Plan', '3d-viewer') : __('Free Plan', '3d-viewer')}</Tag>
+        <Tag className='bp3d-dash-tag--pill' color='#475569'>{__('Free Plan', '3d-viewer')}</Tag>
     </div>
 );
 

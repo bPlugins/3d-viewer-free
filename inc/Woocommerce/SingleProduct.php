@@ -101,8 +101,10 @@ class SingleProduct
     public function renderGalleryThumbnail(): void
     {
         $meta = Utils::getPostMeta(get_the_ID(), '_bp3d_product_');
+        $settings = Utils::getSettings('_bp3d_settings_');
 
-        if ($meta('viewer_position') === 'merge_with_first_image') {
+        // Same WooCommerce on/off switch as the other positions.
+        if ($settings('3d_woo_switcher') !== '0' && $meta('viewer_position') === 'merge_with_first_image') {
             Product::instance()->get_3d_model_html(false, 'product-gallery-inline');
         }
     }
