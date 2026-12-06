@@ -90,6 +90,12 @@ class SingleProduct
             return;
         }
 
+        // The footer viewer only renders for these positions; skip its scripts for None and Custom selector.
+        $position = Utils::getPostMeta($product->get_id(), '_bp3d_product_')('viewer_position');
+        if (!in_array($position, ['top', 'bottom', 'replace', 'merge_with_first_image'], true)) {
+            return;
+        }
+
         Product::instance()->get_3d_model_html(false, 'product-gallery');
     }
 
@@ -129,14 +135,12 @@ class SingleProduct
         if (in_array($this->theme_name, Utils::getNotCompatibleThemes(), true)) {
             if ($viewer_position === 'replace') {
                 $custom_selector = Utils::getCustomSelector($this->theme_name);
-                ?>
-                <style>
-                    <?php echo esc_html($custom_selector); ?>
-                    >*:not(.modelViewerBlock) {
-                        display: none;
-                    }
-                </style>
-                <?php
+                // Printed here, as before, so the rule arrives with the gallery; the selector is a plain class list.
+                if (preg_match('/^[A-Za-z0-9_.#\- ]+$/', $custom_selector)) {
+                    wp_register_style('bp3d-gallery-replace', false, [], BP3D_VERSION);
+                    wp_add_inline_style('bp3d-gallery-replace', $custom_selector . '>*:not(.modelViewerBlock){display:none}');
+                    wp_print_styles(['bp3d-gallery-replace']);
+                }
             }
             return;
         }

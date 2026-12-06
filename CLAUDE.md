@@ -48,7 +48,7 @@ wp.org closed this plugin on 4 Dec 2026, and closed sibling bPlugins plugins for
 - Translations hold only strings the code still has **[check]**: `npm run i18n` merges each .po into the new .pot (`bin/i18n-po.sh`, needs gettext) and rebuilds every JSON.
 - Free must not read Pro-saved settings to restrict free behaviour (the Dokan case).
 - Every render path must honour every setting the block supports and the matching settings screen: shortcode, classic viewer, WooCommerce (Lite **and** Advanced) and Elementor. Never hardcode a switch such as `loadingPercentage => false` or Woo `O3DVSettings` `isFullscreen/mouseControl => true` **[check]**. Every WooCommerce position, Merge included, honours the WooCommerce on/off switch (`3d_woo_switcher`).
-- Don't lock a post type to one block (`template_lock`) **[check]**.
+- Don't lock a post type to one block or hide core blocks (`template_lock`, `allowed_block_types_all`, JS `templateLock`/`allowedBlockTypes`) **[check]**. A starting `template` without a lock is fine.
 
 ### Remote files and services (Guidelines 7 and 8)
 
@@ -82,7 +82,7 @@ wp.org closed this plugin on 4 Dec 2026, and closed sibling bPlugins plugins for
 - Never deactivate another plugin **[check]**. Redirect only after a single, explicit activation (never bulk, network, WP-CLI or AJAX), and print no output.
 - The admin menu sits at `menu_position` 81 or higher, below Settings **[check]**.
 - Load CSS and JS only on the plugin's own screens, and never hide other plugins' notices.
-- `Requires PHP: 7.4` and `Requires at least: 6.5` are plain versions, identical in the header and the readme **[check]**. Use no PHP 8-only syntax or functions, and lint with PHP 7.4.
+- `Requires PHP: 7.4` and `Requires at least: 6.5` are plain versions, identical in the header and the readme **[check]**. Use no PHP 8-only syntax or functions, and lint with PHP 7.4 **[check]**.
 - Blocks use apiVersion 3 **[check]**.
 - `Stable tag`, `Version` and `BP3D_VERSION` match **[check]**.
 - No `?filter=5` review links **[check]** and no hidden files in the zip **[check]**.

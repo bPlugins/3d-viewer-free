@@ -10,8 +10,8 @@
 @import "./admin.css";
 
 /* Stand-ins for controls the design never drew, and the composed row
-   layouts — see ui/fields/claude/. */
-@import "../fields/claude/claude.css";
+   layouts — see ui/fields/standin/. */
+@import "../fields/standin/standin.css";
 
 /* The page frame: wp-admin page rules, keyed on body.bfields-page-editor. */
 @import "./page.css";

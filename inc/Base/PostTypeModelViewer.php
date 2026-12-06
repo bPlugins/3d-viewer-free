@@ -34,8 +34,7 @@ class PostTypeModelViewer
         add_action('manage_' . $this->post_type . '_posts_custom_column', [$this, 'renderShortcodeColumn'], 10, 2);
         add_filter('manage_' . $this->post_type . '_posts_columns', [$this, 'addShortcodeColumn']);
         add_filter('post_updated_messages', [$this, 'customizeUpdateMessage']);
-        add_action('admin_head-post.php', [$this, 'hidePublishingActions']);
-        add_action('admin_head-post-new.php', [$this, 'hidePublishingActions']);
+        add_action('admin_enqueue_scripts', [$this, 'hidePublishingActions']);
         add_action('edit_form_after_title', [$this, 'renderShortcodeArea']);
         add_action('add_meta_boxes_' . $this->post_type, [$this, 'addLivePreviewMetaBox']);
         add_filter('post_row_actions', [$this, 'removeRowActions'], 10, 2);
@@ -221,6 +220,7 @@ class PostTypeModelViewer
             'menu_position' => 81,
             'supports' => ['title', 'editor'],
             'show_in_rest' => true,
+            'rest_controller_class' => ViewerRestController::class,
             // A new viewer starts with the 3D Viewer block; other blocks may be added (the shortcode renders only the viewer block).
             'template' => [['b3dviewer/modelviewer']],
         ]);
@@ -229,20 +229,17 @@ class PostTypeModelViewer
     /**
      * Hide misc/minor publishing actions via CSS.
      */
-    public function hidePublishingActions(): void
+    public function hidePublishingActions($hook_suffix): void
     {
-        global $post;
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
 
-        if ($post->post_type !== $this->post_type) {
+        if (!in_array($hook_suffix, ['post.php', 'post-new.php'], true) || !$screen || $screen->post_type !== $this->post_type) {
             return;
         }
 
-        echo '<style type="text/css">
-            #misc-publishing-actions,
-            #minor-publishing-actions {
-                display: none;
-            }
-        </style>';
+        wp_register_style('bp3d-hide-publishing-actions', false, [], BP3D_VERSION);
+        wp_enqueue_style('bp3d-hide-publishing-actions');
+        wp_add_inline_style('bp3d-hide-publishing-actions', '#misc-publishing-actions,#minor-publishing-actions{display:none}');
     }
 
 

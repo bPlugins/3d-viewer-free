@@ -13,7 +13,7 @@ section numbers in the source comments refer to it.
 bfields is not installed on its own. Plugins vendor it: **3D Viewer**
 (`3d-viewer` on WordPress.org) at `vendor/bfields/`, and 3D Viewer Premium at
 `lib/bfields/`. This repository is the human-readable source of that copy. Each vendored
-release is tagged here (`v1.1.4`, …); the version is `const VERSION` in
+release is tagged here (`v1.1.5`, …); the version is `const VERSION` in
 `php/includes/load.php`, so you can check out the matching tag.
 
 **Download:** [`bfields.zip`](https://github.com/bPlugins/bfields/releases/latest/download/bfields.zip)
@@ -21,7 +21,7 @@ release is tagged here (`v1.1.4`, …); the version is `const VERSION` in
 `build/`, `languages/`, `README.md`, `LICENSE` and `composer.json`. Every
 version, with its source archive and checksum, is on the
 [Releases](https://github.com/bPlugins/bfields/releases) page; a specific one is
-`https://github.com/bPlugins/bfields/releases/download/v1.1.4/bfields.zip`.
+`https://github.com/bPlugins/bfields/releases/download/v1.1.5/bfields.zip`.
 
 | Shipped in the plugin's bfields folder | Built from |
 | --- | --- |
@@ -34,7 +34,7 @@ version, with its source archive and checksum, is on the
 To rebuild the compiled files (Node 20 or later):
 
 ```bash
-git checkout v1.1.4        # the version the plugin ships
+git checkout v1.1.5        # the version the plugin ships
 npm ci
 npm run build              # wp-scripts (webpack) → build/
 ```
@@ -114,16 +114,16 @@ php/
 ui/
   core/               types, store, dependency engine (TS half), registry, REST
   fields/             one component per core type, transcribed from the design
-    claude/           stand-ins for controls the design never drew — replace
-                      each when its design lands (see its README.md)
+    standin/          stand-ins for controls the design never drew (see its
+                      README.md)
   layout/             AdminShell, MetaboxShell, FieldRenderer, ErrorBoundary
-  theme/              base + tokens + admin CSS, ported from 3d-viewer-new-ui;
+  theme/              base + tokens + admin CSS, ported from the 3D Viewer admin design;
                       Inter bundled as woff2 (no Google Fonts request)
 build/                the compiled bundle, committed
 demo/                 development-only demo host — never shipped (see below)
 tests/                PHP round-trip and seeding suites, TS unit suites, and
                       two design checks: computed styles (design-parity.mjs)
-                      and pixels against the Figma exports (figma-diff.mjs)
+                      and a screenshot diff (figma-diff.mjs)
 ```
 
 ## The demo host
@@ -180,7 +180,7 @@ browser (localStorage, keyed per screen) and never saved to the server. Below
 782px the sidebar falls back to the strip on top. With `resizable` on, the
 sidebar's width can be dragged too (double-click or Enter resets it), stored
 alongside the page and editor sizes. The sidebar is not in the
-Figma frames, so keep `'top'` wherever a screen must match them.
+original design, so keep `'top'` wherever a screen must match it.
 
 `'page_width' => 'full'` starts the column at the full width of the content area
 instead of the design's 1185px (`'design'`, the default). With `resizable`, the
@@ -571,9 +571,8 @@ These are load-bearing. Breaking one is a data-loss bug, not a style question.
 
 ## The UI is a port, not an interpretation
 
-`ui/theme/` is ported from the design repo (`bPlugins/3d-viewer-new-ui`), which
-measured every value off the 1x Figma exports in
-`assets/images/figma/settings/`. The odd-looking numbers — 15.9px row padding,
+`ui/theme/` is ported from the 3D Viewer admin design, where every value was
+measured off the design's 1x exports. The odd-looking numbers — 15.9px row padding,
 41px toggle tracks, 178px MIME columns — are the measurements, not typos, and
 `tests/e2e/design-parity.mjs` asserts they survive contact with wp-admin.
 
@@ -593,7 +592,7 @@ beside it) and the **poster block** (a `media` with a thumbnail, a name and a
 line of guidance). Until they were implemented a `mode-grid` field silently fell
 through to a radio list.
 
-Four controls are **composed rather than measured**, because the design repo
+Four controls are **composed rather than measured**, because the design
 never drew them: `repeater`/`group`, `fieldset`, `spacing` and `link`. They are
 built only from the tokens the rest of the sheet uses — so a host that overrides
 `--bfields-primary` restyles them too — and they keep the same 36px control
@@ -613,7 +612,7 @@ and both are solved in `ui/theme/admin.css`:
    `select { min-height: 40px }`, which clamps the used height no matter how
    specific your `height: 36px` is. It has to be reset, not outranked.
 
-Neither surfaced in the design repo, because it never runs inside wp-admin.
+Neither shows up in a standalone preview; both appear only inside wp-admin.
 
 ## Tests
 
@@ -631,7 +630,7 @@ WP_PATH=/path/to/wordpress ./bin/test.sh
 | `tests/ts/dependency.test.ts` | The TypeScript and PHP dependency engines agree on ~5,000 cases generated from every rule the bPlugins plugins actually register. |
 | `tests/ts/codestar-parity.test.ts` | Both engines agree with **Codestar's own** parsing (`main.js`) and `Rule.evalCondition`, extracted verbatim into `tests/fixtures/codestar/`. |
 | `tests/e2e/metabox-save.mjs` | The framework's own meta box (the demo's Postbox screen) saved through Publish / Update in real wp-admin: Codestar-shaped strings, untouched fields byte-identical, autosave and revisions write nothing, `validate` errors survive the redirect once, and the colour panel and searched select write what Codestar's would. |
-| `tests/e2e/design-parity.mjs` | The rendered screens match the design repo's measured values **inside real wp-admin**, where WordPress's own forms.css competes for the same properties. 643 computed properties over 66 selectors, across every tab of both screens — and `--static` runs the same contract against the static preview. |
+| `tests/e2e/design-parity.mjs` | The rendered screens match the design's measured values **inside real wp-admin**, where WordPress's own forms.css competes for the same properties. 643 computed properties over 66 selectors, across every tab of both screens — and `--static` runs the same contract against the static preview. |
 
 The PHP suites run against a **real** install and the **real** registered field
 sets, not a hand-written copy of them. `bin/test.sh` boots wp-cli as an

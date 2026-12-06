@@ -18,7 +18,6 @@ pricing-page
 # vendor/ is mostly Composer output; these libraries are committed because they ship in the zip.
 /vendor/*
 !/vendor/codestar-framework/
-!/vendor/bp-extension-manager/
 !/vendor/bfields/
 !/vendor/codestar-framework/languages/
 
@@ -35,7 +34,6 @@ build
 !/lib/bfields/languages/
 # Legacy block output, built in the 3d-viewer-block repo.
 !/3d-viewer-block/build/
-!/vendor/bp-extension-manager/build/
 tsconfig.json
 !/tsconfig.json
 !/vendor/bfields/tsconfig.json

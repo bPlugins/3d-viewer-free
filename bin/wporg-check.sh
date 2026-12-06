@@ -98,6 +98,10 @@ report error "Remote media host" \
 	'https?://([a-z0-9-]+\.)*(unsplash\.com|picsum\.photos|ibb\.co|imgur\.com|pexels\.com|placehold\.co|placeholder\.com|ps\.w\.org|cdn\.plyr\.io|interactive-examples\.mdn\.mozilla\.net)[^"'"'"' )]*' \
 	'*.php' '*.js' '*.css' '*.json'
 
+echo "== Embeds (Guideline 7: no iframes or video embeds that load without consent)"
+report error "Iframe in plugin UI" '<iframe[[:space:]>]|(createElement|jsxs?)\)?\([[:space:]]*["'"'"']iframe["'"'"']' '*.php' '*.js' '*.html'
+report error "Video embed host" '(youtube(-nocookie)?\.com/embed|player\.vimeo\.com|fast\.wistia\.(net|com)|loom\.com/embed|dailymotion\.com/embed)' '*.php' '*.js' '*.html' '*.json'
+
 echo "== Freemius checkout opens in a new tab (its page loads Google Analytics; nothing of it runs in wp-admin)"
 report error "Bundled Freemius Checkout JS (link to checkout.freemius.com in a new tab instead)" \
 	'FS\.Checkout|freemius-checkout-js|matchesPluginID|fs-checkout-iframe' '*.js'
@@ -108,8 +112,10 @@ while IFS= read -r hit; do
 	pos="${hit##*=>}"; pos="${pos//[^0-9]/}"
 	[ -n "$pos" ] && [ "$pos" -lt 81 ] && annotate error "${hit%%:*}" "$(echo "$hit" | cut -d: -f2)" "menu_position $pos sits among the core menus; use 81 or more"
 done < <(grep -rnE --include='*.php' --exclude-dir=freemius --exclude-dir=vendor "'menu_position'[[:space:]]*=>[[:space:]]*[0-9]+" "$DIR" 2>/dev/null)
-report error "Post type locked to one block (template_lock)" "'template_lock'[[:space:]]*=>" '*.php'
+report error "Post type locked to one block (template_lock)" "'template_lock'[[:space:]]*=>|->template_lock[[:space:]]*=[^=]" '*.php'
+report error "Block types restricted (allowed_block_types)" "allowed_block_types(_all)?['\"]" '*.php'
 report error "Direct include of a WordPress core file" 'require(_once)?[[:space:](]*ABSPATH[[:space:]]*\.[[:space:]]*WPINC' '*.php'
+report error "Core file include wp.org flags (use the core API that loads it)" '(require|include)(_once)?[^;]*(wp-admin/includes/(update|image|media)\.php|class-simplepie\.php|class-wp-editor\.php)' '*.php'
 report warning "First parsed block used unchecked (render only the plugin's own block)" 'parse_blocks\([^;]*\)\[0\]|\$blocks\[0\]' '*.php'
 
 echo "== Freemius"
@@ -158,7 +164,11 @@ constant=$(grep -oE "define\('BP3D_VERSION', '[^']+'\)" "$MAIN" | sed -E "s/.*, 
 for key in 'Requires at least' 'Requires PHP'; do
 	r=$(field "$README" "$key"); h=$(field "$MAIN" "$key")
 	[[ "$r" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || annotate error "$README" 1 "$key must be a plain version, found \"$r\""
-	[ -z "$h" ] || [ "$r" = "$h" ] || annotate error "$MAIN" 1 "$key differs: readme $r, header $h"
+	if [ -z "$h" ]; then
+		annotate error "$MAIN" 1 "Plugin header has no $key (readme says $r)"
+	elif [ "$r" != "$h" ]; then
+		annotate error "$MAIN" 1 "$key differs: readme $r, header $h"
+	fi
 done
 if [ -f "$DIR/composer.json" ]; then
 	composer_v=$(grep -m1 -oE '"version"[[:space:]]*:[[:space:]]*"[^"]+"' "$DIR/composer.json" | sed -E 's/.*"([^"]+)"$/\1/')
@@ -199,7 +209,10 @@ if [ "$LINKS" = "--links" ]; then
 	while IFS= read -r url; do
 		# A URL with "[" was cut at "]" by the pattern (e.g. a query like request[author]=); not a link.
 		[[ "$url" == *"["* ]] && continue
-		code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 -A 'Mozilla/5.0 (compatible; wporg-check)' "$url" || echo 000)
+		# Cloudflare sites (bplugins.com, freemius.com) answer 520 to a browser-like agent from curl but 200 to
+		# curl's own; other sites want an agent. A link counts as broken only if both requests fail.
+		code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$url" || echo 000)
+		case "$code" in 2??) ;; *) code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 -A 'Mozilla/5.0 (compatible; wporg-check)' "$url" || echo 000) ;; esac
 		case "$code" in
 			2??) ;;
 			404|410) annotate error "$README" 1 "Readme link returns $code: $url" ;;

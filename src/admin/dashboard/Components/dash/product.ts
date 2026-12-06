@@ -16,7 +16,6 @@ export interface Plan {
     title: string;
     description?: string;
     pricing?: PlanPrice[];
-    features?: { title: string }[];
 }
 
 export interface Product {
@@ -87,7 +86,5 @@ const decode = (html: string): string => {
     el.innerHTML = html.replace(/<[^>]+>/g, '');
     return el.value;
 };
-
-export const featureKey = (title: string): string => decode(title).toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export const featureText = (title: string): string => decode(title);

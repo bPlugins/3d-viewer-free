@@ -11,7 +11,7 @@
  *
  * A multi-select as a short list is `Checklist`, a source searched over REST
  * (`'options' => 'posts'`) is `SourceSelect`, and `image_select` renders the
- * `ImageTiles` stand-in from ./claude/.
+ * `ImageTiles` stand-in from ./standin/.
  *
  * The stored shape is a string for single-value choices and a list for
  * `multiple` ones. An empty option key ('' => 'Neutral (default)') is a real
@@ -23,7 +23,7 @@ import { Check, Info, resolveIcon } from '../core/icons';
 import type { FieldComponentProps } from '../core/registry';
 import Checklist, { isChecklist } from './Checklist';
 import SourceSelect from './SourceSelect';
-import { ImageTiles } from './claude';
+import { ImageTiles } from './standin';
 
 type Option = { key: string; label: string };
 

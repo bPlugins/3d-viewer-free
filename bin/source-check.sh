@@ -73,13 +73,17 @@ report error "unserialize() (use JSON)" '(?<![\w>:])unserialize\s*\(' "${OWN_PHP
 report warning "wp_remote_* fetch (use wp_safe_remote_* and a host allowlist)" '\bwp_remote_(get|post|head|request)\s*\(' "${OWN_PHP[@]}"
 report error "First parsed block used unchecked (use Block::getBlock())" 'parse_blocks\s*\([^;]*\)\s*\[0\]|\$blocks\s*\[\s*0\s*\]' "${OWN_PHP[@]}"
 report error "Direct include of a WordPress core file" 'require(_once)?[\s(]*ABSPATH\s*\.\s*WPINC' "${OWN_PHP[@]}"
+report error "Core file include wp.org flags (use the core API that loads it)" '(require|include)(_once)?\b[^;]*(wp-admin/includes/(update|image|media)\.php|class-simplepie\.php|class-wp-editor\.php)' "${OWN_PHP[@]}"
 
 echo "== Trialware (Guideline 5: no locks, plan flags or Pro-lock CSS in free)"
 report error "Plan flag" '\b(isPremium|isPro)\b' "${JS[@]}" "${OWN_PHP[@]}"
 report error "Pro lock helper" "bp3d-readonly|'pro'\\s*=>\\s*true|'tier'\\s*=>" "${OWN_PHP[@]}" "${JS[@]}" 'public/*.css' 'src/*.scss' 'src/*.css'
 report error "bpl-tools ProControls index import pulls the Pro-lock CSS (import one component: ProControls/PremiumPanel)" \
 	'bpl-tools/ProControls(/index(\.[jt]sx?)?)?["\x27]' "${JS[@]}"
-report error "Post type locked to one block" "'template_lock'\\s*=>" "${OWN_PHP[@]}"
+report error "Post type locked to one block" "'template_lock'\\s*=>|->template_lock\\s*=[^=]" "${OWN_PHP[@]}"
+report error "Block types restricted (core blocks must stay available)" '\ballowed_block_types(_all)?\b' "${OWN_PHP[@]}"
+report error "Editor template or block list locked in JS (core blocks must stay available)" \
+	'\btemplateLock\s*[:=]\s*["\x27](all|insert|contentOnly)["\x27]|\ballowedBlockTypes\s*:' "${JS[@]}"
 report warning "\"locked\" in user-facing text (upsells name Pro-only features, never lock free ones)" \
 	'\b(__|_x|esc_html__|esc_attr__|esc_html_e|_e)\s*\(\s*(["\x27])[^"\x27]*\b[Ll]ocked\b' "${JS[@]}" "${OWN_PHP[@]}"
 
@@ -90,9 +94,22 @@ report error "Per-device size falls back to the object itself (use size() from S
 report error "Hardcoded viewer switch in a render path (read the setting)" \
 	"'(isFullscreen|mouseControl|loadingPercentage|progressBar|zoom)'\\s*=>\\s*(true|false)\\s*," "${OWN_PHP[@]}"
 
+echo "== Inline CSS (viewer style values reach CSS only through Style.tsx, which runs safeStyleAttributes())"
+report error "<style> built outside Style.tsx (route it through safeStyleAttributes())" '<style[\s>]|createElement\(\s*["\x27]style["\x27]' 'src/*.tsx' 'src/*.ts' 'src/*.jsx' 'src/*.js' ':!src/blocks/3d-viewer/Components/Common/Style.tsx' ':!src/utils/safeStyles.ts'
+STYLE_TSX=src/blocks/3d-viewer/Components/Common/Style.tsx
+[ -f "$STYLE_TSX" ] && ! grep -q 'safeStyleAttributes(' "$STYLE_TSX" && annotate error "$STYLE_TSX" 1 "Style.tsx writes style values without safeStyleAttributes()"
+
+echo "== Asset versions (stable between requests; a file's mtime or build hash busts the cache)"
+report error "Asset version changes on every request" "(define\\(\\s*['\"]BP3D_VERSION['\"]\\s*,\\s*(time|microtime|rand|mt_rand|uniqid)\\(|wp_(enqueue|register)_(script|style)(_module)?\\([^;]*\\b(time|microtime|rand|mt_rand|uniqid)\\(\\))" "${OWN_PHP[@]}"
+
 echo "== Activation"
 report error "deactivate_plugins() call" 'deactivate_plugins\s*\(' "${OWN_PHP[@]}"
+report error "Admin menu among the core menus (menu_position below 81)" "['\"]menu_position['\"]\s*=>\s*(?:[0-7]?\d|80)\b" "${OWN_PHP[@]}"
 report error "Filtered review link" 'reviews/\?filter=[0-9]' "${OWN_PHP[@]}" "${JS[@]}" 'readme.txt'
+
+echo "== Embeds (Guideline 7: no iframes in plugin UI; link out in a new tab)"
+report error "Iframe in plugin UI" '<iframe\b|createElement\(\s*["\x27]iframe["\x27]' "${OWN_PHP[@]}" "${JS[@]}"
+report error "Video embed host" '(youtube(-nocookie)?\.com/embed|player\.vimeo\.com|fast\.wistia\.(net|com)|loom\.com/embed|dailymotion\.com/embed)' "${OWN_PHP[@]}" "${JS[@]}"
 
 echo "== Text domain in JS source (literal '3d-viewer')"
 while IFS=$'\t' read -r file line msg; do
@@ -130,6 +147,33 @@ done < <(files "${JS[@]}" | xargs -0 -r perl -0777 -ne '
 		(my $call = substr("$fn($args)", 0, 90)) =~ s/\s+/ /g;
 		print "$ARGV\t$line\tTranslated text must be a string literal (gettext cannot extract a variable): $call\n";
 	}')
+
+echo "== PHP version (shipped code runs on the header's Requires PHP)"
+req_php=$(grep -m1 -E '^[[:space:]*]*Requires PHP:' 3d-viewer.php | sed -E 's/.*Requires PHP:[[:space:]]*//' | tr -d '\r ')
+if [ -z "$req_php" ]; then
+	annotate error 3d-viewer.php 1 "Plugin header has no Requires PHP"
+else
+	req_mm=$(echo "$req_php" | cut -d. -f1,2)
+	# PHP 8+ functions: a fatal "undefined function" on older PHP (WordPress polyfills only a few of them).
+	report error "PHP 8+ function, but Requires PHP is $req_php" '(?<![\w>:$\\])(?<!function )(str_contains|str_starts_with|str_ends_with|array_is_list|get_debug_type|get_resource_id|fdiv|preg_last_error_msg|json_validate|mb_str_pad|array_find|array_find_key|array_any|array_all|mb_trim|mb_ltrim|mb_rtrim|mb_ucfirst|mb_lcfirst|array_first|array_last|enum_exists)\s*\(' "${SHIPPED_PHP[@]}"
+	lint_bin=""
+	for cand in ${PHP_LINT:+"$PHP_LINT"} "php$req_mm" php; do
+		v=$("$cand" -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;' 2>/dev/null) || continue
+		[ "$v" = "$req_mm" ] && { lint_bin="$cand"; break; }
+	done
+	if [ -n "$lint_bin" ]; then
+		# Every shipped file parses on that version (typed properties, trailing commas, match, ?-> and the like).
+		while IFS= read -r -d '' f; do
+			out=$("$lint_bin" -n -l "$f" 2>&1) && continue
+			line=$(echo "$out" | grep -oE 'on line [0-9]+' | head -1 | grep -oE '[0-9]+')
+			annotate error "$f" "${line:-1}" "Does not parse on PHP $req_mm: $(echo "$out" | grep -m1 -iE 'error' | sed -E 's/ in .* on line [0-9]+//')"
+		done < <(files "${SHIPPED_PHP[@]}")
+	elif [ -n "${GITHUB_ACTIONS:-}" ]; then
+		annotate error 3d-viewer.php 1 "No PHP $req_mm binary to lint with (set up PHP $req_mm or PHP_LINT)"
+	else
+		echo "   lint skipped: no PHP $req_mm binary (set PHP_LINT=/path/to/php$req_mm)"
+	fi
+fi
 
 echo "== Pinned bpl-tools commit (workflows and readme agree)"
 pins=$(grep -hoE "ref: [0-9a-f]{40}" .github/workflows/*.yml | sort -u)

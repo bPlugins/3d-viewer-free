@@ -80,6 +80,12 @@ class Product
             $model['arMode'] = in_array($row0['ar_mode'] ?? '', ['webxr', 'scene-viewer', 'quick-look'], true) ? $row0['ar_mode'] : 'webxr';
         }
 
+        // Pass the saved Loading Type through like the shortcode does; unsaved stays lazy as before.
+        $loading = $get_option('bp_3d_loading', 'lazy');
+        if (!in_array($loading, ['auto', 'lazy', 'eager'], true)) {
+            $loading = 'lazy';
+        }
+
         $attributes = [
             'align' => 'center',
             'uniqueId' => 'model' . ($product_id ?: get_the_ID()),
@@ -91,8 +97,8 @@ class Product
             ],
             'model' => $model,
             'zoom' => $meta('bp_3d_zooming', $get_option('bp_3d_zooming', '1'), true),
-            'lazyLoad' => $get_option('bp_3d_loading', 'lazy') === 'lazy',
-            'loading' => $get_option('bp_3d_loading', 'lazy') === 'lazy' ? 'lazy' : 'eager',
+            'lazyLoad' => $loading === 'lazy',
+            'loading' => $loading,
             'preload' => 'auto',
             'mouseControl' => $get_option('bp_camera_control', '1', true),
             'fullscreen' => $get_option('bp_3d_fullscreen', '1', true),

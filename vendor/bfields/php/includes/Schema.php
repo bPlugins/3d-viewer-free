@@ -752,7 +752,7 @@ final class Schema
 		$copy('style');
 		$copy('settings');
 		$copy('max_length', 'maxLength');
-		// Row tabs for a group/repeater (ui/fields/claude/Repeater.tsx): a
+		// Row tabs for a group/repeater (ui/fields/Repeater.tsx): a
 		// sub-field's `tab` names the tab it starts, and the group's
 		// `tab_icons` maps tab names to icons. Presentation only: a row stays
 		// one flat object, and Codestar ignores both keys.

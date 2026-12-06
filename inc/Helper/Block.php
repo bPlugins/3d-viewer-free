@@ -73,7 +73,7 @@ class Block
     }
 
     /**
-     * Render the first block from a post's content.
+     * Render the post's 3D Viewer block (see getBlock()); any other block in the content is never rendered.
      *
      * @param  int $id  Post ID
      * @return string Rendered block HTML

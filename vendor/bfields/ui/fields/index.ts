@@ -7,12 +7,10 @@
  *
  * Two sources, kept apart on purpose:
  *
- *   ./           transcribed from the design repo — the seven controls in
- *                3d-viewer-new-ui `controls.jsx` plus the Add New cards. Every
- *                value is measured; change them only against the Figma exports.
- *   ./claude/    stand-ins for the controls the design never drew. Composed
- *                from the design's tokens, to be replaced when the real design
- *                arrives. See ./claude/README.md.
+ *   ./           transcribed from the 3D Viewer admin design — its seven
+ *                controls plus the Add New cards. Every value is measured.
+ *   ./standin/   stand-ins for the controls the design never drew, composed
+ *                from the design's tokens. See ./standin/README.md.
  */
 
 import { registerField } from '../core/registry';
@@ -29,7 +27,7 @@ import Repeater from './Repeater';
 import Fieldset from './Fieldset';
 import Code from './Code';
 import Spacing from './Spacing';
-import { registerStandInFields } from './claude';
+import { registerStandInFields } from './standin';
 
 export function registerBuiltinFields(): void {
 	registerField('toggle', Toggle);

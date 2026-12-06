@@ -1,6 +1,6 @@
 {
   "name": "@bplugins/bfields",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "bPlugins settings and meta-box framework \u2014 TypeScript types and schema authoring helpers. NOT the runtime.",
   "license": "GPL-2.0-or-later",
   "author": "bPlugins (https://bplugins.com)",

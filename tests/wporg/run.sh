@@ -4,7 +4,8 @@
 #   tests/wporg/run.sh <plugin-dir> [php-version]
 #
 # Activates the plugin from wp-admin, opens its screens and a page with a viewer, and fails on
-# PHP notices from the plugin, unexpected activation output, JS errors or requests to other hosts.
+# any PHP notice (shown, as WP_DEBUG_DISPLAY is on, or logged), unexpected activation output, a missing
+# plugin file, JS errors or requests to other hosts.
 
 set -euo pipefail
 PLUGIN_DIR="$(cd "${1:?usage: tests/wporg/run.sh <plugin-dir> [php]}" && pwd)"
@@ -40,5 +41,5 @@ done
 grep -q "^php=$PHP\." "$OUT/seed.txt" || { echo "::error::expected PHP $PHP, got $(grep '^php=' "$OUT/seed.txt")"; exit 1; }
 echo "running on $(grep '^php=' "$OUT/seed.txt")"
 
-WPORG_URL="http://127.0.0.1:$PORT" WPORG_OUT="$OUT" \
+WPORG_URL="http://127.0.0.1:$PORT" WPORG_OUT="$OUT" WPORG_PLUGIN_DIR="$PLUGIN_DIR" \
 	"$ROOT/node_modules/.bin/playwright" test -c "$HERE/playwright.config.ts"

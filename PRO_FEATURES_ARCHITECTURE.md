@@ -704,8 +704,7 @@ src/                                     src/
 
 ## 12. Extension Manager
 
-Both plugins use **bp-extension-manager (BPEM)** for extension support:
-- Free: `vendor/bp-extension-manager/` with `bundled_modules_dir => __DIR__ . '/modules'`
+- Free: no extension manager. The Help & Demos Extensions tab shows a static list from `public/extensions.php` with links to bplugins.com (removed for wp.org, Dec 2026).
 - Pro: `lib/bp-extension-manager/` without bundled modules dir
 
 ---

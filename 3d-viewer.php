@@ -3,7 +3,7 @@
 
 /*
  * Plugin Name: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce
- * Plugin URI:  https://bplugins.com/
+ * Plugin URI:  https://bplugins.com/products/3d-viewer/
  * Description: Display interactive 3D models. Upload GLB, glTF, OBJ, 3DS, STL, FBX, DAE, WRL, 3MF and STEP (.step, .stp); the Advanced viewer also opens PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM from a URL.
  * Version: 2.1.3
  * Author: bPlugins
@@ -11,6 +11,7 @@
  * Requires PHP: 7.4
  * Requires at least: 6.5
  * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: 3d-viewer
  * Domain Path:  /languages
  */
@@ -66,11 +67,8 @@ if (!function_exists('bp3d_fs') && !bp3d_premium_is_active()) {
         require_once(dirname(__FILE__) . '/inc/admin.php');
     }
 
-    if (defined('WP_DEBUG') && WP_DEBUG === true) {
-        define('BP3D_VERSION', time());
-    } else {
-        define('BP3D_VERSION', '2.1.3');
-    }
+    // Fixed even with WP_DEBUG: asset versions add the file's mtime or build hash, so a changed file still busts the cache.
+    define('BP3D_VERSION', '2.1.3');
 
     defined('BP3D_DIR') or define('BP3D_DIR', plugin_dir_url(__FILE__));
     defined('BP3D_PATH') or define('BP3D_PATH', plugin_dir_path(__FILE__));
@@ -117,6 +115,16 @@ if (!function_exists('bp3d_fs') && !bp3d_premium_is_active()) {
         return admin_url('edit.php?post_type=bp3d-model-viewer&page=3d-viewer#/pricing');
     });
     bp3d_fs()->add_filter('is_pricing_page_visible', '__return_false');
+    // Without opt-in, a submitted deactivation reason is sent on delete (with name and email unless anonymous); ask only opted-in admins.
+    bp3d_fs()->add_filter('show_deactivation_feedback_form', function () {
+        return bp3d_fs()->is_registered() && !Freemius::is_deactivation_snoozed();
+    });
+    bp3d_fs()->add_filter('default_to_anonymous_feedback', '__return_true');
+    // Activation output or errors land on plugins.php?error=…; redirecting to the opt-in would hide that message.
+    bp3d_fs()->add_filter('redirect_on_activation', function ($redirect) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check of the page WordPress redirected to.
+        return isset($_GET['error']) && 'plugins.php' === ($GLOBALS['pagenow'] ?? '') ? false : $redirect;
+    });
     // Signal that SDK was initiated.
     do_action('bp3d_fs_loaded');
 

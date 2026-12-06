@@ -86,7 +86,9 @@ final class Mount
 		echo '<span class="screen-reader-text">' . esc_html('metabox' === $kind ? __('Loading these settings…', 'bfields') : __('Loading the settings…', 'bfields')) . '</span>';
 		// The real column goes full width by setting this on <html>; the rule leaves with the fallback.
 		if ('page' === (string) ($data['frame'] ?? '') && 'full' === ($schema['args']['pageWidth'] ?? '')) {
-			echo '<style>:root{--bfields-page-width:none}</style>';
+			wp_register_style('bfields-page-width', false, array(), BFIELDS_VERSION);
+			wp_add_inline_style('bfields-page-width', ':root{--bfields-page-width:none}');
+			wp_print_styles(array('bfields-page-width'));
 		}
 		echo wp_kses(self::skeleton($kind, $schema, $data), array(
 			'div'  => array('class' => true, 'aria-hidden' => true),
@@ -214,8 +216,9 @@ final class Mount
 		// the fallback, so it has to allow for a whole slow page.
 		$safety = max(60, $delay);
 
-		echo '<style id="bfields-fallback-style">'
-			. '.bfields-fallback__loading{display:block;margin:12px 0;overflow:hidden;animation:bfields-fallback-loading 1ms ' . (int) $safety . 's both}'
+		// Printed in place: the fallback has to look right before, or without, any stylesheet.
+		wp_register_style('bfields-fallback', false, array(), BFIELDS_VERSION);
+		wp_add_inline_style('bfields-fallback', '.bfields-fallback__loading{display:block;margin:12px 0;overflow:hidden;animation:bfields-fallback-loading 1ms ' . (int) $safety . 's both}'
 			. '.bfields-skel{display:flex;flex-direction:column;gap:20px}'
 			. '.bfields-skel__b{display:block;border-radius:8px;background:linear-gradient(90deg,#eceef1 25%,#f6f7f9 37%,#eceef1 63%) 0 0/400% 100%;animation:bfields-skel 1.4s ease infinite}'
 			. '.bfields-skel--options{padding:8px 48px 40px}'
@@ -261,9 +264,9 @@ final class Mount
 			. '.bfields-fallback.is-stuck .bfields-fallback__loading{display:none}'
 			. '.bfields-fallback.is-stuck .bfields-fallback__stuck{animation:none}'
 			. '@keyframes bfields-fallback-loading{from{max-height:300em;visibility:visible}to{max-height:0;margin:0;visibility:hidden}}'
-			. '@keyframes bfields-fallback-stuck{from{max-height:0;visibility:hidden}to{max-height:40em;visibility:visible}}'
-			. '</style>'
-			. '<noscript><style>.bfields-fallback__loading{display:none}.bfields-fallback__stuck{animation:none}</style></noscript>';
+			. '@keyframes bfields-fallback-stuck{from{max-height:0;visibility:hidden}to{max-height:40em;visibility:visible}}');
+		wp_print_styles(array('bfields-fallback'));
+		echo '<noscript><style>.bfields-fallback__loading{display:none}.bfields-fallback__stuck{animation:none}</style></noscript>';
 
 		// setTimeout(…, 0) runs after every DOMContentLoaded listener, the
 		// bundle's mountAll() included, whichever was added first.

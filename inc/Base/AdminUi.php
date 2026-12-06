@@ -46,7 +46,7 @@ final class AdminUi
         // The viewer screen hides #misc-publishing-actions, so its line goes above Update.
         add_action('post_submitbox_misc_actions', [$this, 'publishBoxRow']);
         add_action('post_submitbox_start', [$this, 'publishBoxRow']);
-        add_action('admin_head', [$this, 'styles']);
+        add_action('admin_enqueue_scripts', [$this, 'styles']);
         add_action('admin_enqueue_scripts', [$this, 'notices']);
     }
 
@@ -329,7 +329,14 @@ final class AdminUi
 
         $screen = function_exists('get_current_screen') ? get_current_screen() : null;
 
-        if (!$screen || (!in_array($screen->post_type, ['bp3d-model-viewer', 'product'], true) && false === strpos((string) $screen->id, '3dviewer-settings'))) {
+        if (!$screen) {
+            return;
+        }
+
+        $own_screen = 'bp3d-model-viewer' === $screen->post_type || false !== strpos((string) $screen->id, '3dviewer-settings');
+        $product_editor = 'product' === $screen->post_type && 'post' === $screen->base;
+
+        if (!$own_screen && !$product_editor) {
             return;
         }
 
@@ -437,12 +444,18 @@ final class AdminUi
     {
         $screen = function_exists('get_current_screen') ? get_current_screen() : null;
 
-        if (!$screen || (!in_array($screen->post_type, ['bp3d-model-viewer', 'product'], true) && false === strpos((string) $screen->id, '3dviewer-settings'))) {
+        if (!$screen) {
             return;
         }
 
-        echo '<style id="bp3d-admin-ui">'
-            . '.bp3d-admin-ui-switch{display:inline-flex;gap:2px;padding:3px;border-radius:8px;background:#f3f4f6;white-space:nowrap}'
+        $own_screen = 'bp3d-model-viewer' === $screen->post_type || false !== strpos((string) $screen->id, '3dviewer-settings');
+        $product_editor = 'product' === $screen->post_type && 'post' === $screen->base;
+
+        if (!$own_screen && !$product_editor) {
+            return;
+        }
+
+        $css = '.bp3d-admin-ui-switch{display:inline-flex;gap:2px;padding:3px;border-radius:8px;background:#f3f4f6;white-space:nowrap}'
             . '.bp3d-admin-ui-switch__opt{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:500;line-height:1;color:#4b5563;text-decoration:none}'
             . 'a.bp3d-admin-ui-switch__opt:hover,a.bp3d-admin-ui-switch__opt:focus{color:var(--bfields-primary,#2271b1);background:#fff;box-shadow:none}'
             . 'a.bp3d-admin-ui-switch__opt:focus-visible{outline:2px solid var(--bfields-primary,#2271b1);outline-offset:1px}'
@@ -451,7 +464,10 @@ final class AdminUi
             // bfields gives a titled content row a fixed title column; this one lays out like a toggle row.
             . '.bfields-app .bfields-row.bfields-row--titled:has(.bp3d-admin-ui-switch)>.bfields-row__main{flex:1 1 auto}'
             . '.bfields-app .bfields-row.bfields-row--titled:has(.bp3d-admin-ui-switch)>.bfields-row__control{flex:none}'
-            . '#major-publishing-actions .bp3d-admin-ui-row{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid #dcdcde}'
-            . '</style>';
+            . '#major-publishing-actions .bp3d-admin-ui-row{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid #dcdcde}';
+
+        wp_register_style('bp3d-admin-ui', false, [], BP3D_VERSION);
+        wp_enqueue_style('bp3d-admin-ui');
+        wp_add_inline_style('bp3d-admin-ui', $css);
     }
 }

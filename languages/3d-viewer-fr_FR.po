@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer\n"
-"POT-Creation-Date: 2026-12-05T15:23:11+00:00\n"
+"POT-Creation-Date: 2026-12-06T10:06:34+00:00\n"
 "PO-Revision-Date: 2026-11-29 11:58+0000\n"
 "Last-Translator: bPlugins\n"
 "Language-Team: French\n"
@@ -21,8 +21,8 @@ msgstr "3D Viewer - Visionneuse de modèles 3D et de produits 3D avec RA pour Wo
 
 #. Plugin URI of the plugin
 #: 3d-viewer.php
-msgid "https://bplugins.com/"
-msgstr "https://bplugins.com/"
+msgid "https://bplugins.com/products/3d-viewer/"
+msgstr ""
 
 #. Description of the plugin
 #: 3d-viewer.php
@@ -426,7 +426,7 @@ msgstr "Passer à la nouvelle interface"
 msgid "Classic (legacy)"
 msgstr "Classique (ancienne)"
 
-#: inc/Base/AdminUi.php:257 inc/Base/AdminUi.php:359
+#: inc/Base/AdminUi.php:257 inc/Base/AdminUi.php:366
 msgid "Switch to the classic interface"
 msgstr "Passer à l’interface classique"
 
@@ -454,27 +454,27 @@ msgstr "Pas d’aperçu à côté du formulaire dans l’interface classique : 
 msgid "3D Viewer interface:"
 msgstr "Interface de 3D Viewer :"
 
-#: inc/Base/AdminUi.php:352
+#: inc/Base/AdminUi.php:359
 msgid "3D Viewer has a new interface."
 msgstr "3D Viewer a une nouvelle interface."
 
-#: inc/Base/AdminUi.php:353
+#: inc/Base/AdminUi.php:360
 msgid "Your settings and viewers have not changed. If you prefer the previous screens, you can switch back now or at any time from 3D Viewer → Settings."
 msgstr "Vos réglages et vos visionneuses n’ont pas changé. Si vous préférez les écrans précédents, vous pouvez revenir en arrière maintenant ou à tout moment depuis 3D Viewer → Réglages."
 
-#: inc/Base/AdminUi.php:355
+#: inc/Base/AdminUi.php:362
 msgid "Learn more"
 msgstr "En savoir plus"
 
-#: inc/Base/AdminUi.php:357
+#: inc/Base/AdminUi.php:364
 msgid "Keep the new interface"
 msgstr "Conserver la nouvelle interface"
 
-#: inc/Base/AdminUi.php:408
+#: inc/Base/AdminUi.php:415
 msgid "The 3D Viewer settings on this page were not saved: the admin interface was switched while the page was open. Make those changes again."
 msgstr "Les réglages 3D Viewer de cette page n’ont pas été enregistrés : l’interface d’administration a été changée pendant que la page était ouverte. Refaites ces modifications."
 
-#: inc/Base/EnqueueAssets.php:112 inc/Base/PostTypeModelViewer.php:301
+#: inc/Base/EnqueueAssets.php:113 inc/Base/PostTypeModelViewer.php:298
 msgid "Copy and paste this shortcode into your posts, pages and widget"
 msgstr "Copiez et collez ce code court dans vos publications, pages et widgets"
 
@@ -508,68 +508,68 @@ msgstr "Vous découvrez 3D Viewer ? Suivez la configuration guidée d’une min
 msgid "Start Guided Setup"
 msgstr "Lancer la configuration guidée"
 
-#: inc/Base/PostTypeModelViewer.php:148
+#: inc/Base/PostTypeModelViewer.php:147
 msgid "Model Updated"
 msgstr "Modèle mis à jour"
 
-#: inc/Base/PostTypeModelViewer.php:160
+#: inc/Base/PostTypeModelViewer.php:159
 msgid "Date"
 msgstr "Date"
 
-#: inc/Base/PostTypeModelViewer.php:162 build/dashboard.js:1
+#: inc/Base/PostTypeModelViewer.php:161 build/dashboard.js:1
 #: build/onboarding.js:1
 msgid "Shortcode"
 msgstr "Code court"
 
 #. translators: %s: the viewer's shortcode.
-#: inc/Base/PostTypeModelViewer.php:187
+#: inc/Base/PostTypeModelViewer.php:186
 #, php-format
 msgid "Copy shortcode: %s"
 msgstr "Copier le code court : %s"
 
-#: inc/Base/PostTypeModelViewer.php:188
+#: inc/Base/PostTypeModelViewer.php:187
 msgid "Copy To Clipboard"
 msgstr "Copier dans le presse-papiers"
 
-#: inc/Base/PostTypeModelViewer.php:200 inc/Base/PostTypeModelViewer.php:201
-#: inc/Base/PostTypeModelViewer.php:202 build/blocks/3d-viewer/index.js:1
+#: inc/Base/PostTypeModelViewer.php:199 inc/Base/PostTypeModelViewer.php:200
+#: inc/Base/PostTypeModelViewer.php:201 build/blocks/3d-viewer/index.js:1
 #: build/onboarding.js:1
 msgid "3D Viewer"
 msgstr "3D Viewer"
 
-#: inc/Base/PostTypeModelViewer.php:203 inc/Base/PostTypeModelViewer.php:204
+#: inc/Base/PostTypeModelViewer.php:202 inc/Base/PostTypeModelViewer.php:203
 msgid "Add New"
 msgstr "Ajouter"
 
-#: inc/Base/PostTypeModelViewer.php:205
+#: inc/Base/PostTypeModelViewer.php:204
 msgid "New 3D Viewer"
 msgstr "Nouvelle visionneuse 3D"
 
-#: inc/Base/PostTypeModelViewer.php:206
+#: inc/Base/PostTypeModelViewer.php:205
 msgid "Edit 3D Viewer"
 msgstr "Modifier la visionneuse 3D"
 
-#: inc/Base/PostTypeModelViewer.php:207
+#: inc/Base/PostTypeModelViewer.php:206
 msgid "Search Viewers"
 msgstr "Rechercher des visionneuses"
 
-#: inc/Base/PostTypeModelViewer.php:208
+#: inc/Base/PostTypeModelViewer.php:207
 msgid "View 3D Viewer"
 msgstr "Voir la visionneuse 3D"
 
-#: inc/Base/PostTypeModelViewer.php:209
+#: inc/Base/PostTypeModelViewer.php:208
 msgid "All 3D Viewers"
 msgstr "Toutes les visionneuses 3D"
 
-#: inc/Base/PostTypeModelViewer.php:210
+#: inc/Base/PostTypeModelViewer.php:209
 msgid "No 3D viewers found."
 msgstr ""
 
-#: inc/Base/PostTypeModelViewer.php:212
+#: inc/Base/PostTypeModelViewer.php:211
 msgid "3D Viewer Options."
 msgstr "Options de 3D Viewer."
 
-#: inc/Base/PostTypeModelViewer.php:337 build/admin-preview.js:1
+#: inc/Base/PostTypeModelViewer.php:334 build/admin-preview.js:1
 msgid "Live Preview"
 msgstr "Aperçu en direct"
 
@@ -644,6 +644,10 @@ msgstr "Vue en grille"
 #: inc/Base/ViewerListModern.php:342
 msgid "Layout"
 msgstr "Mise en page"
+
+#: inc/Base/ViewerRestController.php:41
+msgid "Sorry, you are not allowed to view 3D viewers."
+msgstr ""
 
 #: inc/Field/Settings.php:79 inc/Field/Viewer.php:160
 msgid "3D Viewer Settings"
@@ -1405,7 +1409,7 @@ msgstr "Sélectionnez la position de la visionneuse"
 msgid "Set Background color"
 msgstr "Définir la couleur d’arrière-plan"
 
-#: inc/Woocommerce/SingleProduct.php:183
+#: inc/Woocommerce/SingleProduct.php:187
 msgid "Awaiting product image"
 msgstr "En attente de l’image du produit"
 
@@ -2436,170 +2440,6 @@ msgid "No demos match your search."
 msgstr "Aucune démo ne correspond à votre recherche."
 
 #: build/dashboard.js:1
-msgid "Gutenberg Block"
-msgstr "Bloc Gutenberg"
-
-#: build/dashboard.js:1
-msgid "Add the 3D viewer using Gutenberg block."
-msgstr "Ajoutez la visionneuse 3D à l’aide du bloc Gutenberg."
-
-#: build/dashboard.js:1
-msgid "Supports Popular 3D Formats (GLB, GLTF, OBJ, STL, and more)"
-msgstr "Prise en charge des formats 3D courants (GLB, GLTF, OBJ, STL et plus)"
-
-#: build/dashboard.js:1
-msgid "Works with all major 3D model formats."
-msgstr "Compatible avec tous les principaux formats de modèles 3D."
-
-#: build/dashboard.js:1
-msgid "Support for external model URLs"
-msgstr "Prise en charge des URL de modèles externes"
-
-#: build/dashboard.js:1
-msgid "Load models from any external source."
-msgstr "Chargez des modèles depuis n’importe quelle source externe."
-
-#: build/dashboard.js:1
-msgid "Show 3D product on your WooCommerce product pages"
-msgstr "Affichez des produits en 3D sur vos pages produit WooCommerce"
-
-#: build/dashboard.js:1
-msgid "Display 3D models on product pages."
-msgstr "Affichez des modèles 3D sur les pages produit."
-
-#: build/dashboard.js:1
-msgid "Touch, Pan, Zoom & Rotate controls"
-msgstr "Commandes tactiles, déplacement, zoom et rotation"
-
-#: build/dashboard.js:1
-msgid "Interactive 3D viewing controls."
-msgstr "Commandes de visualisation 3D interactives."
-
-#: build/dashboard.js:1
-msgid "Lazy Loading for Performance"
-msgstr "Chargement différé pour les performances"
-
-#: build/dashboard.js:1
-msgid "Load models only when needed."
-msgstr "Chargez les modèles uniquement lorsque c’est nécessaire."
-
-#: build/dashboard.js:1
-msgid "Add a poster image to show while the model is loading (Lite View)"
-msgstr "Ajoutez une image de couverture à afficher pendant le chargement du modèle (visionneuse Lite)"
-
-#: build/dashboard.js:1
-msgid "Show a preview image before the 3D model loads."
-msgstr "Affichez une image d’aperçu avant le chargement du modèle 3D."
-
-#: build/dashboard.js:1
-msgid "Display a progress bar until the 3D file is fully loaded"
-msgstr "Affichez une barre de progression jusqu’au chargement complet du fichier 3D"
-
-#: build/dashboard.js:1
-msgid "Keep users informed during loading."
-msgstr "Tenez les utilisateurs informés pendant le chargement."
-
-#: build/dashboard.js:1
-msgid "Display loading progress as a percentage"
-msgstr "Affichez la progression du chargement en pourcentage"
-
-#: build/dashboard.js:1
-msgid "Show exact loading percentage."
-msgstr "Affichez le pourcentage de chargement exact."
-
-#: build/dashboard.js:1
-msgid "Enable/Disable moving control"
-msgstr "Activer/désactiver les contrôles de déplacement"
-
-#: build/dashboard.js:1
-msgid "Turn on or off model movement."
-msgstr "Activez ou désactivez le mouvement du modèle."
-
-#: build/dashboard.js:1
-msgid "Elementor Widget/Addons"
-msgstr "Widget/modules Elementor"
-
-#: build/dashboard.js:1
-msgid "Use with Elementor and more add-ons."
-msgstr "Utilisable avec Elementor et d’autres modules."
-
-#: build/dashboard.js:1
-msgid "Show/Hide Fullscreen Button on the Viewer"
-msgstr "Afficher/masquer le bouton plein écran sur la visionneuse"
-
-#: build/dashboard.js:1
-msgid "Toggle fullscreen button visibility."
-msgstr "Affichez ou masquez le bouton plein écran."
-
-#: build/dashboard.js:1
-msgid "Preset to save your preferred viewer configurations"
-msgstr "Préréglages pour enregistrer vos configurations de visionneuse préférées"
-
-#: build/dashboard.js:1
-msgid "Save and reuse your settings."
-msgstr "Enregistrez et réutilisez vos réglages."
-
-#: build/dashboard.js:1
-msgid "Auto-rotation in every viewer"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "With speed and delay settings."
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Pro viewer settings in the Elementor widget"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Hotspots, galleries and the other Pro options in Elementor."
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Add multiple 3D models into a single viewer gallery"
-msgstr "Ajoutez plusieurs modèles 3D dans une seule galerie de visionneuse"
-
-#: build/dashboard.js:1
-msgid "Create galleries with multiple models."
-msgstr "Créez des galeries avec plusieurs modèles."
-
-#: build/dashboard.js:1
-msgid "Add 3D models for each variant for the WooCommerce product"
-msgstr "Ajoutez des modèles 3D pour chaque variation du produit WooCommerce"
-
-#: build/dashboard.js:1
-msgid "Show different models for each variant."
-msgstr "Affichez un modèle différent pour chaque variation."
-
-#: build/dashboard.js:1
-msgid "Adjust lighting, shadow intensity, and exposure"
-msgstr "Réglez l’éclairage, l’intensité de l’ombre et l’exposition"
-
-#: build/dashboard.js:1
-msgid "Control lighting and visual effects."
-msgstr "Contrôlez l’éclairage et les effets visuels."
-
-#: build/dashboard.js:1
-msgid "Auto-rotate speed and delay, and animation autoplay"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "More control over viewer behavior."
-msgstr "Plus de contrôle sur le comportement de la visionneuse."
-
-#: build/dashboard.js:1
-msgid "Set a custom camera angle for the perfect first impression"
-msgstr "Définissez un angle de caméra personnalisé pour une première impression parfaite"
-
-#: build/dashboard.js:1
-msgid "Create the best initial view for your audience."
-msgstr "Créez la meilleure vue initiale pour votre public."
-
-#: build/dashboard.js:1
-msgid "Includes all the premium extensions"
-msgstr "Inclut toutes les extensions premium"
-
-#: build/dashboard.js:1
 msgid "3D Product Configurator for WooCommerce"
 msgstr "Configurateur de produits 3D pour WooCommerce"
 
@@ -2780,6 +2620,10 @@ msgstr "Inclut toutes les extensions premium."
 #: build/dashboard.js:1
 msgid "if paid monthly"
 msgstr "en paiement mensuel"
+
+#: build/dashboard.js:1
+msgid "Everything in Free, plus:"
+msgstr ""
 
 #: build/dashboard.js:1
 msgid "Buy Now"

@@ -1457,6 +1457,10 @@
   gap: 11.1px;
 }
 
+.bp3d-dash-plan__lead {
+  font-weight: 600;
+}
+
 .bp3d-dash-tick {
   display: grid;
   place-items: center;
@@ -2149,6 +2153,20 @@ a.bp3d-dash-tier__cta:is(:hover, :focus, :active) {
   box-shadow: inset 0 1px 0 var(--bp3d-dash-line);
 }
 
+.bp3d-dash-extcard__pro {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #fff7e6;
+  color: #b45309;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 13px;
+}
+
 .bp3d-dash-extcard__head {
   display: flex;
   align-items: center;
@@ -2179,17 +2197,9 @@ a.bp3d-dash-tier__cta:is(:hover, :focus, :active) {
   color: #4f46e5;
 }
 
-.bp3d-dash-extcard__icon--img {
-  overflow: hidden;
-  background: none;
-  box-shadow: none;
-
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+.bp3d-dash-extcard__shot > svg {
+  color: #7c6cf0;
+  opacity: 0.85;
 }
 
 .bp3d-dash-extcard__body > .bp3d-dash-text {

@@ -234,7 +234,7 @@ They stay, unless you turn on Delete data on uninstall under 3D Viewer, then Set
 
 = Does 3D Viewer track visitors or need an account? =
 
-The free version doesn't. There is no account to create and no visitor tracking. Models load from your own site or the URL you set. The few outside requests the plugin can make, such as decoders for compressed models, are listed under External Services.
+The free version doesn't. There is no account to create and no visitor tracking. Models load from your own site or the URL you set. The few outside requests the plugin can make, such as the Android AR hand-off, are listed under External Services.
 
 = How can I get help, or ask for customization? =
 
@@ -263,8 +263,8 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 = bPlugins =
 
-* **Service:** bPlugins product API – `https://api.bplugins.com`
-* **What it does:** Loads 3D Viewer's plans and prices for the Pricing and Feature Comparison tabs of **3D Viewer → Help & Demos**. Demos open on bplugins.com in a new tab.
+* **Service:** bPlugins product API – `https://api.bplugins.com/wp-json/bpl/v1/products/8795`
+* **What it does:** Loads 3D Viewer's plans and prices for the Pricing and Feature Comparison tabs of **3D Viewer → Help & Demos**. Demos open on `3d-viewer.bplugins.com` in a new tab; nothing from that site loads in wp-admin.
 * **What data is sent:** A request from the browser for the product ID. No site content.
 * **When:** Only when someone opens those tabs.
 * **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
@@ -272,9 +272,9 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 = WordPress.org Plugins API =
 
-* **Service:** `https://api.wordpress.org`, with plugin icons from `https://ps.w.org`
-* **What it does:** Lists other plugins by bPlugins (titles, icons, ratings, active installs) on the Our Plugins tab of **3D Viewer → Help & Demos**.
-* **What data is sent:** A public, read-only query (`https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[author]=bplugins`) and icon requests. No site content.
+* **Service:** `https://api.wordpress.org`
+* **What it does:** Lists other plugins by bPlugins (titles, ratings, active installs) on the Our Plugins tab of **3D Viewer → Help & Demos**.
+* **What data is sent:** A public, read-only query (`https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[author]=bplugins`). No site content.
 * **When:** Only when someone opens that tab.
 * **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
 
@@ -307,7 +307,7 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 == Third-Party Libraries ==
 
-3D Viewer bundles the libraries below.
+3D Viewer bundles the libraries below. Their licence and notice texts are in `public/licenses/`.
 
 = Google Model Viewer 4.4.0 =
 
@@ -348,12 +348,12 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * **Source:** Premium edition from [https://codestarframework.com/](https://codestarframework.com/); readable code ships in this folder. Free edition: [GitHub](https://github.com/Codestar/codestar-framework)
 * **License:** GPLv2 – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
 * **Purpose:** The classic admin interface.
-* **Changes in this copy:** Font Awesome 7.3.1 ships in `assets/fontawesome/` (Font Awesome Free – icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; the framework URL comes from `plugin_dir_url()`; AJAX and backup handlers check capability and nonce; every output is escaped where it is printed (wp_kses with a form-markup allowlist, esc_textarea, esc_attr), and output CSS goes through wp_add_inline_style(). Unused map, typography, code editor, icon and link fields, and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes, are left out.
+* **Changes in this copy:** Font Awesome 7.3.1 ships in `assets/fontawesome/` (Font Awesome Free – icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; the framework URL comes from `plugin_dir_url()`; AJAX and backup handlers check capability and nonce; every output is escaped where it is printed (wp_kses with a form-markup allowlist, esc_textarea, esc_attr), and output CSS goes through wp_add_inline_style(); its assets load only on screens that show its fields. Unused map, typography, code editor, icon and link fields, and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes, are left out.
 
-= bfields 1.1.4 =
+= bfields 1.1.5 =
 
 * **Folder:** `vendor/bfields/`, unchanged from the release
-* **Source:** included – `vendor/bfields/build/` is compiled from `vendor/bfields/ui/` with `npm install && npm run build` in that folder. Project: [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields) (tag `v1.1.4`)
+* **Source:** included – `vendor/bfields/build/` is compiled from `vendor/bfields/ui/` with `npm install && npm run build` in that folder. Project: [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields) (tag `v1.1.5`)
 * **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Text domain:** `bfields`, with its own translations in `vendor/bfields/languages/`
 * **Purpose:** The settings framework behind the new admin interface.
@@ -389,8 +389,8 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 = Also compiled into build/ =
 
 * node-qrcode 1.5.4 – MIT – [https://github.com/soldair/node-qrcode](https://github.com/soldair/node-qrcode) – draws the AR QR code in the browser
-* React Router 7.18.1 – MIT – [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router) – Help & Demos navigation
-* Lucide icons (lucide-static 1.47.0) – ISC – [https://github.com/lucide-icons/lucide](https://github.com/lucide-icons/lucide) – icon paths in `build/dashboard.js`, `build/onboarding.js` and `vendor/bfields/build/index.js`
+* React Router 7.18.7 – MIT – [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router) – Help & Demos navigation
+* Lucide icons (lucide-static 1.88.0) – ISC – [https://github.com/lucide-icons/lucide](https://github.com/lucide-icons/lucide) – icon paths in `build/dashboard.js`, `build/onboarding.js` and `vendor/bfields/build/index.js`
 
 == Changelog ==
 
@@ -403,6 +403,7 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * Fixed: Activating 3D Viewer no longer deactivates 3D Viewer Premium.
 * New: Zoom on/off in the 3D Viewer block.
 * Security: `[3d_viewer_product]` no longer shows draft, private or password-protected products.
+* Security: Viewer posts are readable through the REST API only by users who can edit posts.
 * Security: Viewer colours, sizes and background images are checked before they reach the page's CSS.
 * New: Show Loading Percentage option for classic viewers and WooCommerce products.
 * Fixed: The loading percentage counts up while the model loads (it stayed at 0%).

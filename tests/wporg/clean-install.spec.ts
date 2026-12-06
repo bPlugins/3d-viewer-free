@@ -10,17 +10,29 @@ import { existsSync, readFileSync } from 'node:fs';
 const OUT = process.env.WPORG_OUT || `${__dirname}/out`;
 // WordPress core itself loads avatars and emoji from these; nothing else may be contacted.
 const CORE_HOSTS = ['secure.gravatar.com', 's.w.org'];
+// wp-admin may also reach the hosts named on the readme's "**Service:**" lines (External Services), and no others.
+const readme = readFileSync(`${process.env.WPORG_PLUGIN_DIR || `${__dirname}/../..`}/readme.txt`, 'utf8');
+const SERVICE_HOSTS = (readme.match(/^\* \*\*Service:\*\*.*$/gm) || [])
+    .flatMap((line) => line.match(/`[^`]+`/g) || [])
+    .map((code) => code.slice(1, -1).replace(/^https?:\/\//, '').split(/[/?#]/)[0])
+    .filter((host) => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host));
 
 type Problem = { where: string; what: string };
 
-const watch = (context: BrowserContext, base: string, problems: Problem[], where: () => string) => {
+const watch = (context: BrowserContext, base: string, problems: Problem[], where: () => string, allowed: string[] = []) => {
     const origin = new URL(base).origin;
     context.on('request', (request) => {
         const url = request.url();
         if (/^(data|blob|about):/.test(url) || url.startsWith(origin)) return;
         const host = new URL(url).hostname;
-        if (host === 'localhost' || host === '127.0.0.1' || CORE_HOSTS.includes(host)) return;
+        if (host === 'localhost' || host === '127.0.0.1' || CORE_HOSTS.includes(host) || allowed.includes(host)) return;
         problems.push({ where: where(), what: `request to another host: ${url.slice(0, 160)}` });
+    });
+    // A missing plugin file (an asset removed from the zip but still enqueued, say) is an error too.
+    context.on('response', (response) => {
+        if (response.url().includes('/wp-content/plugins/3d-viewer/') && response.status() >= 400) {
+            problems.push({ where: where(), what: `${response.status()} for ${response.url().slice(0, 160)}` });
+        }
     });
     context.on('page', (page) => {
         page.on('pageerror', (error) => problems.push({ where: where(), what: `JS error: ${error.message}` }));
@@ -36,8 +48,9 @@ test('clean install: silent activation, no remote requests, local decoders', asy
     const problems: Problem[] = [];
     let step = 'login';
 
+    expect(SERVICE_HOSTS, 'hosts read from the readme External Services').toContain('api.bplugins.com');
     const admin = await browser.newContext();
-    watch(admin, baseURL!, problems, () => step);
+    watch(admin, baseURL!, problems, () => step, SERVICE_HOSTS);
     const page = await admin.newPage();
 
     await page.goto('/wp-login.php');
@@ -50,12 +63,15 @@ test('clean install: silent activation, no remote requests, local decoders', asy
     await page.goto('/wp-admin/plugins.php', { waitUntil: 'load' });
     const row = page.locator('tr[data-plugin="3d-viewer/3d-viewer.php"]');
     await expect(row, '3D Viewer is listed on Plugins').toHaveCount(1);
-    await row.locator('.activate a').click();
-    await page.waitForLoadState('load');
+    const [landing] = await Promise.all([
+        page.waitForNavigation({ waitUntil: 'load' }),
+        row.locator('.activate a').click(),
+    ]);
+    expect.soft(landing?.status(), `page after activation (${page.url()}) loads`).toBeLessThan(400);
 
     const notices = await page.locator('#wpbody-content').innerText().catch(() => '');
-    expect(notices, 'activation printed output').not.toMatch(/unexpected output/i);
-    expect(await phpOutput(page), 'PHP errors after activation').toEqual([]);
+    expect.soft(notices, 'activation printed output').not.toMatch(/unexpected output/i);
+    expect.soft(await phpOutput(page), 'PHP errors after activation').toEqual([]);
 
     await page.goto('/wp-admin/plugins.php', { waitUntil: 'load' });
     await expect(page.locator('tr[data-plugin="3d-viewer/3d-viewer.php"]'), '3D Viewer is active').toHaveClass(/\bactive\b/);
@@ -78,12 +94,19 @@ test('clean install: silent activation, no remote requests, local decoders', asy
         'block editor': '/wp-admin/post-new.php?post_type=page',
         'WordPress dashboard': '/wp-admin/index.php',
     };
+    // Every Help & Demos tab: demos and checkout are links that open in a new tab, never embedded.
+    for (const tab of ['welcome', 'demos', 'pricing', 'feature-comparison', 'extensions', 'our-plugins']) {
+        screens[`Help & Demos #/${tab}`] = `/wp-admin/edit.php?post_type=bp3d-model-viewer&page=3d-viewer#/${tab}`;
+    }
     for (const [name, path] of Object.entries(screens)) {
         step = name;
-        const response = await page.goto(path, { waitUntil: 'load' });
-        expect(response?.status(), `${name} loads`).toBeLessThan(400);
+        // A hash-only change is not a page load; reload so each tab is a fresh request.
+        const response = (await page.goto(path, { waitUntil: 'load' })) ?? (await page.reload({ waitUntil: 'load' }));
+        expect.soft(response?.status(), `${name} loads`).toBeLessThan(400);
         await page.waitForTimeout(2_000);
-        expect(await phpOutput(page), `PHP errors on ${name}`).toEqual([]);
+        expect.soft(await phpOutput(page), `PHP errors on ${name}`).toEqual([]);
+        const iframes = await page.locator('#wpbody iframe:not([name="editor-canvas"])').evaluateAll((list) => list.map((f) => (f as HTMLIFrameElement).src || '(no src)'));
+        expect.soft(iframes, `iframes on ${name} (link out in a new tab instead)`).toEqual([]);
     }
 
     // A visitor opens a page with a viewer: the model loads, decoders point at this site.
@@ -108,14 +131,16 @@ test('clean install: silent activation, no remote requests, local decoders', asy
     expect(decoders.locations.draco, 'Draco decoder is local').toMatch(new RegExp(`^${decoders.origin}/`));
     expect(decoders.locations.ktx2, 'KTX2 transcoder is local').toMatch(new RegExp(`^${decoders.origin}/`));
     expect(decoders.status, 'decoder files are shipped').toEqual([200, 200, 200, 200]);
-    expect(await phpOutput(front), 'PHP errors on the front end').toEqual([]);
+    expect.soft(await phpOutput(front), 'PHP errors on the front end').toEqual([]);
 
-    // Notices from the plugin are written to the debug log (WP_DEBUG_DISPLAY is off).
+    // WP_DEBUG_DISPLAY is on, as on a reviewer's site, and the log catches what no page showed (AJAX, REST,
+    // redirects). Every line counts: notices such as "translation loading was triggered too early" carry no
+    // plugin path, and a clean site with only Hello Dolly logs nothing (PHP 7.4 to 8.5, Dec 2026).
     const log = existsSync(`${OUT}/debug.log`) ? readFileSync(`${OUT}/debug.log`, 'utf8') : '';
-    const ours = log.split('\n').filter((line) => /plugins\/3d-viewer\//.test(line));
-    expect(ours, 'PHP notices from the plugin in debug.log').toEqual([]);
+    const lines = log.split('\n').filter((line) => line.trim() !== '').map((line) => line.slice(0, 300));
+    expect.soft(lines, 'debug.log on a clean site with the plugin active').toEqual([]);
 
-    expect(problems, 'remote requests or JS errors').toEqual([]);
+    expect.soft(problems, 'remote requests or JS errors').toEqual([]);
 
     await guest.close();
     await admin.close();

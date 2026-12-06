@@ -255,6 +255,7 @@ if (!class_exists('BP3DAdmin')) {
                     'description' => sanitize_text_field($ext['short_description'] ?? ''),
                     'url' => esc_url_raw($ext['homepage_url'] ?? ''),
                     'icon' => esc_url_raw($ext['icon_url'] ?? ''),
+                    'includedInPro' => !empty($ext['included_in_pro']),
                 ];
             }
 

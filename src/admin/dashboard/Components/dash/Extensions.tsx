@@ -113,6 +113,7 @@ const ExtensionCard = ({ ext }: { ext: ExtensionItem }) => {
 
     return <article className='bp3d-dash-extcard'>
         <div className='bp3d-dash-extcard__shot'>
+            {ext.includedInPro && <span className='bp3d-dash-extcard__pro'>{__('Pro', '3d-viewer').toUpperCase()}</span>}
             {icon ? <img src={icon} alt='' /> : EXT_MARKS[ext.id]
                 ? <span className='bp3d-ext__glyph bp3d-ext__glyph--mark'><ExtMark id={ext.id} size={56} weight={1.25} /></span>
                 : <span className='bp3d-ext__glyph'><Puzzle size={44} weight={1.25} /></span>}

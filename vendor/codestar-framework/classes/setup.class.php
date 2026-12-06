@@ -541,7 +541,8 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
         if ( ! empty( self::$args['metabox_options'] ) ) {
           foreach ( self::$args['metabox_options'] as $argument ) {
-            if ( in_array( $wpscreen->post_type, (array) $argument['post_type'] ) ) {
+            // Meta boxes render only on the edit screen, not the list or taxonomy screens of that post type.
+            if ( 'post' === $wpscreen->base && in_array( $wpscreen->post_type, (array) $argument['post_type'] ) ) {
               self::$enqueue = true;
             }
           }

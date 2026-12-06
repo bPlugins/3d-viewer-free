@@ -2,7 +2,7 @@ import { useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { Star, Check, ArrowRight, ShieldCheck, RefreshCw, Headset, Lock, ChevronUp, ChevronDown } from './icons';
 import { useProduct, cyclesOf, cycleLabel, annualSaving, checkoutUrl, num, money, Cycle, Plan, Product } from './product';
-import { planFeatures, planBlurb } from './features';
+import { PRO_FEATURES, planBlurb } from './features';
 
 export const BillingToggle = ({ options, value, onChange, save }: { options: Cycle[]; value: Cycle; onChange: (c: Cycle) => void; save: number }) => {
     const saveLabel = save > 0 ? sprintf(/* translators: %d: percentage saved by paying yearly. */ __('Save %d%%', '3d-viewer'), save) : '';
@@ -30,7 +30,7 @@ export const sitesLabel = (licenses: number | null): string => {
     return sprintf(/* translators: %d: number of sites a licence covers. */ _n('%d Site', '%d Sites', licenses, '3d-viewer'), licenses);
 };
 
-// One card per licence size of the same plan, so each card repeats the plan's full feature list.
+// One card per licence size of the same plan; each lists the Pro features from COMPARE_ROWS.
 const SiteCard = ({ product, plan, cycle, site, featured }: { product: Product; plan: Plan; cycle: Cycle; site: number | null; featured: boolean }) => {
     const price = plan.pricing?.find((p) => (p.licenses ?? null) === site);
     const amount = num(price?.[cycle]);
@@ -75,7 +75,8 @@ const SiteCard = ({ product, plan, cycle, site, featured }: { product: Product; 
         <div className='bp3d-dash-plan__rule' aria-hidden='true' />
 
         <ul className='bp3d-dash-plan__feats'>
-            {planFeatures(plan).map((f) => (
+            <li className='bp3d-dash-text bp3d-dash-plan__lead'>{__('Everything in Free, plus:', '3d-viewer')}</li>
+            {PRO_FEATURES.map((f) => (
                 <li key={f.key} className='bp3d-dash-text'>
                     <span className='bp3d-dash-tick'><Check size={9.25} weight={1.85} /></span>
                     {f.title}

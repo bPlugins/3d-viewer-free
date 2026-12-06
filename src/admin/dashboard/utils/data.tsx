@@ -20,6 +20,8 @@ export interface ExtensionItem {
     description: string;
     url: string;
     icon: string;
+    /** Comes with 3D Viewer Pro; shows a Pro badge on the card. */
+    includedInPro?: boolean;
 }
 
 export interface ExtensionsData {

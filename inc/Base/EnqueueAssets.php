@@ -51,7 +51,9 @@ class EnqueueAssets
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $post_type = isset($post->post_type) ? $post->post_type : (isset($_GET['post_type']) ? sanitize_text_field(wp_unslash($_GET['post_type'] ?? '')) : null);
 
-        $is_editor_screen = in_array($post_type, ['bp3d-model-viewer', 'product'], true);
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        // Every 3D Viewer screen, but for products only the product editor (not the list or its taxonomy screens).
+        $is_editor_screen = 'bp3d-model-viewer' === $post_type || ('product' === $post_type && $screen && 'post' === $screen->base);
         $ui = $is_editor_screen ? AdminUi::mode(AdminUi::screenSurface()) : '';
 
         // Admin script & styles
@@ -76,7 +78,6 @@ class EnqueueAssets
         }
 
         // Classic viewer list: only the shortcode chip's copy handler (its look is in admin-style.css).
-        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
         if ($screen && 'edit' === $screen->base && 'bp3d-model-viewer' === $screen->post_type && !PostTypeModelViewer::isModernList() && file_exists(BP3D_PATH . 'build/admin-list.js')) {
             wp_enqueue_script('bp3d-admin-list', BP3D_DIR . 'build/admin-list.js', [], self::buildVersion('admin-list'), true);
         }

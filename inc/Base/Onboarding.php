@@ -59,11 +59,7 @@ class Onboarding
      */
     public static function is_available(): bool
     {
-        if (!function_exists('is_plugin_active')) {
-            require_once ABSPATH . 'wp-admin/includes/plugin.php';
-        }
-
-        return !is_plugin_active('3d-viewer-premium/3d-viewer-premium.php');
+        return !(function_exists('bp3d_premium_is_active') && bp3d_premium_is_active());
     }
 
     /**
@@ -256,6 +252,12 @@ class Onboarding
         // Never hijack a bulk activation — WP.org guideline.
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only presence check, no state change.
         if (isset($_GET['activate-multi'])) {
+            return;
+        }
+
+        // WordPress's activation error page (unexpected output, an error): leave its message on screen.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only presence check, no state change.
+        if (isset($_GET['error']) && 'plugins.php' === ($GLOBALS['pagenow'] ?? '')) {
             return;
         }
 

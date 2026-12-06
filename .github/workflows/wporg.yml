@@ -1,7 +1,7 @@
 name: WordPress.org compliance
 
 # Checks the built release zip the way wp.org reviews it, after the Dec 2026 closure:
-#   source         bin/source-check.sh on the checkout (guards, handlers, REST, trialware, text domains)
+#   source         bin/source-check.sh on the checkout (guards, handlers, REST, trialware, text domains, PHP 7.4 lint)
 #   compliance     Plugin Check + bin/wporg-check.sh (CDN files, licence checks, paths, domains, readme)
 #   clean install  fresh WordPress (Playground) with WP_DEBUG on PHP 7.4 and 8.3: silent activation,
 #                  no requests to other hosts, decoders served by the site (tests/wporg/run.sh)
@@ -37,9 +37,10 @@ jobs:
           fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
           persist-credentials: false
 
+      # The declared Requires PHP: source-check lints every shipped file with it.
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '7.4'
           coverage: none
           tools: none
 
