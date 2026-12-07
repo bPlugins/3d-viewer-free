@@ -348,7 +348,7 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * **Source:** Premium edition from [https://codestarframework.com/](https://codestarframework.com/); readable code ships in this folder. Free edition: [GitHub](https://github.com/Codestar/codestar-framework)
 * **License:** GPLv2 – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
 * **Purpose:** The classic admin interface.
-* **Changes in this copy:** Font Awesome 7.3.1 ships in `assets/fontawesome/` (Font Awesome Free – icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; the framework URL comes from `plugin_dir_url()`; AJAX and backup handlers check capability and nonce; every output is escaped where it is printed (wp_kses with a form-markup allowlist, esc_textarea, esc_attr), and output CSS goes through wp_add_inline_style(); its assets load only on screens that show its fields. Unused map, typography, code editor, icon and link fields, and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes, are left out.
+* **Changes in this copy:** Font Awesome 7.3.1 ships in `assets/fontawesome/` (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; flatpickr is updated to 4.6.13; AJAX, backup and metabox handlers check capability and nonce, and the ajax select runs only the data source its field signed; every output is escaped where it is printed; output CSS goes through wp_add_inline_style(); its assets load only on screens that show its fields. The welcome page, the unused map, typography, code editor, icon and link fields, and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes are left out.
 
 = bfields 1.1.5 =
 
@@ -396,7 +396,7 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 
 = 2.1.3 - 4 December, 2026 =
 * Improvement: Draco, KTX2, STEP, IGES, BREP, 3DM and IFC decoders ship with the plugin; nothing loads from a CDN.
-* Improvement: PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM files can be uploaded in the free version.
+* Improvement: PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM uploads in the free version; enable them under Settings, Allowed Mime Types.
 * New: Lite or Advanced viewer choice for WooCommerce products.
 * Update: The Dokan module no longer applies vendor restrictions saved by Pro.
 * Update: The Extensions tab is now a plain list of add-ons.

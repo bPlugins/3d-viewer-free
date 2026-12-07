@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in bpl-codestar. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Field: gallery
@@ -32,8 +33,10 @@ if ( ! class_exists( 'CSF_Field_gallery' ) ) {
         $values = explode( ',', $this->value );
 
         foreach ( $values as $id ) {
-          $attachment = wp_get_attachment_image_src( $id, 'thumbnail' );
-          echo '<li><img src="'. esc_url( $attachment[0] ) .'" /></li>';
+          $attachment = wp_get_attachment_image_src( absint( $id ), 'thumbnail' );
+          if ( ! empty( $attachment[0] ) ) {
+            echo '<li><img src="'. esc_url( $attachment[0] ) .'" /></li>';
+          }
         }
 
       }

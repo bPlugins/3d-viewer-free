@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in bpl-codestar. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Field: select
@@ -33,11 +34,11 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
       if ( isset( $this->field['options'] ) ) {
 
         if ( ! empty( $args['ajax'] ) ) {
-          $args['settings']['data']['type']  = $args['options'];
-          $args['settings']['data']['nonce'] = wp_create_nonce( 'csf_chosen_ajax_nonce' );
-          if ( ! empty( $args['query_args'] ) ) {
-            $args['settings']['data']['query_args'] = $args['query_args'];
-          }
+          $query_args_json = ! empty( $args['query_args'] ) ? wp_json_encode( $args['query_args'] ) : '';
+          $args['settings']['data']['type']       = $args['options'];
+          $args['settings']['data']['nonce']      = wp_create_nonce( 'csf_chosen_ajax_nonce' );
+          $args['settings']['data']['query_args'] = $query_args_json;
+          $args['settings']['data']['sig']        = csf_chosen_sign( is_string( $args['options'] ) ? $args['options'] : '', $query_args_json );
         }
 
         $chosen_rtl       = ( is_rtl() ) ? ' chosen-rtl' : '';
@@ -50,7 +51,7 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
         $field_name       = $this->field_name( $multiple_name );
         $field_attr       = $this->field_attributes();
         $maybe_options    = $this->field['options'];
-        $chosen_data_attr = ( $args['chosen'] && ! empty( $args['settings'] ) ) ? ' data-chosen-settings="'. esc_attr( json_encode( $args['settings'] ) ) .'"' : '';
+        $chosen_data_attr = ( $args['chosen'] && ! empty( $args['settings'] ) ) ? ' data-chosen-settings="'. esc_attr( wp_json_encode( $args['settings'] ) ) .'"' : '';
 
         if ( is_string( $maybe_options ) && ! empty( $args['chosen'] ) && ! empty( $args['ajax'] ) ) {
           $options = $this->field_wp_query_data_title( $maybe_options, $this->value );

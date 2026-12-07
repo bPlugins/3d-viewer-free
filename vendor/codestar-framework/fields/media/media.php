@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in bpl-codestar. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Field: media
@@ -44,7 +45,7 @@ if ( ! class_exists( 'CSF_Field_media' ) ) {
         $this->value  = array(
           'id'        => $this->value,
           'url'       => wp_get_attachment_url( $this->value ),
-          'thumbnail' => wp_get_attachment_image_src( $this->value, 'thumbnail', true )[0],
+          'thumbnail' => (string) current( (array) wp_get_attachment_image_src( $this->value, 'thumbnail', true ) ),
         );
 
       }

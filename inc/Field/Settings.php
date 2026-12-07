@@ -71,8 +71,9 @@ class Settings
   public function init(): void
   {
     \BP3D\Helper\Registrar::createOptions($this->prefix, array(
-      'menu_title' => 'Settings',
+      'menu_title' => __('Settings', '3d-viewer'),
       'menu_slug' => '3dviewer-settings',
+      'show_bar_menu' => false,
       'menu_type' => 'submenu',
       'menu_parent' => 'edit.php?post_type=bp3d-model-viewer',
       'theme' => 'light',

@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in bpl-codestar. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Field: radio

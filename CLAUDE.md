@@ -91,6 +91,7 @@ wp.org closed this plugin on 4 Dec 2026, and closed sibling bPlugins plugins for
 
 ## Other rules
 
+- A fixed issue must never return in a later version. Every fix gets a regression guard: a `guard` line under "Regression guards" in `bin/source-check.sh`, or a test when a grep can't express it **[check]**. Put dashboard fixes in `src/admin/dashboard/dash/port.scss`, never `dashboard.scss`, which is re-synced from the design file. Before a re-sync, library update or Premium port, confirm the earlier fixes survive.
 - Backward compatibility first:
   - Saved data beats new defaults.
   - New settings default to the old behaviour.

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer\n"
-"POT-Creation-Date: 2026-12-06T10:06:34+00:00\n"
+"POT-Creation-Date: 2026-12-06T14:59:29+00:00\n"
 "PO-Revision-Date: 2026-11-29 11:58+0000\n"
 "Last-Translator: bPlugins\n"
 "Language-Team: French\n"
@@ -69,7 +69,7 @@ msgstr "Faire une capture d’écran"
 msgid "Download 3D model"
 msgstr "Télécharger le modèle 3D"
 
-#: 3d-viewer-block/build/render.php:111 inc/Field/Settings.php:197
+#: 3d-viewer-block/build/render.php:111 inc/Field/Settings.php:198
 #: 3d-viewer-block/build/index.js:1 build/admin-preview.js:1
 #: build/blocks/3d-viewer/index.js:1
 msgid "Fullscreen"
@@ -253,7 +253,7 @@ msgstr "Chargement différé"
 msgid "Show progress bar"
 msgstr "Afficher la barre de progression"
 
-#: inc/Addons/ModelViewer.php:224 inc/Field/Settings.php:164
+#: inc/Addons/ModelViewer.php:224 inc/Field/Settings.php:165
 #: inc/Field/Viewer.php:381
 msgid "Enable Zoom"
 msgstr "Activer le zoom"
@@ -283,7 +283,7 @@ msgstr "Capturer une image"
 msgid "3D File Download Button"
 msgstr "Bouton de téléchargement du fichier 3D"
 
-#: inc/Addons/ModelViewer.php:261 inc/Field/Settings.php:186
+#: inc/Addons/ModelViewer.php:261 inc/Field/Settings.php:187
 #: inc/Field/Viewer.php:472 build/blocks/3d-viewer/index.js:1
 msgid "Show Loading Percentage"
 msgstr "Afficher le pourcentage de chargement"
@@ -374,103 +374,103 @@ msgstr "Configuration guidée - 3D Viewer"
 msgid "Guided Setup"
 msgstr "Configuration guidée"
 
-#: inc/Base/AdminUi.php:195
+#: inc/Base/AdminUi.php:196
 msgid "Recommended"
 msgstr "Recommandé"
 
-#: inc/Base/AdminUi.php:195
+#: inc/Base/AdminUi.php:196
 msgid "GLB and glTF"
 msgstr "GLB et glTF"
 
-#: inc/Base/AdminUi.php:195 build/dashboard.js:1
+#: inc/Base/AdminUi.php:196 build/dashboard.js:1
 msgid "Augmented reality"
 msgstr "Réalité augmentée"
 
-#: inc/Base/AdminUi.php:196
+#: inc/Base/AdminUi.php:197
 msgid "OBJ, STL, FBX, STEP and more"
 msgstr "OBJ, STL, FBX, STEP et plus"
 
-#: inc/Base/AdminUi.php:217
+#: inc/Base/AdminUi.php:218
 msgid "You do not have permission to change the admin interface."
 msgstr "Vous n’êtes pas autorisé à modifier l’interface d’administration."
 
-#: inc/Base/AdminUi.php:223
+#: inc/Base/AdminUi.php:224
 msgid "Unknown admin interface."
 msgstr "Interface d’administration inconnue."
 
-#: inc/Base/AdminUi.php:243
+#: inc/Base/AdminUi.php:244
 msgid "Only changes how the screens look. Settings and viewers stay the same."
 msgstr "Modifie uniquement l’apparence des écrans. Les réglages et les visionneuses restent les mêmes."
 
-#: inc/Base/AdminUi.php:247
+#: inc/Base/AdminUi.php:248
 msgid "The interface is set by the BP3D_ADMIN_UI constant in wp-config.php."
 msgstr "L’interface est définie par la constante BP3D_ADMIN_UI dans wp-config.php."
 
-#: inc/Base/AdminUi.php:248
+#: inc/Base/AdminUi.php:249
 msgid "The interface is set by the bp3d_admin_ui filter."
 msgstr "L’interface est définie par le filtre bp3d_admin_ui."
 
-#: inc/Base/AdminUi.php:251
+#: inc/Base/AdminUi.php:252
 msgid "The new interface could not be loaded on this site, so the classic one is used."
 msgstr "La nouvelle interface n’a pas pu être chargée sur ce site : l’interface classique est utilisée."
 
-#: inc/Base/AdminUi.php:256 inc/Base/AdminUi.php:317 build/dashboard.js:1
+#: inc/Base/AdminUi.php:257 inc/Base/AdminUi.php:318 build/dashboard.js:1
 msgid "New"
 msgstr "Nouvelle"
 
-#: inc/Base/AdminUi.php:256
+#: inc/Base/AdminUi.php:257
 msgid "Switch to the new interface"
 msgstr "Passer à la nouvelle interface"
 
-#: inc/Base/AdminUi.php:257 inc/Base/AdminUi.php:317
+#: inc/Base/AdminUi.php:258 inc/Base/AdminUi.php:318
 msgid "Classic (legacy)"
 msgstr "Classique (ancienne)"
 
-#: inc/Base/AdminUi.php:257 inc/Base/AdminUi.php:366
+#: inc/Base/AdminUi.php:258 inc/Base/AdminUi.php:372
 msgid "Switch to the classic interface"
 msgstr "Passer à l’interface classique"
 
-#: inc/Base/AdminUi.php:260
+#: inc/Base/AdminUi.php:261
 msgid "Classic is the older form, kept as a fallback. It lacks the newer tools: the preview beside the form, the redesigned viewer list and saving without a reload. New features come to New only."
 msgstr "L’interface classique est l’ancien formulaire, conservé comme solution de repli. Elle ne dispose pas des outils récents : l’aperçu à côté du formulaire, la liste des visionneuses repensée et l’enregistrement sans rechargement. Les nouvelles fonctionnalités n’arrivent que dans la nouvelle interface."
 
-#: inc/Base/AdminUi.php:277 inc/Base/AdminUi.php:280
+#: inc/Base/AdminUi.php:278 inc/Base/AdminUi.php:281
 msgid "Admin interface"
 msgstr "Interface d’administration"
 
-#: inc/Base/AdminUi.php:305
+#: inc/Base/AdminUi.php:306
 msgid "Switch to classic"
 msgstr "Passer à l’interface classique"
 
-#: inc/Base/AdminUi.php:305
+#: inc/Base/AdminUi.php:306
 msgid "Try the new interface"
 msgstr "Essayer la nouvelle interface"
 
-#: inc/Base/AdminUi.php:311
+#: inc/Base/AdminUi.php:312
 msgid "No preview beside the form in Classic: use Live Preview or the Preview tab."
 msgstr "Pas d’aperçu à côté du formulaire dans l’interface classique : utilisez « Aperçu en direct » ou l’onglet Aperçu."
 
-#: inc/Base/AdminUi.php:316
+#: inc/Base/AdminUi.php:317
 msgid "3D Viewer interface:"
 msgstr "Interface de 3D Viewer :"
 
-#: inc/Base/AdminUi.php:359
+#: inc/Base/AdminUi.php:365
 msgid "3D Viewer has a new interface."
 msgstr "3D Viewer a une nouvelle interface."
 
-#: inc/Base/AdminUi.php:360
+#: inc/Base/AdminUi.php:366
 msgid "Your settings and viewers have not changed. If you prefer the previous screens, you can switch back now or at any time from 3D Viewer → Settings."
 msgstr "Vos réglages et vos visionneuses n’ont pas changé. Si vous préférez les écrans précédents, vous pouvez revenir en arrière maintenant ou à tout moment depuis 3D Viewer → Réglages."
 
-#: inc/Base/AdminUi.php:362
+#: inc/Base/AdminUi.php:368
 msgid "Learn more"
 msgstr "En savoir plus"
 
-#: inc/Base/AdminUi.php:364
+#: inc/Base/AdminUi.php:370
 msgid "Keep the new interface"
 msgstr "Conserver la nouvelle interface"
 
-#: inc/Base/AdminUi.php:415
+#: inc/Base/AdminUi.php:421
 msgid "The 3D Viewer settings on this page were not saved: the admin interface was switched while the page was open. Make those changes again."
 msgstr "Les réglages 3D Viewer de cette page n’ont pas été enregistrés : l’interface d’administration a été changée pendant que la page était ouverte. Refaites ces modifications."
 
@@ -649,37 +649,43 @@ msgstr "Mise en page"
 msgid "Sorry, you are not allowed to view 3D viewers."
 msgstr ""
 
-#: inc/Field/Settings.php:79 inc/Field/Viewer.php:160
+#: inc/Field/Settings.php:74 inc/Field/Viewer.php:362
+#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
+#: build/dashboard.js:1
+msgid "Settings"
+msgstr "Réglages"
+
+#: inc/Field/Settings.php:80 inc/Field/Viewer.php:160
 msgid "3D Viewer Settings"
 msgstr "Réglages 3D Viewer"
 
-#: inc/Field/Settings.php:94
+#: inc/Field/Settings.php:95
 msgid "General"
 msgstr "Général"
 
-#: inc/Field/Settings.php:94
+#: inc/Field/Settings.php:95
 msgid "General Settings"
 msgstr "Réglages généraux"
 
-#: inc/Field/Settings.php:101
+#: inc/Field/Settings.php:102
 msgid "Allowed Mime Types"
 msgstr "Types MIME autorisés"
 
-#: inc/Field/Settings.php:102
+#: inc/Field/Settings.php:103
 msgid "Select which 3D model and HDR file types can be uploaded to the media library. The common formats are enabled by default; tick PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD, BIM or BIN to upload those for the Advanced viewer."
 msgstr ""
 
-#: inc/Field/Settings.php:111
+#: inc/Field/Settings.php:112
 msgid "Delete data on uninstall"
 msgstr "Supprimer les données à la désinstallation"
 
-#: inc/Field/Settings.php:113
+#: inc/Field/Settings.php:114
 msgid "When you delete the plugin from the Plugins screen, this removes all 3D Viewer settings and viewers. Deactivating keeps everything. Nothing is removed while the Pro version is installed."
 msgstr "Lorsque vous supprimez l’extension depuis l’écran Extensions, tous les réglages et toutes les visionneuses de 3D Viewer sont supprimés. La désactivation conserve tout. Rien n’est supprimé tant que la version Pro est installée."
 
-#: inc/Field/Settings.php:114 inc/Field/Settings.php:156
-#: inc/Field/Settings.php:166 inc/Field/Settings.php:177
-#: inc/Field/Settings.php:188 inc/Field/Settings.php:199
+#: inc/Field/Settings.php:115 inc/Field/Settings.php:157
+#: inc/Field/Settings.php:167 inc/Field/Settings.php:178
+#: inc/Field/Settings.php:189 inc/Field/Settings.php:200
 #: inc/Field/Viewer.php:384 inc/Field/Viewer.php:398 inc/Field/Viewer.php:409
 #: inc/Field/Viewer.php:421 inc/Field/Viewer.php:434 inc/Field/Viewer.php:462
 #: inc/Field/Viewer.php:474 inc/Integrations/Dokan/Settings.php:108
@@ -687,9 +693,9 @@ msgstr "Lorsque vous supprimez l’extension depuis l’écran Extensions, tous 
 msgid "Yes"
 msgstr "Oui"
 
-#: inc/Field/Settings.php:115 inc/Field/Settings.php:157
-#: inc/Field/Settings.php:167 inc/Field/Settings.php:178
-#: inc/Field/Settings.php:189 inc/Field/Settings.php:200
+#: inc/Field/Settings.php:116 inc/Field/Settings.php:158
+#: inc/Field/Settings.php:168 inc/Field/Settings.php:179
+#: inc/Field/Settings.php:190 inc/Field/Settings.php:201
 #: inc/Field/Viewer.php:385 inc/Field/Viewer.php:399 inc/Field/Viewer.php:410
 #: inc/Field/Viewer.php:422 inc/Field/Viewer.php:435 inc/Field/Viewer.php:463
 #: inc/Field/Viewer.php:475 inc/Integrations/Dokan/Settings.php:109
@@ -697,114 +703,114 @@ msgstr "Oui"
 msgid "No"
 msgstr "Non"
 
-#: inc/Field/Settings.php:131
+#: inc/Field/Settings.php:132
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: inc/Field/Settings.php:131
+#: inc/Field/Settings.php:132
 msgid "Woocommerce Settings"
 msgstr "Réglages WooCommerce"
 
-#: inc/Field/Settings.php:138
+#: inc/Field/Settings.php:139
 msgid "Woocommerce"
 msgstr "WooCommerce"
 
-#: inc/Field/Settings.php:139
+#: inc/Field/Settings.php:140
 msgid "Adds 3D models to products and shows them on product pages."
 msgstr "Ajoute des modèles 3D aux produits et les affiche sur les pages produit."
 
-#: inc/Field/Settings.php:146
+#: inc/Field/Settings.php:147
 msgid "Theme Compatibility Mode"
 msgstr "Mode de compatibilité avec le thème"
 
-#: inc/Field/Settings.php:147
+#: inc/Field/Settings.php:148
 msgid "Enable if 3D Viewer is not compatible with this theme"
 msgstr "Activez cette option si 3D Viewer n’est pas compatible avec ce thème"
 
-#: inc/Field/Settings.php:154 inc/Field/Viewer.php:369
+#: inc/Field/Settings.php:155 inc/Field/Viewer.php:369
 msgid "Moving Controls"
 msgstr "Contrôles de déplacement"
 
-#: inc/Field/Settings.php:155
+#: inc/Field/Settings.php:156
 msgid "Lets visitors rotate and pan the model with the mouse or a finger."
 msgstr "Permet aux visiteurs de faire pivoter et de déplacer le modèle avec la souris ou le doigt."
 
-#: inc/Field/Settings.php:165
+#: inc/Field/Settings.php:166
 msgid "Lets visitors zoom with the scroll wheel or a pinch. Needs Moving Controls."
 msgstr "Permet aux visiteurs de zoomer avec la molette ou en pinçant. Nécessite l’option « Contrôles de déplacement »."
 
-#: inc/Field/Settings.php:175 inc/Field/Viewer.php:459
+#: inc/Field/Settings.php:176 inc/Field/Viewer.php:459
 msgid "Progress bar"
 msgstr "Barre de progression"
 
-#: inc/Field/Settings.php:176
+#: inc/Field/Settings.php:177
 msgid "Shows a loading bar while the model downloads."
 msgstr ""
 
-#: inc/Field/Settings.php:187
+#: inc/Field/Settings.php:188
 msgid "Shows the loading percentage while the model downloads."
 msgstr ""
 
-#: inc/Field/Settings.php:198
+#: inc/Field/Settings.php:199
 msgid "Adds a fullscreen button to the viewer."
 msgstr ""
 
-#: inc/Field/Settings.php:209 inc/Field/Viewer.php:444
+#: inc/Field/Settings.php:210 inc/Field/Viewer.php:444
 msgid "Loading Type"
 msgstr "Type de chargement"
 
-#: inc/Field/Settings.php:210
+#: inc/Field/Settings.php:211
 msgid "When the model file starts downloading: Auto lets the browser decide, Lazy waits until the viewer scrolls into view, Eager starts with the page."
 msgstr "Quand le fichier du modèle commence à se télécharger : Auto laisse le navigateur décider, Différé attend que la visionneuse apparaisse à l’écran, Immédiat démarre avec la page."
 
-#: inc/Field/Settings.php:212 inc/Field/Viewer.php:447
+#: inc/Field/Settings.php:213 inc/Field/Viewer.php:447
 #: 3d-viewer-block/build/index.js:1
 msgid "Auto"
 msgstr "Auto"
 
-#: inc/Field/Settings.php:213 inc/Field/Viewer.php:448
+#: inc/Field/Settings.php:214 inc/Field/Viewer.php:448
 #: 3d-viewer-block/build/index.js:1
 msgid "Lazy"
 msgstr "Différé"
 
-#: inc/Field/Settings.php:214 inc/Field/Viewer.php:449
+#: inc/Field/Settings.php:215 inc/Field/Viewer.php:449
 #: 3d-viewer-block/build/index.js:1
 msgid "Eager"
 msgstr "Immédiat"
 
-#: inc/Field/Settings.php:228
+#: inc/Field/Settings.php:229
 msgid "Woo Selectors"
 msgstr "Sélecteurs Woo"
 
-#: inc/Field/Settings.php:228
+#: inc/Field/Settings.php:229
 msgid "WooCommerce Selectors"
 msgstr "Sélecteurs WooCommerce"
 
-#: inc/Field/Settings.php:237
+#: inc/Field/Settings.php:238
 msgid "Gallery Selector"
 msgstr "Sélecteur de la galerie"
 
-#: inc/Field/Settings.php:238
+#: inc/Field/Settings.php:239
 msgid "Write here the gallery selector"
 msgstr "Saisissez ici le sélecteur de la galerie"
 
-#: inc/Field/Settings.php:246
+#: inc/Field/Settings.php:247
 msgid "Gallery Trigger Selector"
 msgstr "Sélecteur du déclencheur de la galerie"
 
-#: inc/Field/Settings.php:247
+#: inc/Field/Settings.php:248
 msgid "Write here the gallery trigger selector"
 msgstr "Saisissez ici le sélecteur du déclencheur de la galerie"
 
-#: inc/Field/Settings.php:258
+#: inc/Field/Settings.php:259
 msgid "Shortcode Generator"
 msgstr "Générateur de codes courts"
 
-#: inc/Field/Settings.php:266
+#: inc/Field/Settings.php:267
 msgid "Enable Gutenberg"
 msgstr "Activer Gutenberg"
 
-#: inc/Field/Settings.php:267
+#: inc/Field/Settings.php:268
 msgid "New viewers open in the block editor. Off uses the 3D Viewer form. Existing viewers keep the editor they were made with."
 msgstr "Les nouvelles visionneuses s’ouvrent dans l’éditeur de blocs. Désactivé : le formulaire 3D Viewer est utilisé. Les visionneuses existantes conservent l’éditeur avec lequel elles ont été créées."
 
@@ -906,11 +912,6 @@ msgstr "Intensité de l’ombre du modèle"
 #: inc/Field/Viewer.php:349
 msgid "Controls how dark or light the model’s shadow appears. Higher values create darker, more visible shadows."
 msgstr "Contrôle l’intensité de l’ombre du modèle. Des valeurs plus élevées créent des ombres plus sombres et plus visibles."
-
-#: inc/Field/Viewer.php:362 3d-viewer-block/build/index.js:1
-#: build/blocks/3d-viewer/index.js:1 build/dashboard.js:1
-msgid "Settings"
-msgstr "Réglages"
 
 #: inc/Field/Viewer.php:370 build/blocks/3d-viewer/index.js:1
 msgid "Allows users to rotate, pan, and interact with the model using a mouse or touch input."
@@ -3598,6 +3599,10 @@ msgstr "Méthode préférée"
 #: build/onboarding.js:1
 msgid "Three ways to add a model — pick one above for step-by-step instructions:"
 msgstr "Trois façons d’ajouter un modèle — choisissez-en une ci-dessus pour obtenir les instructions pas à pas :"
+
+#: build/onboarding.js:1
+msgid "Two ways to add a model — pick one above for step-by-step instructions:"
+msgstr ""
 
 #: build/onboarding.js:1
 msgid "Edit with Elementor"

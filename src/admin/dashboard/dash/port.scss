@@ -125,20 +125,27 @@ html[dir="rtl"] .bp3d-dash-rtl-flip { scale: -1 1; }
 
 /* ---- Pricing / Feature Comparison ---- */
 /* Freemius sells monthly, yearly and lifetime, so Pricing gets Comparison's three-way toggle. */
-.bp3d-dash-billing--3 {
-  width: 370px;
-  gap: 25px;
-  padding-inline-start: 30px;
+/* Padded, content-sized options so the selected pill never hugs its label. */
+.bp3d-dash-billing.bp3d-dash-billing--3 {
+  width: max-content;
+  gap: 4px;
+  padding: 6px;
 }
 
-.bp3d-dash-billing--3 .bp3d-dash-billing__opt--monthly { width: 55px; }
-
-.bp3d-dash-billing--3 .bp3d-dash-billing__opt--lifetime {
-  width: 73px;
-  padding: 8px 16px 8px 0;
+.bp3d-dash-billing--3 .bp3d-dash-billing__opt {
+  width: auto;
+  padding: 8px 16px;
+  border-radius: 4px;
 }
 
 .bp3d-dash-billing__opt { min-width: max-content; }
+
+/* Core's a:hover/a:focus colours turned the label dark blue on the blue gradient. */
+a.bp3d-dash-upgrade:is(:hover, :focus, :active) {
+  color: #fff;
+}
+
+a.bp3d-dash-upgrade:hover { filter: brightness(1.08); }
 
 .bp3d-dash-plan__buy:disabled,
 .bp3d-dash-extcard__cta:disabled {

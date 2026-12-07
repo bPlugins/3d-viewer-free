@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in bpl-codestar. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Metabox Class
@@ -183,7 +184,7 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
         delete_post_meta( $post->ID, '_csf_errors_'. $this->unique );
       }
 
-      wp_nonce_field( 'csf_metabox_nonce', 'csf_metabox_nonce'. $this->unique );
+      wp_nonce_field( 'csf_metabox_nonce'. $this->unique, 'csf_metabox_nonce'. $this->unique );
 
       echo '<div class="csf csf-metabox'. esc_attr( $theme ) .'">';
 
@@ -303,7 +304,12 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
       $noncekey = 'csf_metabox_nonce'. $this->unique;
       $nonce    = ( ! empty( $_POST[ $noncekey ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ $noncekey ] ) ) : '';
 
-      if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! wp_verify_nonce( $nonce, 'csf_metabox_nonce' ) ) {
+      if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! wp_verify_nonce( $nonce, 'csf_metabox_nonce'. $this->unique ) ) {
+        return $post_id;
+      }
+
+      // Save only on the post types this metabox is registered for, never on revisions.
+      if ( wp_is_post_revision( $post_id ) || ! in_array( get_post_type( $post_id ), $this->post_type, true ) ) {
         return $post_id;
       }
 
@@ -312,9 +318,8 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
         return $post_id;
       }
 
-      // XSS ok.
-      // No worries, This "POST" requests is sanitizing in the below foreach.
-      $request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array();
+      // Sanitized per field in the foreach below.
+      $request = ( ! empty( $_POST[ $this->unique ] ) && is_array( $_POST[ $this->unique ] ) ) ? wp_unslash( $_POST[ $this->unique ] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
       if ( ! empty( $request ) ) {
 
@@ -395,10 +400,10 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
 
         if ( $this->args['data_type'] !== 'serialize' ) {
           foreach ( $data as $key => $value ) {
-            update_post_meta( $post_id, $key, $value );
+            update_post_meta( $post_id, $key, wp_slash( $value ) );
           }
         } else {
-          update_post_meta( $post_id, $this->unique, $data );
+          update_post_meta( $post_id, $this->unique, wp_slash( $data ) );
         }
 
         if ( ! empty( $errors ) ) {

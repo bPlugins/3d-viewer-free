@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in bpl-codestar. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Field: date
@@ -46,7 +47,7 @@ if ( ! class_exists( 'CSF_Field_date' ) ) {
 
       }
 
-      echo '<div class="csf-date-settings" data-settings="'. esc_attr( json_encode( $settings ) ) .'"></div>';
+      echo '<div class="csf-date-settings" data-settings="'. esc_attr( wp_json_encode( $settings ) ) .'"></div>';
 
       echo wp_kses( $this->field_after(), CSF::allowed_html() );
 

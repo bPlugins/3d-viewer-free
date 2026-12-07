@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in bpl-codestar. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Setup Class
@@ -41,6 +42,11 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     public static function init( $file = __FILE__, $premium = true ) {
 
+      // The first copy that loads keeps its paths; a later copy must not re-point them.
+      if ( ! is_null( self::$instance ) ) {
+        return self::$instance;
+      }
+
       // Set file constant
       self::$file = $file;
 
@@ -82,9 +88,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     // Setup frameworks
     public static function setup() {
-
-      // Welcome
-      self::include_plugin_file( 'views/welcome.php' );
 
       // Setup admin option framework
       $params = array();
@@ -176,7 +179,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       // Setup taxonomy option framework
       $params = array();
       if ( class_exists( 'CSF_Taxonomy_Options' ) && ! empty( self::$args['taxonomy_options'] ) ) {
-        $taxonomy = ( isset( $_GET['taxonomy'] ) ) ? sanitize_text_field( wp_unslash( $_GET['taxonomy'] ) ) : '';
         foreach ( self::$args['taxonomy_options'] as $key => $value ) {
           if ( ! empty( self::$args['sections'][$key] ) && ! isset( self::$inited[$key] ) ) {
 
@@ -417,14 +419,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
       // Include premium version classes
       if ( self::$premium ) {
-        self::include_plugin_file( 'classes/customize-options.class.php' );
         self::include_plugin_file( 'classes/metabox-options.class.php'   );
-        self::include_plugin_file( 'classes/nav-menu-options.class.php'  );
-        self::include_plugin_file( 'classes/profile-options.class.php'   );
-        self::include_plugin_file( 'classes/shortcode-options.class.php' );
-        self::include_plugin_file( 'classes/taxonomy-options.class.php'  );
-        self::include_plugin_file( 'classes/widget-options.class.php'    );
-        self::include_plugin_file( 'classes/comment-options.class.php'   );
       }
 
       // Include all framework fields
@@ -436,7 +431,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'button_set',
         'callback',
         'checkbox',
-        'code_editor',
         'color',
         'color_group',
         'content',
@@ -447,11 +441,8 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'gallery',
         'group',
         'heading',
-        'icon',
         'image_select',
-        'link',
         'link_color',
-        'map',
         'media',
         'notice',
         'number',
@@ -470,7 +461,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'tabbed',
         'text',
         'textarea',
-        'typography',
         'upload',
         'wp_editor',
       ) );
@@ -487,7 +477,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     // Setup textdomain
     public static function textdomain() {
-      load_textdomain( 'csf', self::$dir .'/languages/'. get_locale() .'.mo' );
+      load_textdomain( 'csf', self::$dir .'/languages/'. determine_locale() .'.mo' );
     }
 
     // Set all of used fields
@@ -584,10 +574,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
           self::$enqueue = true;
         }
 
-        if ( $wpscreen->id === 'tools_page_csf-welcome' ) {
-          self::$enqueue = true;
-        }
-
       }
 
       if ( ! apply_filters( 'csf_enqueue_assets', self::$enqueue ) ) {
@@ -617,7 +603,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       }
 
       // Main scripts
-      wp_enqueue_script( 'csf-plugins', self::include_plugin_url( 'assets/js/plugins'. $min .'.js' ), array(), self::$version, true );
+      wp_enqueue_script( 'csf-plugins', self::include_plugin_url( 'assets/js/plugins'. $min .'.js' ), array( 'jquery' ), self::$version, true );
       wp_enqueue_script( 'csf', self::include_plugin_url( 'assets/js/main'. $min .'.js' ), array( 'csf-plugins' ), self::$version, true );
 
       // Main variables

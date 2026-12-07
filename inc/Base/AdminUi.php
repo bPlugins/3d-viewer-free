@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) {
 final class AdminUi
 {
     const OPTION = 'bp3d_admin_ui';
+    const FRESH_OPTION = 'bp3d_admin_ui_fresh';
     const MODERN = 'modern';
     const CLASSIC = 'classic';
     const ACTION = 'bp3d_switch_admin_ui';
@@ -349,8 +350,13 @@ final class AdminUi
             return;
         }
 
-        // A fresh install has no previous screens to go back to.
+        // A fresh install has no previous screens to go back to. Remembered, so its first saved viewer doesn't bring the notice.
+        if (get_option(self::FRESH_OPTION)) {
+            return;
+        }
+
         if (!self::hasEarlierData()) {
+            update_option(self::FRESH_OPTION, '1', false);
             return;
         }
 

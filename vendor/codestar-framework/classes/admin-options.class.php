@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in bpl-codestar. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Options Class
@@ -215,7 +216,8 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
-      $response  = ( $ajax && ! empty( $_POST['data'] ) ) ? json_decode( wp_unslash( trim( $_POST['data'] ) ), true ) : $_POST;
+      $response  = ( $ajax && ! empty( $_POST['data'] ) && is_string( $_POST['data'] ) ) ? json_decode( trim( wp_unslash( $_POST['data'] ) ), true ) : $_POST; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput, WordPress.Security.NonceVerification.Missing -- nonce verified and fields sanitized below.
+      $response  = is_array( $response ) ? $response : array();
 
       // Set variables.
       $data      = array();
@@ -227,13 +229,13 @@ if ( ! class_exists( 'CSF_Options' ) ) {
       if ( wp_verify_nonce( $nonce, 'csf_options_nonce' ) ) {
 
         $importing  = false;
-        $section_id = ( ! empty( $transient['section'] ) ) ? $transient['section'] : '';
+        $section_id = ( ! empty( $transient['section'] ) ) ? absint( $transient['section'] ) : 0;
 
         if ( ! $ajax && ! empty( $response[ 'csf_import_data' ] ) ) {
 
           // XSS ok.
           // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
-          $import_data  = json_decode( wp_unslash( trim( $response[ 'csf_import_data' ] ) ), true );
+          $import_data  = is_string( $response[ 'csf_import_data' ] ) ? json_decode( wp_unslash( trim( $response[ 'csf_import_data' ] ) ), true ) : null;
           $options      = ( is_array( $import_data ) && ! empty( $import_data ) ) ? $import_data : array();
           $importing    = true;
           $this->notice = esc_html__( 'Settings successfully imported.', 'csf' );
@@ -387,7 +389,15 @@ if ( ! class_exists( 'CSF_Options' ) ) {
     // admin menu
     public function add_admin_menu() {
 
-      extract( $this->args );
+      $menu_type = array_key_exists( 'menu_type', $this->args ) ? $this->args['menu_type'] : null;
+      $menu_parent = array_key_exists( 'menu_parent', $this->args ) ? $this->args['menu_parent'] : null;
+      $menu_title = array_key_exists( 'menu_title', $this->args ) ? $this->args['menu_title'] : null;
+      $menu_capability = array_key_exists( 'menu_capability', $this->args ) ? $this->args['menu_capability'] : null;
+      $menu_slug = array_key_exists( 'menu_slug', $this->args ) ? $this->args['menu_slug'] : null;
+      $menu_icon = array_key_exists( 'menu_icon', $this->args ) ? $this->args['menu_icon'] : null;
+      $menu_position = array_key_exists( 'menu_position', $this->args ) ? $this->args['menu_position'] : null;
+      $menu_hidden = array_key_exists( 'menu_hidden', $this->args ) ? $this->args['menu_hidden'] : null;
+      $sub_menu_title = array_key_exists( 'sub_menu_title', $this->args ) ? $this->args['sub_menu_title'] : null;
 
       if ( $menu_type === 'submenu' ) {
 
@@ -496,7 +506,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
         echo '<div class="csf-container">';
 
-        echo '<form method="post" action="'. esc_attr( $form_action ) .'" enctype="multipart/form-data" id="csf-form" autocomplete="off" novalidate="novalidate">';
+        echo '<form method="post" action="'. esc_url( $form_action ) .'" enctype="multipart/form-data" id="csf-form" autocomplete="off" novalidate="novalidate">';
 
         echo '<input type="hidden" class="csf-section-id" name="csf_transient[section]" value="1">';
 

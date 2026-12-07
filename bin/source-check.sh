@@ -175,6 +175,32 @@ else
 	fi
 fi
 
+echo "== Regression guards (fixed bugs stay fixed; add one line per fix)"
+# guard file perl-regex message: error when the fix's code is gone from the file
+guard() { [ -f "$1" ] && perl -0777 -ne 'BEGIN { $re = shift } exit(/$re/ ? 0 : 1)' "$2" "$1" || annotate error "$1" 1 "regression: $3"; }
+PORT_SCSS=src/admin/dashboard/dash/port.scss
+guard "$PORT_SCSS" 'a\.bp3d-dash-upgrade:is\(:hover, :focus, :active\)\s*\{\s*color: #fff' "Upgrade label turns dark blue on hover/focus (core a:hover/a:focus colours)"
+guard "$PORT_SCSS" '\.bp3d-dash-billing--3 \.bp3d-dash-billing__opt \{[^}]*padding: 8px 16px' "billing toggle options lost their padding (selected pill hugs its label)"
+guard inc/Field/Settings.php "'menu_slug' => '3dviewer-settings',\s*'show_bar_menu' => false" "Codestar's generic 'Settings' toolbar item is back (show_bar_menu)"
+guard inc/Field/Settings.php "'menu_title' => __\('Settings', '3d-viewer'\)" "Settings menu title is not translatable"
+for key in _bp3d_settings_ bp3d_admin_ui bp3d_admin_ui_fresh bp3d_import_offset bp3d_model_viewer_import_ver bp3d_dokan_settings; do
+	guard inc/uninstall.php "'$key'" "uninstall no longer deletes the $key option"
+done
+guard inc/uninstall.php '_bp3d_product_[^\]]*\] as \$bp3d_meta_key\) \{\s*delete_post_meta_by_key\(\$bp3d_meta_key\);' "uninstall no longer deletes product 3D meta"
+guard inc/uninstall.php "_transient_bp3d_ui_dropped_" "uninstall no longer deletes the bp3d_ui_dropped_ transients"
+guard inc/Base/AdminUi.php "get_option\(self::FRESH_OPTION\)" "fresh installs show the 'new interface' notice again after their first viewer"
+guard src/admin/onboarding/screens/StepPublish.tsx "row\.id !== 'elementor' \|\| hasElementor\(\)" "Guided Setup offers Elementor when it is not active"
+CSF=vendor/codestar-framework
+guard "$CSF/functions/actions.php" 'hash_equals\( csf_chosen_sign\( \$type, \$args \), \$sig \)' "Codestar csf-chosen runs a function named by the request (signature check gone)"
+guard "$CSF/fields/select/select.php" 'csf_chosen_sign\(' "Codestar ajax select no longer signs its data source"
+guard "$CSF/functions/actions.php" "'csf_backup_nonce' \. \\\$unique" "Codestar backup nonce is shared across pages again"
+guard "$CSF/functions/actions.php" 'csf_backup_sanitize\( \$unique, \$data \)' "Codestar backup import skips field sanitizing"
+guard "$CSF/classes/metabox-options.class.php" 'in_array\( get_post_type\( \$post_id \), \$this->post_type, true \)' "Codestar metabox saves on post types it isn't registered for"
+guard "$CSF/classes/abstract.class.php" 'sanitize_css_value\( \$field_value \)' "Codestar output CSS takes saved values unchecked"
+guard "$CSF/classes/setup.class.php" 'if \( ! is_null\( self::\$instance \) \)' "a later Codestar copy can re-point the framework paths"
+report error "regression: Codestar welcome page is loaded again (writes an option from \$_GET)" "include_plugin_file\( 'views/welcome\.php' \)" "$CSF/classes/setup.class.php"
+report error "regression: changelog says the opt-in formats 'can be uploaded'" "FCSTD and BIM files can be uploaded in the free version" readme.txt
+
 echo "== Pinned bpl-tools commit (workflows and readme agree)"
 pins=$(grep -hoE "ref: [0-9a-f]{40}" .github/workflows/*.yml | sort -u)
 [ "$(echo "$pins" | grep -c .)" -le 1 ] || annotate error ".github/workflows" 1 "bpl-tools is pinned to different commits: $(echo $pins)"
