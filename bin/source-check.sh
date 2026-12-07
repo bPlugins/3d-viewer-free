@@ -78,6 +78,7 @@ report error "Core file include wp.org flags (use the core API that loads it)" '
 echo "== Trialware (Guideline 5: no locks, plan flags or Pro-lock CSS in free)"
 report error "Plan flag" '\b(isPremium|isPro)\b' "${JS[@]}" "${OWN_PHP[@]}"
 report error "Pro lock helper" "bp3d-readonly|'pro'\\s*=>\\s*true|'tier'\\s*=>" "${OWN_PHP[@]}" "${JS[@]}" 'public/*.css' 'src/*.scss' 'src/*.css'
+report error "Pro gallery/slider leftover (no slider ships in free)" '\bslick\b|bp3d_slick|swiper|splide' "${OWN_PHP[@]}" "${JS[@]}" 'public/*.css' 'src/*.scss' 'src/*.css'
 report error "bpl-tools ProControls index import pulls the Pro-lock CSS (import one component: ProControls/PremiumPanel)" \
 	'bpl-tools/ProControls(/index(\.[jt]sx?)?)?["\x27]' "${JS[@]}"
 report error "Post type locked to one block" "'template_lock'\\s*=>|->template_lock\\s*=[^=]" "${OWN_PHP[@]}"
@@ -190,6 +191,9 @@ guard inc/uninstall.php '_bp3d_product_[^\]]*\] as \$bp3d_meta_key\) \{\s*delete
 guard inc/uninstall.php "_transient_bp3d_ui_dropped_" "uninstall no longer deletes the bp3d_ui_dropped_ transients"
 guard inc/Base/AdminUi.php "get_option\(self::FRESH_OPTION\)" "fresh installs show the 'new interface' notice again after their first viewer"
 guard src/admin/onboarding/screens/StepPublish.tsx "row\.id !== 'elementor' \|\| hasElementor\(\)" "Guided Setup offers Elementor when it is not active"
+report error "regression: a whole superglobal is processed (read the keys you need one by one)" '(wp_unslash|map_deep|stripslashes_deep|sanitize_\w+|->\w+|\bsave)\(\s*\$_(POST|GET|REQUEST)\s*[,)]|[=:?]\s*\$_(POST|GET|REQUEST)\s*;' inc 3d-viewer.php
+guard src/admin/dashboard/utils/data.tsx "image: 'mobile'[^}]*pro: false" "the poster-image demo card is badged PRO again (the poster image is free)"
+guard inc/Base/ViewerListModern.php 'wp_verify_nonce\([^;]*self::VIEW_NONCE\)\) \{\s*\$view = [^}]*update_user_meta' "list/grid toggle saves user meta without a nonce"
 CSF=vendor/codestar-framework
 guard "$CSF/functions/actions.php" 'hash_equals\( csf_chosen_sign\( \$type, \$args \), \$sig \)' "Codestar csf-chosen runs a function named by the request (signature check gone)"
 guard "$CSF/fields/select/select.php" 'csf_chosen_sign\(' "Codestar ajax select no longer signs its data source"
@@ -200,6 +204,28 @@ guard "$CSF/classes/abstract.class.php" 'sanitize_css_value\( \$field_value \)' 
 guard "$CSF/classes/setup.class.php" 'if \( ! is_null\( self::\$instance \) \)' "a later Codestar copy can re-point the framework paths"
 report error "regression: Codestar welcome page is loaded again (writes an option from \$_GET)" "include_plugin_file\( 'views/welcome\.php' \)" "$CSF/classes/setup.class.php"
 report error "regression: changelog says the opt-in formats 'can be uploaded'" "FCSTD and BIM files can be uploaded in the free version" readme.txt
+guard inc/Base/OnboardingNotice.php 'if \(Onboarding::awaiting_optin\(\)\) \{\s*return;' "Guided Setup notice shows while the Freemius opt-in hides the wizard (button opens a 403)"
+report error "regression: loading percentage hides when progress first hits 1 (before a lazy model loads)" "totalProgress === 1" src/blocks/3d-viewer/Components/Common/ModelViewer.tsx
+guard inc/Addons/ModelViewer.php "add_control\('zoom', \[[^\]]*'condition' => \['currentViewer' => 'modelViewer'\]" "Elementor Lite zoom control applies to Advanced widgets again"
+guard inc/Addons/ModelViewer.php "add_control\('o3dvZoom', \[[^\]]*'default' => ''," "old Elementor Advanced widgets (no saved o3dvZoom) no longer stay zoom off"
+guard inc/Addons/ModelViewer.php "'O3DVSettings' => \[(?:(?!\],)[\s\S])*?'zoom' => \(\\\$settings\['o3dvZoom'\]" "Elementor Advanced viewer reads the Lite zoom setting"
+guard inc/Field/Viewer.php "'id' => 'bp_3d_zooming',(?:(?!'dependency'|'id' =>)[\s\S])*?'default' => true,\s*\)," "viewer Enable Zoom is hidden for the Advanced viewer, which still applies it"
+report error "regression: code contacts api.bplugins.com without opt-in (ship the data, e.g. PRODUCT in product.ts; Guideline 7)" "api\.bplugins\.com" src inc public/extensions.php 3d-viewer.php
+guard src/admin/dashboard/Components/dash/product.ts 'export const PRODUCT: Product = \{[^;]*plans: \[' "Pricing tabs no longer use the bundled prices (PRODUCT in product.ts)"
+report error "regression: a filter that switches off update checks (reads as update tampering, Guideline 8)" \
+	"add_filter\\(\\s*['\"][a-z_]*update[a-z_]*['\"]\\s*,\\s*['\"]__return_(false|true)['\"]" 3d-viewer.php inc public/*.php
+report error "regression: the plugin's own function or class is wrapped in function_exists/class_exists (only shared libraries may)" \
+	"if\\s*\\(\\s*!\\s*(function|class)_exists\\(\\s*'(bp3d_premium_is_active|bp3d_flag_onboarding_redirect|BP3D|BP3DAdmin)'\\s*\\)\\s*\\)" 3d-viewer.php inc/admin.php
+while IFS= read -r line; do
+	[ -n "$line" ] && annotate error inc/Base/VendorUploadGuard.php 1 "regression: $line (tests/php/vendor-upload-guard.php)"
+done < <(php tests/php/vendor-upload-guard.php . 2>&1)
+while IFS= read -r line; do
+	[ -n "$line" ] && annotate error inc/Integrations/Dokan/VendorModel.php 1 "regression: $line (tests/php/dokan-vendor-model.php)"
+done < <(php tests/php/dokan-vendor-model.php . 2>&1)
+report error "regression: the Dokan module reads Pro-saved data or uses lock wording (Guideline 5)" \
+	"bp_model_template|variant_map|multi_rows|product_variant|lockReason|lockMessage|bgLocked|_locked\b|bp3d_locked|several models|per-variation models|or a preset" \
+	'inc/Integrations/Dokan/*.php' 'src/integrations/dokan/*'
+guard src/admin/dashboard/Components/dash/product.ts 'product: Number\(PRODUCT\.id\) === Number\(id\) \? PRODUCT : null' "useProduct no longer returns the bundled PRODUCT"
 
 echo "== Pinned bpl-tools commit (workflows and readme agree)"
 pins=$(grep -hoE "ref: [0-9a-f]{40}" .github/workflows/*.yml | sort -u)

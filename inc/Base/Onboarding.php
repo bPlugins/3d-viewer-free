@@ -63,6 +63,20 @@ class Onboarding
     }
 
     /**
+     * Freemius's opt-in is unanswered: it hides the plugin's submenus, the wizard included.
+     */
+    public static function awaiting_optin(): bool
+    {
+        if (!function_exists('bp3d_fs')) {
+            return false;
+        }
+
+        $fs = bp3d_fs();
+
+        return !$fs->is_registered() && !$fs->is_anonymous();
+    }
+
+    /**
      * AJAX entry point: verify, then record progress.
      */
     public function handle(): void
@@ -73,8 +87,17 @@ class Onboarding
             wp_send_json_error('403 Forbidden', 403);
         }
 
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by check_ajax_referer() above.
-        wp_send_json_success($this->save(wp_unslash($_POST)));
+        // Only the keys save() reads; an absent key stays absent ("finished" falls back to "completed").
+        $params = [];
+        foreach (['completed', 'finished', 'stepTotal', 'stepIndex'] as $key) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by check_ajax_referer() above.
+            if (isset($_POST[$key]) && is_scalar($_POST[$key])) {
+                // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by check_ajax_referer() above.
+                $params[$key] = sanitize_text_field(wp_unslash($_POST[$key]));
+            }
+        }
+
+        wp_send_json_success($this->save($params));
     }
 
     /**
@@ -239,12 +262,8 @@ class Onboarding
         // the request, so there is no need to race it — leave the flag alone
         // until the user has answered rather than redirecting over the top of
         // the opt-in.
-        if (function_exists('bp3d_fs')) {
-            $fs = bp3d_fs();
-
-            if (!$fs->is_registered() && !$fs->is_anonymous()) {
-                return;
-            }
+        if (self::awaiting_optin()) {
+            return;
         }
 
         delete_option(self::REDIRECT_KEY);

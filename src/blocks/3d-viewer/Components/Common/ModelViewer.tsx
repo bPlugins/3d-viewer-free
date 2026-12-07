@@ -153,21 +153,19 @@ const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
         if (viewerRef?.current) {
             const percentageEl = viewerRef.current.querySelector(".percentage");
             const loaderEl = viewerRef.current.querySelector(".bp3d_loader");
+            // Progress reaches 1 before a lazy model even starts downloading, so only `load` hides it.
             const progress = (event: any) => {
+                if (event.detail.totalProgress >= 1 && !viewerRef.current?.loaded) return;
                 percentageEl.textContent = Math.round(event.detail.totalProgress * 100) + "%";
-                if (event.detail.totalProgress === 1) {
-                    percentageEl.style.cssText = "display: none";
-
-                    const percentageWrapperEl = viewerRef.current.querySelector(".percentageWrapper");
-                    if (percentageWrapperEl) {
-                        percentageWrapperEl.style.cssText = "display: none";
-                    }
-                }
             }
             if (percentageEl) {
                 viewerRef.current?.addEventListener("progress", progress);
                 viewerRef.current?.addEventListener("load", () => {
                     percentageEl.style.cssText = "display: none";
+                    const percentageWrapperEl = viewerRef.current?.querySelector(".percentageWrapper");
+                    if (percentageWrapperEl) {
+                        percentageWrapperEl.style.cssText = "display: none";
+                    }
                     if (loaderEl) {
                         loaderEl.style.cssText = "display: none";
                     }

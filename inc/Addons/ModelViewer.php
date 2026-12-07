@@ -227,6 +227,18 @@ class ModelViewer extends \Elementor\Widget_Base
             'label_off' => esc_html__('Disable', '3d-viewer'),
             'return_value' => 'yes',
             'default' => 'yes',
+            'condition' => ['currentViewer' => 'modelViewer'],
+        ]);
+
+        // Advanced widgets saved before this control had zoom off; unset stays off.
+        $this->add_control('o3dvZoom', [
+            'label' => esc_html__('Enable Zoom', '3d-viewer'),
+            'type' => \Elementor\Controls_Manager::SWITCHER,
+            'label_on' => esc_html__('Enable', '3d-viewer'),
+            'label_off' => esc_html__('Disable', '3d-viewer'),
+            'return_value' => 'yes',
+            'default' => '',
+            'condition' => ['currentViewer' => 'O3DViewer'],
         ]);
 
         $this->add_control('zoomInOutBtn', [
@@ -448,7 +460,7 @@ class ModelViewer extends \Elementor\Widget_Base
                 'isFullscreen' => ($settings['fullscreen'] ?? '') === 'yes',
                 'camera' => null,
                 'mouseControl' => ($settings['mouseControls'] ?? '') === 'yes',
-                'zoom' => ($settings['zoom'] ?? '') === 'yes',
+                'zoom' => ($settings['o3dvZoom'] ?? '') === 'yes',
             ],
             'model' => [
                 'modelUrl' => $settings['modelUrl'] ?? '',

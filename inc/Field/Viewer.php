@@ -385,7 +385,6 @@ class Viewer
           'text_off' => __('No', '3d-viewer'),
           'text_width' => 60,
           'default' => true,
-          'dependency' => ['currentViewer', '==', 'modelViewer', 'all']
         ),
 
         array(

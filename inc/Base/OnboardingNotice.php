@@ -53,6 +53,11 @@ class OnboardingNotice
             return;
         }
 
+        // The wizard page doesn't exist until the opt-in is answered, so the button would 403.
+        if (Onboarding::awaiting_optin()) {
+            return;
+        }
+
         if (!method_exists('BP3DAdmin', 'setupUrl')) {
             return;
         }

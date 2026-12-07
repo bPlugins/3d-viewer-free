@@ -316,7 +316,14 @@ final class VendorUploadGuard
             return [];
         }
 
-        return array_map('strtolower', array_keys(\BP3D\Helper\Utils::SUPPORTED_MIME_TYPES));
+        $exts = array_map('strtolower', array_keys(\BP3D\Helper\Utils::SUPPORTED_MIME_TYPES));
+
+        // ExtendMimeType registers .stp as STEP's second extension; it is ours too.
+        if (in_array('step', $exts, true)) {
+            $exts[] = 'stp';
+        }
+
+        return $exts;
     }
 
     private static function formatMb(int $bytes): string

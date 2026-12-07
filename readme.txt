@@ -261,15 +261,6 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 3D Viewer connects to the services below. Only the Android AR hand-off (Google Scene Viewer) can happen for site visitors; the others happen only in wp-admin. All viewer code and decoders ship with the plugin and load from your own site. Like any web request, these reveal the browser's IP address and user agent.
 
-= bPlugins =
-
-* **Service:** bPlugins product API – `https://api.bplugins.com/wp-json/bpl/v1/products/8795`
-* **What it does:** Loads 3D Viewer's plans and prices for the Pricing and Feature Comparison tabs of **3D Viewer → Help & Demos**. Demos open on `3d-viewer.bplugins.com` in a new tab; nothing from that site loads in wp-admin.
-* **What data is sent:** A request from the browser for the product ID. No site content.
-* **When:** Only when someone opens those tabs.
-* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
-* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
-
 = WordPress.org Plugins API =
 
 * **Service:** `https://api.wordpress.org`
@@ -394,12 +385,13 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 
 == Changelog ==
 
-= 2.1.3 - 4 December, 2026 =
+= 2.1.3 - 7 December, 2026 =
 * Improvement: Draco, KTX2, STEP, IGES, BREP, 3DM and IFC decoders ship with the plugin; nothing loads from a CDN.
 * Improvement: PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM uploads in the free version; enable them under Settings, Allowed Mime Types.
 * New: Lite or Advanced viewer choice for WooCommerce products.
 * Update: The Dokan module no longer applies vendor restrictions saved by Pro.
 * Update: The Extensions tab is now a plain list of add-ons.
+* Privacy: The Pricing and Feature Comparison tabs no longer contact bplugins.com; plans and prices ship with the plugin.
 * Fixed: Activating 3D Viewer no longer deactivates 3D Viewer Premium.
 * New: Zoom on/off in the 3D Viewer block.
 * Security: `[3d_viewer_product]` no longer shows draft, private or password-protected products.

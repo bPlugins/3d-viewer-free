@@ -45,6 +45,47 @@ for name in sorted(os.listdir(lang)):
         stale = [k.split('\x04')[-1] for k in msgs if k and k.split('\x04')[-1] not in known]
         if stale:
             print(f'error|{rel}|{len(stale)} string(s) the code no longer has, e.g. "{stale[0][:70]}"')
+# The .pot itself must match the build: each msgid has to be in a file its "#:" lines name.
+def refs(path):
+    out, files, cur, key = [], [], None, None
+    def flush():
+        if cur and files:
+            out.append((cur, list(files)))
+    for line in open(path, encoding='utf-8'):
+        line = line.rstrip('\n')
+        if line.startswith('#: '):
+            files += [r.rsplit(':', 1)[0] for r in line[3:].split()]
+            continue
+        m = re.match(r'^(msgctxt|msgid|msgid_plural|msgstr(?:\[\d+\])?) "(.*)"$', line)
+        if m:
+            if key == 'msgid':
+                flush()
+            key, cur = m.group(1), m.group(2)
+            if key != 'msgid':
+                cur = None if key.startswith('msgstr') else cur
+            if key.startswith('msgstr'):
+                files = []
+        elif line.startswith('"') and key == 'msgid':
+            cur += line[1:-1]
+        elif not line.strip():
+            key, cur = None, None
+    return out
+
+cache = {}
+for raw, files in refs(pot):
+    s = bytes(raw, 'utf-8').decode('unicode_escape').encode('latin-1').decode('utf-8')
+    forms = {s, json.dumps(s)[1:-1], json.dumps(s, ensure_ascii=False)[1:-1], s.replace("'", "\\'")}
+    found = False
+    for f in files:
+        p = os.path.join(d, f)
+        if p not in cache:
+            cache[p] = open(p, encoding='utf-8', errors='replace').read() if os.path.isfile(p) else None
+        if cache[p] is None or any(x in cache[p] for x in forms):
+            found = True
+            break
+    if not found:
+        print(f'error|languages/3d-viewer.pot|"{s[:70]}" is no longer in {files[0]}; the .pot is older than the build. Run npm run i18n.')
+
 for s in sorted(known):
     if re.search(r'\bunlock|\blocked\b|available (only )?(in|with) (the )?(premium|pro)\b|(premium|pro) version only|requires? (a )?(premium|pro)\b', s, re.I):
         print(f'warning|languages/3d-viewer.pot|User-facing string reads as gating: "{s[:80]}"')

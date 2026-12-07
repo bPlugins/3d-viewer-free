@@ -84,24 +84,24 @@ const toStringList = (value: unknown): string[] | null => {
     return null;
 };
 
-const toLockMessage = (lock: unknown, message: unknown, fallback: string): string => {
+const toConflictMessage = (conflict: unknown, message: unknown, fallback: string): string => {
     if (typeof message === 'string' && message) {
         return message;
     }
-    if (isObject(lock)) {
-        if (typeof lock.message === 'string' && lock.message) {
-            return lock.message;
+    if (isObject(conflict)) {
+        if (typeof conflict.message === 'string' && conflict.message) {
+            return conflict.message;
         }
-        return lock.code ? fallback : '';
+        return conflict.code ? fallback : '';
     }
-    if ((typeof lock === 'string' && lock) || lock === true) {
+    if ((typeof conflict === 'string' && conflict) || conflict === true) {
         return fallback;
     }
     return '';
 };
 
 /* Accepts the server's prepare()/clientConfig payloads (snake or camel keys) and this module's own output. */
-export const normalizeState = (sources: unknown[], lockFallback: string): EditorState => {
+export const normalizeState = (sources: unknown[], conflictFallback: string): EditorState => {
     const list = sources.filter(isObject);
     const ext = pick(list, ['extensions']);
     const extensions = { ...DEFAULT_EXTENSIONS };
@@ -116,7 +116,7 @@ export const normalizeState = (sources: unknown[], lockFallback: string): Editor
     const allowed = toStringList(pick(list, ['allowedFields', 'allowed_fields', 'fields']));
     const positionValue = pick(list, ['position', 'viewer_position'], true);
 
-    const ownLock = pick(list, ['lockMessage']);
+    const ownMessage = pick(list, ['conflictMessage']);
     const bgValue = pick(list, ['bgColor', 'bg_color']);
 
     return {
@@ -126,10 +126,10 @@ export const normalizeState = (sources: unknown[], lockFallback: string): Editor
         enableAr: [true, 1, '1', 'true', 'yes'].includes(pick(list, ['enableAr', 'enable_ar'], true) as never),
         position: typeof positionValue === 'string' && positionValue !== 'keep' ? positionValue : '',
         bgColor: typeof bgValue === 'string' && bgValue !== '' ? bgValue.toLowerCase() : 'transparent',
-        bgLocked: [true, 1, '1'].includes(pick(list, ['bgLocked', 'bg_locked']) as never),
-        lockMessage: typeof ownLock === 'string'
-            ? ownLock
-            : toLockMessage(pick(list, ['lock']), pick(list, ['notice', 'lock_message']), lockFallback),
+        bgCustom: [true, 1, '1'].includes(pick(list, ['bgCustom', 'bg_custom']) as never),
+        conflictMessage: typeof ownMessage === 'string'
+            ? ownMessage
+            : toConflictMessage(pick(list, ['conflict']), pick(list, ['notice', 'conflict_message']), conflictFallback),
         allowedFields: allowed ?? ['model', 'poster', 'usdz', 'ar', 'position', 'background'],
         positions: toPositions(pick(list, ['positions'])),
         defaultPosition: String(pick(list, ['defaultPosition', 'default_position']) ?? 'top'),
@@ -180,7 +180,7 @@ export const buildEnvelope = (base: EditorState, changes: EnvelopeChanges): Enve
 
     let bgColor = 'keep';
     const nextBg = changes.bgColor?.toLowerCase();
-    if (isAllowedField(base, 'background') && !base.bgLocked && nextBg && nextBg !== base.bgColor && isVendorColor(nextBg)) {
+    if (isAllowedField(base, 'background') && !base.bgCustom && nextBg && nextBg !== base.bgColor && isVendorColor(nextBg)) {
         bgColor = nextBg;
     }
 

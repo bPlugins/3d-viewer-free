@@ -82,6 +82,7 @@ report warning "wp_ajax_nopriv handler" "wp_ajax_nopriv_[A-Za-z0-9_]+" '*.php'
 echo "== Pro leftovers (Guideline 5: lock CSS, plan flags)"
 report error "Pro-lock CSS (import bpl-tools ProControls per component, not the index)" \
 	'\.(bplProIdentifier|labelPro|bplProGroupBtn|bplProModal|bPlProAds|bPlAdvertiseCard|radioControlRadioControlPro)\b' '*.css'
+report error "Pro gallery/slider CSS (no slider ships in free)" 'bp3d_slick|\.slick-|\.swiper-|\.splide' '*.css'
 report error "Plan flag in shipped code" '\b(isPremium|isPro)\b' '*.php' '*.js'
 report error "Plan tier value" "'tier'[[:space:]]*=>" '*.php'
 report error "Locked Pro row or badge (bfields 1.1.3 removed the pro lock)" \

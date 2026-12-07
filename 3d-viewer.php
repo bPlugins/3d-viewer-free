@@ -21,39 +21,35 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Flag a single, explicit activation so the next admin page can open the guided setup once.
- * Bulk, network-wide and WP-CLI activations never redirect; the flag holds the activation time.
- */
-/**
  * Whether 3D Viewer Premium is active (in any folder; its main file name never changes).
  * Free then stays idle whatever the load order, so Premium always runs and free never deactivates it.
  */
-if (!function_exists('bp3d_premium_is_active')) {
-    function bp3d_premium_is_active(): bool
-    {
-        $plugins = (array) get_option('active_plugins', []);
-        if (is_multisite()) {
-            $plugins = array_merge($plugins, array_keys((array) get_site_option('active_sitewide_plugins', [])));
-        }
-        foreach ($plugins as $plugin) {
-            if (is_string($plugin) && basename($plugin) === '3d-viewer-premium.php' && file_exists(dirname(__DIR__) . '/' . $plugin)) {
-                return true;
-            }
-        }
-        return false;
+function bp3d_premium_is_active(): bool
+{
+    $plugins = (array) get_option('active_plugins', []);
+    if (is_multisite()) {
+        $plugins = array_merge($plugins, array_keys((array) get_site_option('active_sitewide_plugins', [])));
     }
+    foreach ($plugins as $plugin) {
+        if (is_string($plugin) && basename($plugin) === '3d-viewer-premium.php' && file_exists(dirname(__DIR__) . '/' . $plugin)) {
+            return true;
+        }
+    }
+    return false;
 }
 
-if (!function_exists('bp3d_flag_onboarding_redirect')) {
-    function bp3d_flag_onboarding_redirect($network_wide = false)
-    {
-        // phpcs:ignore WordPress.Security.NonceVerification -- Read-only check; WordPress verified the activation request.
-        $bulk = isset($_REQUEST['action']) && in_array($_REQUEST['action'], ['activate-selected', 'activate-multi'], true);
-        if ($network_wide || $bulk || (defined('WP_CLI') && WP_CLI) || wp_doing_ajax() || bp3d_premium_is_active()) {
-            return;
-        }
-        update_option('bp3d_onboarding_redirect', time(), false);
+/**
+ * Flag a single, explicit activation so the next admin page can open the guided setup once.
+ * Bulk, network-wide and WP-CLI activations never redirect; the flag holds the activation time.
+ */
+function bp3d_flag_onboarding_redirect($network_wide = false)
+{
+    // phpcs:ignore WordPress.Security.NonceVerification -- Read-only check; WordPress verified the activation request.
+    $bulk = isset($_REQUEST['action']) && in_array($_REQUEST['action'], ['activate-selected', 'activate-multi'], true);
+    if ($network_wide || $bulk || (defined('WP_CLI') && WP_CLI) || wp_doing_ajax() || bp3d_premium_is_active()) {
+        return;
     }
+    update_option('bp3d_onboarding_redirect', time(), false);
 }
 register_activation_hook(__FILE__, 'bp3d_flag_onboarding_redirect');
 
@@ -144,49 +140,45 @@ if (!function_exists('bp3d_fs') && !bp3d_premium_is_active()) {
     }
 
 
-    if (!class_exists('BP3D')) {
-        class BP3D
+    class BP3D
+    {
+        protected static $instance = null;
+
+        public static function get_instance()
         {
-            protected static $instance = null;
-
-            public static function get_instance()
-            {
-                if (null === self::$instance) {
-                    self::$instance = new self();
-                }
-                return self::$instance;
+            if (null === self::$instance) {
+                self::$instance = new self();
             }
+            return self::$instance;
+        }
 
-            public function __construct()
-            {
-                $init_file = BP3D_PATH . 'inc/Init.php';
-                if (file_exists($init_file)) {
-                    require_once($init_file);
-                }
-                if (class_exists('BP3D\\Init')) {
-                    \BP3D\Init::instance()->init();
-                }
-                add_action('plugins_loaded', array($this, 'plugins_loaded'));
-                add_action('init', [$this, 'load_plugin_textdomain']);
-                add_filter('fs_is_update_check_enabled', '__return_false');
-
+        public function __construct()
+        {
+            $init_file = BP3D_PATH . 'inc/Init.php';
+            if (file_exists($init_file)) {
+                require_once($init_file);
             }
-
-            public function load_plugin_textdomain()
-            {
-                // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- bundled /languages files.
-                load_plugin_textdomain('3d-viewer', false, dirname(plugin_basename(__FILE__)) . '/languages');
+            if (class_exists('BP3D\\Init')) {
+                \BP3D\Init::instance()->init();
             }
+            add_action('plugins_loaded', array($this, 'plugins_loaded'));
+            add_action('init', [$this, 'load_plugin_textdomain']);
+        }
 
-            function plugins_loaded()
-            {
-                if (class_exists('BP3D\\Init')) {
-                    \BP3D\Init::register_post_type();
-                }
+        public function load_plugin_textdomain()
+        {
+            // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- bundled /languages files.
+            load_plugin_textdomain('3d-viewer', false, dirname(plugin_basename(__FILE__)) . '/languages');
+        }
+
+        function plugins_loaded()
+        {
+            if (class_exists('BP3D\\Init')) {
+                \BP3D\Init::register_post_type();
             }
         }
-        BP3D::get_instance();
     }
+    BP3D::get_instance();
 
 
 }

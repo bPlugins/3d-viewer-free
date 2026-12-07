@@ -126,7 +126,7 @@ const Faq = ({ days }: { days: number }) => {
 
 export const PriceLoading = ({ loading }: { loading: boolean }) => (
     <p className='bp3d-dash-text bp3d-dash-loading' role='status'>
-        {loading ? __('Loading the latest pricing…', '3d-viewer') : __('Pricing could not be loaded. Check your connection and reload this page.', '3d-viewer')}
+        {loading ? __('Loading pricing…', '3d-viewer') : __('Pricing is not available on this screen.', '3d-viewer')}
     </p>
 );
 

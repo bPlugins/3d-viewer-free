@@ -20,8 +20,8 @@ export interface EditorState {
     enableAr: boolean;
     position: string;
     bgColor: string;
-    bgLocked: boolean;
-    lockMessage: string;
+    bgCustom: boolean;
+    conflictMessage: string;
     allowedFields: string[];
     positions: PositionOption[];
     defaultPosition: string;

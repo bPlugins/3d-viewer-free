@@ -1,4 +1,3 @@
-import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 export type Cycle = 'monthly' | 'annual' | 'lifetime';
@@ -20,37 +19,41 @@ export interface Plan {
 
 export interface Product {
     id: number | string;
-    public_key: string;
+    public_key?: string;
     title: string;
     icon?: string;
     money_back_period?: number;
     plans?: Plan[];
 }
 
-// Same live Freemius catalogue the previous Pricing and Feature Comparison screens read.
-let request: Promise<Product | null> | null = null;
-const fetchProduct = (id: number): Promise<Product | null> => {
-    request = request || fetch(`https://api.bplugins.com/wp-json/bpl/v1/products/${id}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null);
-    return request;
+/*
+ * Pro plans and prices ship in the bundle, so the Pricing and Feature Comparison tabs make no
+ * outside request (wp.org Guideline 7). Update them here when Freemius prices change.
+ * Prices are USD; licenses: null means unlimited sites.
+ */
+export const PRODUCT: Product = {
+    id: 8795,
+    title: '3D Viewer',
+    money_back_period: 14,
+    plans: [
+        {
+            id: 14970,
+            name: 'pro',
+            title: 'Pro',
+            description: 'Included Some Awesome Premium Features.',
+            pricing: [
+                { licenses: 1, monthly: 5.99, annual: 59.99, lifetime: 179.99 },
+                { licenses: 3, monthly: 10.99, annual: 107.99, lifetime: 329.99 },
+                { licenses: null, monthly: 39.99, annual: 383.99, lifetime: 699 },
+            ],
+        },
+    ],
 };
 
-export const useProduct = (id: number) => {
-    const [state, setState] = useState<{ loading: boolean; product: Product | null }>({ loading: true, product: null });
-
-    useEffect(() => {
-        let alive = true;
-        fetchProduct(id).then((product) => {
-            if (!alive) return;
-            if (!product) request = null; // let a revisit retry
-            setState({ loading: false, product: product?.id ? product : null });
-        });
-        return () => { alive = false; };
-    }, [id]);
-
-    return state;
-};
+export const useProduct = (id: number) => ({
+    loading: false,
+    product: Number(PRODUCT.id) === Number(id) ? PRODUCT : null,
+});
 
 export const num = (v: unknown): number => (typeof v === 'number' ? v : parseFloat(String(v)));
 
