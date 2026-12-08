@@ -21,6 +21,7 @@ src/
 test-results/
 tests/
 zip/
+bin/
 
 # Development files
 .DS_Store

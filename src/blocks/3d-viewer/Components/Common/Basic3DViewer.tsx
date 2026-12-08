@@ -8,6 +8,7 @@ import negy from "../../../../../public/images/envmaps/fishermans_bastion/negy.j
 import negz from "../../../../../public/images/envmaps/fishermans_bastion/negz.jpg";
 import hexToRGB from "../../../../utils/hexToRGB";
 import matchProtocol from "../../../../utils/matchProtocol";
+import { ADVANCED_ZOOM_EVENT } from "../../../../utils/zoomViewer";
 
 
 
@@ -29,6 +30,24 @@ const Basic3DViewer = (props: Basic3DViewerProps) => {
   const viewerRef = useRef<any>(null);
   const instanceRef = useRef<any>(null);
 
+  // The Zoom toggle applies to a viewer already on screen (the editor preview), not only on the next load.
+  useEffect(() => {
+    instanceRef.current?.viewer?.navigation?.SetZoomStatus?.(zoom);
+  }, [zoom]);
+
+  // The zoom buttons move the camera directly, so they work with wheel zoom or mouse control off.
+  useEffect(() => {
+    const el = parentDiv.current;
+    const onZoom = (event: Event) => {
+      const navigation = instanceRef.current?.viewer?.navigation;
+      if (!navigation) return;
+      navigation.Zoom((event as CustomEvent).detail);
+      navigation.Update();
+    };
+    el?.addEventListener(ADVANCED_ZOOM_EVENT, onZoom);
+    return () => el?.removeEventListener(ADVANCED_ZOOM_EVENT, onZoom);
+  }, []);
+
   useEffect(() => {
     const container = parentDiv.current;
 
@@ -48,7 +67,7 @@ const Basic3DViewer = (props: Basic3DViewerProps) => {
         const models = [matchProtocol(modelSrc)];
         instanceRef.current.LoadModelFromUrlList(models);
         viewerRef.current = instanceRef.current;
-        window.VR = instanceRef.current;
+        window.bp3dAdvancedViewer = instanceRef.current;
         setViewerLoaded(true);
 
         // handle zoom functionality
@@ -112,7 +131,7 @@ const Basic3DViewer = (props: Basic3DViewerProps) => {
           viewerRef.current.viewer.Render();
         }
       }, 10);
-      window.viewer = viewerRef.current;
+      window.bp3dViewer = viewerRef.current;
     }
   }, [styles, modelSrc]);
 

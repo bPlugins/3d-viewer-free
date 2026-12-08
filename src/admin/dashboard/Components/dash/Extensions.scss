@@ -11,19 +11,6 @@
     &:disabled { cursor: default; opacity: 0.6; }
   }
 
-  // A tag per state, on the banner's top-left like the design's "Pro".
-  .bp3d-dash-extcard__shot .bp3d-ext__badge {
-    background: #fff;
-
-    &--success { color: var(--bp3d-dash-green-ink); box-shadow: inset 0 0 0 1px #a7f3d0; }
-    &--muted { color: var(--bp3d-dash-slate); box-shadow: inset 0 0 0 1px var(--bp3d-dash-line); }
-    // dash-contrast: #9a3412 on #ffedd5 is 6.4:1 (white on orange was 2.8:1).
-    &--pro { color: #9a3412; background: #ffedd5; box-shadow: inset 0 0 0 1px #fdba74; }
-    &--free { color: var(--bp3d-dash-blue-3); box-shadow: inset 0 0 0 1px #c7dbfe; }
-    &--warning { color: var(--bp3d-dash-orange-ink); box-shadow: inset 0 0 0 1px #fed7aa; }
-    &--error { color: #b42318; box-shadow: inset 0 0 0 1px #fecaca; }
-  }
-
   .bp3d-ext__glyph {
     position: absolute;
     inset: 0;

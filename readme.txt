@@ -1,10 +1,10 @@
 === 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce ===
-Contributors: bplugins, abuhayat, shehabulislam, freemius, farazi1
+Contributors: bplugins, abuhayat, shehabulislam, farazi1
 Tags: 3d product viewer, 3d model viewer, woocommerce, augmented reality, glb
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.1.3
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -29,7 +29,7 @@ The plugin is responsive and touch-friendly. It works the same on phones, tablet
 
 Sell online? Show your products in 3D right on the product page.
 
-* **WooCommerce 3D product viewer:** Add a GLB or glTF model in the 3D Product Settings box. Show it above, below or instead of the product images, or as the first gallery image with a View in 3D button.
+* **WooCommerce 3D product viewer:** Add a model in the 3D Product Settings box, in the Lite viewer (GLB, glTF, AR) or the Advanced viewer (OBJ, STL, STEP and more). Show it above, below or instead of the product images, or as the first gallery image with a View in 3D button.
 * **Shortcode anywhere:** [3d_viewer_product id="..."] shows a product's model in any page, post or template.
 * **FluentCart:** Add a model in each product's 3D Model tab and show it in or around the gallery.
 * **Dokan marketplace:** Let vendors add 3D models and AR to their own products, within fixed safety limits. Off by default.
@@ -44,14 +44,14 @@ Sell online? Show your products in 3D right on the product page.
 * **Desktop visitors:** Scan a QR code to open the model on their phone.
 * **Placement:** Floor or wall.
 
-AR on WooCommerce product pages is part of Pro.
+AR works on WooCommerce product pages too: turn on Enable AR in the product's 3D box.
 
 ### 3D Model Viewer for GLB, glTF, OBJ, STL, FBX and STEP Files
 
 Two viewers are built in, so you pick the right one for each file.
 
 * **Lite viewer:** GLB and glTF with AR, realistic lighting, environment and skybox images, and lazy loading. Fastest option.
-* **Advanced viewer (Three.js):** OBJ, STL, FBX, DAE, 3DS, 3MF, WRL and STEP. Good for 3D printing, CAD and game assets.
+* **Advanced viewer (Three.js):** OBJ, STL, FBX, DAE, 3DS, 3MF, WRL and STEP (.step, .stp). Good for 3D printing, CAD and game assets.
 
 Upload from the Media Library or paste a model URL.
 
@@ -79,13 +79,12 @@ Upload from the Media Library or paste a model URL.
 
 * **Hotspots and annotations:** Info, link, image, video, product, animation and waypoint hotspots.
 * **Several models in one viewer,** with a thumbnail strip.
-* **WooCommerce 3D gallery:** Several models per product, a model per variation, a 3D tab, popups, 3D in shop listings and AR on product pages.
-* **Camera control:** Initial view, zoom level, auto-rotate and rotation locks.
+* **WooCommerce 3D gallery:** Several models per product, a model per variation, a 3D tab, popups and 3D in shop listings.
+* **Camera control:** Initial view, zoom level, rotation locks, and auto-rotate with speed and delay in every viewer.
 * **Animations and material variants,** exploded view and real-world dimensions.
 * **Cloud Storage:** Serve models from your own Amazon S3, Cloudflare R2, Google Drive, Dropbox and more, using signed URLs.
-* **More formats:** Advanced viewer on WooCommerce products, plus PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM uploads.
 * **Presets, 3D analytics,** custom loading spinner, poster-only mode for phones and drag-and-drop control placement.
-* **More for FluentCart and Dokan:** Per-variant models, hotspots, popups and more vendor controls.
+* **More for FluentCart and Dokan:** Per-variant models, hotspots and popups, plus a vendor access list and approval before going live.
 
 ### How to Add a 3D Model to WordPress in Under a Minute
 
@@ -95,7 +94,7 @@ Upload from the Media Library or paste a model URL.
 4. Click Publish and copy the [3d_viewer id="..."] shortcode.
 5. Paste it into any post, page or widget.
 
-**WooCommerce:** Open a product, add a GLB or glTF file in the 3D Product Settings box, choose a 3D Viewer Position and publish.
+**WooCommerce:** Open a product, add a 3D model in the 3D Product Settings box, choose a 3D Viewer Position and publish.
 
 **Block editor:** Add the 3D Model Viewer block, choose your model and publish.
 
@@ -110,8 +109,8 @@ Upload from the Media Library or paste a model URL.
 ### Supported 3D File Formats
 
 * **Lite viewer (with AR):** GLB, glTF
-* **Advanced viewer:** OBJ, STL, FBX, DAE, 3DS, 3MF, WRL, STEP, GLB, glTF
-* **Advanced viewer, from a URL:** PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD, BIM
+* **Advanced viewer:** OBJ, STL, FBX, DAE, 3DS, 3MF, WRL, STEP (.step, .stp), GLB, glTF
+* **Advanced viewer, once ticked under Settings, Allowed Mime Types:** PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD, BIM
 * **Also accepted:** USDZ for iPhone and iPad AR, and HDR for skybox and environment images
 
 WooCommerce product pages use the Lite viewer.
@@ -155,23 +154,23 @@ Like the plugin? Missing a feature? Send your feedback through the [support page
 
 = How do I add a 3D model to a WooCommerce product? =
 
-Open the product, find the 3D Product Settings box, add a GLB or glTF model in 3D Source, and choose a 3D Viewer Position: above, below or instead of the product images, or on the first gallery image with a View in 3D button (the default for new products). To show a product's model anywhere else, use [3d_viewer_product id="..."] or the 3D Product Model Elementor widget. Pro adds several models per product, a model per variation, a 3D tab, popups, 3D in shop listings, and AR on product pages.
+Open the product, find the 3D Product Settings box, add a model in 3D Source, pick the Lite or Advanced viewer, and choose a 3D Viewer Position: above, below or instead of the product images, or on the first gallery image with a View in 3D button (the default for new products). To show a product's model anywhere else, use [3d_viewer_product id="..."] or the 3D Product Model Elementor widget. Pro adds several models per product, a model per variation, a 3D tab, popups and 3D in shop listings.
 
 = Is there a free 3D product viewer for WooCommerce? =
 
-Yes. The free version shows a GLB or glTF model on WooCommerce product pages with rotate, zoom, fullscreen and lazy loading. Pro adds several models per product, a model per variation and AR on product pages.
+Yes. The free version shows a 3D model on WooCommerce product pages with rotate, zoom, fullscreen and lazy loading, in the Lite viewer (GLB and glTF, with AR) or the Advanced viewer (OBJ, STL, STEP and more). Pro adds several models per product and a model per variation.
 
 = Does it support Augmented Reality (AR)? =
 
-Yes, and it is free. Turn on Enable AR for a GLB or glTF model (Lite viewer) in the 3D Model Viewer block, the Elementor widget or the viewer editor, then choose the AR placement (floor or wall) and AR mode. Visitors on supported Android phones open the model with Scene Viewer or WebXR, and on iPhone and iPad with Quick Look. Desktop visitors can scan a QR code to open it on their phone. An iOS .usdz file is optional: without one, the viewer converts your GLB for Quick Look on the fly. On WooCommerce product pages, AR is part of Pro, and it also works for models added by Dokan vendors.
+Yes, and it is free, including WooCommerce product pages and models added by Dokan vendors. Turn on Enable AR for a GLB or glTF model (Lite viewer) in the 3D Model Viewer block, the Elementor widget or the viewer editor, then choose the AR placement (floor or wall) and AR mode. Visitors on supported Android phones open the model with Scene Viewer or WebXR, and on iPhone and iPad with Quick Look. Desktop visitors can scan a QR code to open it on their phone. An iOS .usdz file is optional: without one, the viewer converts your GLB for Quick Look on the fly.
 
 = How do I add AR to my WooCommerce store? =
 
-Use Pro to turn on AR on product pages. In the free version, you can add AR to any page, post or landing page with the block, the Elementor widget or a shortcode viewer, then link to it from your product.
+Turn on Enable AR in the product's 3D Product Settings box.
 
 = Which 3D file formats does this plugin support? =
 
-The Lite viewer shows GLB and glTF files, with AR. The Advanced viewer also opens OBJ, STL, FBX, DAE, 3DS, 3MF, WRL and STEP files, plus PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM files from a URL. Choose the viewer in the block, the Elementor widget or the viewer editor. WooCommerce product pages use the Lite viewer, so add GLB or glTF files to products.
+The Lite viewer shows GLB and glTF files, with AR. The Advanced viewer also opens OBJ, STL, FBX, DAE, 3DS, 3MF, WRL and STEP (.step, .stp) files, plus PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM files (tick them under 3D Viewer, then Settings, Allowed Mime Types, to upload them). Choose the viewer in the block, the Elementor widget, the viewer editor or the WooCommerce product box.
 
 = Lite or Advanced viewer - which should I use? =
 
@@ -227,7 +226,7 @@ Only through the download button, and it is off by default. Turn on 3D File Down
 
 = Can the model rotate by itself, play its animation or start at a set angle? =
 
-These are Pro features: auto-rotate with speed and delay, animation autoplay and selector, initial view, zoom level and rotation locks.
+The 3D Viewer block has a free Auto-rotate switch. Pro adds auto-rotate with speed and delay to every viewer, plus animation autoplay and selector, initial view, zoom level and rotation locks.
 
 = What happens to my 3D models if I uninstall the plugin? =
 
@@ -235,7 +234,7 @@ They stay, unless you turn on Delete data on uninstall under 3D Viewer, then Set
 
 = Does 3D Viewer track visitors or need an account? =
 
-The free version doesn't. There is no account to create and no visitor tracking. Models load from your own site or the URL you set. The few outside requests the plugin can make, such as decoders for compressed models, are listed under External Services.
+The free version doesn't. There is no account to create and no visitor tracking. Models load from your own site or the URL you set. The few outside requests the plugin can make, such as the Android AR hand-off, are listed under External Services.
 
 = How can I get help, or ask for customization? =
 
@@ -243,45 +242,36 @@ Contact us through [bPlugins support](https://bplugins.com/support/) for help, f
 
 == Screenshots ==
 
-1. Adding a 3D viewer (classic interface; some options need Pro)
-2. Viewer settings (classic interface; some options need Pro)
-3. A single 3D model, and several models in one viewer (Pro)
-4. WooCommerce: 3D model above the product images
-5. WooCommerce: 3D model below the product images
-6. WooCommerce: 3D model in place of the product images
-7. WooCommerce: a different 3D model for each variation (Pro)
-8. Settings (classic interface; some options need Pro)
-9. The 3D Model Viewer block with a live preview in the editor
-10. Block settings (some options need Pro)
+1. WooCommerce: 3D right in the product gallery, with one tap back to the photos.
+2. WooCommerce: or put the 3D model in place of the product image (four free positions).
+3. A 3D viewer anywhere on your site, with zoom, screenshot, download and fullscreen buttons.
+4. Fullscreen: visitors turn and zoom the model on the whole screen.
+5. Made for phones: touch to turn and zoom, and one tap for AR on iPhone and Android.
+6. On a computer? Visitors scan the QR code to see the model in their room with AR.
+7. STL, STEP, OBJ, FBX and more, shown right on the page with no conversion.
+8. As many viewers as you need: collections, portfolios, blogs and landing pages.
+9. A modern editor with a live preview: paste or upload a model and see it in 3D as you work.
+10. Built into the block editor: set the model, poster, lighting and skybox in the sidebar.
 
 == Source Code ==
 
-The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-wp) (this release is tag `v2.1.1`). To build it, clone [bpl-tools](https://github.com/bPlugins/bpl-tools) next to the plugin folder, then run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`.
+The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.3`). To build it, run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) by `npm install` and `npm run build`, then copied in with `npm run embed:free`.
 
 == External Services ==
 
-3D Viewer connects to the services below. Only the decoder downloads (Google Hosted Libraries, jsDelivr) and the Android AR hand-off (Google Scene Viewer) can happen for site visitors; the others happen in wp-admin, for administrators. Like any web request, these reveal the browser's IP address and user agent.
-
-= bPlugins =
-
-* **Service:** bPlugins product API – `https://api.bplugins.com` – and demo site – `https://3d-viewer.bplugins.com`
-* **What it does:** Loads 3D Viewer's plans and prices for the Pricing and Feature Comparison tabs of **3D Viewer → Help & Demos**, and shows a live demo when you click one on the Demos tab.
-* **What data is sent:** A request from the administrator's browser for the product ID or the demo page. No site content.
-* **When:** Only when an administrator opens those tabs or clicks a demo.
-* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
-* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
+3D Viewer connects to the services below. Only the Android AR hand-off (Google Scene Viewer) can happen for site visitors; the others happen only in wp-admin. All viewer code and decoders ship with the plugin and load from your own site. Like any web request, these reveal the browser's IP address and user agent.
 
 = WordPress.org Plugins API =
 
-* **Service:** `https://api.wordpress.org`, with plugin icons from `https://ps.w.org`
-* **What it does:** Lists other plugins by bPlugins (titles, icons, ratings, active installs) on the Our Plugins tab of **3D Viewer → Help & Demos**.
-* **What data is sent:** A public, read-only query (`https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[author]=bplugins`) and icon requests. No site content.
-* **When:** Only when an administrator opens that tab.
+* **Service:** `https://api.wordpress.org`
+* **What it does:** Lists other plugins by bPlugins (titles, ratings, active installs) on the Our Plugins tab of **3D Viewer → Help & Demos**.
+* **What data is sent:** A public, read-only query (`https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[author]=bplugins`). No site content.
+* **When:** Only when someone opens that tab.
 * **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
 
 = Freemius (opt-in usage data) =
 
-* **Service:** `https://api.freemius.com`
+* **Service:** `api.freemius.com`
 * **What it does:** After activation, offers an opt-in for update notices and diagnostic data, and an optional feedback form on deactivation.
 * **What data is sent:** Only after an administrator opts in: site address and title, WordPress, PHP, plugin and Freemius SDK versions, site language, the plugin's status, and that administrator's name and email address; the list of plugins and themes only if that permission stays on; and a deactivation reason, if one is submitted. [Details](https://freemius.com/wordpress/usage-tracking/8795/3d-viewer/)
 * **When:** Nothing is sent until an administrator clicks "Allow & Continue"; then on activation, deactivation and periodic syncs.
@@ -291,38 +281,11 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 = Freemius Checkout =
 
 * **Service:** `https://checkout.freemius.com`
-* **What it does:** Opens the checkout inside wp-admin to buy 3D Viewer Pro or an add-on. The **3D Viewer → Extensions** page loads Freemius's `checkout.min.js` when it opens.
-* **What data is sent:** Product, plan, license count, billing cycle and the wp-admin page address. Buying an add-on on the Extensions page, or on the Extensions tab of Help & Demos, also sends the administrator's name and email address to pre-fill the form. Payment details go only to Freemius.
-* **When:** When an administrator opens the Extensions page or clicks a buy or upgrade button.
+* **What it does:** Opens Freemius' checkout in a new browser tab to buy 3D Viewer Pro. Nothing from the checkout loads inside wp-admin.
+* **What data is sent:** The product, plan, license count and billing cycle, in the link. The checkout page is Freemius' own and loads its scripts, including Google Analytics ([Google Privacy Policy](https://policies.google.com/privacy)). Payment details go only to Freemius.
+* **When:** Only when someone clicks a buy or upgrade button on the Pricing or Feature Comparison tab of **3D Viewer → Help & Demos**.
 * **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
 * **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
-
-= YouTube =
-
-* **Service:** `https://www.youtube-nocookie.com` (privacy-enhanced mode)
-* **What it does:** Plays the tutorial video in the Guided Setup.
-* **What data is sent:** The player request from the administrator's browser; YouTube may set cookies once the video plays.
-* **When:** Only when an administrator clicks the tutorial video.
-* **Terms of Service:** [https://www.youtube.com/t/terms](https://www.youtube.com/t/terms)
-* **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
-
-= Google Hosted Libraries (Draco and Basis decoders) =
-
-* **Service:** `https://www.gstatic.com`
-* **What it does:** The bundled `<model-viewer>` library downloads the Draco mesh decoder and the Basis Universal texture decoder from Google's CDN, but only for models that use Draco compression or KTX2/Basis textures.
-* **What data is sent:** A plain file request. No site content.
-* **When:** On the front end and in editor previews, when such a model is shown in the Lite viewer.
-* **Terms of Service:** [https://developers.google.com/speed/libraries/terms](https://developers.google.com/speed/libraries/terms)
-* **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
-
-= jsDelivr =
-
-* **Service:** `https://cdn.jsdelivr.net`
-* **What it does:** The bundled Online 3D Viewer (the Advanced viewer) downloads the `occt-import-js`, `rhino3dm`, `web-ifc` and `draco3d` decoders for models that need them (STEP, IGES, BREP, 3DM, IFC or Draco-compressed). In the classic admin interface, the bundled Codestar Framework loads the Font Awesome 5.15.4 icon stylesheets.
-* **What data is sent:** A plain file request. No site content.
-* **When:** On the front end and in editor previews, when such a model is shown in the Advanced viewer; on 3D Viewer admin screens when the classic interface is selected.
-* **Terms of Service:** [https://www.jsdelivr.com/terms](https://www.jsdelivr.com/terms)
-* **Privacy Policy:** [https://www.jsdelivr.com/terms/privacy-policy](https://www.jsdelivr.com/terms/privacy-policy)
 
 = Google Scene Viewer (AR on Android) =
 
@@ -335,51 +298,56 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 == Third-Party Libraries ==
 
-3D Viewer bundles the libraries below.
+3D Viewer bundles the libraries below. Their licence and notice texts are in `public/licenses/`.
 
-= Google Model Viewer 4.2.0 =
+= Google Model Viewer 4.4.0 =
 
-* **File:** `public/js/model-viewer.latest.min.js` – `dist/model-viewer.min.js` of `@google/model-viewer` 4.2.0, unchanged except that the source-map comment is removed
+* **File:** `public/js/model-viewer.latest.min.js` – `dist/model-viewer.min.js` of `@google/model-viewer` 4.4.0. Changes: the source-map comment is removed, and the default Draco and KTX2 decoder locations point to the bundled `public/js/libs/draco/` and `public/js/libs/basis/` instead of Google's CDN (the Lottie loader default is empty).
 * **Source:** [https://github.com/google/model-viewer](https://github.com/google/model-viewer)
 * **License:** Apache-2.0 – [https://github.com/google/model-viewer/blob/master/LICENSE](https://github.com/google/model-viewer/blob/master/LICENSE)
-* **Includes:** Three.js r182 – MIT – [https://github.com/mrdoob/three.js](https://github.com/mrdoob/three.js); Lit (lit-html 3.3.2, LitElement 4.2.2, @lit/reactive-element 2.1.2) – BSD-3-Clause – [https://github.com/lit/lit](https://github.com/lit/lit)
+* **Includes:** Three.js r183 – MIT – [https://github.com/mrdoob/three.js](https://github.com/mrdoob/three.js); Lit (lit-html 3.3.3, LitElement 4.2.2, @lit/reactive-element 2.1.2) – BSD-3-Clause – [https://github.com/lit/lit](https://github.com/lit/lit); fflate 0.8.2 – MIT – [https://github.com/101arrowz/fflate](https://github.com/101arrowz/fflate); @monogrid/gainmap-js 3.4.0 – MIT – [https://github.com/MONOGRID/gainmap-js](https://github.com/MONOGRID/gainmap-js)
 * **Purpose:** The `<model-viewer>` web component behind the Lite viewer, AR and WooCommerce product display.
 
-= Online 3D Viewer 0.15.0 =
+= Online 3D Viewer 0.18.0 =
 
-* **File:** `public/js/o3dv.min.js` – `build/engine/o3dv.min.js` of release 0.15.0, plus a zoom on/off switch (`SetZoomStatus()`) for the Zoom setting
+* **File:** `public/js/o3dv.min.js` – `build/engine/o3dv.min.js` of release 0.18.0, plus a zoom on/off switch (`SetZoomStatus()`) for the Zoom setting, and the `occt-import-js`, `rhino3dm`, `web-ifc` and Draco decoder locations changed from jsDelivr to the bundled `public/js/libs/` folder; the unpkg defaults of Chevrotain's unused diagram generator are emptied
 * **Source:** [https://github.com/kovacsv/Online3DViewer](https://github.com/kovacsv/Online3DViewer)
 * **License:** MIT – [https://github.com/kovacsv/Online3DViewer/blob/master/LICENSE.md](https://github.com/kovacsv/Online3DViewer/blob/master/LICENSE.md)
-* **Includes:** Three.js r163 – MIT; fflate 0.8.2 – MIT – [https://github.com/101arrowz/fflate](https://github.com/101arrowz/fflate); Chevrotain 9.0.1 – Apache-2.0 – [https://github.com/Chevrotain/chevrotain](https://github.com/Chevrotain/chevrotain)
+* **Includes:** Three.js r176 – MIT; fflate 0.8.2 – MIT – [https://github.com/101arrowz/fflate](https://github.com/101arrowz/fflate); Chevrotain 9.0.1 – Apache-2.0 – [https://github.com/Chevrotain/chevrotain](https://github.com/Chevrotain/chevrotain)
 * **Purpose:** The Advanced viewer.
+
+= meshoptimizer decoder 1.3.0 =
+
+* **File:** `public/js/meshopt_decoder.js` (unmodified copy of `meshopt_decoder.cjs` from meshoptimizer 1.3.0, renamed)
+* **Source:** [https://github.com/zeux/meshoptimizer](https://github.com/zeux/meshoptimizer)
+* **License:** MIT, Copyright (c) 2016-2026 Arseny Kapoulkine – [https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md](https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md)
+* **Purpose:** Lets the "Lite" viewer open GLB files compressed with meshopt (`EXT_meshopt_compression`). Loaded locally, only with a Lite viewer.
+
+= Decoders (public/js/libs/) =
+
+Unmodified copies, loaded from your own site only for models that need them. Versions and sources are listed in `public/js/libs/README.txt`.
+
+* Draco decoder 1.5.9 (`draco/`, used by both viewers) – Apache-2.0 – [https://github.com/google/draco](https://github.com/google/draco) – Draco-compressed meshes
+* Basis Universal transcoder 1.50, as in three.js r183 (`basis/`) – Apache-2.0 – [https://github.com/BinomialLLC/basis_universal](https://github.com/BinomialLLC/basis_universal) – KTX2 textures
+* occt-import-js 0.0.23 (`occt-import-js/`) – LGPL-2.1 – [https://github.com/kovacsv/occt-import-js](https://github.com/kovacsv/occt-import-js) – STEP, IGES and BREP
+* rhino3dm 8.35.0 (`rhino3dm/`) – MIT – [https://github.com/mcneel/rhino3dm](https://github.com/mcneel/rhino3dm) – 3DM
+* web-ifc 0.0.81 (`web-ifc/`) – MPL-2.0 – [https://github.com/ThatOpen/engine_web-ifc](https://github.com/ThatOpen/engine_web-ifc) – IFC
 
 = Codestar Framework 2.3.1 =
 
 * **Folder:** `vendor/codestar-framework/`
-* **Source:** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
+* **Source:** Premium edition from [https://codestarframework.com/](https://codestarframework.com/); readable code ships in this folder. Free edition: [GitHub](https://github.com/Codestar/codestar-framework)
 * **License:** GPLv2 – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
 * **Purpose:** The classic admin interface.
+* **Changes in this copy:** Font Awesome 7.3.1 ships in `assets/fontawesome/` (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; flatpickr is updated to 4.6.13; AJAX, backup and metabox handlers check capability and nonce, and the ajax select runs only the data source its field signed; every output is escaped where it is printed; output CSS goes through wp_add_inline_style(); its assets load only on screens that show its fields. The welcome page, the unused map, typography, code editor, icon and link fields, and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes are left out. `CHANGES.md` in that folder lists every change and the libraries inside it.
 
-= bfields 1.1.1 =
+= bfields 1.1.5 =
 
-* **Folder:** `lib/bfields/`
-* **Source:** [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields), tag `v1.1.1` – [bfields 1.1.1 (zip)](https://github.com/bPlugins/bfields/releases/download/v1.1.1/bfields.zip). `lib/bfields/build/` is compiled from that tag's `ui/` folder with `npm ci && npm run build`. This copy adds a few layout rules directly to the readable `build/index.css` and `build/index-rtl.css`, plus coding-standards comments and input sanitizing in `php/`.
+* **Folder:** `vendor/bfields/`, unchanged from the release
+* **Source:** included – `vendor/bfields/build/` is compiled from `vendor/bfields/ui/` with `npm install && npm run build` in that folder. Project: [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields) (tag `v1.1.5`)
 * **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** The new admin interface for Settings, viewers and product boxes.
-
-= bp-extension-manager 1.0.0 =
-
-* **Folder:** `vendor/bp-extension-manager/`
-* **Source:** [https://github.com/bPlugins/bp-extension-manager](https://github.com/bPlugins/bp-extension-manager) (commit `028b866`); `build/` is compiled from its `src/` folder.
-* **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** The **3D Viewer → Extensions** page. Its add-on list is a local file (`public/extensions.php`); the page loads Freemius Checkout (see External Services).
-
-= bpl-tools =
-
-* **Used in:** `build/blocks/3d-viewer/index.js` and `build/dashboard.js` (compiled in)
-* **Source:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools) (commit `5074778`)
-* **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** Shared block editor controls and the Help & Demos checkout.
+* **Text domain:** `bfields`, with its own translations in `vendor/bfields/languages/`
+* **Purpose:** The settings framework behind the new admin interface.
 
 = Freemius SDK 2.13.5 =
 
@@ -390,14 +358,14 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 = Inter (font) =
 
-* **Files:** `build/fonts/inter-*.woff2`, `lib/bfields/build/fonts/inter-*.woff2`
+* **Files:** `build/fonts/inter-*.woff2`, `vendor/bfields/build/fonts/inter-*.woff2`
 * **Author:** Rasmus Andersson – [https://github.com/rsms/inter](https://github.com/rsms/inter)
 * **License:** SIL Open Font License 1.1 – [https://github.com/rsms/inter/blob/master/LICENSE.txt](https://github.com/rsms/inter/blob/master/LICENSE.txt)
-* **Purpose:** The typeface of the Help & Demos, Guided Setup and new admin interface screens. Self-hosted; no requests to Google Fonts.
+* **Purpose:** The admin screens' typeface. Self-hosted; no Google Fonts requests.
 
 = Fisherman's Bastion environment map =
 
-* **Files:** `build/images/posx|negx|posy|negy|posz|negz.*.jpg` (unchanged, taken from Online 3D Viewer's website assets)
+* **Files:** `build/images/posx|negx|posy|negy|posz|negz.*.jpg` (unchanged, from Online 3D Viewer)
 * **Author:** Emil Persson, aka Humus – [http://www.humus.name](http://www.humus.name)
 * **License:** CC BY 3.0 – [https://creativecommons.org/licenses/by/3.0/](https://creativecommons.org/licenses/by/3.0/)
 * **Purpose:** The reflections in the Advanced viewer.
@@ -405,9 +373,30 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 = Also compiled into build/ =
 
 * node-qrcode 1.5.4 – MIT – [https://github.com/soldair/node-qrcode](https://github.com/soldair/node-qrcode) – draws the AR QR code in the browser
-* React Router 7.18.1 – MIT – [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router) – Help & Demos navigation
-* Freemius Checkout JS – MIT – [https://github.com/Freemius/freemius-checkout-js](https://github.com/Freemius/freemius-checkout-js) – the Help & Demos checkout
+* React Router 7.18.7 – MIT – [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router) – Help & Demos navigation
+* Lucide icons (lucide-static 1.88.0) – ISC – [https://github.com/lucide-icons/lucide](https://github.com/lucide-icons/lucide) – icon paths in `build/dashboard.js`, `build/onboarding.js` and `vendor/bfields/build/index.js`
+
 == Changelog ==
+
+= 2.1.3 - 8 December, 2026 =
+* New: Lite or Advanced viewer choice for WooCommerce products.
+* New: Zoom on/off in the 3D Viewer block.
+* New: Show Loading Percentage option.
+* Improvement: All decoders ship with the plugin; nothing loads from a CDN.
+* Improvement: More 3D file formats in the free version.
+* Privacy: Pricing and Feature Comparison no longer contact bplugins.com.
+* Security: Stricter checks on shortcodes, the REST API and viewer styles.
+* Fixed: Activating 3D Viewer no longer deactivates 3D Viewer Premium.
+* Fixed: Zoom In/Out buttons work with zoom or mouse control off.
+* Fixed: Loading percentage stayed at 0%.
+* Update: Model Viewer 4.4.0 and Online 3D Viewer 0.18.0.
+
+= 2.1.2 - 2 December, 2026 =
+* New: AR on WooCommerce product pages in the free version: turn on Enable AR in the product's 3D box.
+* Fixed: Meshopt-compressed GLB files load in the Lite viewer.
+* Fixed: Autoptimize no longer combines or defers 3D Viewer's scripts on pages that show a viewer.
+* Fixed: A refused 3D upload names the file type and says where to turn it on.
+* Improvement: STEP files with the .stp extension can be uploaded.
 
 = 2.1.1 - 16 November, 2026 =
 * Changed: Viewer buttons are round with outline icons and a larger touch area; custom icon colours on `.control-btn` now need `!important`.
@@ -438,7 +427,7 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 * Fixed: Lazy Load now works for blocks and WooCommerce products.
 * Fixed: Theme Compatibility Mode works with more themes.
 * Fixed: The Advanced viewer no longer downloads the model twice.
-* Fixed: Multi-model viewers made with Pro show their first model, as Pro does without a licence.
+* Fixed: Multi-model viewers made with Pro show their first model.
 * Fixed: Re-saving an older viewer no longer turns on zoom buttons, the progress bar, or a different environment image.
 * Fixed: The download button icon no longer goes blank on some themes and in the Live Preview.
 * Fixed: The model picker notes list the formats actually enabled for upload.
@@ -534,7 +523,6 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 * Fixed: new shortcodes were not working properly.
 
 = 1.8.2 - 4 Dec, 2025  =
-* Feature: Option to add Link on hotspot (Premium)
 * Improved: Some JS and CSS coding
 * Feature: AR mode on Classic Shortcode Generator
 
@@ -552,15 +540,6 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 * Fixed: Broken Product Page Layout
 * Fixed: public.css not found
 * Improved: Code
-* Feature: Set Initial View (Premium)
-* Feature: Argument Reality (AR) (Premium)
-* Feature: Option to add Hotspot/Annotation (Premium)
-* Feature: Lock X/Y Axis Rotation (Premium)
-* Feature: Capture Button (Premium)
-* Feature: Zoom In/Out Button (Premium)
-* Feature: AR view using QR code (Premium)
-* Added: Presets (Premium)
-* Improved: Display 3D models in shop pages and product listings (Premium)
 
 
 = 1.7.0 - 9 Jul, 2025  =
@@ -576,20 +555,12 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 = 1.6.3 - 7 May, 2025  =
 * Fixed: _load_textdomain_just_in_time was called incorrectly
 
-= 1.6.2 - 12 Feb, 2025 (Pro) =
-* Feature: Option to Show Edge and Customize the color (Advanced Viewer, Premium)
+= 1.6.2 - 12 Feb, 2025 =
 * Option: Enable/Disable Zoom (Advanced Viewer)
 * Option: Enable/Disable Zoom (Woocommerce)
 
-= 1.6.1 - 12 Feb, 2025 (Pro) =
+= 1.6.1 - 12 Feb, 2025 =
 * Fixed: can't read properties of undefined percentageWrapper
-
-= 1.6.0 - 5 Feb, 2025 (Pro) =
-* Option: Add HDR skybox image (Premium)
-* Option: Tone Mapping (only available on Gutenberg) (Premium)
-* Feature: Apply Factor and Texture to a model (only available on Gutenberg) (Premium)
-* Feature: Modify Material using Texture option (only available on Gutenberg) (Premium)
-
 
 = 1.5.1 - 1 Feb, 2025 =
 * Update: WordPress SDK
@@ -717,7 +688,6 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 * Fix other issues
 
 = 1.1.0 =
-* Added New Feature In Pro 
 * Optimize Option Panel
 * Script Improved
 * Progress bar issues
@@ -738,7 +708,6 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 * Fix https issues. 
 
 = 1.0.7 =
-* Auto Rotation speed and delay option added ( Pro Only ).
 * Fix mirror issues. 
 
 = 1.0.6 =

@@ -3,7 +3,6 @@
 	<description>Security, WordPress API and PHP compatibility checks. Formatting sniffs are left out: the codebase uses its own style.</description>
 
 	<file>3d-viewer.php</file>
-	<file>uninstall.php</file>
 	<file>inc</file>
 	<file>public</file>
 	<file>3d-viewer-block</file>

@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-(window as any).modelViewerMessages = [];
+import { __ } from '@wordpress/i18n';
+(window as any).bp3dViewerMessages = [];
 
 import createSetAttributes from '../../utils/createSetAttributes';
 import Product3DViewer from './Product3DViewer';
@@ -21,12 +22,8 @@ interface FrontEndProps {
 const FrontEnd: React.FC<FrontEndProps> = ({ attributes }) => {
     const [attrs, setAttrs] = useState<FrontEndAttributes>(attributes);
 
-    function __(text: string, _textdomain: string = ''): string {
-        return text;
-    }
-
     const viewerRef = useRef<HTMLElement | null>(null);
-    (window as any).modelViewerMessages.push({ attributes, viewerRef });
+    (window as any).bp3dViewerMessages.push({ attributes, viewerRef });
 
     const setAttributes = createSetAttributes(setAttrs as any);
     const containerRef = useRef<HTMLElement>(null);

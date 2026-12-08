@@ -124,21 +124,6 @@
     border: none;
     outline: none;
   }
-
-  .modelThumbs {
-    display: flex;
-    gap: 10px;
-    // height: 70px;
-    max-width: 100%;
-    flex-wrap: wrap;
-    margin-top: 10px;
-
-    .thumbsItem {
-      width: 100px;
-      height: 80px;
-      cursor: pointer;
-    }
-  }
 }
 
 .percentageWrapper .overlay {
@@ -254,11 +239,6 @@ div#st-primary-content .product.type-product .woocommerce-product-gallery.images
   .woocommerce #content .shoptimizer-archive div.product div.images {
     width: 60%;
   }
-}
-
-.bp3d_custom_selector_models {
-  height: 0;
-  overflow: hidden;
 }
 
 .single-product #main-content>.clearfix,
@@ -486,22 +466,6 @@ div#st-primary-content .product.type-product .woocommerce-product-gallery.images
       svg { width: 100%; height: 100%; }
     }
   }
-
-  .hotspot {
-    display: block;
-    width: 20px;
-    height: 20px;
-    border-radius: 10px;
-    border: none;
-    background-color: #fff;
-    box-sizing: border-box;
-    pointer-events: none;
-    padding: 0;
-  }
-}
-
-.woocommerce div.product div.images .bp3d_slick_model_container img {
-  display: none;
 }
 
 

@@ -1,0 +1,189 @@
+name: WordPress.org compliance
+
+# Checks the built release zip the way wp.org reviews it, after the Dec 2026 closure:
+#   source         bin/source-check.sh on the checkout (guards, handlers, REST, trialware, text domains, PHP 7.4 lint)
+#   compliance     Plugin Check + bin/wporg-check.sh (CDN files, licence checks, paths, domains, readme)
+#   clean install  fresh WordPress (Playground) with WP_DEBUG on PHP 7.4 and 8.3: silent activation,
+#                  no requests to other hosts, decoders served by the site (tests/wporg/run.sh)
+#   coexistence    free stays idle beside Premium in both load orders (tests/wporg/coexist.sh)
+
+# Every push to any branch, and pull requests into develop or main (which check the branch
+# merged into its base, and cover PRs from forks).
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wporg-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The CLAUDE.md rules checked on the source, with line numbers: ABSPATH guards, nonce + capability in every
+  # AJAX/admin-post handler, REST permission_callback, request-chosen keys, trialware, text domains in src/,
+  # viewer runtime rules. No build needed, so it reports first.
+  source:
+    name: Source rules (wp.org + security)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
+          persist-credentials: false
+
+      # The declared Requires PHP: source-check lints every shipped file with it.
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+          tools: none
+
+      - name: bin/source-check.sh
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            bash bin/source-check.sh --diff-base "$BASE_SHA"
+          else
+            bash bin/source-check.sh
+          fi
+
+  build:
+    name: Build release zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: 3d-viewer
+          persist-credentials: false
+
+      - uses: ./3d-viewer/.github/actions/build-zip
+
+      - name: Unzip into dist/3d-viewer
+        run: |
+          mkdir -p dist/3d-viewer
+          unzip -q 3d-viewer/zip/3d-viewer.zip -d dist/3d-viewer
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wporg-build
+          path: dist
+          retention-days: 3
+
+  compliance:
+    name: Plugin Check and wp.org rules
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: wporg-build
+          path: dist
+
+      - name: wp.org rules (bin/wporg-check.sh)
+        run: bash bin/wporg-check.sh dist/3d-viewer --links
+
+      # Every check at every severity; a warning fails the build too (all clean on 5 Dec 2026).
+      - name: Plugin Check
+        uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: ./dist/3d-viewer
+          slug: 3d-viewer
+          include-experimental: true
+          include-low-severity-errors: true
+          include-low-severity-warnings: true
+          strict: true
+
+  clean-install:
+    name: Clean install (PHP ${{ matrix.php }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The declared minimum (Requires PHP) and the version most sites run.
+        php: ['7.4', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package.json
+
+      - name: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: wporg-build
+          path: dist
+
+      - name: Activate on a fresh WordPress and browse it
+        env:
+          WPORG_OUT: ${{ github.workspace }}/tests/wporg/out
+        run: bash tests/wporg/run.sh dist/3d-viewer ${{ matrix.php }}
+
+      - name: Debug log and traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clean-install-php${{ matrix.php }}
+          path: tests/wporg/out
+          retention-days: 7
+
+  coexistence:
+    name: Free + Premium coexistence
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package.json
+
+      - name: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: wporg-build
+          path: dist
+
+      # A stub named 3d-viewer-premium.php stands in for Premium (private repo). Free must stay idle in both
+      # load orders and take over once Premium is deactivated.
+      - name: Both active, both load orders
+        env:
+          WPORG_OUT: ${{ github.workspace }}/tests/wporg/out
+        run: bash tests/wporg/coexist.sh dist/3d-viewer 7.4
+
+      - name: States and debug logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coexistence
+          path: tests/wporg/out/coexist
+          retention-days: 7

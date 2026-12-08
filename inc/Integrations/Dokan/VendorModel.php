@@ -70,26 +70,21 @@ class VendorModel
             'enable_ar' => $effective['enable_ar'] === '1',
             'position' => $effective['viewer_position'],
             'bg_color' => $effective['bg_color'],
-            'lock' => self::lockReason($stored, $product_id),
+            'conflict' => self::editConflict($stored),
             'has_effective_model' => $effective['model_src'] !== '',
         ];
     }
 
     /**
-     * R7 lock reason, or null when the vendor may edit.
+     * Why the vendor form can't edit this product's 3D settings as free renders them, or null.
+     *
+     * Only states free itself produces count. Other rows and keys are left as stored by merge(),
+     * so they never stop a vendor edit.
      *
      * @param mixed $stored Raw `_bp3d_product_` meta.
-     * @param array{admin_lock?: mixed, pending?: mixed}|null $flags Product flags; read from post meta when null.
      */
-    public static function lockReason($stored, int $product_id, ?array $flags = null): ?string
+    public static function editConflict($stored): ?string
     {
-        if ($flags === null) {
-            $flags = $product_id > 0 ? [
-                'admin_lock' => get_post_meta($product_id, '_bp3d_admin_lock', true),
-                'pending' => get_post_meta($product_id, '_bp3d_vendor_pending_', true),
-            ] : [];
-        }
-
         if ($stored !== '' && !is_array($stored)) {
             return 'malformed';
         }
@@ -102,26 +97,16 @@ class VendorModel
         $rows = is_array($models) ? $models : [];
         $row = [];
         if ($rows) {
-            $first_key = array_key_first($rows);
-            $row = $rows[$first_key];
-            // A single row not at index 0 is not what free renders; writing [0] would add a second row.
-            if (!is_array($row) || (count($rows) === 1 && $first_key !== 0)) {
+            // Free renders and writes row 0; rows without one would gain a row nothing expects.
+            if (!array_key_exists(0, $rows) || !is_array($rows[0])) {
                 return 'malformed';
             }
+            $row = $rows[0];
             if (array_key_exists('initial_view', $row) && !is_string($row['initial_view'])) {
                 return 'malformed';
             }
         }
 
-        if (!empty($flags['admin_lock'])) {
-            return 'admin_lock';
-        }
-        if (!empty($flags['pending'])) {
-            return 'pending';
-        }
-        if (count($rows) > 1) {
-            return 'multi_rows';
-        }
         if (($data['currentViewer'] ?? '') === 'O3DViewer') {
             return 'o3d';
         }
@@ -131,39 +116,8 @@ class VendorModel
         if ($flat_model !== '' && $row_model !== '' && $flat_model !== $row_model) {
             return 'flat_mismatch';
         }
-        foreach ($row as $key => $value) {
-            if (is_string($key) && strpos($key, 'attribute_') === 0 && $value !== 'all') {
-                return 'variant_map';
-            }
-        }
-        if (!empty($row['product_variant'])) {
-            return 'legacy_variant';
-        }
-        $template = $data['bp_model_template'] ?? '';
-        if ($template !== '' && $template !== null && $template !== 'none') {
-            return 'preset';
-        }
 
         return null;
-    }
-
-    public function liveReadOnly(int $product_id, ?string $status = null): bool
-    {
-        if (!$this->policy->approveLive()) {
-            return false;
-        }
-
-        // Live if either the stored or the requested status is live, so saving as draft cannot bypass it.
-        $live = ['publish', 'future', 'private'];
-        if ($product_id > 0 && in_array((string) get_post_status($product_id), $live, true)) {
-            return true;
-        }
-
-        if ($status !== null && in_array($status, $live, true)) {
-            return true;
-        }
-
-        return $product_id > 0 && get_post_meta($product_id, '_bp3d_vendor_published_once', true) === '1';
     }
 
     /**
@@ -289,9 +243,9 @@ class VendorModel
      * @param mixed $stored Raw stored meta ('' or array).
      * @param array<string, mixed> $resolved Output of validate().
      * @param array{default_position?: string, positions?: string[], position_editable?: bool, bg_editable?: bool} $ctx
-     * @return array{changed: string[], value: array<string, mixed>}|\WP_Error
+     * @return array{changed: string[], value: array<string, mixed>}
      */
-    public static function merge($stored, array $resolved, array $ctx)
+    public static function merge($stored, array $resolved, array $ctx): array
     {
         $data = is_array($stored) ? $stored : [];
         $before = self::effective($data);
@@ -311,10 +265,14 @@ class VendorModel
 
         if ($ops['model_src']['op'] === 'remove') {
             if ($had_model) {
-                if (!self::rowIsRemovable(self::row0($data))) {
-                    return new \WP_Error('bp3d_locked_removal', self::lockedRemovalMessage());
-                }
-                if ($has_rows || array_key_exists('bp3d_models', $data)) {
+                if ($has_rows && (count($models) > 1 || !self::rowIsRemovable(self::row0($data)))) {
+                    // Other rows and keys stay as stored; only the vendor's own row-0 fields go.
+                    foreach (self::ROW_KEYS as $row_key) {
+                        if (isset($data['bp3d_models'][0]) && is_array($data['bp3d_models'][0]) && array_key_exists($row_key, $data['bp3d_models'][0])) {
+                            $data['bp3d_models'][0][$row_key] = '';
+                        }
+                    }
+                } elseif ($has_rows || array_key_exists('bp3d_models', $data)) {
                     $data['bp3d_models'] = [];
                 }
                 foreach (['bp3d_model_src', 'bp3d_poster_src'] as $flat) {
@@ -393,7 +351,7 @@ class VendorModel
             $requested = $resolved['viewer_position'] ?? 'keep';
             $new_position = null;
 
-            // A stored value outside the vendor's tier (tab, custom_selector) is never overwritten.
+            // A stored value outside these positions (tab, custom_selector) is never overwritten.
             if ($absent || $in_tier) {
                 if (!empty($ctx['position_editable']) && is_string($requested) && $requested !== 'keep' && in_array($requested, $positions, true)) {
                     $new_position = $requested;
@@ -462,12 +420,7 @@ class VendorModel
         }
 
         $stored = $product_id > 0 ? get_post_meta($product_id, self::META_KEY, true) : '';
-        $flags = $product_id > 0 ? null : [];
-        if (self::lockReason($stored, $product_id, $flags) !== null) {
-            return $none;
-        }
-
-        if ($this->liveReadOnly($product_id, $opts['status'] ?? null)) {
+        if (self::editConflict($stored) !== null) {
             return $none;
         }
 
@@ -482,9 +435,6 @@ class VendorModel
             'position_editable' => in_array('position', $this->policy->allowedFields(), true),
             'bg_editable' => in_array('background', $this->policy->allowedFields(), true),
         ]);
-        if (is_wp_error($merged)) {
-            return $merged;
-        }
 
         if (!$merged['changed']) {
             return $none;
@@ -513,10 +463,6 @@ class VendorModel
         $author = (int) get_post_field('post_author', $product_id);
         if (Marketplace::isMarketplaceVendor() || ($author > 0 && Marketplace::isMarketplaceVendor($author))) {
             update_post_meta($product_id, '_bp3d_vendor_written', '1');
-        }
-
-        if (get_post_status($product_id) === 'publish') {
-            update_post_meta($product_id, '_bp3d_vendor_published_once', '1');
         }
 
         do_action('bp3d_dokan_vendor_model_saved', $product_id, $plan['changed'] ?? []);
@@ -557,9 +503,9 @@ class VendorModel
         $read = $this->read($product_id);
         $positions = $this->policy->positions();
         $stored_position = $read['position'];
-        $position_locked = $stored_position !== '' && !in_array($stored_position, $positions, true);
+        $position_custom = $stored_position !== '' && !in_array($stored_position, $positions, true);
 
-        if ($position_locked) {
+        if ($position_custom) {
             $position = $stored_position;
         } elseif (!$read['has_effective_model'] || $stored_position === '') {
             $position = $this->policy->defaultPosition();
@@ -568,11 +514,10 @@ class VendorModel
         }
 
         $bg = $read['bg_color'];
-        $bg_locked = $bg !== '' && !self::isVendorColor($bg);
+        $bg_custom = $bg !== '' && !self::isVendorColor($bg);
 
-        $lock = $read['lock'];
-        $live = $lock === null && $this->liveReadOnly($product_id);
-        $notice = $lock !== null ? self::lockMessage($lock) : ($live ? self::lockMessage('live') : '');
+        $conflict = $read['conflict'];
+        $notice = $conflict !== null ? self::conflictMessage($conflict) : '';
 
         return array_merge([
             'model' => self::fileInfo($read['model']),
@@ -580,30 +525,22 @@ class VendorModel
             'usdz' => self::fileInfo($read['usdz']),
             'enable_ar' => $read['enable_ar'],
             'position' => $position,
-            'position_locked' => $position_locked,
-            'bg_color' => $bg_locked ? $bg : self::expandColor($bg === '' ? 'transparent' : $bg),
-            'bg_locked' => $bg_locked,
+            'position_custom' => $position_custom,
+            'bg_color' => $bg_custom ? $bg : self::expandColor($bg === '' ? 'transparent' : $bg),
+            'bg_custom' => $bg_custom,
             'has_model' => $read['has_effective_model'],
             'is_new' => $is_new,
-            'lock' => $lock !== null ? ['code' => $lock, 'message' => self::lockMessage($lock)] : null,
-            'live_read_only' => $live,
+            'conflict' => $conflict !== null ? ['code' => $conflict, 'message' => $notice] : null,
             'notice' => $notice,
         ], $this->policy->clientConfig());
     }
 
     /**
-     * Vendor-facing explanation for a lock code. Never mentions plans or upgrades.
+     * Vendor-facing explanation for a conflict code. Never mentions plans or upgrades.
      */
-    public static function lockMessage(string $code): string
+    public static function conflictMessage(string $code): string
     {
-        switch ($code) {
-            case 'pending':
-                return __('An earlier change is awaiting review.', '3d-viewer');
-            case 'live':
-                return __('The 3D settings of published products are managed by the marketplace admin.', '3d-viewer');
-            default:
-                return __('This product\'s 3D settings are managed by the marketplace admin.', '3d-viewer');
-        }
+        return __('This product\'s 3D settings use options the vendor form does not show, so the store owner edits them.', '3d-viewer');
     }
 
     protected function ownsProduct(int $product_id, int $vendor_id): bool
@@ -662,7 +599,7 @@ class VendorModel
                 return $fail('bp3d_unsafe_file', $problem);
             }
 
-            // The React editor resends an untouched pick on every save; size and quota limit new files only.
+            // The React editor resends an untouched pick on every save; the size limit applies to new files only.
             if ($current_url !== '' && wp_get_attachment_url($id) === $current_url) {
                 return $current_url;
             }
@@ -670,11 +607,6 @@ class VendorModel
             if ((int) filesize($file) > $this->policy->maxBytes()) {
                 /* translators: %s: size in MB. */
                 return $fail('bp3d_too_big', sprintf(__('the file is larger than %s MB.', '3d-viewer'), $this->policy->maxMegabytes()));
-            }
-
-            $quota = $this->policy->quotaBytes();
-            if ($quota > 0 && $this->policy->usedBytes($vendor_id) > $quota) {
-                return $fail('bp3d_quota', __('your storage space for 3D files is full.', '3d-viewer'));
             }
         }
 
@@ -820,15 +752,5 @@ class VendorModel
             'url' => $url,
             'name' => rawurldecode(wp_basename($path)),
         ];
-    }
-
-    private static function lockedRemovalMessage(): string
-    {
-        // merge() stays callable without WordPress loaded.
-        if (!function_exists('__')) {
-            return 'This 3D model has extra settings from the marketplace admin, so only the admin can remove it.';
-        }
-
-        return __('This 3D model has extra settings from the marketplace admin, so only the admin can remove it.', '3d-viewer');
     }
 }

@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in the framework folder. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Fields Class
@@ -272,7 +273,7 @@ if ( ! class_exists( 'CSF_Fields' ) ) {
 
       // Array search by "term"
       if ( ! empty( $term ) && ! empty( $options ) && ! empty( $array_search ) ) {
-        $options = preg_grep( '/'. $term .'/i', $options );
+        $options = preg_grep( '/'. preg_quote( $term, '/' ) .'/i', $options );
       }
 
       // Make multidimensional array for ajax search

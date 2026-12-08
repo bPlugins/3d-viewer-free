@@ -3,6 +3,8 @@ name: Release zip
 on:
   push:
     tags: ['v*']
+  # tag.yml dispatches this on the tag it creates (a GITHUB_TOKEN tag push starts no workflow).
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,16 +17,9 @@ jobs:
       run:
         working-directory: 3d-viewer
     steps:
-      # src/ imports ../bpl-tools, so both repos sit side by side like in wp-content/plugins.
       - uses: actions/checkout@v4
         with:
           path: 3d-viewer
-
-      - uses: actions/checkout@v4
-        with:
-          repository: bPlugins/bpl-tools
-          ref: main
-          path: bpl-tools
 
       - name: Tag must match plugin version
         run: |

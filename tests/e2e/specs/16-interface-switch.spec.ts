@@ -83,6 +83,7 @@ test.describe('Admin interface switch', () => {
         expect(list.html).toContain('bp3d-admin-ui-notice');
         expect(list.html).toContain('ui=modern');
         expect(list.html).toContain('ui=classic');
+        expect(list.html, 'a dismiss link that records the interface in use').toMatch(/bp3d-admin-ui-dismiss" href="[^"]*ui=modern/);
 
         expect(renderNotice('bp3d-model-viewer_page_3dviewer-settings').html, 'Settings carries the switch row instead').toBe('');
         expect(renderNotice('edit-bp3d-model-viewer', true).html, 'a fresh install has nothing to go back to').toBe('');

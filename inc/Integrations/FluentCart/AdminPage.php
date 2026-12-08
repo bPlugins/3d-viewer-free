@@ -76,7 +76,6 @@ final class AdminPage
         wp_set_script_translations(FluentCart::ADMIN_HANDLE, '3d-viewer', BP3D_PATH . 'languages');
 
         wp_localize_script(FluentCart::ADMIN_HANDLE, 'bp3dFluentCart', [
-            'tier' => 'basic',
             'routeName' => self::MENU_KEY,
             'routePath' => self::ROUTE_PATH,
             'restUrl' => rest_url(Rest::NAMESPACE . '/product/'),

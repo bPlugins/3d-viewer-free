@@ -531,7 +531,7 @@ export function shortcodeButton(page: Page): Locator {
 
 // ── Page errors ───────────────────────────────────────────────────────────────
 
-// Our own static files: this plugin (its vendored lib/bfields included) or a standalone bfields plugin.
+// Our own static files: this plugin (its vendored vendor/bfields included) or a standalone bfields plugin.
 const OUR_ASSET = /\/wp-content\/plugins\/(?:3d-viewer[\w-]*|bfields)\//i;
 const OUR_TEXT = /bp3d|3d-viewer|b3dviewer|model-?viewer|bfields/i;
 const NOISE = /favicon|ResizeObserver loop/i;

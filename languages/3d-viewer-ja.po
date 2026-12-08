@@ -1,0 +1,3478 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce 2.1.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer\n"
+"POT-Creation-Date: 2026-12-08T15:23:58+00:00\n"
+"PO-Revision-Date: 2026-11-29 11:58+0000\n"
+"Last-Translator: bPlugins\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: 3d-viewer\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: 3d-viewer.php
+msgid "3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce"
+msgstr "3D Viewer - 3D モデルビューアー & WooCommerce 向け AR 対応 3D 商品ビューアー"
+
+#. Plugin URI of the plugin
+#: 3d-viewer.php
+msgid "https://bplugins.com/products/3d-viewer/"
+msgstr ""
+
+#. Description of the plugin
+#: 3d-viewer.php
+msgid "Display interactive 3D models. Upload GLB, glTF, OBJ, 3DS, STL, FBX, DAE, WRL, 3MF and STEP (.step, .stp); the Advanced viewer also opens PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM from a URL."
+msgstr "インタラクティブな 3D モデルを表示します。GLB、glTF、OBJ、3DS、STL、FBX、DAE、WRL、3MF、STEP (.step、.stp) をアップロードでき、アドバンストビューアーでは PLY、OFF、3DM、AMF、IFC、BREP、IGES、FCSTD、BIM も URL から開けます。"
+
+#. Author of the plugin
+#: 3d-viewer.php
+msgid "bPlugins"
+msgstr "bPlugins"
+
+#. Author URI of the plugin
+#: 3d-viewer.php
+msgid "https://bplugins.com"
+msgstr "https://bplugins.com"
+
+#: 3d-viewer-block/build/render.php:47
+#: inc/Integrations/Dokan/VendorModel.php:566 3d-viewer-block/build/index.js:1
+#: build/dokan-vendor.js:1
+msgid "3D model"
+msgstr "3D モデル"
+
+#: 3d-viewer-block/build/render.php:107 3d-viewer-block/build/index.js:1
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "Zoom in"
+msgstr "ズームイン"
+
+#: 3d-viewer-block/build/render.php:108 3d-viewer-block/build/index.js:1
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "Zoom out"
+msgstr "ズームアウト"
+
+#: 3d-viewer-block/build/render.php:109 3d-viewer-block/build/index.js:1
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "Take screenshot"
+msgstr "スクリーンショットを撮る"
+
+#: 3d-viewer-block/build/render.php:110 3d-viewer-block/build/index.js:1
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "Download 3D model"
+msgstr "3D モデルをダウンロード"
+
+#: 3d-viewer-block/build/render.php:111 inc/Field/Settings.php:198
+#: 3d-viewer-block/build/index.js:1 build/admin-preview.js:1
+#: build/blocks/3d-viewer/index.js:1
+msgid "Fullscreen"
+msgstr "フルスクリーン"
+
+#: 3d-viewer-block/build/render.php:145 3d-viewer-block/build/index.js:1
+msgid "Loading 3D model"
+msgstr ""
+
+#: 3d-viewer-block/build/render.php:150 3d-viewer-block/build/index.js:1
+msgid "3D viewer controls"
+msgstr ""
+
+#: 3d-viewer-block/build/render.php:167 3d-viewer-block/build/index.js:1
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "The 3D model could not be loaded."
+msgstr "3D モデルを読み込めませんでした。"
+
+#: inc/Addons/BP3DProductModel.php:32
+msgid "3D Product Model"
+msgstr "3D 商品モデル"
+
+#: inc/Addons/BP3DProductModel.php:90 inc/Addons/ModelViewer.php:98
+msgid "Model Viewer"
+msgstr "モデルビューアー"
+
+#: inc/Addons/BP3DProductModel.php:97 inc/Addons/ModelViewer.php:372
+#: inc/Field/Viewer.php:338 build/blocks/3d-viewer/index.js:1
+msgid "Model"
+msgstr "モデル"
+
+#: inc/Addons/BP3DProductModel.php:102 inc/Addons/ModelViewer.php:378
+#: inc/Field/Viewer.php:563
+msgid "Width"
+msgstr "幅"
+
+#: inc/Addons/BP3DProductModel.php:117 inc/Addons/ModelViewer.php:395
+#: inc/Field/Viewer.php:575
+msgid "Height"
+msgstr "高さ"
+
+#: inc/Addons/Controls/b-select-file.php:114
+msgid "No file selected"
+msgstr "ファイルが選択されていません"
+
+#: inc/Addons/Controls/b-select-file.php:122
+#: inc/Addons/Controls/b-select-file.php:124
+msgid "Choose File"
+msgstr "ファイルを選択"
+
+#: inc/Addons/Controls/b-select-file.php:123
+#: inc/Integrations/Dokan/ClassicForm.php:225 build/dokan-vendor.js:1
+msgid "Replace"
+msgstr "置換"
+
+#: inc/Addons/Controls/b-select-file.php:129
+#: inc/Addons/Controls/b-select-file.php:130
+msgid "Remove"
+msgstr "削除"
+
+#: inc/Addons/ModelViewer.php:32 inc/Addons/ModelViewer.php:554
+msgid "3D Model Viewer"
+msgstr "3D モデルビューアー"
+
+#. translators: %s: URL to the settings page.
+#: inc/Addons/ModelViewer.php:109 inc/Field/Viewer.php:214
+#: inc/Woocommerce/ProductMeta.php:135
+#, php-format
+msgid "<strong>Notice:</strong> All 3D file formats are currently disabled for upload. Please enable the formats you need in the <a href=\"%s\" target=\"_blank\">3D Viewer Settings</a>."
+msgstr "<strong>注:</strong> 現在、すべての 3D ファイル形式のアップロードが無効になっています。<a href=\"%s\" target=\"_blank\">3D Viewer 設定</a>で必要な形式を有効にしてください。"
+
+#. translators: %s: URL to the settings page.
+#: inc/Addons/ModelViewer.php:116 inc/Field/Viewer.php:243
+#, php-format
+msgid "All supported 3D formats (GLB, GLTF, OBJ, STL, FBX, HDR, etc.) are enabled for upload by default. You can turn any of them off in the <a href=\"%s\" target=\"_blank\">3D Viewer Settings</a>."
+msgstr "対応するすべての 3D 形式 (GLB、GLTF、OBJ、STL、FBX、HDR など) は、デフォルトでアップロードが有効になっています。<a href=\"%s\" target=\"_blank\">3D Viewer 設定</a>でいずれかをオフにできます。"
+
+#: inc/Addons/ModelViewer.php:130 inc/Base/ViewerListModern.php:155
+#: inc/Field/Viewer.php:256 inc/Woocommerce/ProductMeta.php:188
+#: build/dashboard.js:1 build/fluentcart-admin.js:1
+msgid "Viewer"
+msgstr "ビューアー"
+
+#: inc/Addons/ModelViewer.php:134 inc/Base/ViewerListModern.php:219
+#: inc/Woocommerce/ProductMeta.php:192
+msgid "Lite"
+msgstr "Lite"
+
+#: inc/Addons/ModelViewer.php:135 inc/Base/ViewerListModern.php:219
+#: inc/Woocommerce/ProductMeta.php:193
+msgid "Advanced"
+msgstr "アドバンスト"
+
+#: inc/Addons/ModelViewer.php:141
+msgid "Select Model"
+msgstr "モデルを選択"
+
+#: inc/Addons/ModelViewer.php:145
+msgid "Paste Model URL"
+msgstr "モデルの URL を貼り付け"
+
+#: inc/Addons/ModelViewer.php:149
+msgid "Select Poster"
+msgstr "ポスター画像を選択"
+
+#: inc/Addons/ModelViewer.php:151
+msgid "Paste Poster URL"
+msgstr "ポスター画像の URL を貼り付け"
+
+#: inc/Addons/ModelViewer.php:156 inc/Field/Viewer.php:300
+#: build/blocks/3d-viewer/index.js:1
+msgid "Environment Image"
+msgstr "環境画像"
+
+#: inc/Addons/ModelViewer.php:157
+msgid "Improves lighting and reflections on the model."
+msgstr "モデルのライティングと反射を向上させます。"
+
+#: inc/Addons/ModelViewer.php:161 inc/Field/Viewer.php:304
+msgid "Neutral"
+msgstr "ニュートラル"
+
+#: inc/Addons/ModelViewer.php:162 inc/Field/Viewer.php:305
+msgid "Legacy"
+msgstr "レガシー"
+
+#: inc/Addons/ModelViewer.php:163 inc/Field/Viewer.php:306
+#: build/blocks/3d-viewer/index.js:1
+msgid "Custom"
+msgstr "カスタム"
+
+#: inc/Addons/ModelViewer.php:169 inc/Field/Viewer.php:316
+#: build/blocks/3d-viewer/index.js:1
+msgid "Custom Environment Image"
+msgstr "カスタム環境画像"
+
+#: inc/Addons/ModelViewer.php:171
+msgid "Paste Image URL"
+msgstr "画像の URL を貼り付け"
+
+#: inc/Addons/ModelViewer.php:176 inc/Field/Viewer.php:326
+#: build/blocks/3d-viewer/index.js:1
+msgid "HDR Skybox Image"
+msgstr "HDR スカイボックス画像"
+
+#: inc/Addons/ModelViewer.php:177
+msgid "Shown as the background and used for environmental lighting. Accepts .hdr as well as JPG and PNG."
+msgstr "背景として表示され、環境ライティングに使用されます。.hdr のほか JPG と PNG に対応しています。"
+
+#: inc/Addons/ModelViewer.php:179
+msgid "Paste Skybox Image URL"
+msgstr "スカイボックス画像の URL を貼り付け"
+
+#: inc/Addons/ModelViewer.php:190
+msgid "Fullscreen Button"
+msgstr "フルスクリーンボタン"
+
+#: inc/Addons/ModelViewer.php:197 build/blocks/3d-viewer/index.js:1
+msgid "Mouse Control"
+msgstr "マウス操作"
+
+#: inc/Addons/ModelViewer.php:199 inc/Addons/ModelViewer.php:208
+#: inc/Addons/ModelViewer.php:226 inc/Addons/ModelViewer.php:237
+#: inc/Addons/ModelViewer.php:285 inc/Addons/ModelViewer.php:317
+msgid "Enable"
+msgstr "有効"
+
+#: inc/Addons/ModelViewer.php:200 inc/Addons/ModelViewer.php:209
+#: inc/Addons/ModelViewer.php:227 inc/Addons/ModelViewer.php:238
+#: inc/Addons/ModelViewer.php:286 inc/Addons/ModelViewer.php:318
+msgid "Disable"
+msgstr "無効"
+
+#: inc/Addons/ModelViewer.php:206 build/blocks/3d-viewer/index.js:1
+msgid "Lazy Load"
+msgstr "遅延読み込み"
+
+#: inc/Addons/ModelViewer.php:216 3d-viewer-block/build/index.js:1
+#: build/blocks/3d-viewer/index.js:1
+msgid "Show progress bar"
+msgstr "プログレスバーを表示"
+
+#: inc/Addons/ModelViewer.php:224 inc/Addons/ModelViewer.php:235
+#: inc/Field/Settings.php:165 inc/Field/Viewer.php:401
+msgid "Enable Zoom"
+msgstr "ズームを有効化"
+
+#: inc/Addons/ModelViewer.php:245 inc/Field/Viewer.php:425
+#: build/blocks/3d-viewer/index.js:1
+msgid "Zoom In/Out Button"
+msgstr "ズームイン/アウトボタン"
+
+#: inc/Addons/ModelViewer.php:247 inc/Addons/ModelViewer.php:256
+#: inc/Addons/ModelViewer.php:266 inc/Addons/ModelViewer.php:275
+msgid "Show"
+msgstr "表示"
+
+#: inc/Addons/ModelViewer.php:248 inc/Addons/ModelViewer.php:257
+#: inc/Addons/ModelViewer.php:267 inc/Addons/ModelViewer.php:276
+msgid "Hide"
+msgstr "非表示"
+
+#: inc/Addons/ModelViewer.php:254 inc/Field/Viewer.php:437
+#: build/blocks/3d-viewer/index.js:1
+msgid "Capture image"
+msgstr "画像をキャプチャ"
+
+#: inc/Addons/ModelViewer.php:264 inc/Field/Viewer.php:450
+#: build/blocks/3d-viewer/index.js:1
+msgid "3D File Download Button"
+msgstr "3D ファイルダウンロードボタン"
+
+#: inc/Addons/ModelViewer.php:273 inc/Field/Settings.php:187
+#: inc/Field/Viewer.php:491 build/blocks/3d-viewer/index.js:1
+msgid "Show Loading Percentage"
+msgstr "読み込み率を表示"
+
+#: inc/Addons/ModelViewer.php:283 build/blocks/3d-viewer/index.js:1
+msgid "Enable Shadow"
+msgstr "影を有効化"
+
+#: inc/Addons/ModelViewer.php:293 inc/Field/Viewer.php:357
+#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
+msgid "Exposure"
+msgstr "露出"
+
+#: inc/Addons/ModelViewer.php:315 inc/Field/Viewer.php:504
+#: inc/Woocommerce/ProductMeta.php:229 build/blocks/3d-viewer/index.js:1
+#: build/dokan-vendor.js:1
+msgid "Enable AR"
+msgstr "AR を有効化"
+
+#: inc/Addons/ModelViewer.php:325 inc/Field/Viewer.php:515
+msgid "3D Source for iOS (Optional)"
+msgstr "iOS 用 3D ソース (任意)"
+
+#: inc/Addons/ModelViewer.php:327
+msgid "Paste USDZ Model URL"
+msgstr "USDZ モデルの URL を貼り付け"
+
+#: inc/Addons/ModelViewer.php:335 inc/Field/Viewer.php:526
+#: build/blocks/3d-viewer/index.js:1
+msgid "AR Placement"
+msgstr "AR 配置"
+
+#: inc/Addons/ModelViewer.php:339
+msgid "Floor"
+msgstr "床"
+
+#: inc/Addons/ModelViewer.php:340
+msgid "Wall"
+msgstr "壁"
+
+#: inc/Addons/ModelViewer.php:349 inc/Field/Viewer.php:539
+#: build/blocks/3d-viewer/index.js:1
+msgid "AR Mode"
+msgstr "AR モード"
+
+#: inc/Addons/ModelViewer.php:353
+msgid "WebXR"
+msgstr "WebXR"
+
+#: inc/Addons/ModelViewer.php:354
+msgid "Scene Viewer"
+msgstr "Scene Viewer"
+
+#: inc/Addons/ModelViewer.php:355
+msgid "Quick Look"
+msgstr "Quick Look"
+
+#: inc/Addons/ModelViewer.php:411 inc/Field/Viewer.php:602
+#: build/blocks/3d-viewer/index.js:1
+msgid "Background Color"
+msgstr "背景色"
+
+#: inc/Addons/ModelViewer.php:557
+msgid "Select a model to preview it here."
+msgstr "モデルを選択すると、ここにプレビューが表示されます。"
+
+#: inc/admin.php:167
+msgid "Help & Demos - 3D Viewer"
+msgstr "ヘルプとデモ - 3D Viewer"
+
+#: inc/admin.php:168
+msgid "Help & Demos"
+msgstr "ヘルプとデモ"
+
+#: inc/admin.php:178
+msgid "Pricing - 3D Viewer"
+msgstr ""
+
+#: inc/admin.php:179 build/dashboard.js:1
+msgid "Pricing"
+msgstr "料金"
+
+#: inc/admin.php:193 inc/admin.php:207
+msgid "Guided Setup - 3D Viewer"
+msgstr "ガイド付きセットアップ - 3D Viewer"
+
+#: inc/admin.php:194 build/dashboard.js:1
+msgid "Guided Setup"
+msgstr "ガイド付きセットアップ"
+
+#: inc/Base/AdminUi.php:231
+msgid "Recommended"
+msgstr "推奨"
+
+#: inc/Base/AdminUi.php:231
+msgid "GLB and glTF"
+msgstr "GLB と glTF"
+
+#: inc/Base/AdminUi.php:231 build/dashboard.js:1
+msgid "Augmented reality"
+msgstr "拡張現実 (AR)"
+
+#: inc/Base/AdminUi.php:232
+msgid "OBJ, STL, FBX, STEP and more"
+msgstr "OBJ、STL、FBX、STEP など"
+
+#: inc/Base/AdminUi.php:253
+msgid "You do not have permission to change the admin interface."
+msgstr "管理画面のインターフェースを変更する権限がありません。"
+
+#: inc/Base/AdminUi.php:259
+msgid "Unknown admin interface."
+msgstr "不明な管理画面インターフェースです。"
+
+#: inc/Base/AdminUi.php:279
+msgid "Only changes how the screens look. Settings and viewers stay the same."
+msgstr "画面の見た目のみが変わります。設定とビューアーはそのままです。"
+
+#: inc/Base/AdminUi.php:282
+msgid "Another plugin on this site loads its own copy of the Codestar framework, so the classic interface is not available here and the new one is used."
+msgstr ""
+
+#: inc/Base/AdminUi.php:285
+msgid "The interface is set by the BP3D_ADMIN_UI constant in wp-config.php."
+msgstr "インターフェースは wp-config.php の BP3D_ADMIN_UI 定数で設定されています。"
+
+#: inc/Base/AdminUi.php:286
+msgid "The interface is set by the bp3d_admin_ui filter."
+msgstr "インターフェースは bp3d_admin_ui フィルターで設定されています。"
+
+#: inc/Base/AdminUi.php:289
+msgid "The new interface could not be loaded on this site, so the classic one is used."
+msgstr "このサイトでは新しいインターフェースを読み込めなかったため、クラシックが使用されています。"
+
+#: inc/Base/AdminUi.php:294 inc/Base/AdminUi.php:355 build/dashboard.js:1
+msgid "New"
+msgstr "最新"
+
+#: inc/Base/AdminUi.php:294
+msgid "Switch to the new interface"
+msgstr "新しいインターフェースに切り替える"
+
+#: inc/Base/AdminUi.php:295 inc/Base/AdminUi.php:355
+msgid "Classic (legacy)"
+msgstr "クラシック (レガシー)"
+
+#: inc/Base/AdminUi.php:295 inc/Base/AdminUi.php:409
+msgid "Switch to the classic interface"
+msgstr "クラシックインターフェースに切り替える"
+
+#: inc/Base/AdminUi.php:298
+msgid "Classic is the older form, kept as a fallback. It lacks the newer tools: the preview beside the form, the redesigned viewer list and saving without a reload. New features come to New only."
+msgstr "クラシックは以前のフォームで、予備として残されています。フォーム横のプレビュー、リニューアルされたビューアー一覧、再読み込みなしの保存といった新しいツールはありません。新機能は「最新」にのみ追加されます。"
+
+#: inc/Base/AdminUi.php:315 inc/Base/AdminUi.php:318
+msgid "Admin interface"
+msgstr "管理画面インターフェース"
+
+#: inc/Base/AdminUi.php:343
+msgid "Switch to classic"
+msgstr "クラシックに切り替える"
+
+#: inc/Base/AdminUi.php:343
+msgid "Try the new interface"
+msgstr "新しいインターフェースを試す"
+
+#: inc/Base/AdminUi.php:349
+msgid "No preview beside the form in Classic: use Live Preview or the Preview tab."
+msgstr "クラシックではフォーム横のプレビューはありません。ライブプレビューまたはプレビュータブを使用してください。"
+
+#: inc/Base/AdminUi.php:354
+msgid "3D Viewer interface:"
+msgstr "3D Viewer のインターフェース:"
+
+#: inc/Base/AdminUi.php:402
+msgid "3D Viewer has a new interface."
+msgstr "3D Viewer に新しいインターフェースが登場しました。"
+
+#: inc/Base/AdminUi.php:403
+msgid "Your settings and viewers have not changed. If you prefer the previous screens, you can switch back now or at any time from 3D Viewer → Settings."
+msgstr "設定とビューアーは変更されていません。以前の画面が好みの場合は、今すぐ、またはいつでも 3D Viewer → 設定 から元に戻せます。"
+
+#: inc/Base/AdminUi.php:405
+msgid "Learn more"
+msgstr "さらに詳しく"
+
+#: inc/Base/AdminUi.php:407
+msgid "Keep the new interface"
+msgstr "新しいインターフェースを使い続ける"
+
+#: inc/Base/AdminUi.php:412 inc/Base/AdminUi.php:413
+msgid "Dismiss this notice."
+msgstr ""
+
+#: inc/Base/AdminUi.php:462
+msgid "The 3D Viewer settings on this page were not saved: the admin interface was switched while the page was open. Make those changes again."
+msgstr "このページの 3D Viewer 設定は保存されませんでした。ページを開いている間に管理画面インターフェースが切り替えられました。変更をもう一度行ってください。"
+
+#: inc/Base/EnqueueAssets.php:120 inc/Base/PostTypeModelViewer.php:303
+msgid "Copy and paste this shortcode into your posts, pages and widget"
+msgstr "このショートコードをコピーして、投稿、固定ページ、ウィジェットに貼り付けてください"
+
+#. translators: %s: file type label, e.g. "STP (.stp)"
+#: inc/Base/ExtendMimeType.php:75
+#, php-format
+msgid "%s uploads are turned off. Tick it under 3D Viewer › Settings › General › Allowed Mime Types, then upload again."
+msgstr "%s のアップロードはオフになっています。3D Viewer › 設定 › 一般 › 許可する MIME タイプ でチェックを入れてから、もう一度アップロードしてください。"
+
+#. translators: %s: file type label, e.g. "STP (.stp)"
+#: inc/Base/ExtendMimeType.php:79
+#, php-format
+msgid "%s uploads are turned off on this site. Ask a site administrator to allow it in 3D Viewer Settings."
+msgstr "%s のアップロードはこのサイトでオフになっています。サイト管理者に 3D Viewer の設定で許可するよう依頼してください。"
+
+#: inc/Base/ExtendMimeType.php:94
+msgid "3D models"
+msgstr "3D モデル"
+
+#. translators: %s: comma-separated list of 3D model file extensions.
+#: inc/Base/ExtendMimeType.php:96
+#, php-format
+msgid "This is not a 3D model file. Upload one of: %s."
+msgstr "これは 3D モデルファイルではありません。次のいずれかをアップロードしてください: %s。"
+
+#: inc/Base/OnboardingNotice.php:80
+msgid "New to 3D Viewer? Take the 1-minute guided setup — it walks you through the file formats you can upload, your viewer defaults, and adding your first 3D model."
+msgstr "3D Viewer は初めてですか ? 1分間のガイド付きセットアップで、アップロードできるファイル形式、ビューアーのデフォルト設定、最初の 3D モデルの追加までを順に案内します。"
+
+#: inc/Base/OnboardingNotice.php:82
+msgid "Start Guided Setup"
+msgstr "ガイド付きセットアップを開始"
+
+#: inc/Base/PostTypeModelViewer.php:152
+msgid "Model Updated"
+msgstr "モデルを更新しました"
+
+#: inc/Base/PostTypeModelViewer.php:164
+msgid "Date"
+msgstr "日付"
+
+#: inc/Base/PostTypeModelViewer.php:166 build/dashboard.js:1
+#: build/onboarding.js:1
+msgid "Shortcode"
+msgstr "ショートコード"
+
+#. translators: %s: the viewer's shortcode.
+#: inc/Base/PostTypeModelViewer.php:191
+#, php-format
+msgid "Copy shortcode: %s"
+msgstr "ショートコードをコピー: %s"
+
+#: inc/Base/PostTypeModelViewer.php:192
+msgid "Copy To Clipboard"
+msgstr "クリップボードにコピー"
+
+#: inc/Base/PostTypeModelViewer.php:204 inc/Base/PostTypeModelViewer.php:205
+#: inc/Base/PostTypeModelViewer.php:206 build/blocks/3d-viewer/index.js:1
+#: build/onboarding.js:1
+msgid "3D Viewer"
+msgstr "3D Viewer"
+
+#: inc/Base/PostTypeModelViewer.php:207 inc/Base/PostTypeModelViewer.php:208
+msgid "Add New"
+msgstr "新規追加"
+
+#: inc/Base/PostTypeModelViewer.php:209
+msgid "New 3D Viewer"
+msgstr "新しい 3D Viewer"
+
+#: inc/Base/PostTypeModelViewer.php:210
+msgid "Edit 3D Viewer"
+msgstr "3D Viewer を編集"
+
+#: inc/Base/PostTypeModelViewer.php:211
+msgid "Search Viewers"
+msgstr "ビューアーを検索"
+
+#: inc/Base/PostTypeModelViewer.php:212
+msgid "View 3D Viewer"
+msgstr "3D Viewer を表示"
+
+#: inc/Base/PostTypeModelViewer.php:213
+msgid "All 3D Viewers"
+msgstr "すべての 3D Viewer"
+
+#: inc/Base/PostTypeModelViewer.php:214
+msgid "No 3D viewers found."
+msgstr ""
+
+#: inc/Base/PostTypeModelViewer.php:216
+msgid "3D Viewer Options."
+msgstr "3D Viewer のオプション。"
+
+#: inc/Base/PostTypeModelViewer.php:307 build/admin-preview.js:1
+#: build/blocks/3d-viewer/index.js:1
+msgid "Copied"
+msgstr "コピーしました"
+
+#: inc/Base/PostTypeModelViewer.php:340 build/admin-preview.js:1
+msgid "Live Preview"
+msgstr "ライブプレビュー"
+
+#: inc/Base/VendorUploadGuard.php:59 inc/Base/VendorUploadGuard.php:280
+msgid "This file type is not allowed for vendors."
+msgstr "このファイル形式はベンダーには許可されていません。"
+
+#: inc/Base/VendorUploadGuard.php:63 inc/Base/VendorUploadGuard.php:68
+#: inc/Base/VendorUploadGuard.php:250 inc/Base/VendorUploadGuard.php:256
+msgid "The uploaded file could not be read."
+msgstr "アップロードされたファイルを読み取れませんでした。"
+
+#: inc/Base/VendorUploadGuard.php:77
+msgid "This file contains HTML or script content and cannot be uploaded."
+msgstr "このファイルには HTML またはスクリプトが含まれているため、アップロードできません。"
+
+#: inc/Base/VendorUploadGuard.php:84
+msgid "This file is not a valid USDZ model."
+msgstr "このファイルは有効な USDZ モデルではありません。"
+
+#: inc/Base/VendorUploadGuard.php:98
+msgid "This file is not a valid GLB model."
+msgstr "このファイルは有効な GLB モデルではありません。"
+
+#: inc/Base/VendorUploadGuard.php:118
+msgid "The GLB model header is too large to check."
+msgstr "GLB モデルのヘッダーが大きすぎて確認できません。"
+
+#: inc/Base/VendorUploadGuard.php:158
+msgid "This GLB model links to external files. Upload a self-contained GLB instead."
+msgstr "この GLB モデルは外部ファイルを参照しています。代わりに単体で完結した GLB をアップロードしてください。"
+
+#. translators: %s: maximum file size in megabytes
+#: inc/Base/VendorUploadGuard.php:293
+#, php-format
+msgid "This file is larger than the %s MB limit for vendor uploads."
+msgstr "このファイルはベンダーのアップロード上限 %s MB を超えています。"
+
+#: inc/Base/ViewerListModern.php:151 inc/Field/Viewer.php:614
+#: build/dashboard.js:1 build/fluentcart-admin.js:1
+msgid "Preview"
+msgstr "プレビュー"
+
+#: inc/Base/ViewerListModern.php:156
+msgid "Status"
+msgstr "ステータス"
+
+#: inc/Base/ViewerListModern.php:204
+msgid "No poster"
+msgstr "ポスター画像なし"
+
+#. translators: %s: number of 3D models in the viewer.
+#: inc/Base/ViewerListModern.php:228
+#, php-format
+msgid "%s model"
+msgid_plural "%s models"
+msgstr[0] "%s 個のモデル"
+
+#: inc/Base/ViewerListModern.php:253
+msgid "Password protected"
+msgstr "パスワード保護"
+
+#: inc/Base/ViewerListModern.php:340
+msgid "List view"
+msgstr "リスト表示"
+
+#: inc/Base/ViewerListModern.php:341
+msgid "Grid view"
+msgstr "グリッド表示"
+
+#: inc/Base/ViewerListModern.php:344
+msgid "Layout"
+msgstr "レイアウト"
+
+#: inc/Base/ViewerRestController.php:41
+msgid "Sorry, you are not allowed to view 3D viewers."
+msgstr ""
+
+#: inc/Field/Settings.php:74 inc/Field/Viewer.php:382
+#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
+#: build/dashboard.js:1
+msgid "Settings"
+msgstr "設定"
+
+#: inc/Field/Settings.php:80 inc/Field/Viewer.php:180
+msgid "3D Viewer Settings"
+msgstr "3D Viewer 設定"
+
+#: inc/Field/Settings.php:95
+msgid "General"
+msgstr "一般"
+
+#: inc/Field/Settings.php:95
+msgid "General Settings"
+msgstr "一般設定"
+
+#: inc/Field/Settings.php:102
+msgid "Allowed Mime Types"
+msgstr "許可する MIME タイプ"
+
+#: inc/Field/Settings.php:103
+msgid "Select which 3D model and HDR file types can be uploaded to the media library. The common formats are enabled by default; tick PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD, BIM or BIN to upload those for the Advanced viewer."
+msgstr ""
+
+#: inc/Field/Settings.php:112
+msgid "Delete data on uninstall"
+msgstr "アンインストール時にデータを削除"
+
+#: inc/Field/Settings.php:114
+msgid "When you delete the plugin from the Plugins screen, this removes all 3D Viewer settings and viewers. Deactivating keeps everything. Nothing is removed while the Pro version is installed."
+msgstr "プラグイン画面からプラグインを削除すると、3D Viewer のすべての設定とビューアーが削除されます。無効化した場合はすべて保持されます。Pro 版がインストールされている間は何も削除されません。"
+
+#: inc/Field/Settings.php:115 inc/Field/Settings.php:157
+#: inc/Field/Settings.php:167 inc/Field/Settings.php:178
+#: inc/Field/Settings.php:189 inc/Field/Settings.php:200
+#: inc/Field/Viewer.php:404 inc/Field/Viewer.php:417 inc/Field/Viewer.php:428
+#: inc/Field/Viewer.php:440 inc/Field/Viewer.php:453 inc/Field/Viewer.php:481
+#: inc/Field/Viewer.php:493 inc/Integrations/Dokan/Settings.php:108
+#: inc/Integrations/FluentCart/Settings.php:40
+msgid "Yes"
+msgstr "はい"
+
+#: inc/Field/Settings.php:116 inc/Field/Settings.php:158
+#: inc/Field/Settings.php:168 inc/Field/Settings.php:179
+#: inc/Field/Settings.php:190 inc/Field/Settings.php:201
+#: inc/Field/Viewer.php:405 inc/Field/Viewer.php:418 inc/Field/Viewer.php:429
+#: inc/Field/Viewer.php:441 inc/Field/Viewer.php:454 inc/Field/Viewer.php:482
+#: inc/Field/Viewer.php:494 inc/Integrations/Dokan/Settings.php:109
+#: inc/Integrations/FluentCart/Settings.php:41
+msgid "No"
+msgstr "いいえ"
+
+#: inc/Field/Settings.php:132
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: inc/Field/Settings.php:132
+msgid "Woocommerce Settings"
+msgstr "WooCommerce 設定"
+
+#: inc/Field/Settings.php:139
+msgid "Woocommerce"
+msgstr "WooCommerce"
+
+#: inc/Field/Settings.php:140
+msgid "Adds 3D models to products and shows them on product pages."
+msgstr "商品に 3D モデルを追加し、商品ページに表示します。"
+
+#: inc/Field/Settings.php:147
+msgid "Theme Compatibility Mode"
+msgstr "テーマ互換モード"
+
+#: inc/Field/Settings.php:148
+msgid "Enable if 3D Viewer is not compatible with this theme"
+msgstr "3D Viewer がこのテーマと互換性がない場合に有効にしてください"
+
+#: inc/Field/Settings.php:155 inc/Field/Viewer.php:389
+msgid "Moving Controls"
+msgstr "移動コントロール"
+
+#: inc/Field/Settings.php:156
+msgid "Lets visitors rotate and pan the model with the mouse or a finger."
+msgstr "訪問者がマウスや指でモデルを回転・パンできるようにします。"
+
+#: inc/Field/Settings.php:166
+msgid "Lets visitors zoom with the scroll wheel or a pinch. Needs Moving Controls."
+msgstr "訪問者がスクロールホイールやピンチでズームできるようにします。移動コントロールが必要です。"
+
+#: inc/Field/Settings.php:176 inc/Field/Viewer.php:478
+msgid "Progress bar"
+msgstr "プログレスバー"
+
+#: inc/Field/Settings.php:177
+msgid "Shows a loading bar while the model downloads."
+msgstr ""
+
+#: inc/Field/Settings.php:188
+msgid "Shows the loading percentage while the model downloads."
+msgstr ""
+
+#: inc/Field/Settings.php:199
+msgid "Adds a fullscreen button to the viewer."
+msgstr ""
+
+#: inc/Field/Settings.php:210 inc/Field/Viewer.php:463
+msgid "Loading Type"
+msgstr "読み込みタイプ"
+
+#: inc/Field/Settings.php:211
+msgid "When the model file starts downloading: Auto lets the browser decide, Lazy waits until the viewer scrolls into view, Eager starts with the page."
+msgstr "モデルファイルのダウンロードを開始するタイミングです。自動はブラウザーが判断し、遅延はビューアーが画面内にスクロールされるまで待ち、即時はページと同時に開始します。"
+
+#: inc/Field/Settings.php:213 inc/Field/Viewer.php:466
+#: 3d-viewer-block/build/index.js:1
+msgid "Auto"
+msgstr "自動"
+
+#: inc/Field/Settings.php:214 inc/Field/Viewer.php:467
+#: 3d-viewer-block/build/index.js:1
+msgid "Lazy"
+msgstr "遅延"
+
+#: inc/Field/Settings.php:215 inc/Field/Viewer.php:468
+#: 3d-viewer-block/build/index.js:1
+msgid "Eager"
+msgstr "即時"
+
+#: inc/Field/Settings.php:229
+msgid "Woo Selectors"
+msgstr "Woo セレクター"
+
+#: inc/Field/Settings.php:229
+msgid "WooCommerce Selectors"
+msgstr "WooCommerce セレクター"
+
+#: inc/Field/Settings.php:238
+msgid "Gallery Selector"
+msgstr "ギャラリーセレクター"
+
+#: inc/Field/Settings.php:239
+msgid "Write here the gallery selector"
+msgstr "ギャラリーのセレクターをここに入力"
+
+#: inc/Field/Settings.php:247
+msgid "Gallery Trigger Selector"
+msgstr "ギャラリートリガーセレクター"
+
+#: inc/Field/Settings.php:248
+msgid "Write here the gallery trigger selector"
+msgstr "ギャラリートリガーのセレクターをここに入力"
+
+#: inc/Field/Settings.php:259
+msgid "Shortcode Generator"
+msgstr "ショートコードジェネレーター"
+
+#: inc/Field/Settings.php:267
+msgid "Enable Gutenberg"
+msgstr "Gutenberg を有効化"
+
+#: inc/Field/Settings.php:268
+msgid "New viewers open in the block editor. Off uses the 3D Viewer form. Existing viewers keep the editor they were made with."
+msgstr "新しいビューアーはブロックエディターで開きます。オフにすると 3D Viewer フォームを使用します。既存のビューアーは作成時のエディターのままです。"
+
+#. translators: 1: 3D file extension, 2: URL to the settings page.
+#: inc/Field/Viewer.php:224 inc/Woocommerce/ProductMeta.php:145
+#, php-format
+msgid "<strong>Warning:</strong> The uploaded 3D model format (.%1$s) is currently disabled. Please enable it in the <a href=\"%2$s\" target=\"_blank\">3D Viewer Settings</a> to ensure it loads properly."
+msgstr "<strong>警告:</strong> アップロードされた 3D モデルの形式 (.%1$s) は現在無効になっています。正しく読み込まれるように、<a href=\"%2$s\" target=\"_blank\">3D Viewer 設定</a>で有効にしてください。"
+
+#: inc/Field/Viewer.php:257
+msgid "Choose Viewer"
+msgstr "ビューアーを選択"
+
+#: inc/Field/Viewer.php:258 build/blocks/3d-viewer/index.js:1
+msgid "Choose between Lite and Advanced viewer modes. Lite is optimized for GLB and GLTF files with strong performance and essential features. Advanced supports almost all 3D file types but offers a more streamlined feature set."
+msgstr "Lite とアドバンストのビューアーモードから選択します。Lite は GLB と GLTF ファイルに最適化されており、高いパフォーマンスと主要な機能を備えています。アドバンストはほぼすべての 3D ファイル形式に対応しますが、機能は絞り込まれています。"
+
+#: inc/Field/Viewer.php:271
+msgid "Upload Source"
+msgstr "ソースをアップロード"
+
+#: inc/Field/Viewer.php:274 inc/Woocommerce/ProductMeta.php:203
+msgid "3D Source"
+msgstr "3D ソース"
+
+#: inc/Field/Viewer.php:275
+msgid "Choose 3D Model"
+msgstr "3D モデルを選択"
+
+#: inc/Field/Viewer.php:276 build/blocks/3d-viewer/index.js:1
+msgid "Specifies the URL of the 3D model file to be displayed in the viewer."
+msgstr "ビューアーに表示する 3D モデルファイルの URL を指定します。"
+
+#: inc/Field/Viewer.php:282
+msgid "Upload Poster"
+msgstr "ポスター画像をアップロード"
+
+#: inc/Field/Viewer.php:284
+msgid "3D Poster Image"
+msgstr "3D ポスター画像"
+
+#: inc/Field/Viewer.php:285
+msgid "Display a poster until loaded"
+msgstr "読み込みが完了するまでポスター画像を表示"
+
+#: inc/Field/Viewer.php:286
+msgid "Upload or Select 3d Poster Image.  if you don't want to use just leave it empty"
+msgstr "3D ポスター画像をアップロードまたは選択します。使用しない場合は空のままにしてください。"
+
+#: inc/Field/Viewer.php:292
+msgid "Lighting & Environment"
+msgstr "ライティングと環境"
+
+#: inc/Field/Viewer.php:301
+msgid "Lighting and reflections"
+msgstr "ライティングと反射"
+
+#: inc/Field/Viewer.php:302 build/blocks/3d-viewer/index.js:1
+msgid "Sets an environment image to improve lighting and reflections on the model."
+msgstr "モデルのライティングと反射を向上させる環境画像を設定します。"
+
+#: inc/Field/Viewer.php:315 inc/Field/Viewer.php:325
+#: 3d-viewer-block/build/index.js:1 build/dokan-vendor.js:1
+msgid "Upload"
+msgstr "アップロード"
+
+#: inc/Field/Viewer.php:317
+msgid "Your own image"
+msgstr "独自の画像"
+
+#: inc/Field/Viewer.php:318
+msgid "Upload or paste the URL of the image to use for lighting and reflections."
+msgstr "ライティングと反射に使用する画像をアップロードするか、その URL を貼り付けてください。"
+
+#: inc/Field/Viewer.php:327
+msgid "Background and environmental lighting"
+msgstr "背景と環境ライティング"
+
+#: inc/Field/Viewer.php:328 build/blocks/3d-viewer/index.js:1
+msgid "Sets a skybox image that appears as the background and provides environmental lighting for the model. Accepts .hdr as well as JPG and PNG."
+msgstr "背景として表示され、モデルに環境ライティングを与えるスカイボックス画像を設定します。.hdr のほか JPG と PNG に対応しています。"
+
+#: inc/Field/Viewer.php:358
+msgid "Brightness for Model"
+msgstr "モデルの明るさ"
+
+#: inc/Field/Viewer.php:359 build/blocks/3d-viewer/index.js:1
+msgid "Adjusts the brightness of the model scene. Higher values make the model brighter."
+msgstr "モデルシーンの明るさを調整します。値を大きくするとモデルが明るくなります。"
+
+#: inc/Field/Viewer.php:367 3d-viewer-block/build/index.js:1
+msgid "Shadow Intensity"
+msgstr "影の濃さ"
+
+#: inc/Field/Viewer.php:368
+msgid "Shadow Intensity for Model"
+msgstr "モデルの影の濃さ"
+
+#: inc/Field/Viewer.php:369
+msgid "Controls how dark or light the model’s shadow appears. Higher values create darker, more visible shadows."
+msgstr "モデルの影の濃淡を調整します。値を大きくすると、より濃くはっきりした影になります。"
+
+#: inc/Field/Viewer.php:390 build/blocks/3d-viewer/index.js:1
+msgid "Allows users to rotate, pan, and interact with the model using a mouse or touch input."
+msgstr "ユーザーがマウスやタッチ操作でモデルを回転・パンしたり操作したりできるようにします。"
+
+#: inc/Field/Viewer.php:402
+msgid "Enable or Disable Zooming Behaviour"
+msgstr "ズーム動作の有効/無効"
+
+#: inc/Field/Viewer.php:403
+msgid "Enables zooming in and out of the 3D model using mouse scroll or touch gestures."
+msgstr "マウスのスクロールやタッチジェスチャーで 3D モデルをズームイン・ズームアウトできるようにします。"
+
+#: inc/Field/Viewer.php:414
+msgid "Full Screen Button"
+msgstr "フルスクリーンボタン"
+
+#: inc/Field/Viewer.php:415
+msgid "Show/Hide Full Screen Button"
+msgstr "フルスクリーンボタンの表示/非表示"
+
+#: inc/Field/Viewer.php:416
+msgid "Show/Hide Full Screen Button in the 3D model viewer."
+msgstr "3D モデルビューアーのフルスクリーンボタンの表示/非表示。"
+
+#: inc/Field/Viewer.php:426
+msgid "Show/Hide Zoom In/Out Button"
+msgstr "ズームイン/アウトボタンの表示/非表示"
+
+#: inc/Field/Viewer.php:427
+msgid "Show/Hide Zoom In/Out Button in the 3D model viewer."
+msgstr "3D モデルビューアーのズームイン/アウトボタンの表示/非表示。"
+
+#: inc/Field/Viewer.php:438
+msgid "Show a button that saves an image of the model"
+msgstr "モデルの画像を保存するボタンを表示"
+
+#: inc/Field/Viewer.php:439
+msgid "Show/Hide Camera Button in the 3D model viewer."
+msgstr "3D モデルビューアーのカメラボタンの表示/非表示。"
+
+#: inc/Field/Viewer.php:451
+msgid "Show/Hide 3D File Download Button"
+msgstr "3D ファイルダウンロードボタンの表示/非表示"
+
+#: inc/Field/Viewer.php:452
+msgid "Show/Hide 3D File Download Button in the 3D model viewer."
+msgstr "3D モデルビューアーの 3D ファイルダウンロードボタンの表示/非表示。"
+
+#: inc/Field/Viewer.php:464
+msgid "Choose Loading type, default:  'Auto' "
+msgstr "読み込みタイプを選択 (デフォルト: 「自動」) "
+
+#: inc/Field/Viewer.php:479
+msgid "Show or hide the progress bar"
+msgstr "プログレスバーの表示/非表示"
+
+#: inc/Field/Viewer.php:480 build/blocks/3d-viewer/index.js:1
+msgid "Displays a progress bar during model loading to indicate loading status."
+msgstr "モデルの読み込み中にプログレスバーを表示して読み込み状態を示します。"
+
+#: inc/Field/Viewer.php:492 build/blocks/3d-viewer/index.js:1
+msgid "Shows the loading percentage while the 3D model is being loaded."
+msgstr "3D モデルの読み込み中に読み込み率を表示します。"
+
+#: inc/Field/Viewer.php:505
+msgid "Enables AR (Augmented Reality) so visitors can view the 3D model in their real environment on supported devices."
+msgstr "AR (拡張現実) を有効にし、対応端末で訪問者が 3D モデルを実際の環境の中で見られるようにします。"
+
+#: inc/Field/Viewer.php:516 inc/Woocommerce/ProductMeta.php:204
+msgid "Upload Model Or Input Valid Model url"
+msgstr "モデルをアップロードするか、有効なモデル URL を入力"
+
+#: inc/Field/Viewer.php:517
+msgid "Specifies the iOS-specific model file (.usdz) used for viewing the 3D model in AR on Apple devices."
+msgstr "Apple デバイスで 3D モデルを AR 表示するための iOS 専用モデルファイル (.usdz) を指定します。"
+
+#: inc/Field/Viewer.php:518 inc/Woocommerce/ProductMeta.php:206
+msgid "Paste a URL or upload a file"
+msgstr "URL を貼り付けるか、ファイルをアップロード"
+
+#: inc/Field/Viewer.php:527
+msgid "Defines how the model is placed in AR. Choose 'floor' to place the model on the ground or 'wall' to attach it to a vertical surface."
+msgstr "AR でのモデルの配置方法を定義します。「floor」を選ぶと地面に、「wall」を選ぶと垂直面に配置されます。"
+
+#: inc/Field/Viewer.php:540
+msgid "Selects the AR viewing mode. 'Quick Look' is used for iOS devices, while other modes enable AR on supported Android devices."
+msgstr "AR の表示モードを選択します。「Quick Look」は iOS 端末で使用され、その他のモードは対応する Android 端末で AR を有効にします。"
+
+#: inc/Field/Viewer.php:556 3d-viewer-block/build/index.js:1
+#: build/blocks/3d-viewer/index.js:1
+msgid "Style"
+msgstr "スタイル"
+
+#: inc/Field/Viewer.php:564
+msgid "Sets the width of the 3D viewer. Use % for a width that follows its container, or a fixed unit such as px. Note: Width does not apply to the right-side live preview"
+msgstr "3D ビューアーの幅を設定します。コンテナに合わせる場合は %、固定幅にする場合は px などの単位を使用します。注: 幅は右側のライブプレビューには適用されません"
+
+#: inc/Field/Viewer.php:576
+msgid "Sets the height of the 3D viewer. Adjust this to control how much vertical space the model occupies."
+msgstr "3D ビューアーの高さを設定します。モデルが占める縦方向のスペースを調整します。"
+
+#: inc/Field/Viewer.php:588
+msgid "Align"
+msgstr "配置"
+
+#: inc/Field/Viewer.php:589
+msgid "Controls the alignment of the 3D viewer within its container, such as left, center, or right."
+msgstr "コンテナ内での 3D ビューアーの配置 (左、中央、右など) を調整します。"
+
+#: inc/Field/Viewer.php:603
+msgid "Set Background Color For 3d Model.If You don't need just leave blank. Default : 'transparent color'"
+msgstr "3D モデルの背景色を設定します。不要な場合は空のままにしてください。デフォルト: 透明"
+
+#: inc/Field/Viewer.php:604
+msgid "Sets the background color of the 3D viewer. Use transparent or any valid CSS color value."
+msgstr "3D ビューアーの背景色を設定します。transparent または有効な CSS カラー値を使用してください。"
+
+#. translators: 1: comma-separated file extensions, 2: URL to the settings page.
+#: inc/Helper/Utils.php:318
+#, php-format
+msgid "Enabled for upload: %1$s. You can change this in the <a href=\"%2$s\" target=\"_blank\">3D Viewer Settings</a>."
+msgstr "アップロード可能な形式: %1$s。<a href=\"%2$s\" target=\"_blank\">3D Viewer 設定</a>で変更できます。"
+
+#: inc/Integrations/Dokan/ClassicForm.php:54
+#: inc/Integrations/Dokan/ProductEditor.php:84
+#: inc/Integrations/Dokan/VendorModel.php:570
+#: inc/Integrations/FluentCart/AdminPage.php:52
+#: 3d-viewer-block/build/index.js:1 build/fluentcart-admin.js:1
+msgid "3D Model"
+msgstr "3D モデル"
+
+#: inc/Integrations/Dokan/ClassicForm.php:55
+#: inc/Integrations/Dokan/ProductEditor.php:85
+msgid "Show an interactive 3D model on the product page."
+msgstr "商品ページにインタラクティブな 3D モデルを表示します。"
+
+#: inc/Integrations/Dokan/ClassicForm.php:79
+msgid "Enable AR (view in your space)"
+msgstr "AR を有効化 (実際の空間で表示)"
+
+#: inc/Integrations/Dokan/ClassicForm.php:166
+msgid "3D model (GLB)"
+msgstr "3D モデル (GLB)"
+
+#: inc/Integrations/Dokan/ClassicForm.php:167
+msgid "Upload / select GLB"
+msgstr "GLB をアップロード/選択"
+
+#: inc/Integrations/Dokan/ClassicForm.php:168
+msgid "A .glb file. It is shown in an interactive viewer on the product page."
+msgstr ".glb ファイルです。商品ページのインタラクティブなビューアーに表示されます。"
+
+#: inc/Integrations/Dokan/ClassicForm.php:174
+#: inc/Integrations/Dokan/VendorModel.php:567 build/dokan-vendor.js:1
+#: build/fluentcart-admin.js:1
+msgid "Poster image"
+msgstr "ポスター画像"
+
+#: inc/Integrations/Dokan/ClassicForm.php:175
+msgid "Upload / select image"
+msgstr "画像をアップロード/選択"
+
+#: inc/Integrations/Dokan/ClassicForm.php:176
+msgid "Shown while the 3D model loads."
+msgstr "3D モデルの読み込み中に表示されます。"
+
+#: inc/Integrations/Dokan/ClassicForm.php:182
+#: inc/Woocommerce/ProductMeta.php:238 build/dokan-vendor.js:1
+msgid "USDZ model (iOS AR)"
+msgstr "USDZ モデル (iOS AR)"
+
+#: inc/Integrations/Dokan/ClassicForm.php:183
+msgid "Upload / select USDZ"
+msgstr "USDZ をアップロード/選択"
+
+#: inc/Integrations/Dokan/ClassicForm.php:184 build/dokan-vendor.js:1
+msgid "Optional. Used for AR on iPhone and iPad."
+msgstr "任意。iPhone と iPad での AR に使用されます。"
+
+#. translators: %s: maximum file size in MB.
+#: inc/Integrations/Dokan/ClassicForm.php:207
+#, php-format
+msgid "(max %s MB)"
+msgstr "(最大 %s MB)"
+
+#. translators: %s: file field label, e.g. "Poster image".
+#: inc/Integrations/Dokan/ClassicForm.php:224 build/dokan-vendor.js:1
+#, php-format
+msgid "Replace %s"
+msgstr "%s を置換"
+
+#. translators: %s: file field label, e.g. "Poster image".
+#: inc/Integrations/Dokan/ClassicForm.php:228 build/dokan-vendor.js:1
+#, php-format
+msgid "Remove %s"
+msgstr "%s を削除"
+
+#: inc/Integrations/Dokan/ClassicForm.php:248 build/dokan-vendor.js:1
+msgid "Viewer position"
+msgstr "ビューアーの位置"
+
+#: inc/Integrations/Dokan/ClassicForm.php:250
+#: inc/Integrations/Dokan/ClassicForm.php:275 build/dokan-vendor.js:1
+msgid "Set by the marketplace admin"
+msgstr "マーケットプレイス管理者が設定"
+
+#: inc/Integrations/Dokan/ClassicForm.php:273
+#: inc/Woocommerce/ProductMeta.php:279 build/dokan-vendor.js:1
+#: build/fluentcart-admin.js:1
+msgid "Background"
+msgstr "背景"
+
+#: inc/Integrations/Dokan/ClassicForm.php:281 build/dokan-vendor.js:1
+msgid "Transparent"
+msgstr "透明"
+
+#: inc/Integrations/Dokan/ClassicForm.php:284 build/dokan-vendor.js:1
+msgid "Shown behind the 3D model."
+msgstr "3D モデルの背後に表示されます。"
+
+#: inc/Integrations/Dokan/ProductEditor.php:94
+msgid "3D viewer"
+msgstr "3D ビューアー"
+
+#: inc/Integrations/Dokan/Settings.php:54
+msgid "Marketplace (Dokan)"
+msgstr "マーケットプレイス (Dokan)"
+
+#: inc/Integrations/Dokan/Settings.php:61
+msgid "3D Viewer for Dokan marketplaces"
+msgstr "Dokan マーケットプレイス向け 3D Viewer"
+
+#: inc/Integrations/Dokan/Settings.php:72
+msgid "Vendors"
+msgstr "ベンダー"
+
+#: inc/Integrations/Dokan/Settings.php:105
+msgid "Allow vendors to add 3D models"
+msgstr "ベンダーが 3D モデルを追加できるようにする"
+
+#: inc/Integrations/Dokan/Settings.php:107
+msgid "Vendors can add a GLB model, a poster image, an optional USDZ file for iOS AR, a viewer position and a background color to their own products in the Dokan dashboard. Off by default."
+msgstr "ベンダーは Dokan ダッシュボードで自分の商品に GLB モデル、ポスター画像、iOS AR 用の USDZ ファイル (任意)、ビューアーの位置、背景色を追加できます。デフォルトではオフです。"
+
+#: inc/Integrations/Dokan/Settings.php:114
+msgid "GLB and USDZ files only."
+msgstr "GLB と USDZ ファイルのみ。"
+
+#. translators: %s: size in MB.
+#: inc/Integrations/Dokan/Settings.php:116
+#, php-format
+msgid "Maximum file size: %s MB."
+msgstr "最大ファイルサイズ: %s MB。"
+
+#: inc/Integrations/Dokan/Settings.php:117
+msgid "Vendors can only use files they uploaded themselves."
+msgstr "ベンダーは自分でアップロードしたファイルのみ使用できます。"
+
+#: inc/Integrations/Dokan/Settings.php:118
+msgid "One 3D model per product."
+msgstr "1商品につき 3D モデルは1つです。"
+
+#: inc/Integrations/Dokan/Settings.php:119
+msgid "Products using the Advanced viewer are edited by the store owner, so the vendor form never overwrites those settings."
+msgstr ""
+
+#: inc/Integrations/Dokan/Settings.php:124
+msgid "Safety limits"
+msgstr "安全上の制限"
+
+#. translators: %s: file types, e.g. "GLB, USDZ".
+#: inc/Integrations/Dokan/Settings.php:147
+#, php-format
+msgid "%s uploads are turned off in 3D Viewer Settings (Allowed Mime Types), so vendors cannot upload them."
+msgstr "3D Viewer 設定 (許可する MIME タイプ) で %s のアップロードがオフになっているため、ベンダーはアップロードできません。"
+
+#. translators: %s: Dokan version number.
+#: inc/Integrations/Dokan/Settings.php:160
+#, php-format
+msgid "The 3D Model field needs Dokan %s or newer in the new product editor. Vendors can still use it in the classic editor."
+msgstr "新しい商品エディターで 3D モデル欄を使うには Dokan %s 以降が必要です。ベンダーはクラシックエディターでは引き続き使用できます。"
+
+#: inc/Integrations/Dokan/Settings.php:171
+msgid "Dokan did not show the 3D Model field in its new product editor recently. Vendors can still use the classic editor. Updating 3D Viewer and Dokan usually fixes this."
+msgstr "最近、Dokan の新しい商品エディターに 3D モデル欄が表示されませんでした。ベンダーはクラシックエディターを引き続き使用できます。通常は 3D Viewer と Dokan を更新すると解決します。"
+
+#: inc/Integrations/Dokan/VendorModel.php:225
+msgid "3D Model: this viewer position is not available."
+msgstr "3D モデル: このビューアーの位置は利用できません。"
+
+#: inc/Integrations/Dokan/VendorModel.php:234
+msgid "3D Model: please choose a valid background color."
+msgstr "3D モデル: 有効な背景色を選択してください。"
+
+#: inc/Integrations/Dokan/VendorModel.php:446
+msgid "3D Model: these 3D settings are too large to save."
+msgstr "3D モデル: これらの 3D 設定は大きすぎて保存できません。"
+
+#: inc/Integrations/Dokan/VendorModel.php:543
+msgid "This product's 3D settings use options the vendor form does not show, so the store owner edits them."
+msgstr ""
+
+#: inc/Integrations/Dokan/VendorModel.php:568
+msgid "USDZ model"
+msgstr "USDZ モデル"
+
+#. translators: 1: field name, e.g. "3D model", 2: reason.
+#: inc/Integrations/Dokan/VendorModel.php:573
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#: inc/Integrations/Dokan/VendorModel.php:577
+msgid "this file is not one of your uploads."
+msgstr "このファイルはご自身でアップロードしたファイルではありません。"
+
+#: inc/Integrations/Dokan/VendorModel.php:582
+#: inc/Integrations/Dokan/VendorModel.php:615
+msgid "the file could not be found."
+msgstr "ファイルが見つかりませんでした。"
+
+#: inc/Integrations/Dokan/VendorModel.php:589
+msgid "please choose a JPG, PNG, WebP or GIF image."
+msgstr "JPG、PNG、WebP、または GIF 画像を選択してください。"
+
+#. translators: %s: file extension, e.g. GLB.
+#: inc/Integrations/Dokan/VendorModel.php:594
+#, php-format
+msgid "please choose a .%s file."
+msgstr ".%s ファイルを選択してください。"
+
+#. translators: %s: size in MB.
+#: inc/Integrations/Dokan/VendorModel.php:609
+#, php-format
+msgid "the file is larger than %s MB."
+msgstr "ファイルが %s MB を超えています。"
+
+#: inc/Integrations/Dokan/VendorPolicy.php:100
+#: inc/Woocommerce/ProductMeta.php:246
+msgid "None"
+msgstr "なし"
+
+#: inc/Integrations/Dokan/VendorPolicy.php:101
+#: inc/Woocommerce/ProductMeta.php:247
+msgid "Top of the product image"
+msgstr "商品画像の上"
+
+#: inc/Integrations/Dokan/VendorPolicy.php:102
+#: inc/Woocommerce/ProductMeta.php:248
+msgid "Bottom of the product image"
+msgstr "商品画像の下"
+
+#: inc/Integrations/Dokan/VendorPolicy.php:103
+msgid "Replace the product image with 3D"
+msgstr "商品画像を 3D に置き換え"
+
+#: inc/Integrations/Dokan/VendorPolicy.php:104
+msgid "Show 3D on the first gallery image"
+msgstr "ギャラリーの最初の画像に 3D を表示"
+
+#: inc/Integrations/FluentCart/ProductModel.php:102
+msgid "In the gallery, as a thumbnail (recommended)"
+msgstr "ギャラリー内にサムネイルとして (推奨)"
+
+#: inc/Integrations/FluentCart/ProductModel.php:103
+msgid "Above the gallery"
+msgstr "ギャラリーの上"
+
+#: inc/Integrations/FluentCart/ProductModel.php:104
+msgid "Below the gallery"
+msgstr "ギャラリーの下"
+
+#: inc/Integrations/FluentCart/ProductModel.php:105
+msgid "Instead of the gallery"
+msgstr "ギャラリーの代わりに"
+
+#: inc/Integrations/FluentCart/ProductModel.php:106
+msgid "Nowhere (shortcode only)"
+msgstr "表示しない (ショートコードのみ)"
+
+#: inc/Integrations/FluentCart/Rest.php:48
+msgid "That is not a FluentCart product."
+msgstr "FluentCart の商品ではありません。"
+
+#: inc/Integrations/FluentCart/Rest.php:51
+msgid "You are not allowed to edit this product."
+msgstr "この商品を編集する権限がありません。"
+
+#: inc/Integrations/FluentCart/Rest.php:76
+msgid "Choose a 3D model file, for example a .glb."
+msgstr "3D モデルファイル (例: .glb) を選択してください。"
+
+#: inc/Integrations/FluentCart/Settings.php:32
+#: inc/Integrations/FluentCart/Settings.php:39
+msgid "FluentCart"
+msgstr "FluentCart"
+
+#: inc/Integrations/FluentCart/Settings.php:42
+msgid "Show 3D models on FluentCart product pages."
+msgstr "FluentCart の商品ページに 3D モデルを表示します。"
+
+#: inc/Integrations/FluentCart/Settings.php:43
+msgid "Each product picks its model under 3D Model in the FluentCart product editor. Default is Enable."
+msgstr "各商品のモデルは FluentCart 商品エディターの「3D モデル」で選択します。デフォルトは有効です。"
+
+#: inc/Integrations/FluentCart/Storefront.php:187
+msgid "View the 3D model"
+msgstr "3D モデルを見る"
+
+#: inc/Shortcode/Shortcode.php:44
+msgid "This 3D viewer has no model yet."
+msgstr "この 3D ビューアーにはまだモデルがありません。"
+
+#: inc/Woocommerce/ProductMeta.php:79
+msgid "3D Product Settings"
+msgstr "3D 商品設定"
+
+#. translators: %s: URL to the settings page.
+#: inc/Woocommerce/ProductMeta.php:164
+#, php-format
+msgid "Uploading 3D files (GLB, GLTF, OBJ, STL, FBX, HDR, etc.) is allowed by default. You can turn any format off in the <a href=\"%s\" target=\"_blank\">3D Viewer Settings</a>."
+msgstr "3D ファイル (GLB、GLTF、OBJ、STL、FBX、HDR など) のアップロードはデフォルトで許可されています。<a href=\"%s\" target=\"_blank\">3D Viewer 設定</a>で任意の形式をオフにできます。"
+
+#: inc/Woocommerce/ProductMeta.php:176
+msgid "Support"
+msgstr "サポート"
+
+#: inc/Woocommerce/ProductMeta.php:177
+msgid "Please leave a message if you encounter any issues on the product page."
+msgstr "商品ページで問題が発生した場合はメッセージをお寄せください。"
+
+#: inc/Woocommerce/ProductMeta.php:178
+msgid "Support Center"
+msgstr "サポートセンター"
+
+#: inc/Woocommerce/ProductMeta.php:189
+msgid "Lite shows GLB and glTF models and supports AR. Advanced also opens OBJ, STL, FBX, STEP, 3DS, DAE, 3MF, WRL, PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM."
+msgstr ""
+
+#: inc/Woocommerce/ProductMeta.php:205
+msgid "Upload or paste a model URL. Use GLB or glTF with the Lite viewer; the Advanced viewer also opens the other 3D formats."
+msgstr ""
+
+#: inc/Woocommerce/ProductMeta.php:214
+msgid "3D Poster"
+msgstr "3D ポスター画像"
+
+#: inc/Woocommerce/ProductMeta.php:215
+msgid "Upload Poster Or Input Valid poster/image url"
+msgstr "ポスター画像をアップロードするか、有効なポスター/画像 URL を入力"
+
+#: inc/Woocommerce/ProductMeta.php:216
+msgid "Paste a URL or upload an image"
+msgstr "URL を貼り付けるか、画像をアップロード"
+
+#: inc/Woocommerce/ProductMeta.php:217
+msgid "This image will display until the model is either loaded or fails to load."
+msgstr "この画像は、モデルの読み込みが完了するか失敗するまで表示されます。"
+
+#: inc/Woocommerce/ProductMeta.php:230
+msgid "Let visitors view the model in their own space on supported devices."
+msgstr "対応端末で、訪問者が自分の空間でモデルを見られるようにします。"
+
+#: inc/Woocommerce/ProductMeta.php:239
+msgid "Optional .usdz file used for AR on iPhone and iPad."
+msgstr "iPhone と iPad での AR に使用する .usdz ファイル (任意)。"
+
+#: inc/Woocommerce/ProductMeta.php:249
+msgid "Replace Product Image with 3D"
+msgstr "商品画像を 3D に置き換え"
+
+#: inc/Woocommerce/ProductMeta.php:250
+msgid "Show 3D on First Image of Woocommerce Gallery"
+msgstr "WooCommerce ギャラリーの最初の画像に 3D を表示"
+
+#. translators: %s: stored viewer position key.
+#: inc/Woocommerce/ProductMeta.php:257
+#, php-format
+msgid "%s (saved earlier)"
+msgstr ""
+
+#: inc/Woocommerce/ProductMeta.php:266
+msgid "3D Viewer Position"
+msgstr "3D ビューアーの位置"
+
+#: inc/Woocommerce/ProductMeta.php:267
+msgid "Select the position of the viewer"
+msgstr "ビューアーの位置を選択"
+
+#: inc/Woocommerce/ProductMeta.php:280
+msgid "Set Background color"
+msgstr "背景色を設定"
+
+#: inc/Woocommerce/SingleProduct.php:188
+msgid "Awaiting product image"
+msgstr "商品画像を待っています"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Bottom right"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Bottom left"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Top right"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Top left"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Help"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Read Documentation"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1 build/dashboard.js:1
+msgid "Contact Support"
+msgstr "サポートに問い合わせる"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Rate Plugin"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Other Plugins"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
+msgid "Enter URL"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Edit Image:"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Clear"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Model Source (.glb or .gltf)"
+msgstr "モデルソース (.glb または .gltf)"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Enter Model URL"
+msgstr "モデル URL を入力"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "File upload issue? Please refresh this page once, if you just install the plugin from Gutenberg editor."
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Poster Image"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Enter Image URL"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1 build/dokan-vendor.js:1
+msgid "Shown while the model loads."
+msgstr "モデルの読み込み中に表示されます。"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Loading Type:"
+msgstr "読み込みタイプ:"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Interaction"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Auto-rotate"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Controls via mouse/touch"
+msgstr "マウス/タッチによる操作"
+
+#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
+msgid "Zoom"
+msgstr "ズーム"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Controls"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Zoom in / out"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Screenshot"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Download 3D file"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Position:"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Loading"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Show loading percentage"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Replaces the progress bar with a percentage overlay."
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Size"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Device"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Width:"
+msgstr "幅:"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Height:"
+msgstr "高さ:"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Width 0 means full width. Height 0 means 350px."
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Leave empty or 0 to inherit the larger device size."
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Appearance"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Background Color:"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Progress Bar Color:"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Edit 3D Model:"
+msgstr "3D モデルを編集:"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "3D Model Alignment"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "3D Model in left"
+msgstr "3D モデルを左に"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "3D Model in center"
+msgstr "3D モデルを中央に"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "3D Model in right"
+msgstr "3D モデルを右に"
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Add your 3D model"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Upload a .glb or .gltf file, or paste a direct link to one."
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "https://example.com/model.glb"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Add"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Supported formats: GLB, GLTF"
+msgstr ""
+
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "View in 3D"
+msgstr "3D で見る"
+
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "View image"
+msgstr "画像を見る"
+
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "View in AR"
+msgstr "AR で見る"
+
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "Close QR code"
+msgstr "QR コードを閉じる"
+
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "Point your phone camera at the code"
+msgstr "スマートフォンのカメラをコードに向けてください"
+
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "QR code to view in AR"
+msgstr "AR で見るための QR コード"
+
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "Exit fullscreen"
+msgstr "フルスクリーンモードを終了"
+
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/view.js:1 build/frontend.js:1
+msgid "Enter fullscreen"
+msgstr "フルスクリーン表示"
+
+#: build/admin-preview.js:1 build/fluentcart-admin.js:1
+msgid "The Lite viewer opens only .glb and .gltf files, not %s."
+msgstr "Lite ビューアーで開けるのは .glb と .gltf ファイルのみで、%s は開けません。"
+
+#: build/admin-preview.js:1 build/fluentcart-admin.js:1
+msgid "Switch the 3D Viewer to Advanced."
+msgstr "3D Viewer をアドバンストに切り替えてください。"
+
+#: build/admin-preview.js:1
+msgid "No model selected"
+msgstr "モデルが選択されていません"
+
+#: build/admin-preview.js:1
+msgid "Loading your 3D model…"
+msgstr "3D モデルを読み込み中…"
+
+#: build/admin-preview.js:1
+msgid "Your 3D model is ready to preview. Make sure all settings are configured correctly for the best experience."
+msgstr "3D モデルをプレビューする準備ができました。最適な表示のため、すべての設定が正しく構成されていることを確認してください。"
+
+#: build/admin-preview.js:1
+msgid "The 3D model could not be loaded. Check its file or URL on the Model tab."
+msgstr "3D モデルを読み込めませんでした。「モデル」タブでファイルまたは URL を確認してください。"
+
+#: build/admin-preview.js:1
+msgid "The browser stopped drawing 3D (WebGL context lost). Reload the page to restore the preview."
+msgstr "ブラウザーが 3D の描画を停止しました (WebGL コンテキストの消失)。プレビューを復元するにはページを再読み込みしてください。"
+
+#: build/admin-preview.js:1
+msgid "Live"
+msgstr "ライブ"
+
+#: build/admin-preview.js:1
+msgid "Refresh Preview"
+msgstr "プレビューを更新"
+
+#: build/admin-preview.js:1
+msgid "Expand Preview"
+msgstr "プレビューを展開"
+
+#: build/admin-preview.js:1
+msgid "Collapse Preview"
+msgstr "プレビューを折りたたむ"
+
+#: build/admin-preview.js:1
+msgid "Upload a 3D model in the Model tab to see a live preview here."
+msgstr "ここにライブプレビューを表示するには、「モデル」タブで 3D モデルをアップロードしてください。"
+
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+msgid "Desktop"
+msgstr "デスクトップ"
+
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+msgid "Tablet"
+msgstr "タブレット"
+
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
+msgid "Mobile"
+msgstr "モバイル"
+
+#: build/admin-preview.js:1
+msgid "Preview device"
+msgstr "プレビューの端末"
+
+#: build/admin-preview.js:1
+msgid "Close preview"
+msgstr "プレビューを閉じる"
+
+#: build/admin-preview.js:1
+msgid "Upload a 3D model in the Model tab to see the preview."
+msgstr "プレビューを表示するには「モデル」タブで 3D モデルをアップロードしてください。"
+
+#: build/admin-preview.js:1
+msgid "Model Live Preview"
+msgstr "モデルのライブプレビュー"
+
+#: build/admin-preview.js:1
+msgid "Copy shortcode"
+msgstr "ショートコードをコピー"
+
+#: build/admin-preview.js:1
+msgid "Open a larger preview"
+msgstr "大きいプレビューを開く"
+
+#: build/admin-preview.js:1
+msgid "Add a 3D model on the Model tab to preview it here."
+msgstr "ここでプレビューするには、「モデル」タブで 3D モデルを追加してください。"
+
+#: build/admin-preview.js:1
+msgid "Reset view"
+msgstr "ビューをリセット"
+
+#: build/admin-preview.js:1
+msgid "Model preview failed to load. See the browser console for details."
+msgstr "モデルのプレビューを読み込めませんでした。詳細はブラウザーのコンソールを確認してください。"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "GLB and glTF, every feature"
+msgstr "GLB と glTF、すべての機能"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "OBJ, STL, FBX, STEP and 14 more, fewer features"
+msgstr "OBJ、STL、FBX、STEP ほか14形式、機能は少なめ"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Sets a placeholder image that is shown before the 3D model finishes loading."
+msgstr "3D モデルの読み込みが完了するまで表示するプレースホルダー画像を設定します。"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Lets visitors zoom the model with the mouse wheel, trackpad or pinch."
+msgstr ""
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Displays zoom in and zoom out buttons on the viewer interface."
+msgstr "ビューアーのインターフェースにズームイン・ズームアウトボタンを表示します。"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Shows a fullscreen button so users can view the model in fullscreen mode."
+msgstr "フルスクリーンボタンを表示し、ユーザーがモデルをフルスクリーンで表示できるようにします。"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Displays a camera button that lets users capture the current view of the model."
+msgstr "ユーザーがモデルの現在のビューをキャプチャできるカメラボタンを表示します。"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Displays a download button that allows users to download the 3D model file."
+msgstr "ユーザーが 3D モデルファイルをダウンロードできるダウンロードボタンを表示します。"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Delays loading the 3D model until it becomes visible on the screen, improving performance."
+msgstr "3D モデルが画面に表示されるまで読み込みを遅らせ、パフォーマンスを向上させます。"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "All 3D file formats are currently disabled for upload. Please enable them in settings."
+msgstr "現在、すべての 3D ファイル形式のアップロードが無効になっています。設定で有効にしてください。"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "The uploaded 3D model format (.%s) is currently disabled. Please enable it in settings."
+msgstr ""
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Notice: "
+msgstr "注: "
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Enable in settings"
+msgstr "設定で有効化"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Enabled for upload: %s. You can change this in "
+msgstr "アップロード可能な形式: %s。変更するには次を開いてください: "
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "All supported 3D formats are enabled for upload by default. You can turn any of them off in "
+msgstr "対応するすべての 3D 形式は、デフォルトでアップロードが有効になっています。いずれかをオフにするには次を開いてください: "
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Model URL"
+msgstr "モデル URL"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Model Poster"
+msgstr "モデルのポスター画像"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Environment Image URL"
+msgstr "環境画像の URL"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "HDR Image URL"
+msgstr "HDR 画像の URL"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "3D Model for iOS (Optional)"
+msgstr "iOS 用 3D モデル (任意)"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "3D Model (iOS)"
+msgstr "3D モデル (iOS)"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Color:"
+msgstr ""
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Reset"
+msgstr ""
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Width "
+msgstr "幅 "
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Height "
+msgstr "高さ "
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Options"
+msgstr "オプション"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Mouse control does not work in Editor (Backend)."
+msgstr "エディター (管理画面) ではマウス操作は機能しません。"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Copy Shortcode"
+msgstr "ショートコードをコピー"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "3D file is not valid"
+msgstr "3D ファイルが無効です"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Add Your 3D Model"
+msgstr "3D モデルを追加"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Paste a model URL or upload a file to get started."
+msgstr "モデルの URL を貼り付けるか、ファイルをアップロードして始めましょう。"
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Upload 3D model"
+msgstr "3D モデルをアップロード"
+
+#: build/dashboard.js:1
+msgid "Page width"
+msgstr "ページ幅"
+
+#: build/dashboard.js:1
+msgid "Drag to resize · double-click to reset"
+msgstr "ドラッグでサイズ変更 · ダブルクリックでリセット"
+
+#: build/dashboard.js:1 build/onboarding.js:1
+msgid "Welcome"
+msgstr "ようこそ"
+
+#: build/dashboard.js:1
+msgid "Demos"
+msgstr "デモ"
+
+#: build/dashboard.js:1
+msgid "Feature Comparison"
+msgstr "機能比較"
+
+#: build/dashboard.js:1
+msgid "Our Plugins"
+msgstr "当社のプラグイン"
+
+#: build/dashboard.js:1
+msgid "Extensions"
+msgstr "拡張機能"
+
+#: build/dashboard.js:1
+msgid "3D Viewer dashboard"
+msgstr "3D Viewer ダッシュボード"
+
+#: build/dashboard.js:1
+msgid "NEW"
+msgstr "NEW"
+
+#: build/dashboard.js:1
+msgid "Upgrade"
+msgstr "アップグレード"
+
+#: build/dashboard.js:1
+msgid "Plugin Active"
+msgstr "プラグイン有効"
+
+#: build/dashboard.js:1
+msgid "Free Plan"
+msgstr "無料プラン"
+
+#: build/dashboard.js:1
+msgid "Analytics"
+msgstr "アナリティクス"
+
+#: build/dashboard.js:1
+msgid "Plugin"
+msgstr "プラグイン"
+
+#: build/dashboard.js:1
+msgid "Hotspots"
+msgstr "ホットスポット"
+
+#: build/dashboard.js:1
+msgid "Welcome to 3D Viewer 👋"
+msgstr "3D Viewer へようこそ 👋"
+
+#: build/dashboard.js:1
+msgid "Display interactive 3D models on your website with beautiful controls and smooth performance."
+msgstr "美しいコントロールとスムーズなパフォーマンスで、インタラクティブな 3D モデルをサイトに表示しましょう。"
+
+#: build/dashboard.js:1
+msgid "Create 3D Viewer"
+msgstr "3D Viewer を作成"
+
+#: build/dashboard.js:1
+msgid "View Demos"
+msgstr "デモを見る"
+
+#: build/dashboard.js:1
+msgid "Easy to use"
+msgstr "簡単に使える"
+
+#: build/dashboard.js:1
+msgid "No coding required"
+msgstr "コーディング不要"
+
+#: build/dashboard.js:1
+msgid "Works with any theme"
+msgstr "どのテーマでも動作"
+
+#: build/dashboard.js:1
+msgid "Build a new 3D viewer for your product or model."
+msgstr "商品やモデル用の新しい 3D ビューアーを作成します。"
+
+#: build/dashboard.js:1
+msgid "Explore ready-made demos and templates."
+msgstr "既製のデモやテンプレートを見てみましょう。"
+
+#: build/dashboard.js:1
+msgid "Shortcodes"
+msgstr "ショートコード"
+
+#: build/dashboard.js:1
+msgid "Copy any viewer's shortcode from the 3D Viewer list."
+msgstr "3D Viewer の一覧から任意のビューアーのショートコードをコピーできます。"
+
+#: build/dashboard.js:1
+msgid "Configure general settings and preferences."
+msgstr "一般設定と各種設定を構成します。"
+
+#: build/dashboard.js:1
+msgid "Help & Documentation"
+msgstr "ヘルプとドキュメント"
+
+#: build/dashboard.js:1
+msgid "Get support and find helpful guides."
+msgstr "サポートを受けたり、役立つガイドを見つけたりできます。"
+
+#: build/dashboard.js:1
+msgid "Explore add-ons that extend 3D Viewer."
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Quick Access"
+msgstr "クイックアクセス"
+
+#: build/dashboard.js:1
+msgid "Jump into the most used features and start creating your 3D viewer."
+msgstr "よく使う機能にすぐアクセスして、3D ビューアーの作成を始めましょう。"
+
+#: build/dashboard.js:1
+msgid "Latest Updates & Changelog"
+msgstr "最新情報と更新履歴"
+
+#: build/dashboard.js:1
+msgid "View All Updates →"
+msgstr "すべての更新情報を見る →"
+
+#: build/dashboard.js:1
+msgid "Version %s"
+msgstr "バージョン %s"
+
+#: build/dashboard.js:1
+msgid "Getting Started"
+msgstr "はじめに"
+
+#: build/dashboard.js:1
+msgid "Follow these simple setup steps."
+msgstr "以下の簡単な手順でセットアップしてください。"
+
+#: build/dashboard.js:1
+msgid "Editor"
+msgstr "エディター"
+
+#: build/dashboard.js:1
+msgid "Read the Full Documentation"
+msgstr "ドキュメントをすべて読む"
+
+#: build/dashboard.js:1
+msgid "Browse through our guides, settings reference, and examples for every single feature."
+msgstr "すべての機能について、ガイド、設定リファレンス、使用例をご覧いただけます。"
+
+#: build/dashboard.js:1
+msgid "Open Documentation →"
+msgstr "ドキュメントを開く →"
+
+#: build/dashboard.js:1
+msgid "Go 3D Viewer Pro!"
+msgstr "3D Viewer Pro にアップグレード !"
+
+#: build/dashboard.js:1
+msgid "Hotspots, galleries, variation models and more."
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "View Pricing Plan →"
+msgstr "料金プランを見る →"
+
+#: build/dashboard.js:1
+msgid "Need Any Assistance?"
+msgstr "お困りですか ?"
+
+#: build/dashboard.js:1
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr "専門のサポートチームがいつでも迅速にお手伝いします。"
+
+#: build/dashboard.js:1
+msgid "Join Our Community"
+msgstr "コミュニティに参加"
+
+#: build/dashboard.js:1
+msgid "Get tutorials, plugin updates, and share thoughts with other creators."
+msgstr "チュートリアルやプラグインの更新情報を入手し、他のクリエイターと意見を交換しましょう。"
+
+#: build/dashboard.js:1
+msgid "Join Community"
+msgstr "コミュニティに参加"
+
+#: build/dashboard.js:1
+msgid "Request a Feature"
+msgstr "機能をリクエスト"
+
+#: build/dashboard.js:1
+msgid "Have an idea that would make this plugin better? Let us know!"
+msgstr "このプラグインをより良くするアイデアはありますか ? ぜひお聞かせください。"
+
+#: build/dashboard.js:1
+msgid "Submit Idea"
+msgstr "アイデアを送信"
+
+#: build/dashboard.js:1
+msgid "Loving This Plugin?"
+msgstr "このプラグインを気に入っていただけましたか ?"
+
+#: build/dashboard.js:1
+msgid "We're a small team pouring our heart and soul into this plugin."
+msgstr "私たちは心を込めてこのプラグインを開発している小さなチームです。"
+
+#: build/dashboard.js:1
+msgid "Leave a Review"
+msgstr "レビューを書く"
+
+#: build/dashboard.js:1
+msgid "All"
+msgstr "すべて"
+
+#: build/dashboard.js:1
+msgid "Camera & Controls"
+msgstr "カメラとコントロール"
+
+#: build/dashboard.js:1
+msgid "Lighting"
+msgstr "ライティング"
+
+#: build/dashboard.js:1
+msgid "Variants & Textures"
+msgstr "バリアントとテクスチャ"
+
+#: build/dashboard.js:1
+msgid "Performance & Mobile"
+msgstr "パフォーマンスとモバイル"
+
+#: build/dashboard.js:1
+msgid "See the %s in action"
+msgstr "%s の動作を見る"
+
+#: build/dashboard.js:1
+msgid "%d Demo Example"
+msgid_plural "%d Demo Examples"
+msgstr[0] "%d 件のデモ例"
+
+#: build/dashboard.js:1
+msgid "Browse ready-made demos - click any card to open a live, interactive preview."
+msgstr "既製のデモをご覧ください。カードをクリックすると、インタラクティブなライブプレビューが開きます。"
+
+#: build/dashboard.js:1
+msgid "Fully Interactive"
+msgstr "完全にインタラクティブ"
+
+#: build/dashboard.js:1
+msgid "Works with Any Theme"
+msgstr "どのテーマでも動作"
+
+#: build/dashboard.js:1 build/onboarding.js:1
+msgid "Pro"
+msgstr "Pro"
+
+#: build/dashboard.js:1 build/onboarding.js:1
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Need Help?"
+msgstr "お困りですか ?"
+
+#: build/dashboard.js:1
+msgid "Check our documentation or get support from our team."
+msgstr "ドキュメントを確認するか、サポートチームにお問い合わせください。"
+
+#: build/dashboard.js:1
+msgid "View Docs"
+msgstr "ドキュメントを表示"
+
+#: build/dashboard.js:1
+msgid "Search demos..."
+msgstr "デモを検索..."
+
+#: build/dashboard.js:1
+msgid "Search demos"
+msgstr "デモを検索"
+
+#: build/dashboard.js:1
+msgid "Filter demos"
+msgstr "デモを絞り込み"
+
+#: build/dashboard.js:1
+msgid "More Filters"
+msgstr "その他のフィルター"
+
+#: build/dashboard.js:1
+msgid "No demos match your search."
+msgstr "検索に一致するデモはありません。"
+
+#: build/dashboard.js:1
+msgid "3D Product Configurator for WooCommerce"
+msgstr "WooCommerce 用 3D 商品コンフィギュレーター"
+
+#: build/dashboard.js:1
+msgid "Cloud storage extension"
+msgstr "クラウドストレージ拡張機能"
+
+#: build/dashboard.js:1
+msgid "Hotspots and annotations"
+msgstr "ホットスポットと注釈"
+
+#: build/dashboard.js:1
+msgid "Point out product details."
+msgstr "商品の細部を指し示します。"
+
+#: build/dashboard.js:1
+msgid "Several 3D models in one viewer gallery"
+msgstr "1つのビューアーギャラリーに複数の 3D モデル"
+
+#: build/dashboard.js:1
+msgid "A different 3D model for each WooCommerce variation"
+msgstr "WooCommerce のバリエーションごとに異なる 3D モデル"
+
+#: build/dashboard.js:1
+msgid "Autoplay"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "A custom camera angle for the first view"
+msgstr "最初のビューのカスタムカメラアングル"
+
+#: build/dashboard.js:1
+msgid "Tone mapping and textures"
+msgstr "トーンマッピングとテクスチャ"
+
+#: build/dashboard.js:1
+msgid "Saved viewer presets"
+msgstr "保存したビューアープリセット"
+
+#: build/dashboard.js:1
+msgid "Visitors on supported phones place the model in their own room, and desktop visitors scan a QR code to open it on their phone."
+msgstr "対応スマートフォンでは訪問者が自分の部屋にモデルを配置でき、デスクトップでは QR コードをスキャンしてスマートフォンで開けます。"
+
+#: build/dashboard.js:1
+msgid "3D models on WooCommerce product pages"
+msgstr "WooCommerce の商品ページに 3D モデル"
+
+#: build/dashboard.js:1
+msgid "3D models on FluentCart product pages"
+msgstr "FluentCart の商品ページに 3D モデル"
+
+#: build/dashboard.js:1
+msgid "Dokan marketplaces"
+msgstr "Dokan マーケットプレイス"
+
+#: build/dashboard.js:1
+msgid "Vendors add 3D models to their own products."
+msgstr "ベンダーが自分の商品に 3D モデルを追加できます。"
+
+#: build/dashboard.js:1
+msgid "GLB, GLTF, OBJ, STL, FBX and more"
+msgstr "GLB、GLTF、OBJ、STL、FBX など"
+
+#: build/dashboard.js:1
+msgid "Gutenberg block, shortcode and Elementor widget"
+msgstr "Gutenberg ブロック、ショートコード、Elementor ウィジェット"
+
+#: build/dashboard.js:1
+msgid "Rotate, pan and zoom by mouse or touch"
+msgstr "マウスやタッチで回転、パン、ズーム"
+
+#: build/dashboard.js:1
+msgid "Lighting, shadow intensity and exposure controls"
+msgstr "ライティング、影の濃さ、露出の調整"
+
+#: build/dashboard.js:1
+msgid "Lazy loading"
+msgstr "遅延読み込み"
+
+#: build/dashboard.js:1
+msgid "Models load only when they scroll into view."
+msgstr "モデルは画面内にスクロールされたときにだけ読み込まれます。"
+
+#: build/dashboard.js:1
+msgid "Load models from an external URL"
+msgstr "外部 URL からモデルを読み込み"
+
+#: build/dashboard.js:1
+msgid "A poster image while the model loads"
+msgstr "モデルの読み込み中に表示するポスター画像"
+
+#: build/dashboard.js:1
+msgid "Loading progress as a percentage"
+msgstr "読み込みの進捗をパーセントで表示"
+
+#: build/dashboard.js:1
+msgid "In every viewer, WooCommerce and FluentCart included."
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Save %d%%"
+msgstr "%d%%の値引き"
+
+#: build/dashboard.js:1
+msgid "Billing period"
+msgstr "請求期間"
+
+#: build/dashboard.js:1
+msgid "Monthly"
+msgstr "月払い"
+
+#: build/dashboard.js:1
+msgid "Yearly"
+msgstr "年払い"
+
+#: build/dashboard.js:1
+msgid "Lifetime"
+msgstr "買い切り"
+
+#: build/dashboard.js:1
+msgid "/ mo"
+msgstr "/ 月"
+
+#: build/dashboard.js:1
+msgid "/ yr"
+msgstr "/ 年"
+
+#: build/dashboard.js:1
+msgid "one-time"
+msgstr "一回払い"
+
+#: build/dashboard.js:1
+msgid "Save %s"
+msgstr "%sの値引き"
+
+#: build/dashboard.js:1
+msgid "Billed yearly • %s/mo"
+msgstr "年払い • %s/月"
+
+#: build/dashboard.js:1
+msgid "≈ %s per site"
+msgstr "1サイトあたり約 %s"
+
+#: build/dashboard.js:1
+msgid "Billed monthly, cancel anytime."
+msgstr "月払い、いつでも解約可能。"
+
+#: build/dashboard.js:1
+msgid "One-time payment, pay once forever."
+msgstr "一回払いで永久に利用可能。"
+
+#: build/dashboard.js:1
+msgid "Best Value"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Single Site"
+msgstr "1サイト"
+
+#: build/dashboard.js:1
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] "%d サイト"
+
+#: build/dashboard.js:1
+msgid "Unlimited Sites"
+msgstr "サイト数無制限"
+
+#: build/dashboard.js:1
+msgid "Includes some awesome premium features."
+msgstr "魅力的なプレミアム機能を含みます。"
+
+#: build/dashboard.js:1
+msgid "Includes all the premium extensions."
+msgstr "すべてのプレミアム拡張機能を含みます。"
+
+#: build/dashboard.js:1
+msgid "if paid monthly"
+msgstr "月払いの場合"
+
+#: build/dashboard.js:1
+msgid "Everything in Free, plus:"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Buy Now"
+msgstr "今すぐ購入"
+
+#: build/dashboard.js:1
+msgid "Absolutely. Every plan is backed by a %d days no-questions-asked money-back guarantee."
+msgstr "もちろんです。すべてのプランに、理由を問わない %d 日間の返金保証が付いています。"
+
+#: build/dashboard.js:1
+msgid "Can I upgrade my plan later?"
+msgstr "後からプランをアップグレードできますか ?"
+
+#: build/dashboard.js:1
+msgid "Yes — you can upgrade any time from your account. We prorate the difference automatically."
+msgstr "はい。アカウントからいつでもアップグレードできます。差額は自動的に日割り計算されます。"
+
+#: build/dashboard.js:1
+msgid "What happens after my license expires?"
+msgstr "ライセンスの有効期限が切れるとどうなりますか ?"
+
+#: build/dashboard.js:1
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr "プラグインはその後も動作し続けます。ライセンスを更新しない限り、プレミアム機能、プラグインの更新、プレミアムサポートが利用できなくなるだけです。"
+
+#: build/dashboard.js:1
+msgid "Do you offer refunds?"
+msgstr "返金はできますか ?"
+
+#: build/dashboard.js:1
+msgid "Frequently asked questions"
+msgstr "よくある質問"
+
+#: build/dashboard.js:1
+msgid "Find quick answers to common questions about our pricing and plans."
+msgstr "料金とプランに関するよくある質問への回答をご覧ください。"
+
+#: build/dashboard.js:1
+msgid "Loading pricing…"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Pricing is not available on this screen."
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "%d days money back"
+msgstr "%d 日間の返金保証"
+
+#: build/dashboard.js:1
+msgid "Risk-free purchase"
+msgstr "リスクなしで購入"
+
+#: build/dashboard.js:1
+msgid "Plugin updates"
+msgstr "プラグインの更新"
+
+#: build/dashboard.js:1
+msgid "On every plan"
+msgstr "すべてのプランで"
+
+#: build/dashboard.js:1
+msgid "Priority support"
+msgstr "優先サポート"
+
+#: build/dashboard.js:1
+msgid "Get help when you need it"
+msgstr "サポートをいつでもご利用いただけます"
+
+#: build/dashboard.js:1
+msgid "Secure checkout"
+msgstr "安全な購入処理"
+
+#: build/dashboard.js:1
+msgid "Powered by Freemius"
+msgstr "Freemius による決済"
+
+#: build/dashboard.js:1
+msgid "Pick the plan that fits your project"
+msgstr "プロジェクトに合ったプランを選びましょう"
+
+#: build/dashboard.js:1
+msgid "Pro adds hotspots, galleries, variation models and more. Choose a plan that works for you."
+msgstr ""
+
+#: build/dashboard.js:1 build/onboarding.js:1
+msgid "Included"
+msgstr "含まれる"
+
+#: build/dashboard.js:1
+msgid "Not included"
+msgstr "含まれない"
+
+#: build/dashboard.js:1
+msgid "Free"
+msgstr "無料"
+
+#: build/dashboard.js:1
+msgid "Essential features to get you started."
+msgstr "始めるための基本機能。"
+
+#: build/dashboard.js:1
+msgid "/ forever"
+msgstr "/ 永久"
+
+#: build/dashboard.js:1
+msgid "Includes core 3D viewer mechanics"
+msgstr "3D ビューアーの基本機能を含む"
+
+#: build/dashboard.js:1
+msgid "You Already Have It"
+msgstr "利用中"
+
+#: build/dashboard.js:1
+msgid "Advanced features and priority support for professionals."
+msgstr "プロフェッショナル向けの高度な機能と優先サポート。"
+
+#: build/dashboard.js:1
+msgid "All Pro features, straight after checkout"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Get Pro Now →"
+msgstr "今すぐ Pro を入手 →"
+
+#: build/dashboard.js:1
+msgid "See what Pro adds. %d feature is only in Pro."
+msgid_plural "See what Pro adds. %d features are only in Pro."
+msgstr[0] ""
+
+#: build/dashboard.js:1
+msgid "Free vs Pro at a glance"
+msgstr "無料版と Pro の比較"
+
+#: build/dashboard.js:1
+msgid "See what Pro adds."
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Feature Breakdown"
+msgstr "機能の内訳"
+
+#: build/dashboard.js:1
+msgid "Compare what's included in Free and Pro plans."
+msgstr "無料プランと Pro プランに含まれる内容を比較します。"
+
+#: build/dashboard.js:1
+msgid "Search features..."
+msgstr "機能を検索..."
+
+#: build/dashboard.js:1
+msgid "Search features"
+msgstr "機能を検索"
+
+#: build/dashboard.js:1
+msgid "Free vs Pro features"
+msgstr "無料版と Pro の機能"
+
+#: build/dashboard.js:1
+msgid "FEATURE"
+msgstr "機能"
+
+#: build/dashboard.js:1
+msgid "FREE"
+msgstr "無料"
+
+#: build/dashboard.js:1
+msgid "PRO"
+msgstr "PRO"
+
+#: build/dashboard.js:1
+msgid "Pro only"
+msgstr "Pro のみ"
+
+#: build/dashboard.js:1
+msgid "No features match your search."
+msgstr "検索に一致する機能はありません。"
+
+#: build/dashboard.js:1
+msgid "Activated"
+msgstr "有効化済み"
+
+#: build/dashboard.js:1
+msgid "Activate"
+msgstr "有効化"
+
+#: build/dashboard.js:1
+msgid "Activating…"
+msgstr "有効化中…"
+
+#: build/dashboard.js:1
+msgid "Installing…"
+msgstr "インストール中…"
+
+#: build/dashboard.js:1
+msgid "Failed"
+msgstr "失敗"
+
+#: build/dashboard.js:1
+msgid "Install & Activate"
+msgstr "インストールと有効化"
+
+#: build/dashboard.js:1
+msgid "Rated %s out of 5"
+msgstr "5段階中%sの評価"
+
+#: build/dashboard.js:1
+msgid "%s downloads"
+msgstr "%s ダウンロード"
+
+#: build/dashboard.js:1
+msgid "Active"
+msgstr "有効"
+
+#: build/dashboard.js:1
+msgid "Learn More"
+msgstr "さらに詳しく"
+
+#: build/dashboard.js:1
+msgid "%d free plugin"
+msgid_plural "%d free plugins"
+msgstr[0] "%d 個の無料プラグイン"
+
+#: build/dashboard.js:1
+msgid "Inactive"
+msgstr "無効"
+
+#: build/dashboard.js:1
+msgid "Available"
+msgstr "利用可能"
+
+#: build/dashboard.js:1
+msgid "Popular"
+msgstr "人気"
+
+#: build/dashboard.js:1
+msgid "Top Rated"
+msgstr "高評価"
+
+#: build/dashboard.js:1
+msgid "A–Z"
+msgstr "A–Z"
+
+#: build/dashboard.js:1
+msgid "Made by bPlugins"
+msgstr "bPlugins 製"
+
+#: build/dashboard.js:1
+msgid "Discover more plugins from our team"
+msgstr "私たちのチームのその他のプラグイン"
+
+#: build/dashboard.js:1
+msgid "Hand-crafted WordPress plugins built with the same care and quality. Install any of them with a single click."
+msgstr "同じこだわりと品質で丁寧に作られた WordPress プラグインです。どれもワンクリックでインストールできます。"
+
+#: build/dashboard.js:1
+msgid "One-Click Install"
+msgstr "ワンクリックでインストール"
+
+#: build/dashboard.js:1
+msgid "On WordPress.org"
+msgstr "WordPress.org で公開"
+
+#: build/dashboard.js:1
+msgid "Sort plugins"
+msgstr "プラグインを並べ替え"
+
+#: build/dashboard.js:1
+msgid "Search plugins..."
+msgstr "プラグインを検索..."
+
+#: build/dashboard.js:1
+msgid "Search plugins"
+msgstr "プラグインを検索"
+
+#: build/dashboard.js:1
+msgid "Filter plugins"
+msgstr "プラグインを絞り込み"
+
+#: build/dashboard.js:1
+msgid "Fetching plugins from the WordPress directory…"
+msgstr "WordPress ディレクトリからプラグインを取得中…"
+
+#: build/dashboard.js:1
+msgid "No plugins match. Try a different keyword."
+msgstr "一致するプラグインはありません。別のキーワードをお試しください。"
+
+#: build/dashboard.js:1
+msgid "Looking for 3D Viewer extensions?"
+msgstr "3D Viewer の拡張機能をお探しですか ?"
+
+#: build/dashboard.js:1
+msgid "Add-ons for 3D Viewer are separate plugins, available from bplugins.com."
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Read the documentation"
+msgstr "ドキュメントを読む"
+
+#: build/dashboard.js:1
+msgid "Open Extensions"
+msgstr "拡張機能を開く"
+
+#: build/dashboard.js:1
+msgid "%d Add-on"
+msgid_plural "%d Add-ons"
+msgstr[0] ""
+
+#: build/dashboard.js:1
+msgid "Supercharge Your 3D Viewer"
+msgstr "3D Viewer をパワーアップ"
+
+#: build/dashboard.js:1
+msgid "Search extensions..."
+msgstr "拡張機能を検索..."
+
+#: build/dashboard.js:1
+msgid "Search extensions"
+msgstr "拡張機能を検索"
+
+#: build/dashboard.js:1
+msgid "No extensions match. Try a different keyword."
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "No extensions are available yet."
+msgstr "利用できる拡張機能はまだありません。"
+
+#: build/dashboard.js:1
+msgid "Need help with extensions?"
+msgstr "拡張機能についてお困りですか ?"
+
+#: build/dashboard.js:1
+msgid "Check out our <a>documentation</a> or contact our support team for assistance."
+msgstr "<a>ドキュメント</a>を確認するか、サポートチームにお問い合わせください。"
+
+#: build/dashboard.js:1
+msgid "Add a 3D Model Viewer to WordPress with One Block"
+msgstr "1つのブロックで WordPress に 3D モデルビューアーを追加"
+
+#: build/dashboard.js:1
+msgid "Add one block, pick one model file, and visitors can spin it right away."
+msgstr "ブロックを1つ追加してモデルファイルを1つ選ぶだけで、訪問者はすぐにモデルを回転させられます。"
+
+#: build/dashboard.js:1
+msgid "Getting started"
+msgstr "はじめに"
+
+#: build/dashboard.js:1
+msgid "Camera Controls: Starting View, Reset and Lock"
+msgstr "カメラコントロール: 開始ビュー、リセット、ロック"
+
+#: build/dashboard.js:1
+msgid "Choose the angle a model opens on and stop visitors flipping it upside down."
+msgstr "モデルを表示する最初の角度を選び、訪問者が上下逆さまにできないようにします。"
+
+#: build/dashboard.js:1
+msgid "Camera & controls"
+msgstr "カメラとコントロール"
+
+#: build/dashboard.js:1
+msgid "Customise Your 3D Viewer Control Layout"
+msgstr "3D ビューアーのコントロールレイアウトをカスタマイズ"
+
+#: build/dashboard.js:1
+msgid "Rename, resize, reorder and move all seven viewer buttons."
+msgstr "ビューアーの7つのボタンすべての名前変更、サイズ変更、並べ替え、移動を行えます。"
+
+#: build/dashboard.js:1
+msgid "HDR Lighting for 3D Models: Compare Four Setups"
+msgstr "3D モデルの HDR ライティング: 4つの設定を比較"
+
+#: build/dashboard.js:1
+msgid "See one toy car under four lighting setups, from default light to studio HDR."
+msgstr "1台のおもちゃの車を、デフォルトのライトからスタジオ HDR まで4種類のライティングで見比べられます。"
+
+#: build/dashboard.js:1
+msgid "Choose a Style for Your 3D Model Hotspots"
+msgstr "3D モデルのホットスポットのスタイルを選ぶ"
+
+#: build/dashboard.js:1
+msgid "Compare four hotspot styles on the same chair, from plain text tags to hover cards."
+msgstr "同じ椅子で、シンプルなテキストタグからホバーカードまで4つのホットスポットスタイルを比較できます。"
+
+#: build/dashboard.js:1
+msgid "Show Image and Video Hotspots on a 3D Model"
+msgstr "3D モデルに画像と動画のホットスポットを表示"
+
+#: build/dashboard.js:1
+msgid "Click pins on a watch to open a close-up photo, play a video or follow a link."
+msgstr "腕時計のピンをクリックすると、拡大写真を開いたり、動画を再生したり、リンク先に移動したりできます。"
+
+#: build/dashboard.js:1
+msgid "Create an Interactive 3D Product Tour in WordPress"
+msgstr "WordPress でインタラクティブな 3D 商品ツアーを作成"
+
+#: build/dashboard.js:1
+msgid "Click numbered stops and the camera glides to each close-up in the order you set."
+msgstr "番号付きのポイントをクリックすると、設定した順序でカメラが各クローズアップへ滑らかに移動します。"
+
+#: build/dashboard.js:1
+msgid "AR Product Viewer for WordPress: See It in Your Room"
+msgstr "WordPress 向け AR 商品ビューアー: 自分の部屋で確認"
+
+#: build/dashboard.js:1
+msgid "Check the sofa’s size with a ruler, then place it true to size on your floor."
+msgstr "定規でソファのサイズを確認してから、実寸で床に配置してみましょう。"
+
+#: build/dashboard.js:1
+msgid "3D Product Configurator for WordPress With 5 Colourways"
+msgstr "5色展開の WordPress 向け 3D 商品コンフィギュレーター"
+
+#: build/dashboard.js:1
+msgid "Switch a sofa between five colourways with no page reloads, all from one 3.1 MB file."
+msgstr "3.1 MB のファイル1つだけで、ページを再読み込みせずにソファを5色に切り替えられます。"
+
+#: build/dashboard.js:1
+msgid "Variants & textures"
+msgstr "バリアントとテクスチャ"
+
+#: build/dashboard.js:1
+msgid "Play Animated 3D Models With Clickable Pins"
+msgstr "クリック可能なピンでアニメーション付き 3D モデルを再生"
+
+#: build/dashboard.js:1
+msgid "Watch a bee animate, switch its animations from a dropdown, or click a pin to play one."
+msgstr "ハチのアニメーションを見たり、ドロップダウンでアニメーションを切り替えたり、ピンをクリックして再生したりできます。"
+
+#: build/dashboard.js:1
+msgid "Change 3D Model Colours Without Re-exporting the File"
+msgstr "ファイルを書き出し直さずに 3D モデルの色を変更"
+
+#: build/dashboard.js:1
+msgid "Give one model three different colours from inside WordPress, with no Blender needed."
+msgstr "Blender を使わずに、WordPress 内から1つのモデルに3種類の色を付けられます。"
+
+#: build/dashboard.js:1
+msgid "3D Model Gallery for WordPress: Many Models, One Viewer"
+msgstr "WordPress 向け 3D モデルギャラリー: 複数のモデルを1つのビューアーで"
+
+#: build/dashboard.js:1
+msgid "Browse a lamp, a chair and a sofa in one viewer using thumbnails or arrows."
+msgstr "サムネイルや矢印を使って、1つのビューアーでランプ、椅子、ソファを閲覧できます。"
+
+#: build/dashboard.js:1
+msgid "Galleries"
+msgstr "ギャラリー"
+
+#: build/dashboard.js:1
+msgid "Fast-Loading 3D Models on Mobile With a Poster Image"
+msgstr "ポスター画像でモバイルでも 3D モデルを高速表示"
+
+#: build/dashboard.js:1
+msgid "Phones get a light 322 KB poster image instead of a 9.6 MB 3D model."
+msgstr "スマートフォンには 9.6 MB の 3D モデルの代わりに、軽量な 322 KB のポスター画像を表示します。"
+
+#: build/dashboard.js:1
+msgid "Performance & mobile"
+msgstr "パフォーマンスとモバイル"
+
+#: build/dashboard.js:1
+msgid "Show Real-World 3D Model Dimensions in WordPress"
+msgstr "WordPress で 3D モデルの実寸を表示"
+
+#: build/dashboard.js:1
+msgid "See width, height and depth measured live, and how to fix a file made off-scale."
+msgstr "幅・高さ・奥行きのリアルタイム計測と、スケールのずれたファイルを修正する方法をご覧いただけます。"
+
+#: build/dashboard.js:1
+msgid "A WordPress STL Viewer for CAD and 3D Printing Files"
+msgstr "CAD・3D プリント用ファイルのための WordPress STL ビューアー"
+
+#: build/dashboard.js:1
+msgid "Show STL, STEP, OBJ and FBX files for free, with no conversion, in the Advanced viewer."
+msgstr "アドバンストビューアーで、STL、STEP、OBJ、FBX ファイルを変換なしで無料で表示できます。"
+
+#: build/dashboard.js:1
+msgid "Formats"
+msgstr "形式"
+
+#: build/dashboard.js:1
+msgid "Build a Full-Width 3D Hero Section for WordPress"
+msgstr "WordPress で全幅の 3D ヒーローセクションを作成"
+
+#: build/dashboard.js:1
+msgid "Fill the top of a page at %1$s of the screen height, or sit at %2$s beside text."
+msgstr "画面の高さの %1$s でページ上部を埋めるか、テキストの横に %2$s で配置できます。"
+
+#: build/dashboard.js:1
+msgid "Styling & embedding"
+msgstr "スタイル設定と埋め込み"
+
+#: build/dashboard.js:1
+msgid "Environment & Skybox Images for 3D Models in WordPress"
+msgstr "WordPress で 3D モデルに環境画像とスカイボックス画像を使う"
+
+#: build/dashboard.js:1
+msgid "Light a model with an HDR photo, then show it as the background. Both settings are in the free plugin."
+msgstr "HDR 写真でモデルを照らし、それを背景として表示します。どちらの設定も無料版プラグインで利用できます。"
+
+#: build/dashboard.js:1
+msgid "Add the Block"
+msgstr "ブロックを追加"
+
+#: build/dashboard.js:1
+msgid "In the block editor, click <strong>+</strong> or type <strong>/3D Model Viewer</strong> to insert the block."
+msgstr "ブロックエディターで <strong>+</strong> をクリックするか、<strong>/3D モデルビューアー</strong> と入力してブロックを挿入します。"
+
+#: build/dashboard.js:1
+msgid "Open Editor"
+msgstr "エディターを開く"
+
+#: build/dashboard.js:1
+msgid "Upload & Configure"
+msgstr "アップロードと設定"
+
+#: build/dashboard.js:1
+msgid "Add your 3D file (<code>.glb</code>, <code>.gltf</code>, <code>.obj</code>, and more) and adjust size, camera controls, and lighting right in the block sidebar."
+msgstr ""
+
+#: build/dashboard.js:1 build/onboarding.js:1
+msgid "Publish"
+msgstr "公開"
+
+#: build/dashboard.js:1
+msgid "Preview the interactive model, then publish your post or page."
+msgstr "インタラクティブなモデルをプレビューしてから、投稿または固定ページを公開します。"
+
+#: build/dashboard.js:1
+msgid "Add the Widget"
+msgstr "ウィジェットを追加"
+
+#: build/dashboard.js:1
+msgid "Edit any page with Elementor, search the widget panel for <strong>Model Viewer</strong>, and drag it onto your layout."
+msgstr "任意のページを Elementor で編集し、ウィジェットパネルで<strong>モデルビューアー</strong>を検索してレイアウトにドラッグします。"
+
+#: build/dashboard.js:1
+msgid "Add your 3D file (<code>.glb</code>, <code>.gltf</code>, <code>.obj</code>, and more) and adjust size and camera controls in the widget settings."
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Fine-tune the layout, then click <strong>Publish</strong>."
+msgstr "レイアウトを微調整して、<strong>公開</strong>をクリックします。"
+
+#: build/dashboard.js:1
+msgid "Create a 3D Model"
+msgstr "3D モデルを作成"
+
+#: build/dashboard.js:1
+msgid "Go to <strong>3D Viewer &rsaquo; Add New</strong>, upload your file, and publish the model."
+msgstr "<strong>3D Viewer &rsaquo; 新規追加</strong>に移動し、ファイルをアップロードしてモデルを公開します。"
+
+#: build/dashboard.js:1
+msgid "Add New Model"
+msgstr "新しいモデルを追加"
+
+#: build/dashboard.js:1
+msgid "Copy the Shortcode"
+msgstr "ショートコードをコピー"
+
+#: build/dashboard.js:1
+msgid "Use the <strong>Copy Shortcode</strong> button on the model edit screen (or the <strong>ShortCode</strong> column in the models list) to grab its <code>[3d_viewer id=\"…\"]</code> code."
+msgstr "モデル編集画面の<strong>ショートコードをコピー</strong>ボタン (またはモデル一覧の<strong>ショートコード</strong>列) を使って、<code>[3d_viewer id=\"…\"]</code> コードを取得します。"
+
+#: build/dashboard.js:1
+msgid "Paste & Publish"
+msgstr "貼り付けて公開"
+
+#: build/dashboard.js:1
+msgid "Paste the shortcode into any post, page, or widget, then update to view your interactive 3D model."
+msgstr "ショートコードを任意の投稿、固定ページ、ウィジェットに貼り付けて更新すると、インタラクティブな 3D モデルが表示されます。"
+
+#: build/dashboard.js:1
+msgid "Lite or Advanced viewer choice for WooCommerce products"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "All decoders ship with the plugin; nothing loads from a CDN"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Zoom In/Out buttons work with zoom or mouse control off"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "AR on WooCommerce product pages in the free version"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Round viewer buttons with outline icons and a larger touch area"
+msgstr "アウトラインアイコンと広いタッチエリアを備えた丸いビューアーボタン"
+
+#: build/dashboard.js:1
+msgid "FluentCart integration: show 3D models on FluentCart product pages"
+msgstr "FluentCart 連携: FluentCart の商品ページに 3D モデルを表示"
+
+#: build/dashboard.js:1
+msgid "Interactive hotspots and annotations"
+msgstr "インタラクティブなホットスポットと注釈"
+
+#: build/dashboard.js:1
+msgid "Multiple models in one viewer gallery"
+msgstr "1つのビューアーギャラリーに複数のモデル"
+
+#: build/dashboard.js:1
+msgid "A 3D model for each WooCommerce variation"
+msgstr "WooCommerce のバリエーションごとに 3D モデル"
+
+#: build/dokan-vendor.js:1
+msgid "%1$s is larger than %2$s MB, the maximum size for 3D files."
+msgstr "%1$s は 3D ファイルの最大サイズ %2$s MB を超えています。"
+
+#: build/dokan-vendor.js:1
+msgid "Maximum upload file size: %s MB."
+msgstr "アップロードできる最大ファイルサイズ: %s MB。"
+
+#: build/dokan-vendor.js:1
+msgid "Only %s files can be used here."
+msgstr "ここでは %s ファイルのみ使用できます。"
+
+#: build/dokan-vendor.js:1
+msgid "Select a 3D model (GLB)"
+msgstr "3D モデル (GLB) を選択"
+
+#: build/dokan-vendor.js:1
+msgid "Select a poster image"
+msgstr "ポスター画像を選択"
+
+#: build/dokan-vendor.js:1
+msgid "Select a USDZ model for iOS AR"
+msgstr "iOS AR 用の USDZ モデルを選択"
+
+#: build/dokan-vendor.js:1 build/fluentcart-admin.js:1
+msgid "Use this file"
+msgstr "このファイルを使用"
+
+#: build/dokan-vendor.js:1
+msgid "The media library is not available on this page. Please reload and try again."
+msgstr "このページではメディアライブラリを利用できません。再読み込みして、もう一度お試しください。"
+
+#: build/dokan-vendor.js:1
+msgid "Please choose a %s file."
+msgstr "%s ファイルを選択してください。"
+
+#: build/dokan-vendor.js:1
+msgid "This file is %1$s MB. The maximum size is %2$s MB."
+msgstr "このファイルは %1$s MB です。最大サイズは %2$s MB です。"
+
+#: build/dokan-vendor.js:1
+msgid "The 3D settings of this product are managed by the marketplace admin."
+msgstr "この商品の 3D 設定はマーケットプレイス管理者が管理しています。"
+
+#: build/dokan-vendor.js:1
+msgid "Upload %s"
+msgstr "%s をアップロード"
+
+#: build/dokan-vendor.js:1
+msgid "GLB file, up to %s MB."
+msgstr "GLB ファイル (最大 %s MB)。"
+
+#: build/dokan-vendor.js:1
+msgid "GLB file."
+msgstr "GLB ファイル。"
+
+#: build/dokan-vendor.js:1
+msgid "Add a 3D model first."
+msgstr "先に 3D モデルを追加してください。"
+
+#: build/dokan-vendor.js:1
+msgid "Let shoppers view the model in their space."
+msgstr "買い物客が自分の空間でモデルを見られるようにします。"
+
+#: build/fluentcart-admin.js:1
+msgid "Loading the 3D settings…"
+msgstr "3D 設定を読み込み中…"
+
+#: build/fluentcart-admin.js:1
+msgid "Unsaved Changes"
+msgstr "未保存の変更"
+
+#: build/fluentcart-admin.js:1
+msgid "Discard"
+msgstr "破棄"
+
+#: build/fluentcart-admin.js:1
+msgid "Updating…"
+msgstr "更新中…"
+
+#: build/fluentcart-admin.js:1
+msgid "Update"
+msgstr "更新"
+
+#: build/fluentcart-admin.js:1
+msgid "Choose a 3D model"
+msgstr "3D モデルを選択"
+
+#: build/fluentcart-admin.js:1
+msgid "Choose a poster image"
+msgstr "ポスター画像を選択"
+
+#: build/fluentcart-admin.js:1
+msgid "The Advanced viewer has no preview here. Save, then open the product page."
+msgstr "アドバンストビューアーはここではプレビューできません。保存してから商品ページを開いてください。"
+
+#: build/fluentcart-admin.js:1
+msgid "Pick a model file to see it here."
+msgstr "モデルファイルを選択すると、ここに表示されます。"
+
+#: build/fluentcart-admin.js:1
+msgid "Request failed (HTTP %d)."
+msgstr "リクエストに失敗しました (HTTP %d)。"
+
+#: build/fluentcart-admin.js:1
+msgid "This does not look like a 3D model file. Accepted: %s."
+msgstr "3D モデルファイルではないようです。使用可能な形式: %s。"
+
+#: build/fluentcart-admin.js:1
+msgid "Saved."
+msgstr "保存しました。"
+
+#: build/fluentcart-admin.js:1
+msgid "Lite viewer (GLB, glTF)"
+msgstr "Lite ビューアー (GLB、glTF)"
+
+#: build/fluentcart-admin.js:1
+msgid "Advanced viewer (OBJ, STL, FBX and more)"
+msgstr "アドバンストビューアー (OBJ、STL、FBX など)"
+
+#: build/fluentcart-admin.js:1
+msgid "Model file"
+msgstr "モデルファイル"
+
+#: build/fluentcart-admin.js:1
+msgid "A link to the file, or pick one from the Media Library."
+msgstr "ファイルへのリンク、またはメディアライブラリから選択。"
+
+#: build/fluentcart-admin.js:1
+msgid "Media Library"
+msgstr "メディアライブラリ"
+
+#: build/fluentcart-admin.js:1
+msgid "Shown while the model loads, and as the gallery thumbnail."
+msgstr "モデルの読み込み中、およびギャラリーのサムネイルとして表示されます。"
+
+#: build/fluentcart-admin.js:1
+msgid "Shown as the gallery thumbnail."
+msgstr "ギャラリーのサムネイルとして表示されます。"
+
+#: build/fluentcart-admin.js:1
+msgid "Position"
+msgstr "位置"
+
+#: build/fluentcart-admin.js:1
+msgid "Where the viewer sits on the product page."
+msgstr "商品ページ上のビューアーの位置です。"
+
+#: build/fluentcart-admin.js:1
+msgid "Open on the 3D model"
+msgstr "3D モデルを最初に表示"
+
+#: build/fluentcart-admin.js:1
+msgid "The model shows first; the product photos stay one thumbnail away."
+msgstr "最初にモデルが表示され、商品写真はサムネイル1つ分の操作で見られます。"
+
+#: build/fluentcart-admin.js:1
+msgid "transparent, a hex colour such as #f4f4f4, or rgb()."
+msgstr "transparent、#f4f4f4 のような 16 進数の色コード、または rgb()。"
+
+#: build/fluentcart-admin.js:1
+msgid "Height (px)"
+msgstr "高さ (px)"
+
+#: build/fluentcart-admin.js:1
+msgid "Above, below or instead of the gallery. The thumbnail slot fills the gallery box."
+msgstr "ギャラリーの上、下、または代わりに表示します。サムネイル枠ではギャラリーのボックスいっぱいに表示されます。"
+
+#: build/fluentcart-admin.js:1
+msgid "Changes save with the Update bar that appears after an edit (or Ctrl+S / ⌘S)."
+msgstr "変更は、編集後に表示される更新バー (または Ctrl+S / ⌘S) で保存されます。"
+
+#: build/fluentcart-admin.js:1
+msgid "You have unsaved changes. Leave anyway?"
+msgstr "保存されていない変更があります。このまま移動しますか ?"
+
+#: build/onboarding.js:1
+msgid "What's included"
+msgstr "含まれる機能"
+
+#: build/onboarding.js:1
+msgid "How you'll add models"
+msgstr "モデルの追加方法"
+
+#: build/onboarding.js:1
+msgid "Setup progress"
+msgstr "セットアップの進捗"
+
+#: build/onboarding.js:1
+msgid "Exit Setup"
+msgstr "セットアップを終了"
+
+#: build/onboarding.js:1
+msgid "Easy Setup"
+msgstr "簡単セットアップ"
+
+#: build/onboarding.js:1
+msgid "Upload your 3D model and configure in minutes."
+msgstr "3D モデルをアップロードして、数分で設定できます。"
+
+#: build/onboarding.js:1
+msgid "Interactive Experience"
+msgstr "インタラクティブな体験"
+
+#: build/onboarding.js:1
+msgid "Let your visitors rotate, zoom and explore."
+msgstr "訪問者が回転、ズーム、探索できます。"
+
+#: build/onboarding.js:1
+msgid "Works Everywhere"
+msgstr "どこでも動作"
+
+#: build/onboarding.js:1
+msgid "Built for WordPress, works on all devices."
+msgstr "WordPress 向けに作られ、すべての端末で動作します。"
+
+#: build/onboarding.js:1
+msgid "Hello %s 👋"
+msgstr "こんにちは、%s さん 👋"
+
+#: build/onboarding.js:1
+msgid "Welcome to 3D Viewer"
+msgstr "3D Viewer へようこそ"
+
+#: build/onboarding.js:1
+msgid "Bring your products to life with interactive 3D models. Let's set up your first model and get started in just a few steps."
+msgstr "インタラクティブな 3D モデルで商品に命を吹き込みましょう。いくつかの簡単な手順で最初のモデルを設定して始めましょう。"
+
+#: build/onboarding.js:1
+msgid "A 3D model of a lounge chair with rotate, zoom, pan and AR view controls"
+msgstr "回転、ズーム、パン、AR 表示のコントロールが付いたラウンジチェアの 3D モデル"
+
+#: build/onboarding.js:1
+msgid "Need help?"
+msgstr "お困りですか ?"
+
+#: build/onboarding.js:1
+msgid "Watch the 2-minute tutorial"
+msgstr "2分間のチュートリアルを見る"
+
+#: build/onboarding.js:1
+msgid "Let's Get Started"
+msgstr "始めましょう"
+
+#: build/onboarding.js:1
+msgid "2nd step"
+msgstr "ステップ 2"
+
+#: build/onboarding.js:1
+msgid "What's included with 3D Viewer?"
+msgstr "3D Viewer に含まれる機能"
+
+#: build/onboarding.js:1
+msgid "Everything marked Included works right now in the free version. The rest comes with 3D Viewer Pro."
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Wide Format Support"
+msgstr "幅広い形式に対応"
+
+#: build/onboarding.js:1
+msgid "GLB, GLTF, OBJ, STL, FBX, DAE, 3DS, and more — upload the file you already have."
+msgstr "GLB、GLTF、OBJ、STL、FBX、DAE、3DS など。お手持ちのファイルをそのままアップロードできます。"
+
+#: build/onboarding.js:1
+msgid "Gutenberg & Elementor"
+msgstr "Gutenberg と Elementor"
+
+#: build/onboarding.js:1
+msgid "Place a model with a block, the Elementor widget, or a shortcode anywhere."
+msgstr "ブロック、Elementor ウィジェット、またはショートコードで、どこにでもモデルを配置できます。"
+
+#: build/onboarding.js:1
+msgid "WooCommerce Viewers"
+msgstr "WooCommerce ビューアー"
+
+#: build/onboarding.js:1
+msgid "Show a rotatable 3D model above, below, or instead of the product gallery."
+msgstr "商品ギャラリーの上、下、または代わりに、回転できる 3D モデルを表示します。"
+
+#: build/onboarding.js:1
+msgid "Responsive & Mobile Ready"
+msgstr "レスポンシブ・モバイル対応"
+
+#: build/onboarding.js:1
+msgid "Adapts to any screen, with touch controls and a poster image while loading."
+msgstr "タッチコントロールと読み込み中のポスター画像で、あらゆる画面に対応します。"
+
+#: build/onboarding.js:1
+msgid "Augmented Reality"
+msgstr "拡張現実 (AR)"
+
+#: build/onboarding.js:1
+msgid "View models in the room with WebXR, Scene Viewer, and iOS Quick Look."
+msgstr "WebXR、Scene Viewer、iOS Quick Look で、部屋の中にモデルを表示できます。"
+
+#: build/onboarding.js:1
+msgid "Hotspots & Initial View"
+msgstr "ホットスポットと初期ビュー"
+
+#: build/onboarding.js:1
+msgid "Annotate parts of the model and choose the exact camera angle it opens on."
+msgstr "モデルの各部に注釈を付け、表示時の正確なカメラ角度を選べます。"
+
+#: build/onboarding.js:1
+msgid "And much more"
+msgstr "その他多数"
+
+#: build/onboarding.js:1
+msgid "Axis locking, custom camera angle and hotspot annotations."
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Back"
+msgstr "戻る"
+
+#: build/onboarding.js:1
+msgid "Upgrade to Pro"
+msgstr "Pro にアップグレード"
+
+#: build/onboarding.js:1
+msgid "Next"
+msgstr "次へ"
+
+#: build/onboarding.js:1
+msgid "Paste [3d_viewer id=\"…\"] into any post or widget"
+msgstr "[3d_viewer id=\"…\"] を任意の投稿やウィジェットに貼り付け"
+
+#: build/onboarding.js:1
+msgid "Gutenberg"
+msgstr "Gutenberg"
+
+#: build/onboarding.js:1
+msgid "Insert the 3D Model Viewer block in the editor"
+msgstr "エディターで 3D モデルビューアーブロックを挿入"
+
+#: build/onboarding.js:1
+msgid "Elementor"
+msgstr "Elementor"
+
+#: build/onboarding.js:1
+msgid "Drag the Model Viewer widget into a section"
+msgstr "モデルビューアーウィジェットをセクションにドラッグ"
+
+#: build/onboarding.js:1
+msgid "Last step"
+msgstr "最後のステップ"
+
+#: build/onboarding.js:1
+msgid "How will you add models?"
+msgstr "モデルをどのように追加しますか ?"
+
+#: build/onboarding.js:1
+msgid "Pick how you usually build pages and the steps below will match. You can still use any of the other methods later."
+msgstr "普段のページ作成方法を選ぶと、以下の手順がそれに合わせて表示されます。他の方法も後からいつでも使用できます。"
+
+#: build/onboarding.js:1
+msgid "Preferred method"
+msgstr "希望する方法"
+
+#: build/onboarding.js:1
+msgid "Three ways to add a model — pick one above for step-by-step instructions:"
+msgstr "モデルを追加する3つの方法 — 上で1つ選ぶと手順が表示されます:"
+
+#: build/onboarding.js:1
+msgid "Two ways to add a model — pick one above for step-by-step instructions:"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Edit with Elementor"
+msgstr "Elementor で編集"
+
+#: build/onboarding.js:1
+msgid "Open any page in the editor."
+msgstr "エディターで任意のページを開きます。"
+
+#: build/onboarding.js:1
+msgid "Drag the widget"
+msgstr "ウィジェットをドラッグ"
+
+#: build/onboarding.js:1
+msgid "Find Model Viewer in the widget panel."
+msgstr "ウィジェットパネルで「モデルビューアー」を探します。"
+
+#: build/onboarding.js:1
+msgid "Set the model file"
+msgstr "モデルファイルを設定"
+
+#: build/onboarding.js:1
+msgid "Pick a model and publish."
+msgstr "モデルを選んで公開します。"
+
+#: build/onboarding.js:1
+msgid "Add a 3D model"
+msgstr "3D モデルを追加"
+
+#: build/onboarding.js:1
+msgid "3D Viewer → Add New, then save."
+msgstr "3D Viewer → 新規追加 で作成して保存します。"
+
+#: build/onboarding.js:1
+msgid "Copy the shortcode"
+msgstr "ショートコードをコピー"
+
+#: build/onboarding.js:1
+msgid "Shown after saving the model."
+msgstr "モデルの保存後に表示されます。"
+
+#: build/onboarding.js:1
+msgid "Paste it anywhere"
+msgstr "どこにでも貼り付け"
+
+#: build/onboarding.js:1
+msgid "Any post, page, widget or builder."
+msgstr "任意の投稿、固定ページ、ウィジェット、ページビルダー。"
+
+#: build/onboarding.js:1
+msgid "Add the block"
+msgstr "ブロックを追加"
+
+#: build/onboarding.js:1
+msgid "Search for \"3D Model Viewer\" in the editor."
+msgstr "エディターで「3D モデルビューアー」を検索します。"
+
+#: build/onboarding.js:1
+msgid "Paste the model URL"
+msgstr "モデルの URL を貼り付け"
+
+#: build/onboarding.js:1
+msgid "Or upload a file from the Media Library."
+msgstr "またはメディアライブラリからファイルをアップロードします。"
+
+#: build/onboarding.js:1
+msgid "The viewer renders on the page."
+msgstr "ページにビューアーが表示されます。"
+
+#: build/onboarding.js:1
+msgid "Go to Dashboard"
+msgstr "ダッシュボードへ移動"
+
+#: build/onboarding.js:1
+msgid "Add Your First 3D Model"
+msgstr "最初の 3D モデルを追加"
+
+#: build/onboarding.js:1
+msgid "Step %1$d of %2$d: %3$s"
+msgstr "ステップ %1$d / %2$d: %3$s"
+
+#: 3d-viewer-block/build/block.json
+msgctxt "block title"
+msgid "3D Viewer"
+msgstr "3D Viewer"
+
+#: 3d-viewer-block/build/block.json
+msgctxt "block description"
+msgid "Display interactive 3D models on the web."
+msgstr "インタラクティブな 3D モデルを Web 上に表示します。"
+
+#: 3d-viewer-block/build/block.json
+msgctxt "block keyword"
+msgid "3d"
+msgstr "3D"
+
+#: 3d-viewer-block/build/block.json
+msgctxt "block keyword"
+msgid "3d model"
+msgstr "3D モデル"
+
+#: 3d-viewer-block/build/block.json
+msgctxt "block keyword"
+msgid "3d viewer"
+msgstr "3D ビューアー"
+
+#: build/blocks/3d-viewer/block.json
+msgctxt "block title"
+msgid "3D Model Viewer"
+msgstr "3D モデルビューアー"
+
+#: build/blocks/3d-viewer/block.json
+msgctxt "block description"
+msgid "Easily embed 3D models in your WordPress site with this intuitive block."
+msgstr "この直感的なブロックで、WordPress サイトに 3D モデルを簡単に埋め込めます。"
+
+#: build/blocks/3d-viewer/block.json
+msgctxt "block keyword"
+msgid "3D Viewer"
+msgstr "3D Viewer"
+
+#: build/blocks/3d-viewer/block.json
+msgctxt "block keyword"
+msgid "3D Embedder"
+msgstr "3D 埋め込み"
+
+#: build/blocks/3d-viewer/block.json
+msgctxt "block keyword"
+msgid "3D Model Viewer"
+msgstr "3D モデルビューアー"

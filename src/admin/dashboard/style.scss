@@ -1,39 +1,8 @@
-// Hides admin notices on every 3D Viewer screen (inc/admin.php); kept from bpl-tools/Admin/style.scss.
-.notice:not(#bp3d-promo-banner),
-.fs-notice,
-.fs_notice_board,
-div.fs-notice.promotion,
-div.fs-notice.success,
-div.fs-notice.updated {
-    width: 0;
-    height: 0;
-    position: absolute !important;
-    top: -9999px;
-    left: -9999px;
-    opacity: 0;
-    visibility: hidden;
-    display: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-}
-
-// The only notice left visible: the new-interface choice (AdminUi::notice) must be seen to be made.
-.notice.bp3d-admin-ui-notice {
-    position: static !important;
-    display: block !important;
-    width: auto;
-    height: auto;
-    opacity: 1;
-    visibility: visible;
-    padding: 1px 12px !important;
-    margin-block: 20px 0 !important;
-    margin-inline: 0 20px !important;
-}
-
 // New interface: drawn as the one-line bar every 3D Viewer screen uses (bfields notices.css).
 body.bfields-notices .notice.bp3d-admin-ui-notice {
     display: flex !important;
     padding: 8px 16px !important;
+    padding-inline-end: 44px !important; // room for the dismiss icon
     margin-block: 12px !important;
     margin-inline: 0 20px !important;
 }

@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
  */
 final class Marketplace
 {
-    public const META_KEYS_PRIVATE = ['_bp3d_vendor_written', '_bp3d_admin_lock', '_bp3d_vendor_pending_', '_bp3d_vendor_published_once', '_bp3d_trusted_hash'];
+    public const META_KEYS_PRIVATE = ['_bp3d_vendor_written', '_bp3d_vendor_published_once', '_bp3d_trusted_hash'];
 
     public const OPTION = 'bp3d_dokan_settings';
 

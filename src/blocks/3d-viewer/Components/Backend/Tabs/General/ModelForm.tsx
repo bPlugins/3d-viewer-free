@@ -1,8 +1,8 @@
 import { SelectControl, PanelBody, ToggleControl } from "@wordpress/components";
 
 import { __, sprintf } from "@wordpress/i18n";
-import BtnGroup from '../../../../../../../../bpl-tools/Components/BtnGroup/BtnGroup'
-import { InlineMediaUpload } from '../../../../../../../../bpl-tools/Components/MediaControl/MediaControl'
+import BtnGroup from '../../../../../../components/BtnGroup/BtnGroup';
+import InlineMediaUpload from '../../../../../../components/InlineMediaUpload/InlineMediaUpload';
 
 
 import { defaultEnvironmentImages, modelViewers } from "../../../../data";
@@ -10,8 +10,7 @@ import ThreeDIcons from "../../../../../../icons/ThreeDIcons";
 import Title from "../../../../../../components/Title";
 import BInfoControl from "../../../../../../components/BInfoControl";
 import { MODEL_MEDIA_TYPES } from "../../../../../../utils/modelMediaTypes";
-import { helpText, pricingUrl } from "../../../../../../utils/constant";
-import { PremiumPanel } from "../../../../../../../../bpl-tools/ProControls";
+import { helpText } from "../../../../../../utils/constant";
 
 
 interface ModelFormProps {
@@ -52,7 +51,8 @@ const ModelForm = ({ attributes, setAttributes }: ModelFormProps) => {
     const ext = modelUrl.split('.').pop()?.toLowerCase();
     if (ext && supportedMimeTypes.includes(ext) && !allowedMimeTypes.includes(ext)) {
       showNotice = true;
-      noticeMessage = `The uploaded 3D model format (.${ext.toUpperCase()}) is currently disabled. Please enable it in settings.`;
+      /* translators: %s: 3D file extension. */
+      noticeMessage = sprintf(__("The uploaded 3D model format (.%s) is currently disabled. Please enable it in settings.", "3d-viewer"), ext.toUpperCase());
     }
   }
 
@@ -116,25 +116,6 @@ const ModelForm = ({ attributes, setAttributes }: ModelFormProps) => {
 
           <BInfoControl Component={InlineMediaUpload} value={model?.skyboxImage} placeholder={__("HDR Image URL", "3d-viewer")} onChange={(skyboxImage) => setAttributes({ model: { ...model, skyboxImage } })} types={["image"]} label={__("HDR Skybox Image", "3d-viewer")} info={helpText.skyboxImage} />
 
-
-          <BInfoControl Component={SelectControl} options={[
-            { label: "None", value: "none" },
-            { label: "Draco", value: "Draco" }
-          ]}
-            value={model?.decoder}
-            onChange={(decoder) => setAttributes({ model: { ...model, decoder } })}
-            label={__("Use Decoder", "3d-viewer")}
-            info={helpText.useDecoder}
-            __next40pxDefaultSize={true}
-            __nextHasNoMarginBottom={true}
-          />
-
-          {model?.decoder === "Draco" && (
-            <>
-              <InlineMediaUpload value={model?.binFile} placeholder={__("Bin File", "3d-viewer")} onChange={(binFile: string) => setAttributes({ model: { ...model, binFile } })} types={["application/octet-stream"]} label={__("Bin File", "3d-viewer")} />
-            </>
-          )}
-
         </>
       )}
 
@@ -171,8 +152,6 @@ const ModelForm = ({ attributes, setAttributes }: ModelFormProps) => {
             />
           </>
         )}
-        <hr />
-        <PremiumPanel title={__('Premium Features', '3d-viewer')} description={__('Multiple models, tone mapping and applying textures are available in the premium version', '3d-viewer')} pricingUrl={pricingUrl}><></></PremiumPanel>
       </>}
 
     </PanelBody>
