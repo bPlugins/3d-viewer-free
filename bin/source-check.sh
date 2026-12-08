@@ -274,6 +274,11 @@ guard "$CSF/classes/setup.class.php" "see CHANGES\.md in the framework folder" "
 guard public/licenses/README.txt "Chosen 1\.8\.7 \(MIT\)" "licence index no longer lists Codestar's bundled libraries"
 guard inc/Base/AdminUi.php 'class="notice-dismiss bp3d-admin-ui-dismiss" href="%s"' "the new-interface notice lost its permanent dismiss link"
 guard src/blocks/3d-viewer/Components/Common/ModelViewer.tsx 'src=\{imagesChecked \? matchProtocol\(modelSrc\) : undefined\}' "the model loads before its skybox check ends (it shows on the background color first, the skybox after)"
+guard src/blocks/3d-viewer/Components/Common/Viewer.tsx 'zoomModelViewer\(viewerRef\.current, by\)[\s\S]*?zoomAdvancedViewer\(containerRef\.current, by\)' "the zoom buttons call the viewers' wheel zoom again (dead with Enable Zoom or Mouse Control off)"
+guard src/utils/zoomViewer.ts "await viewer\.updateComplete;\s*viewer\.zoom\(by\)" "the Lite zoom buttons no longer lend camera-controls/zoom for the click (dead with Enable Zoom or Mouse Control off)"
+guard src/blocks/3d-viewer/Components/Common/Basic3DViewer.tsx 'addEventListener\(ADVANCED_ZOOM_EVENT, onZoom\)' "the Advanced viewer no longer answers the zoom buttons with Enable Zoom off"
+guard src/admin/preview/index.tsx 'zoomModelViewer\(viewerRef\.current, by\)' "the edit-screen preview's zoom buttons use wheel zoom again (dead with Enable Zoom off)"
+guard inc/Field/Viewer.php "'capShadowIntensity'\], 5, 2\)" "Shadow Intensity is no longer capped at 1 on save (Classic's number box accepts 2, the Modern slider stops at 1)"
 # The embedded block keeps local Notice and ColorControl copies; bpl-tools' own bring upsell code along.
 for f in 3d-viewer-block/build/index.js 3d-viewer-block/build/index.css; do
 	guard "$f" '^(?![\s\S]*(premium|upgradeUrl|global-colors|bPlColorCustomize|bPlColorPalette|labelPro|bplProIdentifier))' "the embedded block ships upsell leftovers again (premium notice, Global Colors or Pro badge code)"

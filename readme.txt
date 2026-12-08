@@ -385,27 +385,18 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 
 == Changelog ==
 
-= 2.1.3 - 7 December, 2026 =
-* Improvement: Draco, KTX2, STEP, IGES, BREP, 3DM and IFC decoders ship with the plugin; nothing loads from a CDN.
-* Improvement: PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM uploads in the free version; enable them under Settings, Allowed Mime Types.
+= 2.1.3 - 8 December, 2026 =
 * New: Lite or Advanced viewer choice for WooCommerce products.
-* Update: The Dokan module no longer applies vendor restrictions saved by Pro.
-* Update: The Extensions tab is now a plain list of add-ons.
-* Privacy: The Pricing and Feature Comparison tabs no longer contact bplugins.com; plans and prices ship with the plugin.
-* Fixed: Activating 3D Viewer no longer deactivates 3D Viewer Premium.
 * New: Zoom on/off in the 3D Viewer block.
-* Security: `[3d_viewer_product]` no longer shows draft, private or password-protected products.
-* Security: Viewer posts are readable through the REST API only by users who can edit posts.
-* Security: Viewer colours, sizes and background images are checked before they reach the page's CSS.
-* New: Show Loading Percentage option for classic viewers and WooCommerce products.
-* Fixed: The loading percentage counts up while the model loads (it stayed at 0%).
-* Fixed: The "Merge with first image" position respects the WooCommerce on/off switch.
-* Fixed: Blocks from before 1.8.9 keep their desktop height after a tablet or mobile size edit.
-* Fixed: The Progress bar switch shows or hides the loader.
-* Fixed: Zoom on/off works for the Advanced viewer in the Elementor widget.
-* Update: The unused Decoder and WooCommerce gallery item selector settings are removed; Draco models still load.
-* Update: Model Viewer 4.4.0, Online 3D Viewer 0.18.0, their decoders, meshoptimizer 1.3.0 and Font Awesome 7.3.1.
-* Update: The 3D Viewer menu sits below Settings, and viewer posts can hold other blocks; the shortcode shows only the 3D Viewer block.
+* New: Show Loading Percentage option.
+* Improvement: All decoders ship with the plugin; nothing loads from a CDN.
+* Improvement: More 3D file formats in the free version.
+* Privacy: Pricing and Feature Comparison no longer contact bplugins.com.
+* Security: Stricter checks on shortcodes, the REST API and viewer styles.
+* Fixed: Activating 3D Viewer no longer deactivates 3D Viewer Premium.
+* Fixed: Zoom In/Out buttons work with zoom or mouse control off.
+* Fixed: Loading percentage stayed at 0%.
+* Update: Model Viewer 4.4.0 and Online 3D Viewer 0.18.0.
 
 = 2.1.2 - 2 December, 2026 =
 * New: AR on WooCommerce product pages in the free version: turn on Enable AR in the product's 3D box.

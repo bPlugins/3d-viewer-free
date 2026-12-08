@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer\n"
-"POT-Creation-Date: 2026-12-08T04:49:30+00:00\n"
+"POT-Creation-Date: 2026-12-08T06:45:22+00:00\n"
 "PO-Revision-Date: 2026-11-29 11:58+0000\n"
 "Last-Translator: bPlugins\n"
 "Language-Team: Japanese\n"
@@ -98,17 +98,17 @@ msgid "Model Viewer"
 msgstr "モデルビューアー"
 
 #: inc/Addons/BP3DProductModel.php:97 inc/Addons/ModelViewer.php:372
-#: inc/Field/Viewer.php:318 build/blocks/3d-viewer/index.js:1
+#: inc/Field/Viewer.php:338 build/blocks/3d-viewer/index.js:1
 msgid "Model"
 msgstr "モデル"
 
 #: inc/Addons/BP3DProductModel.php:102 inc/Addons/ModelViewer.php:378
-#: inc/Field/Viewer.php:543
+#: inc/Field/Viewer.php:563
 msgid "Width"
 msgstr "幅"
 
 #: inc/Addons/BP3DProductModel.php:117 inc/Addons/ModelViewer.php:395
-#: inc/Field/Viewer.php:555
+#: inc/Field/Viewer.php:575
 msgid "Height"
 msgstr "高さ"
 
@@ -136,20 +136,20 @@ msgid "3D Model Viewer"
 msgstr "3D モデルビューアー"
 
 #. translators: %s: URL to the settings page.
-#: inc/Addons/ModelViewer.php:109 inc/Field/Viewer.php:194
+#: inc/Addons/ModelViewer.php:109 inc/Field/Viewer.php:214
 #: inc/Woocommerce/ProductMeta.php:135
 #, php-format
 msgid "<strong>Notice:</strong> All 3D file formats are currently disabled for upload. Please enable the formats you need in the <a href=\"%s\" target=\"_blank\">3D Viewer Settings</a>."
 msgstr "<strong>注:</strong> 現在、すべての 3D ファイル形式のアップロードが無効になっています。<a href=\"%s\" target=\"_blank\">3D Viewer 設定</a>で必要な形式を有効にしてください。"
 
 #. translators: %s: URL to the settings page.
-#: inc/Addons/ModelViewer.php:116 inc/Field/Viewer.php:223
+#: inc/Addons/ModelViewer.php:116 inc/Field/Viewer.php:243
 #, php-format
 msgid "All supported 3D formats (GLB, GLTF, OBJ, STL, FBX, HDR, etc.) are enabled for upload by default. You can turn any of them off in the <a href=\"%s\" target=\"_blank\">3D Viewer Settings</a>."
 msgstr "対応するすべての 3D 形式 (GLB、GLTF、OBJ、STL、FBX、HDR など) は、デフォルトでアップロードが有効になっています。<a href=\"%s\" target=\"_blank\">3D Viewer 設定</a>でいずれかをオフにできます。"
 
 #: inc/Addons/ModelViewer.php:130 inc/Base/ViewerListModern.php:155
-#: inc/Field/Viewer.php:236 inc/Woocommerce/ProductMeta.php:188
+#: inc/Field/Viewer.php:256 inc/Woocommerce/ProductMeta.php:188
 #: build/dashboard.js:1 build/fluentcart-admin.js:1
 msgid "Viewer"
 msgstr "ビューアー"
@@ -180,7 +180,7 @@ msgstr "ポスター画像を選択"
 msgid "Paste Poster URL"
 msgstr "ポスター画像の URL を貼り付け"
 
-#: inc/Addons/ModelViewer.php:156 inc/Field/Viewer.php:280
+#: inc/Addons/ModelViewer.php:156 inc/Field/Viewer.php:300
 #: build/blocks/3d-viewer/index.js:1
 msgid "Environment Image"
 msgstr "環境画像"
@@ -189,20 +189,20 @@ msgstr "環境画像"
 msgid "Improves lighting and reflections on the model."
 msgstr "モデルのライティングと反射を向上させます。"
 
-#: inc/Addons/ModelViewer.php:161 inc/Field/Viewer.php:284
+#: inc/Addons/ModelViewer.php:161 inc/Field/Viewer.php:304
 msgid "Neutral"
 msgstr "ニュートラル"
 
-#: inc/Addons/ModelViewer.php:162 inc/Field/Viewer.php:285
+#: inc/Addons/ModelViewer.php:162 inc/Field/Viewer.php:305
 msgid "Legacy"
 msgstr "レガシー"
 
-#: inc/Addons/ModelViewer.php:163 inc/Field/Viewer.php:286
+#: inc/Addons/ModelViewer.php:163 inc/Field/Viewer.php:306
 #: build/blocks/3d-viewer/index.js:1
 msgid "Custom"
 msgstr "カスタム"
 
-#: inc/Addons/ModelViewer.php:169 inc/Field/Viewer.php:296
+#: inc/Addons/ModelViewer.php:169 inc/Field/Viewer.php:316
 #: build/blocks/3d-viewer/index.js:1
 msgid "Custom Environment Image"
 msgstr "カスタム環境画像"
@@ -211,7 +211,7 @@ msgstr "カスタム環境画像"
 msgid "Paste Image URL"
 msgstr "画像の URL を貼り付け"
 
-#: inc/Addons/ModelViewer.php:176 inc/Field/Viewer.php:306
+#: inc/Addons/ModelViewer.php:176 inc/Field/Viewer.php:326
 #: build/blocks/3d-viewer/index.js:1
 msgid "HDR Skybox Image"
 msgstr "HDR スカイボックス画像"
@@ -254,11 +254,11 @@ msgid "Show progress bar"
 msgstr "プログレスバーを表示"
 
 #: inc/Addons/ModelViewer.php:224 inc/Addons/ModelViewer.php:235
-#: inc/Field/Settings.php:165 inc/Field/Viewer.php:381
+#: inc/Field/Settings.php:165 inc/Field/Viewer.php:401
 msgid "Enable Zoom"
 msgstr "ズームを有効化"
 
-#: inc/Addons/ModelViewer.php:245 inc/Field/Viewer.php:405
+#: inc/Addons/ModelViewer.php:245 inc/Field/Viewer.php:425
 #: build/blocks/3d-viewer/index.js:1
 msgid "Zoom In/Out Button"
 msgstr "ズームイン/アウトボタン"
@@ -273,18 +273,18 @@ msgstr "表示"
 msgid "Hide"
 msgstr "非表示"
 
-#: inc/Addons/ModelViewer.php:254 inc/Field/Viewer.php:417
+#: inc/Addons/ModelViewer.php:254 inc/Field/Viewer.php:437
 #: build/blocks/3d-viewer/index.js:1
 msgid "Capture image"
 msgstr "画像をキャプチャ"
 
-#: inc/Addons/ModelViewer.php:264 inc/Field/Viewer.php:430
+#: inc/Addons/ModelViewer.php:264 inc/Field/Viewer.php:450
 #: build/blocks/3d-viewer/index.js:1
 msgid "3D File Download Button"
 msgstr "3D ファイルダウンロードボタン"
 
 #: inc/Addons/ModelViewer.php:273 inc/Field/Settings.php:187
-#: inc/Field/Viewer.php:471 build/blocks/3d-viewer/index.js:1
+#: inc/Field/Viewer.php:491 build/blocks/3d-viewer/index.js:1
 msgid "Show Loading Percentage"
 msgstr "読み込み率を表示"
 
@@ -292,18 +292,18 @@ msgstr "読み込み率を表示"
 msgid "Enable Shadow"
 msgstr "影を有効化"
 
-#: inc/Addons/ModelViewer.php:293 inc/Field/Viewer.php:337
+#: inc/Addons/ModelViewer.php:293 inc/Field/Viewer.php:357
 #: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
 msgid "Exposure"
 msgstr "露出"
 
-#: inc/Addons/ModelViewer.php:315 inc/Field/Viewer.php:484
+#: inc/Addons/ModelViewer.php:315 inc/Field/Viewer.php:504
 #: inc/Woocommerce/ProductMeta.php:229 build/blocks/3d-viewer/index.js:1
 #: build/dokan-vendor.js:1
 msgid "Enable AR"
 msgstr "AR を有効化"
 
-#: inc/Addons/ModelViewer.php:325 inc/Field/Viewer.php:495
+#: inc/Addons/ModelViewer.php:325 inc/Field/Viewer.php:515
 msgid "3D Source for iOS (Optional)"
 msgstr "iOS 用 3D ソース (任意)"
 
@@ -311,7 +311,7 @@ msgstr "iOS 用 3D ソース (任意)"
 msgid "Paste USDZ Model URL"
 msgstr "USDZ モデルの URL を貼り付け"
 
-#: inc/Addons/ModelViewer.php:335 inc/Field/Viewer.php:506
+#: inc/Addons/ModelViewer.php:335 inc/Field/Viewer.php:526
 #: build/blocks/3d-viewer/index.js:1
 msgid "AR Placement"
 msgstr "AR 配置"
@@ -324,7 +324,7 @@ msgstr "床"
 msgid "Wall"
 msgstr "壁"
 
-#: inc/Addons/ModelViewer.php:349 inc/Field/Viewer.php:519
+#: inc/Addons/ModelViewer.php:349 inc/Field/Viewer.php:539
 #: build/blocks/3d-viewer/index.js:1
 msgid "AR Mode"
 msgstr "AR モード"
@@ -341,7 +341,7 @@ msgstr "Scene Viewer"
 msgid "Quick Look"
 msgstr "Quick Look"
 
-#: inc/Addons/ModelViewer.php:411 inc/Field/Viewer.php:582
+#: inc/Addons/ModelViewer.php:411 inc/Field/Viewer.php:602
 #: build/blocks/3d-viewer/index.js:1
 msgid "Background Color"
 msgstr "背景色"
@@ -478,7 +478,7 @@ msgstr ""
 msgid "The 3D Viewer settings on this page were not saved: the admin interface was switched while the page was open. Make those changes again."
 msgstr "このページの 3D Viewer 設定は保存されませんでした。ページを開いている間に管理画面インターフェースが切り替えられました。変更をもう一度行ってください。"
 
-#: inc/Base/EnqueueAssets.php:120 inc/Base/PostTypeModelViewer.php:298
+#: inc/Base/EnqueueAssets.php:120 inc/Base/PostTypeModelViewer.php:303
 msgid "Copy and paste this shortcode into your posts, pages and widget"
 msgstr "このショートコードをコピーして、投稿、固定ページ、ウィジェットに貼り付けてください"
 
@@ -512,73 +512,73 @@ msgstr "3D Viewer は初めてですか ? 1分間のガイド付きセットア�
 msgid "Start Guided Setup"
 msgstr "ガイド付きセットアップを開始"
 
-#: inc/Base/PostTypeModelViewer.php:147
+#: inc/Base/PostTypeModelViewer.php:152
 msgid "Model Updated"
 msgstr "モデルを更新しました"
 
-#: inc/Base/PostTypeModelViewer.php:159
+#: inc/Base/PostTypeModelViewer.php:164
 msgid "Date"
 msgstr "日付"
 
-#: inc/Base/PostTypeModelViewer.php:161 build/dashboard.js:1
+#: inc/Base/PostTypeModelViewer.php:166 build/dashboard.js:1
 #: build/onboarding.js:1
 msgid "Shortcode"
 msgstr "ショートコード"
 
 #. translators: %s: the viewer's shortcode.
-#: inc/Base/PostTypeModelViewer.php:186
+#: inc/Base/PostTypeModelViewer.php:191
 #, php-format
 msgid "Copy shortcode: %s"
 msgstr "ショートコードをコピー: %s"
 
-#: inc/Base/PostTypeModelViewer.php:187
+#: inc/Base/PostTypeModelViewer.php:192
 msgid "Copy To Clipboard"
 msgstr "クリップボードにコピー"
 
-#: inc/Base/PostTypeModelViewer.php:199 inc/Base/PostTypeModelViewer.php:200
-#: inc/Base/PostTypeModelViewer.php:201 build/blocks/3d-viewer/index.js:1
+#: inc/Base/PostTypeModelViewer.php:204 inc/Base/PostTypeModelViewer.php:205
+#: inc/Base/PostTypeModelViewer.php:206 build/blocks/3d-viewer/index.js:1
 #: build/onboarding.js:1
 msgid "3D Viewer"
 msgstr "3D Viewer"
 
-#: inc/Base/PostTypeModelViewer.php:202 inc/Base/PostTypeModelViewer.php:203
+#: inc/Base/PostTypeModelViewer.php:207 inc/Base/PostTypeModelViewer.php:208
 msgid "Add New"
 msgstr "新規追加"
 
-#: inc/Base/PostTypeModelViewer.php:204
+#: inc/Base/PostTypeModelViewer.php:209
 msgid "New 3D Viewer"
 msgstr "新しい 3D Viewer"
 
-#: inc/Base/PostTypeModelViewer.php:205
+#: inc/Base/PostTypeModelViewer.php:210
 msgid "Edit 3D Viewer"
 msgstr "3D Viewer を編集"
 
-#: inc/Base/PostTypeModelViewer.php:206
+#: inc/Base/PostTypeModelViewer.php:211
 msgid "Search Viewers"
 msgstr "ビューアーを検索"
 
-#: inc/Base/PostTypeModelViewer.php:207
+#: inc/Base/PostTypeModelViewer.php:212
 msgid "View 3D Viewer"
 msgstr "3D Viewer を表示"
 
-#: inc/Base/PostTypeModelViewer.php:208
+#: inc/Base/PostTypeModelViewer.php:213
 msgid "All 3D Viewers"
 msgstr "すべての 3D Viewer"
 
-#: inc/Base/PostTypeModelViewer.php:209
+#: inc/Base/PostTypeModelViewer.php:214
 msgid "No 3D viewers found."
 msgstr ""
 
-#: inc/Base/PostTypeModelViewer.php:211
+#: inc/Base/PostTypeModelViewer.php:216
 msgid "3D Viewer Options."
 msgstr "3D Viewer のオプション。"
 
-#: inc/Base/PostTypeModelViewer.php:302 build/admin-preview.js:1
+#: inc/Base/PostTypeModelViewer.php:307 build/admin-preview.js:1
 #: build/blocks/3d-viewer/index.js:1
 msgid "Copied"
 msgstr "コピーしました"
 
-#: inc/Base/PostTypeModelViewer.php:335 build/admin-preview.js:1
+#: inc/Base/PostTypeModelViewer.php:340 build/admin-preview.js:1
 msgid "Live Preview"
 msgstr "ライブプレビュー"
 
@@ -617,7 +617,7 @@ msgstr "この GLB モデルは外部ファイルを参照しています。代�
 msgid "This file is larger than the %s MB limit for vendor uploads."
 msgstr "このファイルはベンダーのアップロード上限 %s MB を超えています。"
 
-#: inc/Base/ViewerListModern.php:151 inc/Field/Viewer.php:594
+#: inc/Base/ViewerListModern.php:151 inc/Field/Viewer.php:614
 #: build/dashboard.js:1 build/fluentcart-admin.js:1
 msgid "Preview"
 msgstr "プレビュー"
@@ -657,13 +657,13 @@ msgstr "レイアウト"
 msgid "Sorry, you are not allowed to view 3D viewers."
 msgstr ""
 
-#: inc/Field/Settings.php:74 inc/Field/Viewer.php:362
+#: inc/Field/Settings.php:74 inc/Field/Viewer.php:382
 #: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
 #: build/dashboard.js:1
 msgid "Settings"
 msgstr "設定"
 
-#: inc/Field/Settings.php:80 inc/Field/Viewer.php:160
+#: inc/Field/Settings.php:80 inc/Field/Viewer.php:180
 msgid "3D Viewer Settings"
 msgstr "3D Viewer 設定"
 
@@ -694,9 +694,9 @@ msgstr "プラグイン画面からプラグインを削除すると、3D Viewer
 #: inc/Field/Settings.php:115 inc/Field/Settings.php:157
 #: inc/Field/Settings.php:167 inc/Field/Settings.php:178
 #: inc/Field/Settings.php:189 inc/Field/Settings.php:200
-#: inc/Field/Viewer.php:384 inc/Field/Viewer.php:397 inc/Field/Viewer.php:408
-#: inc/Field/Viewer.php:420 inc/Field/Viewer.php:433 inc/Field/Viewer.php:461
-#: inc/Field/Viewer.php:473 inc/Integrations/Dokan/Settings.php:108
+#: inc/Field/Viewer.php:404 inc/Field/Viewer.php:417 inc/Field/Viewer.php:428
+#: inc/Field/Viewer.php:440 inc/Field/Viewer.php:453 inc/Field/Viewer.php:481
+#: inc/Field/Viewer.php:493 inc/Integrations/Dokan/Settings.php:108
 #: inc/Integrations/FluentCart/Settings.php:40
 msgid "Yes"
 msgstr "はい"
@@ -704,9 +704,9 @@ msgstr "はい"
 #: inc/Field/Settings.php:116 inc/Field/Settings.php:158
 #: inc/Field/Settings.php:168 inc/Field/Settings.php:179
 #: inc/Field/Settings.php:190 inc/Field/Settings.php:201
-#: inc/Field/Viewer.php:385 inc/Field/Viewer.php:398 inc/Field/Viewer.php:409
-#: inc/Field/Viewer.php:421 inc/Field/Viewer.php:434 inc/Field/Viewer.php:462
-#: inc/Field/Viewer.php:474 inc/Integrations/Dokan/Settings.php:109
+#: inc/Field/Viewer.php:405 inc/Field/Viewer.php:418 inc/Field/Viewer.php:429
+#: inc/Field/Viewer.php:441 inc/Field/Viewer.php:454 inc/Field/Viewer.php:482
+#: inc/Field/Viewer.php:494 inc/Integrations/Dokan/Settings.php:109
 #: inc/Integrations/FluentCart/Settings.php:41
 msgid "No"
 msgstr "いいえ"
@@ -735,7 +735,7 @@ msgstr "テーマ互換モード"
 msgid "Enable if 3D Viewer is not compatible with this theme"
 msgstr "3D Viewer がこのテーマと互換性がない場合に有効にしてください"
 
-#: inc/Field/Settings.php:155 inc/Field/Viewer.php:369
+#: inc/Field/Settings.php:155 inc/Field/Viewer.php:389
 msgid "Moving Controls"
 msgstr "移動コントロール"
 
@@ -747,7 +747,7 @@ msgstr "訪問者がマウスや指でモデルを回転・パンできるよう
 msgid "Lets visitors zoom with the scroll wheel or a pinch. Needs Moving Controls."
 msgstr "訪問者がスクロールホイールやピンチでズームできるようにします。移動コントロールが必要です。"
 
-#: inc/Field/Settings.php:176 inc/Field/Viewer.php:458
+#: inc/Field/Settings.php:176 inc/Field/Viewer.php:478
 msgid "Progress bar"
 msgstr "プログレスバー"
 
@@ -763,7 +763,7 @@ msgstr ""
 msgid "Adds a fullscreen button to the viewer."
 msgstr ""
 
-#: inc/Field/Settings.php:210 inc/Field/Viewer.php:443
+#: inc/Field/Settings.php:210 inc/Field/Viewer.php:463
 msgid "Loading Type"
 msgstr "読み込みタイプ"
 
@@ -771,17 +771,17 @@ msgstr "読み込みタイプ"
 msgid "When the model file starts downloading: Auto lets the browser decide, Lazy waits until the viewer scrolls into view, Eager starts with the page."
 msgstr "モデルファイルのダウンロードを開始するタイミングです。自動はブラウザーが判断し、遅延はビューアーが画面内にスクロールされるまで待ち、即時はページと同時に開始します。"
 
-#: inc/Field/Settings.php:213 inc/Field/Viewer.php:446
+#: inc/Field/Settings.php:213 inc/Field/Viewer.php:466
 #: 3d-viewer-block/build/index.js:1
 msgid "Auto"
 msgstr "自動"
 
-#: inc/Field/Settings.php:214 inc/Field/Viewer.php:447
+#: inc/Field/Settings.php:214 inc/Field/Viewer.php:467
 #: 3d-viewer-block/build/index.js:1
 msgid "Lazy"
 msgstr "遅延"
 
-#: inc/Field/Settings.php:215 inc/Field/Viewer.php:448
+#: inc/Field/Settings.php:215 inc/Field/Viewer.php:468
 #: 3d-viewer-block/build/index.js:1
 msgid "Eager"
 msgstr "即時"
@@ -823,218 +823,218 @@ msgid "New viewers open in the block editor. Off uses the 3D Viewer form. Existi
 msgstr "新しいビューアーはブロックエディターで開きます。オフにすると 3D Viewer フォームを使用します。既存のビューアーは作成時のエディターのままです。"
 
 #. translators: 1: 3D file extension, 2: URL to the settings page.
-#: inc/Field/Viewer.php:204 inc/Woocommerce/ProductMeta.php:145
+#: inc/Field/Viewer.php:224 inc/Woocommerce/ProductMeta.php:145
 #, php-format
 msgid "<strong>Warning:</strong> The uploaded 3D model format (.%1$s) is currently disabled. Please enable it in the <a href=\"%2$s\" target=\"_blank\">3D Viewer Settings</a> to ensure it loads properly."
 msgstr "<strong>警告:</strong> アップロードされた 3D モデルの形式 (.%1$s) は現在無効になっています。正しく読み込まれるように、<a href=\"%2$s\" target=\"_blank\">3D Viewer 設定</a>で有効にしてください。"
 
-#: inc/Field/Viewer.php:237
+#: inc/Field/Viewer.php:257
 msgid "Choose Viewer"
 msgstr "ビューアーを選択"
 
-#: inc/Field/Viewer.php:238 build/blocks/3d-viewer/index.js:1
+#: inc/Field/Viewer.php:258 build/blocks/3d-viewer/index.js:1
 msgid "Choose between Lite and Advanced viewer modes. Lite is optimized for GLB and GLTF files with strong performance and essential features. Advanced supports almost all 3D file types but offers a more streamlined feature set."
 msgstr "Lite とアドバンストのビューアーモードから選択します。Lite は GLB と GLTF ファイルに最適化されており、高いパフォーマンスと主要な機能を備えています。アドバンストはほぼすべての 3D ファイル形式に対応しますが、機能は絞り込まれています。"
 
-#: inc/Field/Viewer.php:251
+#: inc/Field/Viewer.php:271
 msgid "Upload Source"
 msgstr "ソースをアップロード"
 
-#: inc/Field/Viewer.php:254 inc/Woocommerce/ProductMeta.php:203
+#: inc/Field/Viewer.php:274 inc/Woocommerce/ProductMeta.php:203
 msgid "3D Source"
 msgstr "3D ソース"
 
-#: inc/Field/Viewer.php:255
+#: inc/Field/Viewer.php:275
 msgid "Choose 3D Model"
 msgstr "3D モデルを選択"
 
-#: inc/Field/Viewer.php:256 build/blocks/3d-viewer/index.js:1
+#: inc/Field/Viewer.php:276 build/blocks/3d-viewer/index.js:1
 msgid "Specifies the URL of the 3D model file to be displayed in the viewer."
 msgstr "ビューアーに表示する 3D モデルファイルの URL を指定します。"
 
-#: inc/Field/Viewer.php:262
+#: inc/Field/Viewer.php:282
 msgid "Upload Poster"
 msgstr "ポスター画像をアップロード"
 
-#: inc/Field/Viewer.php:264
+#: inc/Field/Viewer.php:284
 msgid "3D Poster Image"
 msgstr "3D ポスター画像"
 
-#: inc/Field/Viewer.php:265
+#: inc/Field/Viewer.php:285
 msgid "Display a poster until loaded"
 msgstr "読み込みが完了するまでポスター画像を表示"
 
-#: inc/Field/Viewer.php:266
+#: inc/Field/Viewer.php:286
 msgid "Upload or Select 3d Poster Image.  if you don't want to use just leave it empty"
 msgstr "3D ポスター画像をアップロードまたは選択します。使用しない場合は空のままにしてください。"
 
-#: inc/Field/Viewer.php:272
+#: inc/Field/Viewer.php:292
 msgid "Lighting & Environment"
 msgstr "ライティングと環境"
 
-#: inc/Field/Viewer.php:281
+#: inc/Field/Viewer.php:301
 msgid "Lighting and reflections"
 msgstr "ライティングと反射"
 
-#: inc/Field/Viewer.php:282 build/blocks/3d-viewer/index.js:1
+#: inc/Field/Viewer.php:302 build/blocks/3d-viewer/index.js:1
 msgid "Sets an environment image to improve lighting and reflections on the model."
 msgstr "モデルのライティングと反射を向上させる環境画像を設定します。"
 
-#: inc/Field/Viewer.php:295 inc/Field/Viewer.php:305
+#: inc/Field/Viewer.php:315 inc/Field/Viewer.php:325
 #: 3d-viewer-block/build/index.js:1 build/dokan-vendor.js:1
 msgid "Upload"
 msgstr "アップロード"
 
-#: inc/Field/Viewer.php:297
+#: inc/Field/Viewer.php:317
 msgid "Your own image"
 msgstr "独自の画像"
 
-#: inc/Field/Viewer.php:298
+#: inc/Field/Viewer.php:318
 msgid "Upload or paste the URL of the image to use for lighting and reflections."
 msgstr "ライティングと反射に使用する画像をアップロードするか、その URL を貼り付けてください。"
 
-#: inc/Field/Viewer.php:307
+#: inc/Field/Viewer.php:327
 msgid "Background and environmental lighting"
 msgstr "背景と環境ライティング"
 
-#: inc/Field/Viewer.php:308 build/blocks/3d-viewer/index.js:1
+#: inc/Field/Viewer.php:328 build/blocks/3d-viewer/index.js:1
 msgid "Sets a skybox image that appears as the background and provides environmental lighting for the model. Accepts .hdr as well as JPG and PNG."
 msgstr "背景として表示され、モデルに環境ライティングを与えるスカイボックス画像を設定します。.hdr のほか JPG と PNG に対応しています。"
 
-#: inc/Field/Viewer.php:338
+#: inc/Field/Viewer.php:358
 msgid "Brightness for Model"
 msgstr "モデルの明るさ"
 
-#: inc/Field/Viewer.php:339 build/blocks/3d-viewer/index.js:1
+#: inc/Field/Viewer.php:359 build/blocks/3d-viewer/index.js:1
 msgid "Adjusts the brightness of the model scene. Higher values make the model brighter."
 msgstr "モデルシーンの明るさを調整します。値を大きくするとモデルが明るくなります。"
 
-#: inc/Field/Viewer.php:347 3d-viewer-block/build/index.js:1
+#: inc/Field/Viewer.php:367 3d-viewer-block/build/index.js:1
 msgid "Shadow Intensity"
 msgstr "影の濃さ"
 
-#: inc/Field/Viewer.php:348
+#: inc/Field/Viewer.php:368
 msgid "Shadow Intensity for Model"
 msgstr "モデルの影の濃さ"
 
-#: inc/Field/Viewer.php:349
+#: inc/Field/Viewer.php:369
 msgid "Controls how dark or light the model’s shadow appears. Higher values create darker, more visible shadows."
 msgstr "モデルの影の濃淡を調整します。値を大きくすると、より濃くはっきりした影になります。"
 
-#: inc/Field/Viewer.php:370 build/blocks/3d-viewer/index.js:1
+#: inc/Field/Viewer.php:390 build/blocks/3d-viewer/index.js:1
 msgid "Allows users to rotate, pan, and interact with the model using a mouse or touch input."
 msgstr "ユーザーがマウスやタッチ操作でモデルを回転・パンしたり操作したりできるようにします。"
 
-#: inc/Field/Viewer.php:382
+#: inc/Field/Viewer.php:402
 msgid "Enable or Disable Zooming Behaviour"
 msgstr "ズーム動作の有効/無効"
 
-#: inc/Field/Viewer.php:383
+#: inc/Field/Viewer.php:403
 msgid "Enables zooming in and out of the 3D model using mouse scroll or touch gestures."
 msgstr "マウスのスクロールやタッチジェスチャーで 3D モデルをズームイン・ズームアウトできるようにします。"
 
-#: inc/Field/Viewer.php:394
+#: inc/Field/Viewer.php:414
 msgid "Full Screen Button"
 msgstr "フルスクリーンボタン"
 
-#: inc/Field/Viewer.php:395
+#: inc/Field/Viewer.php:415
 msgid "Show/Hide Full Screen Button"
 msgstr "フルスクリーンボタンの表示/非表示"
 
-#: inc/Field/Viewer.php:396
+#: inc/Field/Viewer.php:416
 msgid "Show/Hide Full Screen Button in the 3D model viewer."
 msgstr "3D モデルビューアーのフルスクリーンボタンの表示/非表示。"
 
-#: inc/Field/Viewer.php:406
+#: inc/Field/Viewer.php:426
 msgid "Show/Hide Zoom In/Out Button"
 msgstr "ズームイン/アウトボタンの表示/非表示"
 
-#: inc/Field/Viewer.php:407
+#: inc/Field/Viewer.php:427
 msgid "Show/Hide Zoom In/Out Button in the 3D model viewer."
 msgstr "3D モデルビューアーのズームイン/アウトボタンの表示/非表示。"
 
-#: inc/Field/Viewer.php:418
+#: inc/Field/Viewer.php:438
 msgid "Show a button that saves an image of the model"
 msgstr "モデルの画像を保存するボタンを表示"
 
-#: inc/Field/Viewer.php:419
+#: inc/Field/Viewer.php:439
 msgid "Show/Hide Camera Button in the 3D model viewer."
 msgstr "3D モデルビューアーのカメラボタンの表示/非表示。"
 
-#: inc/Field/Viewer.php:431
+#: inc/Field/Viewer.php:451
 msgid "Show/Hide 3D File Download Button"
 msgstr "3D ファイルダウンロードボタンの表示/非表示"
 
-#: inc/Field/Viewer.php:432
+#: inc/Field/Viewer.php:452
 msgid "Show/Hide 3D File Download Button in the 3D model viewer."
 msgstr "3D モデルビューアーの 3D ファイルダウンロードボタンの表示/非表示。"
 
-#: inc/Field/Viewer.php:444
+#: inc/Field/Viewer.php:464
 msgid "Choose Loading type, default:  'Auto' "
 msgstr "読み込みタイプを選択 (デフォルト: 「自動」) "
 
-#: inc/Field/Viewer.php:459
+#: inc/Field/Viewer.php:479
 msgid "Show or hide the progress bar"
 msgstr "プログレスバーの表示/非表示"
 
-#: inc/Field/Viewer.php:460 build/blocks/3d-viewer/index.js:1
+#: inc/Field/Viewer.php:480 build/blocks/3d-viewer/index.js:1
 msgid "Displays a progress bar during model loading to indicate loading status."
 msgstr "モデルの読み込み中にプログレスバーを表示して読み込み状態を示します。"
 
-#: inc/Field/Viewer.php:472 build/blocks/3d-viewer/index.js:1
+#: inc/Field/Viewer.php:492 build/blocks/3d-viewer/index.js:1
 msgid "Shows the loading percentage while the 3D model is being loaded."
 msgstr "3D モデルの読み込み中に読み込み率を表示します。"
 
-#: inc/Field/Viewer.php:485
+#: inc/Field/Viewer.php:505
 msgid "Enables AR (Augmented Reality) so visitors can view the 3D model in their real environment on supported devices."
 msgstr "AR (拡張現実) を有効にし、対応端末で訪問者が 3D モデルを実際の環境の中で見られるようにします。"
 
-#: inc/Field/Viewer.php:496 inc/Woocommerce/ProductMeta.php:204
+#: inc/Field/Viewer.php:516 inc/Woocommerce/ProductMeta.php:204
 msgid "Upload Model Or Input Valid Model url"
 msgstr "モデルをアップロードするか、有効なモデル URL を入力"
 
-#: inc/Field/Viewer.php:497
+#: inc/Field/Viewer.php:517
 msgid "Specifies the iOS-specific model file (.usdz) used for viewing the 3D model in AR on Apple devices."
 msgstr "Apple デバイスで 3D モデルを AR 表示するための iOS 専用モデルファイル (.usdz) を指定します。"
 
-#: inc/Field/Viewer.php:498 inc/Woocommerce/ProductMeta.php:206
+#: inc/Field/Viewer.php:518 inc/Woocommerce/ProductMeta.php:206
 msgid "Paste a URL or upload a file"
 msgstr "URL を貼り付けるか、ファイルをアップロード"
 
-#: inc/Field/Viewer.php:507
+#: inc/Field/Viewer.php:527
 msgid "Defines how the model is placed in AR. Choose 'floor' to place the model on the ground or 'wall' to attach it to a vertical surface."
 msgstr "AR でのモデルの配置方法を定義します。「floor」を選ぶと地面に、「wall」を選ぶと垂直面に配置されます。"
 
-#: inc/Field/Viewer.php:520
+#: inc/Field/Viewer.php:540
 msgid "Selects the AR viewing mode. 'Quick Look' is used for iOS devices, while other modes enable AR on supported Android devices."
 msgstr "AR の表示モードを選択します。「Quick Look」は iOS 端末で使用され、その他のモードは対応する Android 端末で AR を有効にします。"
 
-#: inc/Field/Viewer.php:536 3d-viewer-block/build/index.js:1
+#: inc/Field/Viewer.php:556 3d-viewer-block/build/index.js:1
 #: build/blocks/3d-viewer/index.js:1
 msgid "Style"
 msgstr "スタイル"
 
-#: inc/Field/Viewer.php:544
+#: inc/Field/Viewer.php:564
 msgid "Sets the width of the 3D viewer. Use % for a width that follows its container, or a fixed unit such as px. Note: Width does not apply to the right-side live preview"
 msgstr "3D ビューアーの幅を設定します。コンテナに合わせる場合は %、固定幅にする場合は px などの単位を使用します。注: 幅は右側のライブプレビューには適用されません"
 
-#: inc/Field/Viewer.php:556
+#: inc/Field/Viewer.php:576
 msgid "Sets the height of the 3D viewer. Adjust this to control how much vertical space the model occupies."
 msgstr "3D ビューアーの高さを設定します。モデルが占める縦方向のスペースを調整します。"
 
-#: inc/Field/Viewer.php:568
+#: inc/Field/Viewer.php:588
 msgid "Align"
 msgstr "配置"
 
-#: inc/Field/Viewer.php:569
+#: inc/Field/Viewer.php:589
 msgid "Controls the alignment of the 3D viewer within its container, such as left, center, or right."
 msgstr "コンテナ内での 3D ビューアーの配置 (左、中央、右など) を調整します。"
 
-#: inc/Field/Viewer.php:583
+#: inc/Field/Viewer.php:603
 msgid "Set Background Color For 3d Model.If You don't need just leave blank. Default : 'transparent color'"
 msgstr "3D モデルの背景色を設定します。不要な場合は空のままにしてください。デフォルト: 透明"
 
-#: inc/Field/Viewer.php:584
+#: inc/Field/Viewer.php:604
 msgid "Sets the background color of the 3D viewer. Use transparent or any valid CSS color value."
 msgstr "3D ビューアーの背景色を設定します。transparent または有効な CSS カラー値を使用してください。"
 

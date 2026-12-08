@@ -24,6 +24,7 @@ class Viewer
   public function register(): void
   {
     add_action('init', [$this, 'init'], 0);
+    add_filter('csf_' . $this->prefix . '_save', [$this, 'capShadowIntensity'], 5, 2);
     add_filter('csf_' . $this->prefix . '_save', [$this, 'preserveProData'], 10, 3);
     add_filter('csf_' . $this->prefix . '_save', [$this, 'syncPremiumSource'], 20, 3);
     add_action('load-post.php', [$this, 'showAsRendered']);
@@ -92,6 +93,25 @@ class Viewer
   private static function mediaFromUrl(string $url): array
   {
     return ['url' => $url, 'id' => '', 'width' => '', 'height' => '', 'thumbnail' => '', 'alt' => '', 'title' => '', 'description' => ''];
+  }
+
+  /** Shadow Intensity runs 0 to 1 on both screens (Classic's number box took more). A stored value posted back unchanged is kept. */
+  public function capShadowIntensity($data, $post_id = 0)
+  {
+    $key = '3d_shadow_intensity';
+    if (!is_array($data) || !isset($data[$key]) || !is_numeric($data[$key])) {
+      return $data;
+    }
+    $value = (float) $data[$key];
+    if ($value >= 0 && $value <= 1) {
+      return $data;
+    }
+    $stored = get_post_meta((int) $post_id, $this->prefix, true);
+    if (is_array($stored) && isset($stored[$key]) && (string) $stored[$key] === (string) $data[$key]) {
+      return $data;
+    }
+    $data[$key] = (string) min(1, max(0, $value));
+    return $data;
   }
 
   /** Classic saves only the fields free declares; start from the stored row so other saved keys survive. */

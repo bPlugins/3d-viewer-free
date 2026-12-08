@@ -8,6 +8,7 @@ import negy from "../../../../../public/images/envmaps/fishermans_bastion/negy.j
 import negz from "../../../../../public/images/envmaps/fishermans_bastion/negz.jpg";
 import hexToRGB from "../../../../utils/hexToRGB";
 import matchProtocol from "../../../../utils/matchProtocol";
+import { ADVANCED_ZOOM_EVENT } from "../../../../utils/zoomViewer";
 
 
 
@@ -33,6 +34,19 @@ const Basic3DViewer = (props: Basic3DViewerProps) => {
   useEffect(() => {
     instanceRef.current?.viewer?.navigation?.SetZoomStatus?.(zoom);
   }, [zoom]);
+
+  // The zoom buttons move the camera directly, so they work with wheel zoom or mouse control off.
+  useEffect(() => {
+    const el = parentDiv.current;
+    const onZoom = (event: Event) => {
+      const navigation = instanceRef.current?.viewer?.navigation;
+      if (!navigation) return;
+      navigation.Zoom((event as CustomEvent).detail);
+      navigation.Update();
+    };
+    el?.addEventListener(ADVANCED_ZOOM_EVENT, onZoom);
+    return () => el?.removeEventListener(ADVANCED_ZOOM_EVENT, onZoom);
+  }, []);
 
   useEffect(() => {
     const container = parentDiv.current;

@@ -5,6 +5,7 @@ import Viewer from '../../blocks/3d-viewer/Components/Common/Viewer';
 import '../../blocks/3d-viewer/style.scss';
 import { applyModelView } from '../../utils/setView';
 import openFullscreen from '../../utils/openFullscreen';
+import { zoomAdvancedViewer, zoomModelViewer } from '../../utils/zoomViewer';
 
 // Use WordPress's bundled ReactDOM (React 18) rather than importing
 // `react-dom/client`, which would bundle the incompatible React 19 copy from
@@ -703,12 +704,9 @@ const SidePreview: React.FC = () => {
         };
     }, [lite, hasModel]);
 
-    const wheel = (deltaY: number) => {
-        stage.current?.querySelector('canvas')?.dispatchEvent(new WheelEvent('wheel', { deltaY, deltaMode: 0, bubbles: true }));
-    };
     const zoom = (by: number) => {
-        if (lite) viewerRef.current?.zoom?.(by);
-        else wheel(by > 0 ? -100 : 100);
+        if (lite) zoomModelViewer(viewerRef.current, by);
+        else zoomAdvancedViewer(stage.current, by);
     };
     // The Advanced viewer has no camera API reachable from here, so reset re-mounts it (the file is cached).
     const [mount, setMount] = useState(0);
