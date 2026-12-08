@@ -67,7 +67,6 @@ class Dokan
             Marketplace::markModuleActive();
         }
 
-        add_action('transition_post_status', [$this, 'trackPublished'], 10, 3);
 
         $woo = get_option('_bp3d_settings_', ['3d_woo_switcher' => '']);
         if (is_array($woo) && isset($woo['3d_woo_switcher']) && $woo['3d_woo_switcher'] === '0') {
@@ -78,6 +77,23 @@ class Dokan
         (new ProductEditor($this))->register();
 
         add_action('wp_enqueue_scripts', [$this, 'enqueueAssets'], 20);
+        add_filter('bp3d_optimizer_exclusions', [$this, 'vendorExclusions']);
+    }
+
+    /**
+     * Speed plugins: keep the vendor editor, its dependencies (wp-element, wp-api-fetch…) and its config un-delayed.
+     *
+     * @param  mixed $set
+     * @return array<string, mixed>
+     */
+    public function vendorExclusions($set)
+    {
+        $set = is_array($set) ? $set : [];
+        $set['handles'][] = self::SCRIPT_HANDLE;
+        $set['inline'][] = 'var bp3dDokan =';
+        $set['inline'][] = self::SCRIPT_HANDLE . '-js-';
+
+        return $set;
     }
 
     public function policy(): VendorPolicy
@@ -105,35 +121,6 @@ class Dokan
         }
 
         return $this->settings;
-    }
-
-    /**
-     * Records that a vendor product was ever live, whoever published it (approve_live read-only).
-     *
-     * @param mixed $new_status
-     * @param mixed $old_status
-     * @param mixed $post
-     */
-    public function trackPublished($new_status, $old_status, $post): void
-    {
-        if (!$post instanceof \WP_Post || $post->post_type !== 'product') {
-            return;
-        }
-
-        $live = ['publish', 'future', 'private'];
-        if (!in_array($new_status, $live, true) && !in_array($old_status, $live, true)) {
-            return;
-        }
-
-        $post_id = (int) $post->ID;
-        if (get_post_meta($post_id, '_bp3d_vendor_published_once', true) === '1') {
-            return;
-        }
-
-        $author = (int) $post->post_author;
-        if (Marketplace::isVendorScope($post_id) || ($author > 0 && Marketplace::isMarketplaceVendor($author))) {
-            update_post_meta($post_id, '_bp3d_vendor_published_once', '1');
-        }
     }
 
     public function enqueueAssets(): void
@@ -170,6 +157,7 @@ class Dokan
         // The classic handle is registered together with the module of the same id (Addons\Blocks).
         if (function_exists('wp_enqueue_script_module') && wp_script_is('bp3d-lib-model-viewer', 'registered')) {
             wp_enqueue_script_module('bp3d-lib-model-viewer');
+            do_action('bp3d_script_module_enqueued');
         }
     }
 

@@ -9,8 +9,8 @@ The module is **off by default**. When Dokan is active the owner gets a "Marketp
 | File | Role |
 |---|---|
 | `Dokan.php` | Bootstrap. Boots on `dokan_loaded`, registers the owner screen, then (only when enabled) the editor hooks and the dashboard script. |
-| `VendorPolicy.php` | Who may author, which fields, size cap, default position. Honours restrictions saved by 3D Viewer Pro until the owner picks "Use free defaults". |
-| `VendorModel.php` | The only writer of vendor 3D data. Envelope check, lock reasons, attachment checks, pure `merge()`, `plan()`/`commit()`. |
+| `VendorPolicy.php` | Who may author, which fields, size cap, default position. |
+| `VendorModel.php` | The only writer of vendor 3D data. Envelope check, edit conflicts, attachment checks, pure `merge()`, `plan()`/`commit()`. |
 | `ClassicForm.php` | Section in the classic editor (`dokan_product_edit_after_inventory_variants`), saved on `dokan_process_product_meta`. |
 | `ProductEditor.php` | Card and field in the React editor; validates on `dokan_rest_pre_insert_product_object`, writes on `woocommerce_rest_insert_product_object`. |
 | `Settings.php` | Owner screen (Codestar), option `bp3d_dokan_settings`. |

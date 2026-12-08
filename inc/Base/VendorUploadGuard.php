@@ -32,7 +32,7 @@ final class VendorUploadGuard
     }
 
     /**
-     * Effective per-file cap; a stored Pro limit can only lower it (fail-closed).
+     * Effective per-file cap: the fixed limit or the server's upload limit, whichever is lower.
      */
     public static function maxBytes(): int
     {
@@ -41,17 +41,6 @@ final class VendorUploadGuard
         $wp_max = function_exists('wp_max_upload_size') ? (int) wp_max_upload_size() : 0;
         if ($wp_max > 0 && $wp_max < $max) {
             $max = $wp_max;
-        }
-
-        $settings = Marketplace::settings();
-        $free_scope = isset($settings['free_scope']) && $settings['free_scope'] === '1';
-        $stored_mb = $settings['max_file_mb'] ?? null;
-
-        if (!$free_scope && is_numeric($stored_mb) && (float) $stored_mb > 0) {
-            $stored = (int) floor((float) $stored_mb * 1048576);
-            if ($stored > 0 && $stored < $max) {
-                $max = $stored;
-            }
         }
 
         return $max;
@@ -327,7 +316,14 @@ final class VendorUploadGuard
             return [];
         }
 
-        return array_map('strtolower', array_keys(\BP3D\Helper\Utils::SUPPORTED_MIME_TYPES));
+        $exts = array_map('strtolower', array_keys(\BP3D\Helper\Utils::SUPPORTED_MIME_TYPES));
+
+        // ExtendMimeType registers .stp as STEP's second extension; it is ours too.
+        if (in_array('step', $exts, true)) {
+            $exts[] = 'stp';
+        }
+
+        return $exts;
     }
 
     private static function formatMb(int $bytes): string

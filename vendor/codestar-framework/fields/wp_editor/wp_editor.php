@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in the framework folder. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Field: wp_editor
@@ -39,15 +40,15 @@ if ( ! class_exists( 'CSF_Field_wp_editor' ) ) {
         'wpautop'       => $args['wpautop'],
       );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), CSF::allowed_html() );
 
-      echo ( csf_wp_editor_api() ) ? '<div class="csf-wp-editor" data-editor-settings="'. esc_attr( json_encode( $editor_settings ) ) .'">' : '';
+      echo ( csf_wp_editor_api() ) ? '<div class="csf-wp-editor" data-editor-settings="'. esc_attr( wp_json_encode( $editor_settings ) ) .'">' : '';
 
-      echo '<textarea name="'. esc_attr( $this->field_name() ) .'"'. $this->field_attributes( $attributes ) . $editor_height .'>'. $this->value .'</textarea>';
+      echo wp_kses( '<textarea name="'. esc_attr( $this->field_name() ) .'"'. $this->field_attributes( $attributes ) . $editor_height .'>'. esc_textarea( $this->value ) .'</textarea>', CSF::allowed_html() );
 
       echo ( csf_wp_editor_api() ) ? '</div>' : '';
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
     }
 
@@ -78,9 +79,7 @@ if ( ! class_exists( 'CSF_Field_wp_editor' ) ) {
         echo '</div>';
       $media_buttons = ob_get_clean();
 
-      echo '<script type="text/javascript">';
-      echo 'var csf_media_buttons = '. json_encode( $media_buttons ) .';';
-      echo '</script>';
+      wp_print_inline_script_tag( 'var csf_media_buttons = '. wp_json_encode( $media_buttons ) .';' );
 
     }
 

@@ -16,7 +16,7 @@ interface AppProps extends DashboardInfo {
 }
 
 const App = (props: AppProps) => {
-    const { isPremium, adminUrl, extensions } = props;
+    const { adminUrl, extensions } = props;
     const welcome = <Welcome {...props} {...welcomeInfo(adminUrl)} />;
 
     return <Router>
@@ -26,8 +26,8 @@ const App = (props: AppProps) => {
                 <Route path='welcome' element={welcome} />
                 <Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
 
-                {!isPremium && <Route path='pricing' element={<Pricing pricingInfo={pricingInfo} {...props} />} />}
-                {!isPremium && <Route path='feature-comparison' element={<Compare {...props} />} />}
+                <Route path='pricing' element={<Pricing pricingInfo={pricingInfo} {...props} />} />
+                <Route path='feature-comparison' element={<Compare {...props} />} />
                 {extensions && <Route path='extensions' element={<Extensions {...props} />} />}
 
                 <Route path='our-plugins' element={<OurPlugins {...props} />} />

@@ -1,8 +1,8 @@
 import { useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { Star, Check, ArrowRight, ShieldCheck, RefreshCw, Headset, Lock, ChevronUp, ChevronDown } from './icons';
-import { useProduct, cyclesOf, cycleLabel, annualSaving, openCheckout, num, money, Cycle, Plan, Product } from './product';
-import { planFeatures, planBlurb } from './features';
+import { useProduct, cyclesOf, cycleLabel, annualSaving, checkoutUrl, num, money, Cycle, Plan, Product } from './product';
+import { PRO_FEATURES, planBlurb } from './features';
 
 export const BillingToggle = ({ options, value, onChange, save }: { options: Cycle[]; value: Cycle; onChange: (c: Cycle) => void; save: number }) => {
     const saveLabel = save > 0 ? sprintf(/* translators: %d: percentage saved by paying yearly. */ __('Save %d%%', '3d-viewer'), save) : '';
@@ -30,13 +30,12 @@ export const sitesLabel = (licenses: number | null): string => {
     return sprintf(/* translators: %d: number of sites a licence covers. */ _n('%d Site', '%d Sites', licenses, '3d-viewer'), licenses);
 };
 
-const PlanCard = ({ product, plan, cycle, licenses, featured, logo }: { product: Product; plan: Plan; cycle: Cycle; licenses: (number | null)[]; featured: boolean; logo: string }) => {
-    const [site, setSite] = useState<number | null>(licenses[0] ?? 1);
+// One card per licence size of the same plan; each lists the Pro features from COMPARE_ROWS.
+const SiteCard = ({ product, plan, cycle, site, featured }: { product: Product; plan: Plan; cycle: Cycle; site: number | null; featured: boolean }) => {
     const price = plan.pricing?.find((p) => (p.licenses ?? null) === site);
     const amount = num(price?.[cycle]);
     const monthlyYear = num(price?.monthly) * 12;
     const perSite = site && site > 1 ? amount / site : 0;
-    const isMax = plan.name === 'max';
 
     const per = { monthly: __('/ mo', '3d-viewer'), annual: __('/ yr', '3d-viewer'), lifetime: __('one-time', '3d-viewer') }[cycle];
     const saveLabel = sprintf(/* translators: %s: amount saved, e.g. $12. */ __('Save %s', '3d-viewer'), `$${Math.round(monthlyYear - amount)}`);
@@ -48,29 +47,14 @@ const PlanCard = ({ product, plan, cycle, licenses, featured, logo }: { product:
         lifetime: __('One-time payment, pay once forever.', '3d-viewer'),
     }[cycle];
 
-    return <article className={isMax ? 'bp3d-dash-plan bp3d-dash-plan--max' : 'bp3d-dash-plan'}>
+    return <article className={featured ? 'bp3d-dash-plan bp3d-dash-plan--featured' : 'bp3d-dash-plan'}>
         <header className='bp3d-dash-plan__head'>
             {featured
-                ? <span className='bp3d-dash-plan__flag'><Star size={11.1} weight={1.5} /> {__('Most Popular', '3d-viewer')}</span>
+                ? <span className='bp3d-dash-plan__flag'><Star size={11.1} weight={1.5} /> {__('Best Value', '3d-viewer')}</span>
                 : <span className='bp3d-dash-plan__flag bp3d-dash-plan__flag--blank' aria-hidden='true' />}
-            <h2>{plan.title}</h2>
-            <p className='bp3d-dash-text'>{planBlurb(plan)}</p>
+            <h2>{sitesLabel(site)}</h2>
+            <p className='bp3d-dash-text'>{plan.title} · {planBlurb(plan)}</p>
         </header>
-
-        {licenses.length > 1 && <div className='bp3d-dash-sites' role='radiogroup' aria-label={__('Number of sites', '3d-viewer')}>
-            {licenses.map((l) => (
-                <button
-                    key={String(l)}
-                    type='button'
-                    role='radio'
-                    aria-checked={l === site}
-                    className={l === site ? 'bp3d-dash-sites__on' : undefined}
-                    onClick={() => setSite(l)}
-                >
-                    {sitesLabel(l)}
-                </button>
-            ))}
-        </div>}
 
         <div className='bp3d-dash-price'>
             <div className='bp3d-dash-price__main'>
@@ -83,13 +67,16 @@ const PlanCard = ({ product, plan, cycle, licenses, featured, logo }: { product:
                 <span>{__('if paid monthly', '3d-viewer')}</span>
                 <span className='bp3d-dash-price__save'>{saveLabel}</span>
             </div>}
-            <p className='bp3d-dash-text'>{note}{perSite > 0 && ` • ${perSiteLabel}`}</p>
+            <p className='bp3d-dash-text'>{note}</p>
+            {/* Reserved on every card so the three feature lists start at the same height. */}
+            <p className='bp3d-dash-text'>{perSite > 0 ? perSiteLabel : ' '}</p>
         </div>
 
         <div className='bp3d-dash-plan__rule' aria-hidden='true' />
 
         <ul className='bp3d-dash-plan__feats'>
-            {planFeatures(plan).map((f) => (
+            <li className='bp3d-dash-text bp3d-dash-plan__lead'>{__('Everything in Free, plus:', '3d-viewer')}</li>
+            {PRO_FEATURES.map((f) => (
                 <li key={f.key} className='bp3d-dash-text'>
                     <span className='bp3d-dash-tick'><Check size={9.25} weight={1.85} /></span>
                     {f.title}
@@ -97,14 +84,15 @@ const PlanCard = ({ product, plan, cycle, licenses, featured, logo }: { product:
             ))}
         </ul>
 
-        <button
-            type='button'
-            className='bp3d-dash-btn bp3d-dash-plan__buy'
-            disabled={!Number.isFinite(amount)}
-            onClick={() => openCheckout(product, plan, site, cycle, { image: logo || product.icon, title: product.title })}
-        >
-            {__('Buy Now', '3d-viewer')} <ArrowRight size={12.95} weight={1.85} />
-        </button>
+        {Number.isFinite(amount) ? (
+            <a className='bp3d-dash-btn bp3d-dash-plan__buy' href={checkoutUrl(product, plan, site, cycle)} target='_blank' rel='noopener noreferrer'>
+                {__('Buy Now', '3d-viewer')} <ArrowRight size={12.95} weight={1.85} />
+            </a>
+        ) : (
+            <button type='button' className='bp3d-dash-btn bp3d-dash-plan__buy' disabled>
+                {__('Buy Now', '3d-viewer')} <ArrowRight size={12.95} weight={1.85} />
+            </button>
+        )}
     </article>;
 };
 
@@ -138,7 +126,7 @@ const Faq = ({ days }: { days: number }) => {
 
 export const PriceLoading = ({ loading }: { loading: boolean }) => (
     <p className='bp3d-dash-text bp3d-dash-loading' role='status'>
-        {loading ? __('Loading the latest pricing…', '3d-viewer') : __('Pricing could not be loaded. Check your connection and reload this page.', '3d-viewer')}
+        {loading ? __('Loading pricing…', '3d-viewer') : __('Pricing is not available on this screen.', '3d-viewer')}
     </p>
 );
 
@@ -165,21 +153,20 @@ const Pricing = ({ pricingInfo }: any) => {
             <span className='bp3d-dash-intro__badge'>{__('Pricing', '3d-viewer')}</span>
             <h1>{__('Pick the plan that fits your project', '3d-viewer')}</h1>
             <p className='bp3d-dash-text'>
-                {__('Unlock more features, get better control and take your 3D viewer experience to the next level. Choose a plan that works for you.', '3d-viewer')}
+                {__('Pro adds hotspots, galleries, variation models and more. Choose a plan that works for you.', '3d-viewer')}
             </p>
             {cycles.length > 1 && <BillingToggle options={cycles} value={cycle} onChange={setCycle} save={annualSaving(plans[0])} />}
         </header>
 
         {product && plans.length
             ? <div className='bp3d-dash-plans'>
-                {plans.map((p) => <PlanCard
-                    key={p.id}
+                {(pricingInfo.licenses as (number | null)[]).map((site) => <SiteCard
+                    key={String(site)}
                     product={product}
-                    plan={p}
+                    plan={plans[0]}
                     cycle={cycle}
-                    licenses={pricingInfo.licenses}
-                    featured={p.name === 'pro'}
-                    logo={pricingInfo.logo}
+                    site={site}
+                    featured={site === null}
                 />)}
             </div>
             : <PriceLoading loading={loading} />}

@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in the framework folder. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Field: textarea
@@ -16,10 +17,10 @@ if ( ! class_exists( 'CSF_Field_textarea' ) ) {
 
     public function render() {
 
-      echo $this->field_before();
-      echo $this->shortcoder();
-      echo '<textarea name="'. esc_attr( $this->field_name() ) .'"'. $this->field_attributes() .'>'. $this->value .'</textarea>';
-      echo $this->field_after();
+      echo wp_kses( $this->field_before(), CSF::allowed_html() );
+      $this->shortcoder(); // Prints its own escaped buttons.
+      echo wp_kses( '<textarea name="'. esc_attr( $this->field_name() ) .'"'. $this->field_attributes() .'>'. esc_textarea( $this->value ) .'</textarea>', CSF::allowed_html() );
+      echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
     }
 

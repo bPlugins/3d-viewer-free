@@ -1,6 +1,6 @@
 {
   "name": "bplugins/3d-viewer",
-  "version": "2.1.0",
+  "version": "2.1.3",
   "autoload": {
     "psr-4": {
       "BP3D\\": "inc/"
@@ -8,8 +8,7 @@
   },
   "authors": [
     {
-      "name": "shehabulislam",
-      "email": "rajudjp28@gmail.com"
+      "name": "shehabulislam"
     }
   ],
   "require": {

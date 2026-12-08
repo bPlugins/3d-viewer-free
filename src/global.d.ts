@@ -10,10 +10,10 @@ declare global {
 
     interface Window {
         bp3dBlock: any;
-        modelViewerMessages: any;
+        bp3dViewerMessages: any;
         OV: any;
-        VR: any;
-        viewer: any;
+        bp3dAdvancedViewer: any;
+        bp3dViewer: any;
         bp3dDashboard: any
     }
 

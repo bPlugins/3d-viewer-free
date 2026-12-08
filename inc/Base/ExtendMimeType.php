@@ -16,6 +16,67 @@ class ExtendMimeType
         add_filter('upload_mimes', [$this, 'bplugins_stp_mime_types']);
         add_filter('wp_check_filetype_and_ext', [$this, 'bplugins_stp_add_allow_upload_extension_exception'], 10, 5);
         add_action('wp_enqueue_media', [$this, 'restrictModelPickerUploads']);
+        // Overrides, not the prefilter: a caller's test_type/mimes overrides are known here, and only core's own refusal is reworded.
+        add_filter('wp_handle_upload_overrides', [$this, 'explainRefusal'], 20, 2);
+        add_filter('wp_handle_sideload_overrides', [$this, 'explainRefusal'], 20, 2);
+    }
+
+    /**
+     * Names the format when core refuses a 3D file type unticked under Allowed Mime Types. Wraps the
+     * upload error handler, so the text changes only when core itself refuses the file type.
+     *
+     * @param  mixed $overrides
+     * @param  mixed $file
+     * @return mixed
+     */
+    public function explainRefusal($overrides, $file = null)
+    {
+        $overrides = is_array($overrides) ? $overrides : [];
+        // The caller skips the type check or brings its own list: core's result is the caller's choice.
+        if ((array_key_exists('test_type', $overrides) && !$overrides['test_type']) || !empty($overrides['mimes'])) {
+            return $overrides;
+        }
+
+        $name = is_array($file) && isset($file['name']) && is_string($file['name']) ? $file['name'] : '';
+        $message = $this->refusalMessage($name);
+        if ($message === '') {
+            return $overrides;
+        }
+
+        $previous = $overrides['upload_error_handler'] ?? 'wp_handle_upload_error';
+        // Core's own message, translated with core's catalogue, to recognise core's upload error.
+        $generic = get_translations_for_domain('default')->translate('Sorry, you are not allowed to upload this file type.');
+        $overrides['upload_error_handler'] = static function (&$file, $error) use ($previous, $generic, $message) {
+            $error = $error === $generic ? $message : $error;
+            // Core defines wp_handle_upload_error() inside _wp_handle_upload(); same result if it is ever missing.
+            return is_callable($previous) ? call_user_func_array($previous, [&$file, $error]) : ['error' => $error];
+        };
+
+        return $overrides;
+    }
+
+    /** The refusal text for a 3D file type, or '' when it doesn't apply. */
+    private function refusalMessage(string $name): string
+    {
+        $ext = strtolower((string) pathinfo($name, PATHINFO_EXTENSION));
+        if ($ext === '') {
+            return '';
+        }
+
+        // .stp is STEP under another name (no checkbox of its own).
+        $key = $ext === 'stp' ? 'step' : $ext;
+        if (!isset(Utils::SUPPORTED_MIME_TYPES[$key]) || in_array($key, (array) $this->getActiveMimeTypes(), true)) {
+            return '';
+        }
+
+        $label = strtoupper($key) . ' (.' . $key . ')';
+        if (current_user_can('manage_options')) {
+            /* translators: %s: file type label, e.g. "STP (.stp)" */
+            return sprintf(__('%s uploads are turned off. Tick it under 3D Viewer › Settings › General › Allowed Mime Types, then upload again.', '3d-viewer'), $label);
+        }
+
+        /* translators: %s: file type label, e.g. "STP (.stp)" */
+        return sprintf(__('%s uploads are turned off on this site. Ask a site administrator to allow it in 3D Viewer Settings.', '3d-viewer'), $label);
     }
 
     /**
@@ -24,9 +85,8 @@ class ExtendMimeType
      */
     public function restrictModelPickerUploads(): void
     {
-        $extensions = Utils::modelExtensions();
-        // The Advanced viewer's other formats too: the server still decides what may be uploaded, so this never blocks more than it does.
-        $accepted = array_values(array_unique(array_merge($extensions, ['ply', 'off', '3dm', 'amf', 'ifc', 'brep', 'brp', 'iges', 'igs', 'stp', 'fcstd', 'bim'])));
+        // .stp is accepted with STEP; the server still decides what may be uploaded.
+        $accepted = array_values(array_unique(array_merge(Utils::modelExtensions(), ['stp'])));
         $settings = [
             'extensions' => implode(',', $accepted),
             'accept' => '.' . implode(',.', $accepted),
@@ -88,6 +148,10 @@ class ExtendMimeType
                 $filtered[$key] = $all_mimes[$key];
             }
         }
+        // .stp is the other STEP extension: allowed with STEP, without a checkbox of its own.
+        if (isset($filtered['step'])) {
+            $filtered['stp'] = $filtered['step'];
+        }
         return $filtered;
     }
 
@@ -140,7 +204,7 @@ class ExtendMimeType
             }
 
             // Hardening: markup renamed to a model extension would be sniffed as HTML/SVG when served without a content type.
-            if (self::isMarkup($file, $real_mime)) {
+            if (self::isMarkup($file, $real_mime, $ext)) {
                 return $reject;
             }
 
@@ -167,27 +231,42 @@ class ExtendMimeType
         return false;
     }
 
-    private static function isMarkup(string $file, ?string $real_mime): bool
+    private static function isMarkup(string $file, ?string $real_mime, string $ext = ''): bool
     {
         $markup = ['text/html', 'application/xhtml+xml', 'image/svg+xml', 'application/javascript', 'application/x-javascript', 'text/javascript', 'application/ecmascript'];
         if ($real_mime !== null && in_array(strtolower($real_mime), $markup, true)) {
             return true;
         }
 
-        $head = is_readable($file) ? (string) file_get_contents($file, false, null, 0, 1024) : '';
+        $head = is_readable($file) ? (string) file_get_contents($file, false, null, 0, 4096) : '';
         $utf16 = (bool) preg_match('/^(\xFF\xFE|\xFE\xFF|<\x00|\x00<)/', $head);
         if ($utf16) {
             $head = str_replace("\0", '', $head);
         }
 
-        if (preg_match(self::MARKUP_TAGS, $head)) {
+        if (preg_match(self::MARKUP_TAGS, substr($head, 0, 1024))) {
             return true;
         }
 
-        // Served as XML, a model (DAE) is parsed to the end, so it is checked to the end; binary models only face sniffing, which reads the head.
-        $text = ltrim((string) preg_replace('/^(\xEF\xBB\xBF|\xFF\xFE|\xFE\xFF)/', '', $head));
-        return '' !== $text && '<' === $text[0] && self::xmlHasMarkup($file, $utf16);
+        // Whitespace as a browser skips it before sniffing: PHP's default trim leaves the form feed.
+        $text = ltrim((string) preg_replace('/^(\xEF\xBB\xBF|\xFF\xFE|\xFE\xFF)/', '', $head), " \t\n\r\0\x0B\x0C");
+        if ('' === $text || '<' !== $text[0]) {
+            return false;
+        }
+
+        // Only the XML model formats may open with a tag; anything else that sniffs as HTML is refused outright.
+        if (!in_array($ext, self::XML_MODEL_EXTENSIONS, true) && preg_match(self::SNIFFED_AS_HTML, $text)) {
+            return true;
+        }
+
+        // Served as XML, a model (DAE) is parsed to the end, so it is checked to the end.
+        return self::xmlHasMarkup($file, $utf16);
     }
+
+    private const XML_MODEL_EXTENSIONS = ['dae', 'amf', '3dml'];
+
+    /** The openings a browser's MIME sniffing reads as HTML when the server sends no content type. */
+    private const SNIFFED_AS_HTML = '/^<(?:!--|(?:!doctype\s+html|html|head|script|iframe|h1|div|font|table|a|style|title|b|body|br|p)[\s>])/i';
 
     /** Tags no 3D format uses, with or without a namespace prefix (<h:script>); XML models (DAE) have none of them. */
     private const MARKUP_TAGS = '/<\s*(!doctype\s+html|(?:[\w.-]+:)?(html|body|script|iframe|svg|object|embed|img|div|style|a\s+href))\b/i';

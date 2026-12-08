@@ -14,7 +14,7 @@ require("gulp-freemius-deploy")(gulp, {
 
 function bundle() {
   return gulp
-    .src(["**/*", "!node_modules/**", "!pricing-page/**", "!src/**", "!zip/**", "!composer-lock.json", "!composer.json", "!todo.txt", "!fs-config.json", "!bundled/**", "!gulpfile.js", "!package.json", "!readme.md", "!package-lock.json", "!webpack.config.js", "!.gitignore", "!lib/bfields/README.md"])
+    .src(["**/*", "!node_modules/**", "!pricing-page/**", "!src/**", "!zip/**", "!composer-lock.json", "!composer.json", "!todo.txt", "!fs-config.json", "!bundled/**", "!gulpfile.js", "!package.json", "!readme.md", "!package-lock.json", "!webpack.config.js", "!.gitignore", "!vendor/bfields/node_modules/**", "!vendor/bp-extension-manager/**", "!tools/**"])
     .pipe(gulp.dest("bundled/3d-viewer"));
 }
 

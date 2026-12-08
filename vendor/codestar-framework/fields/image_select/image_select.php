@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in the framework folder. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Field: image_select
@@ -26,7 +27,7 @@ if ( ! class_exists( 'CSF_Field_image_select' ) ) {
 
       $value = ( is_array( $this->value ) ) ? $this->value : array_filter( (array) $this->value );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), CSF::allowed_html() );
 
       if ( ! empty( $args['options'] ) ) {
 
@@ -44,7 +45,7 @@ if ( ! class_exists( 'CSF_Field_image_select' ) ) {
           echo '<div class="csf--sibling csf--image'. esc_attr( $active ) .'">';
             echo '<figure>';
               echo '<img src="'. esc_url( $option ) .'" alt="img-'. esc_attr( $num++ ) .'" />';
-              echo '<input type="'. esc_attr( $type ) .'" name="'. esc_attr( $this->field_name( $extra ) ) .'" value="'. esc_attr( $key ) .'"'. $this->field_attributes() . esc_attr( $checked ) .'/>';
+              echo wp_kses( '<input type="'. esc_attr( $type ) .'" name="'. esc_attr( $this->field_name( $extra ) ) .'" value="'. esc_attr( $key ) .'"'. $this->field_attributes() . esc_attr( $checked ) .'/>', CSF::allowed_html() );
             echo '</figure>';
           echo '</div>';
 
@@ -54,7 +55,7 @@ if ( ! class_exists( 'CSF_Field_image_select' ) ) {
 
       }
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
     }
 

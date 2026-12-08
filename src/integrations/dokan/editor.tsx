@@ -15,7 +15,7 @@ interface Track {
 /* Per product: the server state the envelope is diffed against, rebased after each successful save. */
 const tracks = new Map<number, Track>();
 
-const lockFallback = (): string => __('The 3D settings of this product are managed by the marketplace admin.', '3d-viewer');
+const conflictFallback = (): string => __('The 3D settings of this product are managed by the marketplace admin.', '3d-viewer');
 
 const isObject = (value: unknown): value is Record<string, any> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
@@ -172,12 +172,12 @@ const Bp3dModelEdit = ({ data, field, onChange, validity }: DokanFieldProps) => 
     const value: Record<string, any> = isObject(data?.[field.id]) ? data[field.id] : {};
     const productId = Number(data?.id) || 0;
     const config = [field.bp3d, globals.bp3dDokan];
-    const state = normalizeState([value.state, ...config], lockFallback());
+    const state = normalizeState([value.state, ...config], conflictFallback());
 
     const origin = value.original ?? value.state ?? field.bp3d ?? null;
     let track = tracks.get(productId);
     if (!track || track.origin !== origin) {
-        track = { origin, baseline: normalizeState([origin, ...config], lockFallback()), latest: state };
+        track = { origin, baseline: normalizeState([origin, ...config], conflictFallback()), latest: state };
         tracks.set(productId, track);
     }
     const current = track;
@@ -221,14 +221,14 @@ const Bp3dModelEdit = ({ data, field, onChange, validity }: DokanFieldProps) => 
     /* translators: %s: maximum file size in MB */
     const sizeHint = state.maxBytes > 0 ? sprintf(__('GLB file, up to %s MB.', '3d-viewer'), formatMB(state.maxBytes)) : __('GLB file.', '3d-viewer');
     const position = shownPosition(state);
-    const positionLocked = !!state.position && !isTierPosition(state, state.position);
+    const positionCustom = !!state.position && !isTierPosition(state, state.position);
     // Poster, USDZ, AR and position are only stored alongside a model (server rules R5/R6).
     const needsModel = !state.model;
     const showNeedsModel = needsModel && !disabled && ['poster', 'ar', 'usdz', 'position', 'background'].some((name) => isAllowedField(state, name));
 
-    const body = state.lockMessage ? (
+    const body = state.conflictMessage ? (
         <div className="bp3d-dokan-react__notice" role="status">
-            {state.lockMessage}
+            {state.conflictMessage}
         </div>
     ) : (
         <div className="bp3d-dokan-react__fields">
@@ -258,7 +258,7 @@ const Bp3dModelEdit = ({ data, field, onChange, validity }: DokanFieldProps) => 
                     <label className="bp3d-dokan-react__label" htmlFor={`bp3d-dokan-position-${productId}`}>
                         {__('Viewer position', '3d-viewer')}
                     </label>
-                    {positionLocked || !state.positions.length ? (
+                    {positionCustom || !state.positions.length ? (
                         <span className="bp3d-dokan-react__hint">{__('Set by the marketplace admin', '3d-viewer')}</span>
                     ) : (
                         <select
@@ -282,7 +282,7 @@ const Bp3dModelEdit = ({ data, field, onChange, validity }: DokanFieldProps) => 
                     <label className="bp3d-dokan-react__label" htmlFor={`bp3d-dokan-bg-${productId}`}>
                         {__('Background', '3d-viewer')}
                     </label>
-                    {state.bgLocked ? (
+                    {state.bgCustom ? (
                         <span className="bp3d-dokan-react__hint">{__('Set by the marketplace admin', '3d-viewer')}</span>
                     ) : (
                         <div className="bp3d-dokan-react__color">

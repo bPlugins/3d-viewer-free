@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in the framework folder. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Field: select
@@ -28,16 +29,16 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
 
       $this->value = ( is_array( $this->value ) ) ? $this->value : array_filter( (array) $this->value );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), CSF::allowed_html() );
 
       if ( isset( $this->field['options'] ) ) {
 
         if ( ! empty( $args['ajax'] ) ) {
-          $args['settings']['data']['type']  = $args['options'];
-          $args['settings']['data']['nonce'] = wp_create_nonce( 'csf_chosen_ajax_nonce' );
-          if ( ! empty( $args['query_args'] ) ) {
-            $args['settings']['data']['query_args'] = $args['query_args'];
-          }
+          $query_args_json = ! empty( $args['query_args'] ) ? wp_json_encode( $args['query_args'] ) : '';
+          $args['settings']['data']['type']       = $args['options'];
+          $args['settings']['data']['nonce']      = wp_create_nonce( 'csf_chosen_ajax_nonce' );
+          $args['settings']['data']['query_args'] = $query_args_json;
+          $args['settings']['data']['sig']        = csf_chosen_sign( is_string( $args['options'] ) ? $args['options'] : '', $query_args_json );
         }
 
         $chosen_rtl       = ( is_rtl() ) ? ' chosen-rtl' : '';
@@ -50,7 +51,7 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
         $field_name       = $this->field_name( $multiple_name );
         $field_attr       = $this->field_attributes();
         $maybe_options    = $this->field['options'];
-        $chosen_data_attr = ( $args['chosen'] && ! empty( $args['settings'] ) ) ? ' data-chosen-settings="'. esc_attr( json_encode( $args['settings'] ) ) .'"' : '';
+        $chosen_data_attr = ( $args['chosen'] && ! empty( $args['settings'] ) ) ? ' data-chosen-settings="'. esc_attr( wp_json_encode( $args['settings'] ) ) .'"' : '';
 
         if ( is_string( $maybe_options ) && ! empty( $args['chosen'] ) && ! empty( $args['ajax'] ) ) {
           $options = $this->field_wp_query_data_title( $maybe_options, $this->value );
@@ -64,7 +65,7 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
 
           if ( ! empty( $args['chosen'] ) && ! empty( $args['multiple'] ) ) {
 
-            echo '<select name="'. $field_name .'" class="csf-hide-select hidden"'. $multiple_attr . $field_attr .'>';
+            echo wp_kses( '<select name="'. esc_attr( $field_name ) .'" class="csf-hide-select hidden"'. $multiple_attr . $field_attr .'>', CSF::allowed_html() );
             foreach ( $this->value as $option_key ) {
               echo '<option value="'. esc_attr( $option_key ) .'" selected>'. esc_attr( $option_key ) .'</option>';
             }
@@ -76,7 +77,7 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
           }
 
           // These attributes has been serialized above.
-          echo '<select name="'. esc_attr( $field_name ) .'"'. $field_class . $multiple_attr . $placeholder_attr . $field_attr . $chosen_data_attr .'>';
+          echo wp_kses( '<select name="'. esc_attr( $field_name ) .'"'. $field_class . $multiple_attr . $placeholder_attr . $field_attr . $chosen_data_attr .'>', CSF::allowed_html() );
 
           if ( $args['placeholder'] && empty( $args['multiple'] ) ) {
             if ( ! empty( $args['chosen'] ) ) {
@@ -116,7 +117,7 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
 
       }
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), CSF::allowed_html() );
 
     }
 

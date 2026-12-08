@@ -25,6 +25,34 @@ class ProductMeta
     /** Form-only keys mirrored into row 0 of bp3d_models and never stored top-level. */
     private const TRANSPORT_KEYS = ['bp3d_enable_ar' => 'enable_ar', 'bp3d_model_iso_src' => 'model_iso_src'];
 
+    /** Defaults a new row 0 gets, as the Dokan module and Pro's form seed it. */
+    private const ROW_SEED = [
+        'exposure' => '1',
+        'ar_placement' => 'floor',
+        'ar_mode' => 'webxr',
+        'environment_image_src' => '',
+        'skybox_image_src' => '',
+        'initial_view' => '[]',
+    ];
+
+    /** Positions this box offers. */
+    private const FREE_POSITIONS = ['none', 'top', 'bottom', 'replace', 'merge_with_first_image'];
+
+    /**
+     * The model and poster fields: the framework's default clean-up, then http(s) or relative URLs only.
+     *
+     * @param  mixed $value
+     * @return mixed
+     */
+    public static function sanitizeUrl($value)
+    {
+        if (!is_scalar($value)) {
+            return is_array($value) ? wp_kses_post_deep($value) : '';
+        }
+
+        return Utils::safeMediaUrl(wp_kses_post((string) $value));
+    }
+
     /**
      * Register the metabox.
      */
@@ -39,6 +67,11 @@ class ProductMeta
         $settings = get_option('_bp3d_settings_', ['3d_woo_switcher' => '']);
 
         if (($settings['3d_woo_switcher'] ?? '') === '0') {
+            return;
+        }
+
+        // With the Dokan module on, vendors add models from their dashboard, where the vendor rules apply.
+        if (\BP3D\Base\Marketplace::moduleEnabled() && \BP3D\Base\Marketplace::isMarketplaceVendor()) {
             return;
         }
 
@@ -97,22 +130,22 @@ class ProductMeta
 
         if (empty($allowed_mimes)) {
             $show_notice = true;
-            $notice_content = sprintf(
+            $notice_content = Utils::noticeHtml(sprintf(
                 /* translators: %s: URL to the settings page. */
                 __('<strong>Notice:</strong> All 3D file formats are currently disabled for upload. Please enable the formats you need in the <a href="%s" target="_blank">3D Viewer Settings</a>.', '3d-viewer'),
-                admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings')
-            );
+                esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
+            ));
         } elseif (!empty($model_src)) {
             $ext = strtolower(pathinfo($model_src, PATHINFO_EXTENSION));
             $supported = Utils::getSupportedMimeTypes();
             if (in_array($ext, $supported, true) && !in_array($ext, $allowed_mimes, true)) {
                 $show_notice = true;
-                $notice_content = sprintf(
+                $notice_content = Utils::noticeHtml(sprintf(
                     /* translators: 1: 3D file extension, 2: URL to the settings page. */
                     __('<strong>Warning:</strong> The uploaded 3D model format (.%1$s) is currently disabled. Please enable it in the <a href="%2$s" target="_blank">3D Viewer Settings</a> to ensure it loads properly.', '3d-viewer'),
-                    strtoupper($ext),
-                    admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings')
-                );
+                    esc_html(strtoupper($ext)),
+                    esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
+                ));
             }
         }
 
@@ -126,11 +159,11 @@ class ProductMeta
             $fields[] = [
                 'type'    => 'notice',
                 'style'   => 'info',
-                'content' => \BP3D\Helper\Utils::enabledFormatsNote() ?: sprintf(
+                'content' => \BP3D\Helper\Utils::enabledFormatsNote() ?: Utils::noticeHtml(sprintf(
                     /* translators: %s: URL to the settings page. */
                     __('Uploading 3D files (GLB, GLTF, OBJ, STL, FBX, HDR, etc.) is allowed by default. You can turn any format off in the <a href="%s" target="_blank">3D Viewer Settings</a>.', '3d-viewer'),
-                    admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings')
-                ),
+                    esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
+                )),
             ];
         }
 
@@ -142,8 +175,24 @@ class ProductMeta
                 'type' => 'content',
                 'title' => esc_html__('Support', '3d-viewer'),
                 'content' => esc_html__('Please leave a message if you encounter any issues on the product page.', '3d-viewer') . ' '
-                    . '<a href="https://bplugins.com/support" target="_blank"><b>' . esc_html__('Support Center', '3d-viewer') . '</b></a><br />'
-                    . '<cite style="color:#2271b1; font-weight: bold">' . esc_html__('The free product viewer displays GLB and GLTF models. Premium adds OBJ, STL, 3DM, 3DS, 3MF, AMF, BIM, BREP, DAE, FBX, FCSTD, IFC, IGES, STEP, OFF, PLY and WRL.', '3d-viewer') . '</cite>',
+                    . '<a href="https://bplugins.com/support" target="_blank"><b>' . esc_html__('Support Center', '3d-viewer') . '</b></a>',
+            ],
+
+            // Same key and values as the viewer post type and FluentCart; products saved without it stay on Lite.
+            [
+                'id' => 'currentViewer',
+                'icon' => 'layers',
+                'option_meta' => \BP3D\Base\AdminUi::viewerModes(),
+                'layout' => 'mode-grid',
+                'type' => 'button_set',
+                'title' => esc_html__('Viewer', '3d-viewer'),
+                'desc' => esc_html__('Lite shows GLB and glTF models and supports AR. Advanced also opens OBJ, STL, FBX, STEP, 3DS, DAE, 3MF, WRL, PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM.', '3d-viewer'),
+                'multiple' => false,
+                'options' => [
+                    'modelViewer' => esc_html__('Lite', '3d-viewer'),
+                    'O3DViewer' => esc_html__('Advanced', '3d-viewer'),
+                ],
+                'default' => 'modelViewer',
             ],
 
             [
@@ -153,9 +202,10 @@ class ProductMeta
                 'library' => \BP3D\Helper\Utils::modelLibraryTypes(),
                 'title' => esc_html__('3D Source', '3d-viewer'),
                 'subtitle' => esc_html__('Upload Model Or Input Valid Model url', '3d-viewer'),
-                'desc' => esc_html__('Upload or paste a model URL. GLB and GLTF are supported; other formats need Premium.', '3d-viewer'),
+                'desc' => esc_html__('Upload or paste a model URL. Use GLB or glTF with the Lite viewer; the Advanced viewer also opens the other 3D formats.', '3d-viewer'),
                 'placeholder' => __('Paste a URL or upload a file', '3d-viewer'),
                 'default' => $url($models[0]['model_src'] ?? ''),
+                'sanitize' => [self::class, 'sanitizeUrl'],
             ],
             [
                 'id' => 'bp3d_poster_src',
@@ -166,31 +216,31 @@ class ProductMeta
                 'placeholder' => __('Paste a URL or upload an image', '3d-viewer'),
                 'desc' => __('This image will display until the model is either loaded or fails to load.', '3d-viewer'),
                 'default' => $url($models[0]['poster_src'] ?? ''),
+                'sanitize' => [self::class, 'sanitizeUrl'],
             ],
         ]);
 
-        // Only products with a model row (Pro or Dokan vendor data) get the AR fields; the viewer reads AR from row 0.
-        $row0 = isset($models[0]) && is_array($models[0]) ? $models[0] : null;
-        if ($row0 !== null) {
-            $fields[] = [
-                'id' => 'bp3d_enable_ar',
-                'icon' => 'phone',
-                'type' => 'switcher',
-                'title' => esc_html__('Enable AR', '3d-viewer'),
-                'desc' => esc_html__('Let visitors view the model in their own space on supported devices.', '3d-viewer'),
-                'default' => in_array($row0['enable_ar'] ?? '', ['1', 1, true, 'true', 'yes'], true),
-            ];
-            $fields[] = [
-                'id' => 'bp3d_model_iso_src',
-                'icon' => 'link',
-                'type' => 'upload',
-                'title' => esc_html__('USDZ model (iOS AR)', '3d-viewer'),
-                'desc' => esc_html__('Optional .usdz file used for AR on iPhone and iPad.', '3d-viewer'),
-                'default' => $url($row0['model_iso_src'] ?? ''),
-                'sanitize' => [Utils::class, 'safeMediaUrl'],
-                'dependency' => ['bp3d_enable_ar', '==', '1'],
-            ];
-        }
+        // The viewer reads AR from row 0; a product without one gets it on the first save with AR on (preserveProData).
+        $row0 = isset($models[0]) && is_array($models[0]) ? $models[0] : [];
+        $fields[] = [
+            'id' => 'bp3d_enable_ar',
+            'icon' => 'phone',
+            'type' => 'switcher',
+            'title' => esc_html__('Enable AR', '3d-viewer'),
+            'desc' => esc_html__('Let visitors view the model in their own space on supported devices.', '3d-viewer'),
+            'default' => in_array($row0['enable_ar'] ?? '', ['1', 1, true, 'true', 'yes'], true),
+            'dependency' => ['currentViewer', '==', 'modelViewer'],
+        ];
+        $fields[] = [
+            'id' => 'bp3d_model_iso_src',
+            'icon' => 'link',
+            'type' => 'upload',
+            'title' => esc_html__('USDZ model (iOS AR)', '3d-viewer'),
+            'desc' => esc_html__('Optional .usdz file used for AR on iPhone and iPad.', '3d-viewer'),
+            'default' => $url($row0['model_iso_src'] ?? ''),
+            'sanitize' => [Utils::class, 'safeMediaUrl'],
+            'dependency' => ['bp3d_enable_ar|currentViewer', '==|==', '1|modelViewer'],
+        ];
 
         $position_options = [
             'none' => esc_html__('None', '3d-viewer'),
@@ -200,11 +250,11 @@ class ProductMeta
             'merge_with_first_image' => esc_html__('Show 3D on First Image of Woocommerce Gallery', '3d-viewer'),
         ];
 
-        // List a Premium-only stored value (tab, custom_selector) so the select doesn't fall back to "None"; saving keeps it.
+        // List a stored position this box has no option for (tab, custom_selector) so the select doesn't fall back to "None"; saving keeps it.
         $stored_position = $meta('viewer_position', '');
         if (is_string($stored_position) && $stored_position !== '' && !isset($position_options[$stored_position])) {
             /* translators: %s: stored viewer position key. */
-            $position_options[$stored_position] = sprintf(esc_html__('%s (Premium)', '3d-viewer'), ucwords(str_replace('_', ' ', $stored_position)));
+            $position_options[$stored_position] = sprintf(esc_html__('%s (saved earlier)', '3d-viewer'), ucwords(str_replace('_', ' ', $stored_position)));
         }
 
         $fields = array_merge($fields, [
@@ -261,7 +311,14 @@ class ProductMeta
         $stored = get_post_meta((int) $post_id, $this->prefix, true);
 
         if (!is_array($stored) || !$stored) {
-            return array_diff_key($data, self::TRANSPORT_KEYS);
+            $fresh = array_diff_key($data, self::TRANSPORT_KEYS);
+            if (!in_array($unslash($fresh['currentViewer'] ?? ''), ['modelViewer', 'O3DViewer'], true)) {
+                unset($fresh['currentViewer']);
+            }
+            if (!in_array($unslash($fresh['viewer_position'] ?? ''), self::FREE_POSITIONS, true)) {
+                unset($fresh['viewer_position']);
+            }
+            return $this->withArRow($fresh, $data, $unslash);
         }
 
         $merged = $slashed ? wp_slash($stored) : $stored;
@@ -271,6 +328,11 @@ class ProductMeta
             $merged['bp_model_bg'] = $data['bp_model_bg'];
         }
 
+        $posted_viewer = $unslash($data['currentViewer'] ?? '');
+        if (in_array($posted_viewer, ['modelViewer', 'O3DViewer'], true)) {
+            $merged['currentViewer'] = $posted_viewer;
+        }
+
         foreach (['bp3d_model_src' => 'model_src', 'bp3d_poster_src' => 'poster_src'] as $flat => $field) {
             if (!array_key_exists($flat, $data)) {
                 continue;
@@ -278,7 +340,13 @@ class ProductMeta
 
             // The field showed the stored flat value, or row 0's value when the flat key was unset.
             $shown = isset($stored[$flat]) ? $stored[$flat] : ($row0[$field] ?? '');
-            $changed = !$this->sameValue($unslash($data[$flat]), $shown);
+            $posted = $unslash($data[$flat]);
+            $changed = !$this->sameValue($posted, $shown);
+
+            // An untouched field whose stored URL the sanitizer would alter (saved by an older version): keep what is stored.
+            if ($changed && $this->sameValue($posted, self::sanitizeUrl($shown))) {
+                continue;
+            }
 
             // With row 0, an unchanged flat key stays byte-identical so it keeps matching row 0.
             if ($row0 === null || (array_key_exists($flat, $stored) && $changed)) {
@@ -290,10 +358,9 @@ class ProductMeta
             }
         }
 
-        // An explicit free choice always applies; a Premium-only value (tab, custom_selector) or '' keeps what is stored.
-        $free_positions = ['none', 'top', 'bottom', 'replace', 'merge_with_first_image'];
+        // A listed position always applies; an unlisted stored value (tab, custom_selector) or '' keeps what is stored.
         $posted_position = $data['viewer_position'] ?? '';
-        if (is_string($posted_position) && in_array($posted_position, $free_positions, true)) {
+        if (is_string($posted_position) && in_array($posted_position, self::FREE_POSITIONS, true)) {
             $merged['viewer_position'] = $posted_position;
         }
 
@@ -312,7 +379,48 @@ class ProductMeta
             }
         }
 
-        return array_diff_key($merged, self::TRANSPORT_KEYS);
+        $merged = array_diff_key($merged, self::TRANSPORT_KEYS);
+
+        return $row0 === null ? $this->withArRow($merged, $data, $unslash) : $merged;
+    }
+
+    /**
+     * Turning AR on for a product without model rows creates row 0 from its model, in the shape Pro and the
+     * Dokan module use, so the setting also carries over to Pro. Products that never turn AR on keep their meta as is.
+     *
+     * @param array<string, mixed> $meta    Meta about to be saved, without the form-only keys
+     * @param array<string, mixed> $data    Posted form data
+     * @param callable             $unslash Unslashes a posted value (identity for bfields)
+     * @return array<string, mixed>
+     */
+    private function withArRow(array $meta, array $data, callable $unslash): array
+    {
+        if (!empty($meta['bp3d_models']) || !$this->transportPosted()
+            || !in_array($unslash($data['bp3d_enable_ar'] ?? ''), ['1', 1, true], true)) {
+            return $meta;
+        }
+
+        $model = $meta['bp3d_model_src'] ?? '';
+        $model_url = is_array($model) ? ($model['url'] ?? '') : $model;
+
+        // No row without a model.
+        if (!is_scalar($model_url) || trim((string) $model_url) === '') {
+            return $meta;
+        }
+
+        // Same value as the flat key, so the viewer's "AR model is the shown model" check matches.
+        $meta['bp3d_models'] = [array_merge([
+            'model_src' => $model,
+            'poster_src' => $meta['bp3d_poster_src'] ?? '',
+            'enable_ar' => '1',
+            'model_iso_src' => Utils::safeMediaUrl($unslash($data['bp3d_model_iso_src'] ?? '')),
+        ], self::ROW_SEED)];
+
+        if (!array_key_exists('currentViewer', $meta)) {
+            $meta['currentViewer'] = 'modelViewer';
+        }
+
+        return $meta;
     }
 
     /**

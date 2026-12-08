@@ -11,6 +11,7 @@ import downloadImageFromDataUrl from "../../../../utils/downloadImageFromDataUrl
 import download3DFile from "../../../../utils/download3DFile";
 import openFullscreen from "../../../../utils/openFullscreen";
 import closeFullscreen from "../../../../utils/closeFullscreen";
+import { zoomAdvancedViewer, zoomModelViewer } from "../../../../utils/zoomViewer";
 
 import ModelViewer from "./ModelViewer";
 import ARQRCode from "./ARQRCode";
@@ -49,40 +50,15 @@ const Viewer = ({ attributes, __, setAttributes, viewerRef, containerRef }: View
     return <></>;
   }
 
-  const zoomIn = () => {
+  const zoomBy = (by: number) => {
     if (currentViewer === 'modelViewer') {
-      viewerRef.current.zoom(2);
+      zoomModelViewer(viewerRef.current, by);
     } else {
-      // Zoom in functionality
-      const canvas = containerRef.current?.querySelector('canvas');
-      if (canvas) {
-        const event = new WheelEvent('wheel', {
-          deltaY: -100, // Negative value for zoom in
-          deltaMode: 0,
-          bubbles: true
-        });
-        canvas.dispatchEvent(event);
-      }
-
+      zoomAdvancedViewer(containerRef.current, by);
     }
   }
-
-  const zoomOut = () => {
-    if (currentViewer === 'modelViewer') {
-      viewerRef.current.zoom(-2);
-    } else {
-      // Zoom out functionality
-      const canvas = containerRef.current?.querySelector('canvas');
-      if (canvas) {
-        const event = new WheelEvent('wheel', {
-          deltaY: 100, // Positive value for zoom out
-          deltaMode: 0,
-          bubbles: true
-        });
-        canvas.dispatchEvent(event);
-      }
-    }
-  }
+  const zoomIn = () => zoomBy(2);
+  const zoomOut = () => zoomBy(-2);
 
 
   return (<>

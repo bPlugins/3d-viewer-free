@@ -394,54 +394,6 @@ body.wp-admin:has(.bp3d-ob-page) #wpwrap {
   color: var(--bp3d-ob-text-quiet);
 }
 
-.bp3d-ob-video {
-  width: min(1200px, calc(100vw - 32px), calc((100vh - 120px) * 16 / 9)); /* height cap keeps the close button on screen */
-  max-width: none;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  background: #000;
-  overflow: visible;
-}
-
-.bp3d-ob-video::backdrop {
-  background: rgba(15, 23, 42, 0.72);
-}
-
-.bp3d-ob-video__frame {
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.bp3d-ob-video__frame iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.bp3d-ob-video__close {
-  position: absolute;
-  top: -44px;
-  right: 0;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-  cursor: pointer;
-}
-
-.bp3d-ob-video__close:hover,
-.bp3d-ob-video__close:focus-visible {
-  background: rgba(255, 255, 255, 0.3);
-}
-
 /* ============================================================
    Screen 2 — Feature grid
    ============================================================ */

@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, develop]
   push:
-    branches: [main, develop]
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
@@ -92,6 +92,24 @@ jobs:
         if: always()
         run: test -f phpcs.xml && cs2pr --graceful-warnings phpcs.xml || true
 
+      # Plugin Check and the ruleset above skip vendor/ and build output, but wp.org reviewers read them.
+      # Every shipped PHP file must escape at output, with no phpcs:ignore (zip-excluded Codestar parts left out).
+      - name: Escaping in all shipped PHP (vendored libraries and the legacy block included)
+        run: |
+          C='*/vendor/codestar-framework'
+          IGN="*/node_modules/*,$C/samples/*,$C/fields/map/*,$C/fields/typography/*,$C/fields/code_editor/*,$C/fields/icon/*,$C/fields/link/*"
+          IGN="$IGN,$C/views/about.php,$C/views/documentation.php,$C/views/free-vs-premium.php,$C/views/quickstart.php,$C/functions/customize.php"
+          for c in comment customize nav-menu profile shortcode taxonomy widget; do IGN="$IGN,$C/classes/$c-options.class.php"; done
+          phpcs -q --no-colors --ignore-annotations --standard=WordPress --sniffs=WordPress.Security.EscapeOutput \
+            --extensions=php --ignore="$IGN" \
+            3d-viewer.php inc public 3d-viewer-block vendor/bfields/php vendor/codestar-framework
+          # Translation calls: literal text, a literal text domain (each library keeps its own), translators comments.
+          i18n() { phpcs -q --no-colors --ignore-annotations --standard=WordPress --sniffs=WordPress.WP.I18n \
+            --runtime-set text_domain "$1" --extensions=php --ignore="$IGN" "${@:2}"; }
+          i18n 3d-viewer 3d-viewer.php inc public 3d-viewer-block
+          i18n bfields vendor/bfields/php
+          i18n csf vendor/codestar-framework
+
   js:
     name: JS lint, types, build (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
@@ -103,16 +121,9 @@ jobs:
       run:
         working-directory: 3d-viewer
     steps:
-      # src/ imports ../bpl-tools, so both repos sit side by side like in wp-content/plugins.
       - uses: actions/checkout@v4
         with:
           path: 3d-viewer
-
-      - uses: actions/checkout@v4
-        with:
-          repository: bPlugins/bpl-tools
-          ref: main
-          path: bpl-tools
 
       - uses: actions/setup-node@v4
         with:
@@ -136,23 +147,22 @@ jobs:
     name: Plugin zip
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
           path: 3d-viewer
-
-      - uses: actions/checkout@v4
-        with:
-          repository: bPlugins/bpl-tools
-          ref: main
-          path: bpl-tools
 
       - uses: ./3d-viewer/.github/actions/build-zip
 
       # Artifacts are always re-zipped on download, so ship a 3d-viewer/ folder:
       # the download then installs straight into wp-content/plugins/3d-viewer.
       - name: Stage plugin folder
-        run: unzip -q 3d-viewer/zip/3d-viewer.zip -d stage/3d-viewer
+        run: |
+          mkdir -p stage/3d-viewer
+          unzip -q 3d-viewer/zip/3d-viewer.zip -d stage/3d-viewer
 
       - id: upload
         uses: actions/upload-artifact@v4
@@ -165,3 +175,24 @@ jobs:
         run: |
           echo "### Plugin zip for PR #${{ github.event.number }}" >> "$GITHUB_STEP_SUMMARY"
           echo "[Download](${{ steps.upload.outputs.artifact-url }}) and upload it in Plugins → Add New → Upload Plugin. Kept for 14 days." >> "$GITHUB_STEP_SUMMARY"
+
+      # One sticky comment per PR, updated on every push. Fork PRs get a read-only token, so never fail the job.
+      - name: Download link on the PR
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.upload.outputs.artifact-url }}
+          PR: ${{ github.event.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          marker='<!-- bp3d-plugin-zip -->'
+          version=$(grep -m1 -E '^[[:space:]]*\*[[:space:]]*Version:' 3d-viewer/3d-viewer.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+          size=$(du -h 3d-viewer/zip/3d-viewer.zip | cut -f1)
+          body=$(printf '%s\n### Plugin zip\n\n**[Download 3d-viewer %s](%s)** (%s, commit %s, CI run #%s)\n\nUpload it in Plugins → Add New → Upload Plugin. Kept for 14 days. Every push builds a new zip and updates this comment.\n' \
+            "$marker" "$version" "$URL" "$size" "${SHA:0:7}" "$GITHUB_RUN_NUMBER")
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$body" > /dev/null
+          fi

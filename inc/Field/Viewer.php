@@ -24,6 +24,7 @@ class Viewer
   public function register(): void
   {
     add_action('init', [$this, 'init'], 0);
+    add_filter('csf_' . $this->prefix . '_save', [$this, 'capShadowIntensity'], 5, 2);
     add_filter('csf_' . $this->prefix . '_save', [$this, 'preserveProData'], 10, 3);
     add_filter('csf_' . $this->prefix . '_save', [$this, 'syncPremiumSource'], 20, 3);
     add_action('load-post.php', [$this, 'showAsRendered']);
@@ -59,8 +60,8 @@ class Viewer
     if ('' !== $link) {
       $shown['bp_3d_src'] = self::mediaFromUrl($link);
     }
-    // Saved before these fields existed: the front end treats them as off / the custom image, not the field default.
-    $shown += ['bp_3d_zoom_in_out_btn' => '', 'bp_3d_progressbar' => ''];
+    // Saved before these fields existed: shown as the front end treats them (zoom buttons off, loader on).
+    $shown += ['bp_3d_zoom_in_out_btn' => '', 'bp_3d_progressbar' => '1'];
     if (!array_key_exists('bp_3d_environment_image_preset', $row) && !empty($row['bp_3d_environment_image'])) {
       $shown['bp_3d_environment_image_preset'] = 'custom';
     }
@@ -94,7 +95,26 @@ class Viewer
     return ['url' => $url, 'id' => '', 'width' => '', 'height' => '', 'thumbnail' => '', 'alt' => '', 'title' => '', 'description' => ''];
   }
 
-  /** Classic saves only the fields free declares; start from the stored row so Pro-only keys survive. */
+  /** Shadow Intensity runs 0 to 1 on both screens (Classic's number box took more). A stored value posted back unchanged is kept. */
+  public function capShadowIntensity($data, $post_id = 0)
+  {
+    $key = '3d_shadow_intensity';
+    if (!is_array($data) || !isset($data[$key]) || !is_numeric($data[$key])) {
+      return $data;
+    }
+    $value = (float) $data[$key];
+    if ($value >= 0 && $value <= 1) {
+      return $data;
+    }
+    $stored = get_post_meta((int) $post_id, $this->prefix, true);
+    if (is_array($stored) && isset($stored[$key]) && (string) $stored[$key] === (string) $data[$key]) {
+      return $data;
+    }
+    $data[$key] = (string) min(1, max(0, $value));
+    return $data;
+  }
+
+  /** Classic saves only the fields free declares; start from the stored row so other saved keys survive. */
   public function preserveProData($data, $post_id = 0, $instance = null)
   {
     $stored = get_post_meta((int) $post_id, $this->prefix, true);
@@ -139,7 +159,7 @@ class Viewer
     if (array_key_exists('bp_3d_src_link', $stored)) {
       $data['bp_3d_src_link'] = $new;
     }
-    // Free has one model: a new pick ends Cycle mode so it renders. The Cycle list stays for Pro.
+    // A new model pick ends Cycle mode so it renders; the stored Cycle list is kept as is.
     if (\BP3D\Helper\Utils::firstCycleModel(\BP3D\Helper\Utils::return_function($stored))) {
       $data['bp_3d_model_type'] = 'msimple';
     }
@@ -189,22 +209,22 @@ class Viewer
 
     if (empty($allowed_mimes)) {
       $show_notice = true;
-      $notice_content = sprintf(
+      $notice_content = \BP3D\Helper\Utils::noticeHtml(sprintf(
         /* translators: %s: URL to the settings page. */
         __('<strong>Notice:</strong> All 3D file formats are currently disabled for upload. Please enable the formats you need in the <a href="%s" target="_blank">3D Viewer Settings</a>.', '3d-viewer'),
-        admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings')
-      );
+        esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
+      ));
     } elseif (!empty($model_url)) {
       $ext = strtolower(pathinfo($model_url, PATHINFO_EXTENSION));
       $supported = \BP3D\Helper\Utils::getSupportedMimeTypes();
       if (in_array($ext, $supported, true) && !in_array($ext, $allowed_mimes, true)) {
         $show_notice = true;
-        $notice_content = sprintf(
+        $notice_content = \BP3D\Helper\Utils::noticeHtml(sprintf(
           /* translators: 1: 3D file extension, 2: URL to the settings page. */
           __('<strong>Warning:</strong> The uploaded 3D model format (.%1$s) is currently disabled. Please enable it in the <a href="%2$s" target="_blank">3D Viewer Settings</a> to ensure it loads properly.', '3d-viewer'),
-          strtoupper($ext),
-          admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings')
-        );
+          esc_html(strtoupper($ext)),
+          esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
+        ));
       }
     }
 
@@ -218,11 +238,11 @@ class Viewer
       $fields[] = array(
         'type' => 'notice',
         'style' => 'info',
-        'content' => \BP3D\Helper\Utils::enabledFormatsNote() ?: sprintf(
+        'content' => \BP3D\Helper\Utils::enabledFormatsNote() ?: \BP3D\Helper\Utils::noticeHtml(sprintf(
           /* translators: %s: URL to the settings page. */
           __('All supported 3D formats (GLB, GLTF, OBJ, STL, FBX, HDR, etc.) are enabled for upload by default. You can turn any of them off in the <a href="%s" target="_blank">3D Viewer Settings</a>.', '3d-viewer'),
-          admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings')
-        ),
+          esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
+        )),
       );
     }
 
@@ -254,32 +274,6 @@ class Viewer
         'title' => __('3D Source', '3d-viewer'),
         'subtitle' => __('Choose 3D Model', '3d-viewer'),
         'desc' => __("Specifies the URL of the 3D model file to be displayed in the viewer.", "3d-viewer"),
-      ),
-      // use decoder
-      array(
-        'id' => 'bp_3d_decoder',
-        'icon' => 'box',
-        'type' => 'select',
-        'title' => __('Decoder', '3d-viewer'),
-        'subtitle' => __('Choose Decoder', '3d-viewer'),
-        'desc' => __("Choose Decoder to decode the 3D model.", "3d-viewer"),
-        'options' => array(
-          'none' => __('None', '3d-viewer'),
-          'draco' => __('Draco', '3d-viewer'),
-        ),
-        'default' => 'none',
-        'dependency' => array('currentViewer', '==', 'modelViewer'),
-      ),
-      // upload field if decoder is draco
-      array(
-        'id' => 'bp_3d_decoder_draco_file',
-        'icon' => 'upload',
-        'type' => 'media',
-        'button_title' => __('Upload Decoder File', '3d-viewer'),
-        'title' => __('Draco File', '3d-viewer'),
-        'subtitle' => __('Upload Decoder File', '3d-viewer'),
-        'desc' => __("Upload Decoder File to decode the 3D model.", "3d-viewer"),
-        'dependency' => array('bp_3d_decoder|currentViewer', '==|==', 'draco|modelViewer'),
       ),
       array(
         'id' => 'bp_3d_poster',
@@ -411,7 +405,6 @@ class Viewer
           'text_off' => __('No', '3d-viewer'),
           'text_width' => 60,
           'default' => true,
-          'dependency' => ['currentViewer', '==', 'modelViewer', 'all']
         ),
 
         array(
@@ -489,6 +482,18 @@ class Viewer
           'text_off' => __('No', '3d-viewer'),
           'text_width' => 60,
           'default' => true,
+          'dependency' => ['currentViewer', '==', 'modelViewer', 'all']
+        ),
+        array(
+          'id' => 'bp_model_progress_percent',
+          'icon' => 'loader',
+          'type' => 'switcher',
+          'title' => __('Show Loading Percentage', '3d-viewer'),
+          'desc' => __('Shows the loading percentage while the 3D model is being loaded.', '3d-viewer'),
+          'text_on' => __('Yes', '3d-viewer'),
+          'text_off' => __('No', '3d-viewer'),
+          'text_width' => 60,
+          'default' => false,
           'dependency' => ['currentViewer', '==', 'modelViewer', 'all']
         ),
         ...(\BP3D\Helper\Registrar::modern($this->prefix) ? array() : $this->lighting_fields()),

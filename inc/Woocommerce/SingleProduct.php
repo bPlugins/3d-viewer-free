@@ -46,10 +46,9 @@ class SingleProduct
         $meta = Utils::getPostMeta(get_the_ID(), '_bp3d_product_');
         $settings = Utils::getSettings('_bp3d_settings_');
 
+        // Only these positions draw the plugin's own gallery; any other value (none, Merge, one saved by Pro) keeps WooCommerce's.
         if (
-            $meta('force_to_change_position', false, true)
-            || $meta('is_custom_selector', false, true)
-            || in_array($meta('viewer_position'), ['none', 'merge_with_first_image', 'custom_selector'], true)
+            !in_array($meta('viewer_position'), ['top', 'bottom', 'replace'], true)
             || !Utils::isCompatibleTheme()
         ) {
             return;
@@ -92,6 +91,12 @@ class SingleProduct
             return;
         }
 
+        // The footer viewer only renders for these positions; skip its scripts for None and Custom selector.
+        $position = Utils::getPostMeta($product->get_id(), '_bp3d_product_')('viewer_position');
+        if (!in_array($position, ['top', 'bottom', 'replace', 'merge_with_first_image'], true)) {
+            return;
+        }
+
         Product::instance()->get_3d_model_html(false, 'product-gallery');
     }
 
@@ -103,8 +108,10 @@ class SingleProduct
     public function renderGalleryThumbnail(): void
     {
         $meta = Utils::getPostMeta(get_the_ID(), '_bp3d_product_');
+        $settings = Utils::getSettings('_bp3d_settings_');
 
-        if ($meta('viewer_position') === 'merge_with_first_image') {
+        // Same WooCommerce on/off switch as the other positions.
+        if ($settings('3d_woo_switcher') !== '0' && $meta('viewer_position') === 'merge_with_first_image') {
             Product::instance()->get_3d_model_html(false, 'product-gallery-inline');
         }
     }
@@ -129,14 +136,12 @@ class SingleProduct
         if (in_array($this->theme_name, Utils::getNotCompatibleThemes(), true)) {
             if ($viewer_position === 'replace') {
                 $custom_selector = Utils::getCustomSelector($this->theme_name);
-                ?>
-                <style>
-                    <?php echo esc_html($custom_selector); ?>
-                    >*:not(.modelViewerBlock) {
-                        display: none;
-                    }
-                </style>
-                <?php
+                // Printed here, as before, so the rule arrives with the gallery; the selector is a plain class list.
+                if (preg_match('/^[A-Za-z0-9_.#\- ]+$/', $custom_selector)) {
+                    wp_register_style('bp3d-gallery-replace', false, [], BP3D_VERSION);
+                    wp_add_inline_style('bp3d-gallery-replace', $custom_selector . '>*:not(.modelViewerBlock){display:none}');
+                    wp_print_styles(['bp3d-gallery-replace']);
+                }
             }
             return;
         }
@@ -185,8 +190,8 @@ class SingleProduct
                         $html .= '</div>';
                     }
 
-                    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound, WordPress.Security.EscapeOutput.OutputNotEscaped -- Core WooCommerce hook; output escaped by WooCommerce.
-                    echo apply_filters('woocommerce_single_product_image_thumbnail_html', $html, $post_thumbnail_id);
+                    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WooCommerce hook, must keep its name for compatibility.
+                    echo wp_kses(apply_filters('woocommerce_single_product_image_thumbnail_html', $html, $post_thumbnail_id), self::galleryImageHtml());
                     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WooCommerce hook, must keep its name for compatibility.
                     do_action('woocommerce_product_thumbnails');
                     ?>
@@ -209,5 +214,22 @@ class SingleProduct
     {
         
         Product::instance()->get_3d_model_html(false, 'product-gallery');
+    }
+
+    /** Allowed markup for the gallery image: post HTML plus the img attributes WooCommerce prints. */
+    private static function galleryImageHtml(): array
+    {
+        $allowed = wp_kses_allowed_html('post');
+        $allowed['img'] = array_merge($allowed['img'] ?? [], [
+            'srcset' => true,
+            'sizes' => true,
+            'decoding' => true,
+            'fetchpriority' => true,
+            'loading' => true,
+            'class' => true,
+            'title' => true,
+        ]);
+
+        return $allowed;
     }
 }

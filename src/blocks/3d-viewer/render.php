@@ -1,16 +1,18 @@
 <?php
-if (!defined('ABSPATH'))
+if (!defined('ABSPATH')) {
     exit;
+}
 
 $bp3d_id = wp_unique_id('bp3d-viewer-');
 
 if ($attributes['currentViewer'] == 'modelViewer') {
     wp_enqueue_script_module('bp3d-lib-model-viewer');
+    do_action('bp3d_script_module_enqueued');
 } else if ($attributes['currentViewer'] == 'O3DViewer') {
     wp_enqueue_script('bp3d-lib-o3dviewer');
 }
 
-$bp3d_attributes = apply_filters('bp3d_gutenberg_model_attribute', $attributes);
+$bp3d_attributes = \BP3D\Helper\Utils::safeStyleAttributes((array) apply_filters('bp3d_gutenberg_model_attribute', $attributes));
 
 if (isset($bp3d_attributes['model']['modelISOSrc'])) {
     $bp3d_attributes['model']['modelISOSrc'] = \BP3D\Helper\Utils::safeMediaUrl($bp3d_attributes['model']['modelISOSrc']);

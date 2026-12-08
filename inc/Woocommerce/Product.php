@@ -63,9 +63,12 @@ class Product
             'poster' => $poster,
         ];
 
+        $viewer = ($modelData['currentViewer'] ?? '') === 'O3DViewer' ? 'O3DViewer' : 'modelViewer';
+
         // AR lives on row 0 (Pro, Dokan vendors), so pair it only with row 0's own model; added only when on, so other products keep identical markup.
         $row0 = $modelData['bp3d_models'][0] ?? null;
-        $ar_enabled = is_array($row0)
+        $ar_enabled = $viewer === 'modelViewer'
+            && is_array($row0)
             && in_array($row0['enable_ar'] ?? '', ['1', 1, true, 'true', 'yes'], true)
             && trim($model_src) !== ''
             && trim($model_src) === trim(self::urlOf($row0['model_src'] ?? ''));
@@ -77,22 +80,29 @@ class Product
             $model['arMode'] = in_array($row0['ar_mode'] ?? '', ['webxr', 'scene-viewer', 'quick-look'], true) ? $row0['ar_mode'] : 'webxr';
         }
 
+        // Pass the saved Loading Type through like the shortcode does; unsaved stays lazy as before.
+        $loading = $get_option('bp_3d_loading', 'lazy');
+        if (!in_array($loading, ['auto', 'lazy', 'eager'], true)) {
+            $loading = 'lazy';
+        }
+
         $attributes = [
             'align' => 'center',
             'uniqueId' => 'model' . ($product_id ?: get_the_ID()),
+            'currentViewer' => $viewer,
             'O3DVSettings' => [
-                'isFullscreen' => true,
-                'mouseControl' => true,
+                'isFullscreen' => $get_option('bp_3d_fullscreen', '1', true),
+                'mouseControl' => $get_option('bp_camera_control', '1', true),
                 'zoom' => $meta('bp_3d_zooming', $get_option('bp_3d_zooming', '1'), true),
             ],
             'model' => $model,
             'zoom' => $meta('bp_3d_zooming', $get_option('bp_3d_zooming', '1'), true),
-            'lazyLoad' => $get_option('bp_3d_loading', 'lazy') === 'lazy',
-            'loading' => $get_option('bp_3d_loading', 'lazy') === 'lazy' ? 'lazy' : 'eager',
+            'lazyLoad' => $loading === 'lazy',
+            'loading' => $loading,
             'preload' => 'auto',
             'mouseControl' => $get_option('bp_camera_control', '1', true),
             'fullscreen' => $get_option('bp_3d_fullscreen', '1', true),
-            'loadingPercentage' => false,
+            'loadingPercentage' => $get_option('bp_model_progress_percent', '0', true),
             'progressBar' => $get_option('bp_3d_progressbar', '1', true),
             'styles' => [
                 'width' => '100%',
@@ -144,10 +154,11 @@ class Product
     {
         global $product;
 
-        if (!$product || !$product->get_id()) {
+        // Outside the loop WordPress sets this global to the product's slug.
+        if (!is_object($product) || !method_exists($product, 'get_id') || !$product->get_id()) {
             return '';
         }
-        
+
         $meta = Utils::getPostMeta($product->get_id(), '_bp3d_product_');
         $modelData = $meta('all');
 
@@ -156,7 +167,7 @@ class Product
             return '';
         }
 
-        $finalData = self::getProductAttributes($modelData);
+        $finalData = Utils::safeStyleAttributes(self::getProductAttributes($modelData));
 
         $class = Utils::getThemeClass();
 
@@ -182,10 +193,16 @@ class Product
         wp_enqueue_script('bp3d-public');
         wp_enqueue_style('bp3d-frontend');
 
-        if ($meta('currentViewer') === 'O3DViewer') {
+        if (($finalData['currentViewer'] ?? '') === 'O3DViewer') {
             wp_enqueue_script('bp3d-lib-o3dviewer');
+        } elseif (self::moduleTooLate()) {
+            if (!wp_script_is('bp3d-lib-model-viewer', 'registered')) {
+                wp_register_script('bp3d-lib-model-viewer', BP3D_DIR . 'public/js/model-viewer.latest.min.js', [], BP3D_VERSION, true);
+            }
+            wp_enqueue_script('bp3d-lib-model-viewer');
         } else {
             wp_enqueue_script_module('bp3d-lib-model-viewer');
+            do_action('bp3d_script_module_enqueued');
         }
 
         $content = ob_get_clean() ?: '';
@@ -196,6 +213,17 @@ class Product
 
         echo wp_kses_post($content);
         return '';
+    }
+
+    /**
+     * Before WordPress 6.9 a block theme prints script modules in wp_head only, so the footer viewer
+     * loads model-viewer through the classic handle (EnqueueAssets::addModuleTypeAttribute() makes it a module tag).
+     */
+    private static function moduleTooLate(): bool
+    {
+        return did_action('wp_head')
+            && function_exists('wp_is_block_theme') && wp_is_block_theme()
+            && version_compare(get_bloginfo('version'), '6.9', '<');
     }
 
 }

@@ -21,12 +21,15 @@ interface ModelViewerProps {
  * change made after that pass rejects with nothing to catch it. Checking the
  * URL here keeps a broken one from ever reaching the element.
  */
-const useResolvableImage = (url: string): string => {
-    const [resolved, setResolved] = useState('');
+const needsCheck = (url: string): boolean => !!url && url.includes('/');
+
+// null while the first check is pending, so the model can wait for it.
+const useResolvableImage = (url: string): string | null => {
+    const [resolved, setResolved] = useState<string | null>(() => (needsCheck(url) ? null : url));
 
     useEffect(() => {
         // `legacy` and `neutral` are model-viewer keywords, not fetchable URLs.
-        if (!url || !url.includes('/')) {
+        if (!needsCheck(url)) {
             setResolved(url);
             return;
         }
@@ -56,13 +59,17 @@ const useResolvableImage = (url: string): string => {
 };
 
 const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
-    const { loadingPercentage = false, uniqueId, model, loading, activeIndex = 0, mouseControl, isBackend } = attributes;
+    const { loadingPercentage = false, progressBar = true, uniqueId, model, loading, activeIndex = 0, mouseControl, isBackend } = attributes;
     const currentModel = model;
     const [loadFailed, setLoadFailed] = useState(false);
 
     const modelPoster = matchProtocol(currentModel?.poster)
-    const environmentImage = useResolvableImage(matchProtocol(currentModel?.environmentImage || attributes.environmentImage));
-    const skyboxImage = useResolvableImage(matchProtocol(currentModel?.skyboxImage || attributes.skyboxImage));
+    const checkedEnvironment = useResolvableImage(matchProtocol(currentModel?.environmentImage || attributes.environmentImage));
+    const checkedSkybox = useResolvableImage(matchProtocol(currentModel?.skyboxImage || attributes.skyboxImage));
+    const environmentImage = checkedEnvironment || '';
+    const skyboxImage = checkedSkybox || '';
+    // The model loads once both checks are in: started earlier, it shows on the background color and the skybox arrives after it.
+    const imagesChecked = checkedEnvironment !== null && checkedSkybox !== null;
 
 
     const toggleAttr = (selector: any, condition: boolean, attribute: string, value: string) => {
@@ -153,21 +160,19 @@ const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
         if (viewerRef?.current) {
             const percentageEl = viewerRef.current.querySelector(".percentage");
             const loaderEl = viewerRef.current.querySelector(".bp3d_loader");
+            // Progress reaches 1 before a lazy model even starts downloading, so only `load` hides it.
             const progress = (event: any) => {
-                percentageEl.textContent = parseInt(event.detail.totalProgress) * 100 + "%";
-                if (event.detail.totalProgress === 1) {
-                    percentageEl.style.cssText = "display: none";
-
-                    const percentageWrapperEl = viewerRef.current.querySelector(".percentageWrapper");
-                    if (percentageWrapperEl) {
-                        percentageWrapperEl.style.cssText = "display: none";
-                    }
-                }
+                if (event.detail.totalProgress >= 1 && !viewerRef.current?.loaded) return;
+                percentageEl.textContent = Math.round(event.detail.totalProgress * 100) + "%";
             }
             if (percentageEl) {
                 viewerRef.current?.addEventListener("progress", progress);
                 viewerRef.current?.addEventListener("load", () => {
                     percentageEl.style.cssText = "display: none";
+                    const percentageWrapperEl = viewerRef.current?.querySelector(".percentageWrapper");
+                    if (percentageWrapperEl) {
+                        percentageWrapperEl.style.cssText = "display: none";
+                    }
                     if (loaderEl) {
                         loaderEl.style.cssText = "display: none";
                     }
@@ -213,7 +218,7 @@ const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
 
     return (
         <>
-            <model-viewer loading={loading ? loading : "auto"} camera-controls ref={attachViewer} data-js-focus-visible data-decoder={model?.decoder} poster={modelPoster} src={matchProtocol(modelSrc)} alt="A 3D model" environment-image={environmentImage || undefined} skybox-image={skyboxImage || undefined} skybox-height={skyboxImage ? (currentModel?.skyboxHeight || '0m') : undefined} ar={currentModel.arEnabled || false} ar-placement={currentModel.arPlacement || 'floor'} >
+            <model-viewer loading={loading ? loading : "auto"} camera-controls ref={attachViewer} data-js-focus-visible poster={modelPoster} src={imagesChecked ? matchProtocol(modelSrc) : undefined} alt="A 3D model" environment-image={environmentImage || undefined} skybox-image={skyboxImage || undefined} skybox-height={skyboxImage ? (currentModel?.skyboxHeight || '0m') : undefined} ar={currentModel.arEnabled || false} ar-placement={currentModel.arPlacement || 'floor'} >
 
                 <span slot="interaction-prompt" style={{ display: 'none' }}></span>
                 <span slot="ar-button"></span>
@@ -228,7 +233,7 @@ const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
                             <span className="percentage">0%</span>
                         </div>
                     )}
-                {!viewerRef.current?.loaded && !loadingPercentage && !loadFailed && <div className="bp3d_loader" slot="progress-bar">
+                {progressBar && !viewerRef.current?.loaded && !loadingPercentage && !loadFailed && <div className="bp3d_loader" slot="progress-bar">
                     <div className="overlay"></div>
                     <img style={{ width: '100px', background: 'white', borderRadius: '5px', height: 'auto' }} src={loadingImgSrc} />
                 </div>}

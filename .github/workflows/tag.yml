@@ -1,0 +1,50 @@
+name: Tag release
+
+# After "WordPress.org compliance" passes on a push to main, tags that commit v<version>, so the
+# tag the readme names exists before the zip goes to wp.org. Refuses while the versions disagree
+# or the 3d-viewer-block and bfields tags the release is built from are not public.
+on:
+  workflow_run:
+    workflows: ['WordPress.org compliance']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: tag-release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Tag v<version>
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - name: Versions agree and source tags are public
+        id: check
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: bash bin/release-tag-check.sh "$SHA"
+
+      - name: Tag and draft the release
+        if: steps.check.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a "$TAG" -m "3D Viewer ${TAG#v}" "$SHA"
+          git push origin "refs/tags/$TAG"
+          # A tag pushed with GITHUB_TOKEN does not trigger release.yml's push event; a dispatch does.
+          gh workflow run release.yml --ref "$TAG"

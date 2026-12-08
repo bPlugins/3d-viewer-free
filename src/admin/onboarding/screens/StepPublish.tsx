@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import Stepper from '../components/Stepper';
 import Highlights, { methodHighlights } from '../components/Highlights';
 import { LayoutGridIcon, MenuIcon, CodeIcon, ArrowRightIcon, CheckIcon } from '../components/icons';
-import { config, type Method } from '../lib/config';
+import { config, hasElementor, type Method } from '../lib/config';
 
 interface MethodRow {
     id: Method;
@@ -13,29 +13,34 @@ interface MethodRow {
     sub: string;
 }
 
-const methods = (): MethodRow[] => [
-    {
-        id: 'shortcode',
-        tone: 'green',
-        Icon: CodeIcon,
-        title: __('Shortcode', '3d-viewer'),
-        sub: __('Paste [3d_viewer id="…"] into any post or widget', '3d-viewer'),
-    },
-    {
-        id: 'gutenberg',
-        tone: 'neutral',
-        Icon: LayoutGridIcon,
-        title: __('Gutenberg', '3d-viewer'),
-        sub: __('Insert the 3D Model Viewer block in the editor', '3d-viewer'),
-    },
-    {
-        id: 'elementor',
-        tone: 'pink',
-        Icon: MenuIcon,
-        title: __('Elementor', '3d-viewer'),
-        sub: __('Drag the Model Viewer widget into a section', '3d-viewer'),
-    }
-];
+const methods = (): MethodRow[] => {
+    const all: MethodRow[] = [
+        {
+            id: 'shortcode',
+            tone: 'green',
+            Icon: CodeIcon,
+            title: __('Shortcode', '3d-viewer'),
+            sub: __('Paste [3d_viewer id="…"] into any post or widget', '3d-viewer'),
+        },
+        {
+            id: 'gutenberg',
+            tone: 'neutral',
+            Icon: LayoutGridIcon,
+            title: __('Gutenberg', '3d-viewer'),
+            sub: __('Insert the 3D Model Viewer block in the editor', '3d-viewer'),
+        },
+        {
+            id: 'elementor',
+            tone: 'pink',
+            Icon: MenuIcon,
+            title: __('Elementor', '3d-viewer'),
+            sub: __('Drag the Model Viewer widget into a section', '3d-viewer'),
+        }
+    ];
+
+    // Offer Elementor only where it is active.
+    return all.filter((row) => row.id !== 'elementor' || hasElementor());
+};
 
 interface StepPublishProps {
     value: Method;
@@ -109,7 +114,9 @@ const StepPublish: React.FC<StepPublishProps> = ({ value, onChange, onBack, onDa
             </div>
 
             <p className="bp3d-ob-note">
-                {__('Three ways to add a model — pick one above for step-by-step instructions:', '3d-viewer')}
+                {rows.length === 3
+                    ? __('Three ways to add a model — pick one above for step-by-step instructions:', '3d-viewer')
+                    : __('Two ways to add a model — pick one above for step-by-step instructions:', '3d-viewer')}
             </p>
 
             <Highlights items={methodHighlights(value)} />

@@ -3,7 +3,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { BillingToggle, PriceLoading } from './Pricing';
 import { SearchField, Tag } from './shared';
 import { CircleCheck, Check, X, List } from './icons';
-import { useProduct, cyclesOf, annualSaving, openCheckout, num, money, Cycle, Plan, Product } from './product';
+import { useProduct, cyclesOf, annualSaving, checkoutUrl, num, money, Cycle, Plan, Product } from './product';
 import { COMPARE_ROWS } from './features';
 
 /* "Not included" is a plain X at the check's size; the file's shrunken circle-x reads as a dot. */
@@ -59,11 +59,11 @@ const Tiers = ({ product, pro, cycle }: { product: Product; pro: Plan; cycle: Cy
             </div>
             <div className='bp3d-dash-tier__note'>
                 <CircleCheck size={19.75} weight={1.65} />
-                <span className='bp3d-dash-text'>{__('Unlocks all Pro features instantly', '3d-viewer')}</span>
+                <span className='bp3d-dash-text'>{__('All Pro features, straight after checkout', '3d-viewer')}</span>
             </div>
-            <button type='button' className='bp3d-dash-btn bp3d-dash-tier__cta' onClick={() => openCheckout(product, pro, 1, cycle)}>
+            <a className='bp3d-dash-btn bp3d-dash-tier__cta' href={checkoutUrl(product, pro, 1, cycle)} target='_blank' rel='noopener noreferrer'>
                 {__('Get Pro Now →', '3d-viewer')}
-            </button>
+            </a>
         </article>
     </div>;
 };
@@ -86,7 +86,7 @@ const Compare = ({ freemius }: any) => {
     const proOnly = rows.filter((r) => !r.free).length;
     const lede = sprintf(
         /* translators: %d: number of features only the Pro plan has. */
-        _n('See exactly what unlocks when you upgrade. %d feature is exclusive to Pro.', 'See exactly what unlocks when you upgrade. %d features are exclusive to Pro.', proOnly, '3d-viewer'),
+        _n('See what Pro adds. %d feature is only in Pro.', 'See what Pro adds. %d features are only in Pro.', proOnly, '3d-viewer'),
         proOnly
     );
 
@@ -94,7 +94,7 @@ const Compare = ({ freemius }: any) => {
         <header className='bp3d-dash-intro bp3d-dash-intro--compare'>
             <span className='bp3d-dash-intro__badge'>{__('Feature Comparison', '3d-viewer')}</span>
             <h1>{__('Free vs Pro at a glance', '3d-viewer')}</h1>
-            <p className='bp3d-dash-text'>{proOnly > 0 ? lede : __('See exactly what unlocks when you upgrade.', '3d-viewer')}</p>
+            <p className='bp3d-dash-text'>{proOnly > 0 ? lede : __('See what Pro adds.', '3d-viewer')}</p>
             {cycles.length > 1 && <BillingToggle options={cycles} value={cycle} onChange={setCycle} save={annualSaving(pro)} />}
         </header>
 
