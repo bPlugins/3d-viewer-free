@@ -46,8 +46,9 @@ class SingleProduct
         $meta = Utils::getPostMeta(get_the_ID(), '_bp3d_product_');
         $settings = Utils::getSettings('_bp3d_settings_');
 
+        // Only these positions draw the plugin's own gallery; any other value (none, Merge, one saved by Pro) keeps WooCommerce's.
         if (
-            in_array($meta('viewer_position'), ['none', 'merge_with_first_image', 'custom_selector'], true)
+            !in_array($meta('viewer_position'), ['top', 'bottom', 'replace'], true)
             || !Utils::isCompatibleTheme()
         ) {
             return;

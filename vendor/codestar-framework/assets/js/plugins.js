@@ -1,4 +1,4 @@
-/* Modified by bPlugins (2026): see CHANGES.md in bpl-codestar. Based on Codestar Framework 2.3.1, GPLv2. */
+/* Modified by bPlugins (2026): see CHANGES.md in the framework folder. Based on Codestar Framework 2.3.1, GPLv2. */
 /* flatpickr v4.6.13, @license MIT */
 (function (global, factory) {
     typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :

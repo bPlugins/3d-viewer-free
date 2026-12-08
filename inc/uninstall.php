@@ -46,6 +46,7 @@ $bp3d_option_keys = [
     'bp3d_onboarding_exited',     // Guided setup left before the last step
     'bp3d_onboarding_progress',   // Guided setup progress percentage
     'bp3d_onboarding_redirect',   // Guided setup one-time redirect flag
+    'bp3d_onboarding_redirected', // Guided setup redirect already fired
     'bp3d_imported',              // Import migration flag
     'bp3d_mime_defaults_widened', // One-time upload whitelist widening flag
     'bp3d_elementor_css_ver',     // One-time Elementor CSS regeneration flag

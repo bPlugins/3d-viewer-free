@@ -42,5 +42,11 @@ build/fonts/inter-*.woff2, vendor/bfields/build/fonts/inter-*.woff2
 build/images/posx|negx|posy|negy|posz|negz.*.jpg
     fishermans-bastion-CC-BY-3.0.txt   Fisherman's Bastion by Emil Persson (Humus), CC BY 3.0
 
-Licences kept with their own code: vendor/codestar-framework/assets/fontawesome/LICENSE.txt,
+vendor/codestar-framework/             Codestar Framework 2.3.1, GPLv2
+    LICENSE.txt in that folder; CHANGES.md there lists the changes and the libraries in
+    assets/js/plugins.js: flatpickr 4.6.13 (MIT), Chosen 1.8.7 (MIT), Chosen Order 1.2.1 (MIT),
+    Ajax Chosen (MIT), jQuery Interdependencies (MIT), jQuery serializeObject 2.5.0 (BSD)
+
+Licences kept with their own code: vendor/codestar-framework/LICENSE.txt,
+vendor/codestar-framework/assets/fontawesome/LICENSE.txt,
 vendor/freemius/wordpress-sdk/LICENSE.txt, vendor/bfields/LICENSE.

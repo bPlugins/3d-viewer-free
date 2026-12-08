@@ -22,7 +22,7 @@ const entry = {
     "dokan-vendor": "./src/integrations/dokan/index.ts", // Optional Dokan module
 };
 
-// Fill in the '3d-viewer' text domain on translation calls that have none (e.g. shared ../bpl-tools code).
+// Fill in the '3d-viewer' text domain on any translation call that has none.
 const textDomainPlugin = require.resolve("./tools/babel-plugin-text-domain.js");
 const rules = defaultConfig.module.rules.map((rule) => {
     if (!Array.isArray(rule.use)) return rule;

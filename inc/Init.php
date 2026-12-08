@@ -44,7 +44,7 @@ class Init
             Base\Import::class,
             Shortcode\Shortcode::class,
             Base\ExtendMimeType::class,
-            // Dokan vendor guards; every hook early-returns unless the marketplace module is on.
+            // Dokan vendor guards. RestMetaGuard's write guards apply to every vendor, with the marketplace module on or off.
             Base\Marketplace::class,
             Base\RestMetaGuard::class,
             Base\VendorUploadGuard::class,

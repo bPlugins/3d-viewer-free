@@ -80,8 +80,14 @@ echo "== Public AJAX handlers (review each: no option/transient names or TTLs fr
 report warning "wp_ajax_nopriv handler" "wp_ajax_nopriv_[A-Za-z0-9_]+" '*.php'
 
 echo "== Pro leftovers (Guideline 5: lock CSS, plan flags)"
-report error "Pro-lock CSS (import bpl-tools ProControls per component, not the index)" \
+report error "Pro-lock CSS" \
 	'\.(bplProIdentifier|labelPro|bplProGroupBtn|bplProModal|bPlProAds|bPlAdvertiseCard|radioControlRadioControlPro)\b' '*.css'
+# build/ only: the embedded 3d-viewer-block is built in its own repo.
+while IFS= read -r hit; do
+	[ -z "$hit" ] && continue
+	rest="${hit#*:}"
+	annotate error "${hit%%:*}" "${rest%%:*}" "regression: bpl-tools leftover in build/ (premium notice, Global Colors or unused media controls): ${rest#*:}"
+done < <(grep -rnIoE 'bPlNotice\.premium|bPlColorPalette|openGlobalColors|bPlMediaArea|bPlMediaPlaceholder' "$DIR/build" 2>/dev/null)
 report error "Pro gallery/slider CSS (no slider ships in free)" 'bp3d_slick|\.slick-|\.swiper-|\.splide' '*.css'
 report error "Plan flag in shipped code" '\b(isPremium|isPro)\b' '*.php' '*.js'
 report error "Plan tier value" "'tier'[[:space:]]*=>" '*.php'
@@ -204,6 +210,10 @@ echo "== Hidden and development files"
 while IFS= read -r f; do
 	annotate error "$f" 1 "Hidden or development file in the release"
 done < <(find "$DIR" \( -name '.*' -o -name '*.map' -o -name 'node_modules' -o -name 'phpcs.xml*' -o -name '*.log' \) -not -path "$DIR" | head -20)
+# A file the web server's user cannot read breaks a manual unzip (the Draco decoder was 0640).
+while IFS= read -r f; do
+	annotate error "$f" 1 "File is not world-readable in the release (chmod 644)"
+done < <(find "$DIR" -type f ! -perm -004 | head -20)
 
 if [ "$LINKS" = "--links" ]; then
 	echo "== Readme links (wp.org reports links that return 404)"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer\n"
-"POT-Creation-Date: 2026-12-07T08:50:06+00:00\n"
+"POT-Creation-Date: 2026-12-08T04:49:30+00:00\n"
 "PO-Revision-Date: 2026-11-29 11:58+0000\n"
 "Last-Translator: bPlugins\n"
 "Language-Team: French\n"
@@ -137,7 +137,7 @@ msgstr "Visionneuse de modèles 3D"
 
 #. translators: %s: URL to the settings page.
 #: inc/Addons/ModelViewer.php:109 inc/Field/Viewer.php:194
-#: inc/Woocommerce/ProductMeta.php:112
+#: inc/Woocommerce/ProductMeta.php:135
 #, php-format
 msgid "<strong>Notice:</strong> All 3D file formats are currently disabled for upload. Please enable the formats you need in the <a href=\"%s\" target=\"_blank\">3D Viewer Settings</a>."
 msgstr "<strong>Remarque :</strong> tous les formats de fichiers 3D sont actuellement désactivés pour le téléversement. Veuillez activer les formats dont vous avez besoin dans les <a href=\"%s\" target=\"_blank\">Réglages 3D Viewer</a>."
@@ -149,18 +149,18 @@ msgid "All supported 3D formats (GLB, GLTF, OBJ, STL, FBX, HDR, etc.) are enable
 msgstr "Tous les formats 3D pris en charge (GLB, GLTF, OBJ, STL, FBX, HDR, etc.) sont activés pour le téléversement par défaut. Vous pouvez désactiver n’importe lequel d’entre eux dans les <a href=\"%s\" target=\"_blank\">Réglages 3D Viewer</a>."
 
 #: inc/Addons/ModelViewer.php:130 inc/Base/ViewerListModern.php:155
-#: inc/Field/Viewer.php:236 inc/Woocommerce/ProductMeta.php:165
+#: inc/Field/Viewer.php:236 inc/Woocommerce/ProductMeta.php:188
 #: build/dashboard.js:1 build/fluentcart-admin.js:1
 msgid "Viewer"
 msgstr "Visionneuse"
 
 #: inc/Addons/ModelViewer.php:134 inc/Base/ViewerListModern.php:219
-#: inc/Woocommerce/ProductMeta.php:169
+#: inc/Woocommerce/ProductMeta.php:192
 msgid "Lite"
 msgstr "Lite"
 
 #: inc/Addons/ModelViewer.php:135 inc/Base/ViewerListModern.php:219
-#: inc/Woocommerce/ProductMeta.php:170
+#: inc/Woocommerce/ProductMeta.php:193
 msgid "Advanced"
 msgstr "Avancée"
 
@@ -198,7 +198,7 @@ msgid "Legacy"
 msgstr "Ancienne"
 
 #: inc/Addons/ModelViewer.php:163 inc/Field/Viewer.php:286
-#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
+#: build/blocks/3d-viewer/index.js:1
 msgid "Custom"
 msgstr "Personnalisée"
 
@@ -298,7 +298,7 @@ msgid "Exposure"
 msgstr "Exposition"
 
 #: inc/Addons/ModelViewer.php:315 inc/Field/Viewer.php:484
-#: inc/Woocommerce/ProductMeta.php:204 build/blocks/3d-viewer/index.js:1
+#: inc/Woocommerce/ProductMeta.php:229 build/blocks/3d-viewer/index.js:1
 #: build/dokan-vendor.js:1
 msgid "Enable AR"
 msgstr "Activer la RA"
@@ -350,27 +350,27 @@ msgstr "Couleur d’arrière-plan"
 msgid "Select a model to preview it here."
 msgstr "Sélectionnez un modèle pour le prévisualiser ici."
 
-#: inc/admin.php:168
+#: inc/admin.php:167
 msgid "Help & Demos - 3D Viewer"
 msgstr "Aide et démos - 3D Viewer"
 
-#: inc/admin.php:169
+#: inc/admin.php:168
 msgid "Help & Demos"
 msgstr "Aide et démos"
 
-#: inc/admin.php:179
+#: inc/admin.php:178
 msgid "Pricing - 3D Viewer"
 msgstr ""
 
-#: inc/admin.php:180 build/dashboard.js:1
+#: inc/admin.php:179 build/dashboard.js:1
 msgid "Pricing"
 msgstr "Tarification"
 
-#: inc/admin.php:194 inc/admin.php:208
+#: inc/admin.php:193 inc/admin.php:207
 msgid "Guided Setup - 3D Viewer"
 msgstr "Configuration guidée - 3D Viewer"
 
-#: inc/admin.php:195 build/dashboard.js:1
+#: inc/admin.php:194 build/dashboard.js:1
 msgid "Guided Setup"
 msgstr "Configuration guidée"
 
@@ -470,11 +470,15 @@ msgstr "En savoir plus"
 msgid "Keep the new interface"
 msgstr "Conserver la nouvelle interface"
 
-#: inc/Base/AdminUi.php:421
+#: inc/Base/AdminUi.php:375 inc/Base/AdminUi.php:376
+msgid "Dismiss this notice."
+msgstr ""
+
+#: inc/Base/AdminUi.php:425
 msgid "The 3D Viewer settings on this page were not saved: the admin interface was switched while the page was open. Make those changes again."
 msgstr "Les réglages 3D Viewer de cette page n’ont pas été enregistrés : l’interface d’administration a été changée pendant que la page était ouverte. Refaites ces modifications."
 
-#: inc/Base/EnqueueAssets.php:113 inc/Base/PostTypeModelViewer.php:298
+#: inc/Base/EnqueueAssets.php:120 inc/Base/PostTypeModelViewer.php:298
 msgid "Copy and paste this shortcode into your posts, pages and widget"
 msgstr "Copiez et collez ce code court dans vos publications, pages et widgets"
 
@@ -569,7 +573,12 @@ msgstr ""
 msgid "3D Viewer Options."
 msgstr "Options de 3D Viewer."
 
-#: inc/Base/PostTypeModelViewer.php:334 build/admin-preview.js:1
+#: inc/Base/PostTypeModelViewer.php:302 build/admin-preview.js:1
+#: build/blocks/3d-viewer/index.js:1
+msgid "Copied"
+msgstr "Copié"
+
+#: inc/Base/PostTypeModelViewer.php:335 build/admin-preview.js:1
 msgid "Live Preview"
 msgstr "Aperçu en direct"
 
@@ -815,7 +824,7 @@ msgid "New viewers open in the block editor. Off uses the 3D Viewer form. Existi
 msgstr "Les nouvelles visionneuses s’ouvrent dans l’éditeur de blocs. Désactivé : le formulaire 3D Viewer est utilisé. Les visionneuses existantes conservent l’éditeur avec lequel elles ont été créées."
 
 #. translators: 1: 3D file extension, 2: URL to the settings page.
-#: inc/Field/Viewer.php:204 inc/Woocommerce/ProductMeta.php:122
+#: inc/Field/Viewer.php:204 inc/Woocommerce/ProductMeta.php:145
 #, php-format
 msgid "<strong>Warning:</strong> The uploaded 3D model format (.%1$s) is currently disabled. Please enable it in the <a href=\"%2$s\" target=\"_blank\">3D Viewer Settings</a> to ensure it loads properly."
 msgstr "<strong>Attention :</strong> le format du modèle 3D téléversé (.%1$s) est actuellement désactivé. Veuillez l’activer dans les <a href=\"%2$s\" target=\"_blank\">Réglages 3D Viewer</a> pour qu’il se charge correctement."
@@ -832,7 +841,7 @@ msgstr "Choisissez entre les modes de visionneuse Lite et avancée. Lite est opt
 msgid "Upload Source"
 msgstr "Téléverser la source"
 
-#: inc/Field/Viewer.php:254 inc/Woocommerce/ProductMeta.php:180
+#: inc/Field/Viewer.php:254 inc/Woocommerce/ProductMeta.php:203
 msgid "3D Source"
 msgstr "Source 3D"
 
@@ -981,7 +990,7 @@ msgstr "Affiche le pourcentage de chargement pendant le chargement du modèle 3D
 msgid "Enables AR (Augmented Reality) so visitors can view the 3D model in their real environment on supported devices."
 msgstr "Active la RA (réalité augmentée) pour que les visiteurs puissent voir le modèle 3D dans leur environnement réel sur les appareils compatibles."
 
-#: inc/Field/Viewer.php:496 inc/Woocommerce/ProductMeta.php:181
+#: inc/Field/Viewer.php:496 inc/Woocommerce/ProductMeta.php:204
 msgid "Upload Model Or Input Valid Model url"
 msgstr "Téléversez un modèle ou saisissez une URL de modèle valide"
 
@@ -989,7 +998,7 @@ msgstr "Téléversez un modèle ou saisissez une URL de modèle valide"
 msgid "Specifies the iOS-specific model file (.usdz) used for viewing the 3D model in AR on Apple devices."
 msgstr "Indique le fichier de modèle spécifique à iOS (.usdz) utilisé pour afficher le modèle 3D en RA sur les appareils Apple."
 
-#: inc/Field/Viewer.php:498 inc/Woocommerce/ProductMeta.php:183
+#: inc/Field/Viewer.php:498 inc/Woocommerce/ProductMeta.php:206
 msgid "Paste a URL or upload a file"
 msgstr "Collez une URL ou téléversez un fichier"
 
@@ -1080,7 +1089,7 @@ msgid "Shown while the 3D model loads."
 msgstr "Affichée pendant le chargement du modèle 3D."
 
 #: inc/Integrations/Dokan/ClassicForm.php:182
-#: inc/Woocommerce/ProductMeta.php:213 build/dokan-vendor.js:1
+#: inc/Woocommerce/ProductMeta.php:238 build/dokan-vendor.js:1
 msgid "USDZ model (iOS AR)"
 msgstr "Modèle USDZ (RA iOS)"
 
@@ -1120,7 +1129,7 @@ msgid "Set by the marketplace admin"
 msgstr "Défini par l’administrateur de la place de marché"
 
 #: inc/Integrations/Dokan/ClassicForm.php:273
-#: inc/Woocommerce/ProductMeta.php:254 build/dokan-vendor.js:1
+#: inc/Woocommerce/ProductMeta.php:279 build/dokan-vendor.js:1
 #: build/fluentcart-admin.js:1
 msgid "Background"
 msgstr "Arrière-plan"
@@ -1251,17 +1260,17 @@ msgid "the file is larger than %s MB."
 msgstr "le fichier dépasse %s Mo."
 
 #: inc/Integrations/Dokan/VendorPolicy.php:100
-#: inc/Woocommerce/ProductMeta.php:221 3d-viewer-block/build/index.js:1
+#: inc/Woocommerce/ProductMeta.php:246 3d-viewer-block/build/index.js:1
 msgid "None"
 msgstr "Aucun"
 
 #: inc/Integrations/Dokan/VendorPolicy.php:101
-#: inc/Woocommerce/ProductMeta.php:222
+#: inc/Woocommerce/ProductMeta.php:247
 msgid "Top of the product image"
 msgstr "Au-dessus de l’image du produit"
 
 #: inc/Integrations/Dokan/VendorPolicy.php:102
-#: inc/Woocommerce/ProductMeta.php:223
+#: inc/Woocommerce/ProductMeta.php:248
 msgid "Bottom of the product image"
 msgstr "En dessous de l’image du produit"
 
@@ -1318,7 +1327,7 @@ msgstr "Afficher des modèles 3D sur les pages produit FluentCart."
 msgid "Each product picks its model under 3D Model in the FluentCart product editor. Default is Enable."
 msgstr "Chaque produit choisit son modèle sous Modèle 3D dans l’éditeur de produit FluentCart. Par défaut : Activer."
 
-#: inc/Integrations/FluentCart/Storefront.php:182
+#: inc/Integrations/FluentCart/Storefront.php:187
 msgid "View the 3D model"
 msgstr "Voir le modèle 3D"
 
@@ -1326,87 +1335,87 @@ msgstr "Voir le modèle 3D"
 msgid "This 3D viewer has no model yet."
 msgstr "Cette visionneuse 3D n’a pas encore de modèle."
 
-#: inc/Woocommerce/ProductMeta.php:56
+#: inc/Woocommerce/ProductMeta.php:79
 msgid "3D Product Settings"
 msgstr "Réglages 3D du produit"
 
 #. translators: %s: URL to the settings page.
-#: inc/Woocommerce/ProductMeta.php:141
+#: inc/Woocommerce/ProductMeta.php:164
 #, php-format
 msgid "Uploading 3D files (GLB, GLTF, OBJ, STL, FBX, HDR, etc.) is allowed by default. You can turn any format off in the <a href=\"%s\" target=\"_blank\">3D Viewer Settings</a>."
 msgstr "Le téléversement de fichiers 3D (GLB, GLTF, OBJ, STL, FBX, HDR, etc.) est autorisé par défaut. Vous pouvez désactiver n’importe quel format dans les <a href=\"%s\" target=\"_blank\">Réglages 3D Viewer</a>."
 
-#: inc/Woocommerce/ProductMeta.php:153
+#: inc/Woocommerce/ProductMeta.php:176
 msgid "Support"
 msgstr "Support"
 
-#: inc/Woocommerce/ProductMeta.php:154
+#: inc/Woocommerce/ProductMeta.php:177
 msgid "Please leave a message if you encounter any issues on the product page."
 msgstr "Laissez-nous un message si vous rencontrez un problème sur la page produit."
 
-#: inc/Woocommerce/ProductMeta.php:155
+#: inc/Woocommerce/ProductMeta.php:178
 msgid "Support Center"
 msgstr "Centre d’assistance"
 
-#: inc/Woocommerce/ProductMeta.php:166
+#: inc/Woocommerce/ProductMeta.php:189
 msgid "Lite shows GLB and glTF models and supports AR. Advanced also opens OBJ, STL, FBX, STEP, 3DS, DAE, 3MF, WRL, PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM."
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:182
+#: inc/Woocommerce/ProductMeta.php:205
 msgid "Upload or paste a model URL. Use GLB or glTF with the Lite viewer; the Advanced viewer also opens the other 3D formats."
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:190
+#: inc/Woocommerce/ProductMeta.php:214
 msgid "3D Poster"
 msgstr "Image de couverture 3D"
 
-#: inc/Woocommerce/ProductMeta.php:191
+#: inc/Woocommerce/ProductMeta.php:215
 msgid "Upload Poster Or Input Valid poster/image url"
 msgstr "Téléversez une image de couverture ou saisissez une URL d’image valide"
 
-#: inc/Woocommerce/ProductMeta.php:192
+#: inc/Woocommerce/ProductMeta.php:216
 msgid "Paste a URL or upload an image"
 msgstr "Collez une URL ou téléversez une image"
 
-#: inc/Woocommerce/ProductMeta.php:193
+#: inc/Woocommerce/ProductMeta.php:217
 msgid "This image will display until the model is either loaded or fails to load."
 msgstr "Cette image s’affiche jusqu’à ce que le modèle soit chargé ou que son chargement échoue."
 
-#: inc/Woocommerce/ProductMeta.php:205
+#: inc/Woocommerce/ProductMeta.php:230
 msgid "Let visitors view the model in their own space on supported devices."
 msgstr "Permet aux visiteurs de voir le modèle dans leur propre espace sur les appareils compatibles."
 
-#: inc/Woocommerce/ProductMeta.php:214
+#: inc/Woocommerce/ProductMeta.php:239
 msgid "Optional .usdz file used for AR on iPhone and iPad."
 msgstr "Fichier .usdz facultatif utilisé pour la RA sur iPhone et iPad."
 
-#: inc/Woocommerce/ProductMeta.php:224
+#: inc/Woocommerce/ProductMeta.php:249
 msgid "Replace Product Image with 3D"
 msgstr "Remplacer l’image du produit par la 3D"
 
-#: inc/Woocommerce/ProductMeta.php:225
+#: inc/Woocommerce/ProductMeta.php:250
 msgid "Show 3D on First Image of Woocommerce Gallery"
 msgstr "Afficher la 3D sur la première image de la galerie WooCommerce"
 
 #. translators: %s: stored viewer position key.
-#: inc/Woocommerce/ProductMeta.php:232
+#: inc/Woocommerce/ProductMeta.php:257
 #, php-format
 msgid "%s (saved earlier)"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:241
+#: inc/Woocommerce/ProductMeta.php:266
 msgid "3D Viewer Position"
 msgstr "Position de la visionneuse 3D"
 
-#: inc/Woocommerce/ProductMeta.php:242
+#: inc/Woocommerce/ProductMeta.php:267
 msgid "Select the position of the viewer"
 msgstr "Sélectionnez la position de la visionneuse"
 
-#: inc/Woocommerce/ProductMeta.php:255
+#: inc/Woocommerce/ProductMeta.php:280
 msgid "Set Background color"
 msgstr "Définir la couleur d’arrière-plan"
 
-#: inc/Woocommerce/SingleProduct.php:187
+#: inc/Woocommerce/SingleProduct.php:188
 msgid "Awaiting product image"
 msgstr "En attente de l’image du produit"
 
@@ -1436,30 +1445,6 @@ msgstr ""
 
 #: 3d-viewer-block/build/index.js:1
 msgid "Edit Image:"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
-msgid "Palette"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
-msgid "Global Colors"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
-msgid "Customize"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
-msgid "Theme Colors"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
-msgid "Reset"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1 build/blocks/3d-viewer/index.js:1
-msgid "Color:"
 msgstr ""
 
 #: 3d-viewer-block/build/index.js:1
@@ -1954,15 +1939,15 @@ msgstr "Réduire l’aperçu"
 msgid "Upload a 3D model in the Model tab to see a live preview here."
 msgstr "Téléversez un modèle 3D dans l’onglet Modèle pour voir un aperçu en direct ici."
 
-#: build/admin-preview.js:1
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
 msgid "Desktop"
 msgstr "Ordinateur"
 
-#: build/admin-preview.js:1
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
 msgid "Tablet"
 msgstr "Tablette"
 
-#: build/admin-preview.js:1
+#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
 msgid "Mobile"
 msgstr "Mobile"
 
@@ -1985,10 +1970,6 @@ msgstr "Aperçu en direct du modèle"
 #: build/admin-preview.js:1
 msgid "Copy shortcode"
 msgstr "Copier le code court"
-
-#: build/admin-preview.js:1 build/blocks/3d-viewer/index.js:1
-msgid "Copied"
-msgstr "Copié"
 
 #: build/admin-preview.js:1
 msgid "Open a larger preview"
@@ -2051,6 +2032,10 @@ msgid "All 3D file formats are currently disabled for upload. Please enable them
 msgstr "Tous les formats de fichiers 3D sont actuellement désactivés pour le téléversement. Veuillez les activer dans les réglages."
 
 #: build/blocks/3d-viewer/index.js:1
+msgid "The uploaded 3D model format (.%s) is currently disabled. Please enable it in settings."
+msgstr ""
+
+#: build/blocks/3d-viewer/index.js:1
 msgid "Notice: "
 msgstr "Remarque : "
 
@@ -2096,6 +2081,14 @@ msgstr "Fonctionnalités Premium"
 
 #: build/blocks/3d-viewer/index.js:1
 msgid "Multiple models, tone mapping and textures come with 3D Viewer Pro."
+msgstr ""
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Color:"
+msgstr ""
+
+#: build/blocks/3d-viewer/index.js:1
+msgid "Reset"
 msgstr ""
 
 #: build/blocks/3d-viewer/index.js:1

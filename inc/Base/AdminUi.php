@@ -361,7 +361,7 @@ final class AdminUi
         }
 
         printf(
-            '<div class="notice notice-info bp3d-admin-ui-notice"><p><strong>%s</strong> %s <a href="%s" target="_blank" rel="noopener">%s</a></p><p><a class="button button-primary" href="%s">%s</a> <a class="button" href="%s">%s</a></p></div>',
+            '<div class="notice notice-info bp3d-admin-ui-notice"><p><strong>%s</strong> %s <a href="%s" target="_blank" rel="noopener">%s</a></p><p><a class="button button-primary" href="%s">%s</a> <a class="button" href="%s">%s</a></p><a class="notice-dismiss bp3d-admin-ui-dismiss" href="%s" title="%s"><span class="screen-reader-text">%s</span></a></div>',
             esc_html__('3D Viewer has a new interface.', '3d-viewer'),
             esc_html__('Your settings and viewers have not changed. If you prefer the previous screens, you can switch back now or at any time from 3D Viewer → Settings.', '3d-viewer'),
             esc_url(self::DOCS_URL),
@@ -369,7 +369,11 @@ final class AdminUi
             esc_url(self::switchUrl(self::MODERN, self::here())),
             esc_html__('Keep the new interface', '3d-viewer'),
             esc_url(self::switchUrl(self::CLASSIC, self::here())),
-            esc_html__('Switch to the classic interface', '3d-viewer')
+            esc_html__('Switch to the classic interface', '3d-viewer'),
+            // Dismissing records the interface in use, so the notice never returns; a plain link, so it works with no JavaScript.
+            esc_url(self::switchUrl(self::MODERN, self::here())),
+            esc_attr__('Dismiss this notice.', '3d-viewer'),
+            esc_html__('Dismiss this notice.', '3d-viewer')
         );
     }
 
@@ -423,7 +427,7 @@ final class AdminUi
     }
 
     /** Same test as ProductMetaPro: only an explicit '0' turns the Woo integration off. */
-    private static function wooOff(): bool
+    public static function wooOff(): bool
     {
         $settings = get_option('_bp3d_settings_', []);
 
@@ -470,7 +474,9 @@ final class AdminUi
             // bfields gives a titled content row a fixed title column; this one lays out like a toggle row.
             . '.bfields-app .bfields-row.bfields-row--titled:has(.bp3d-admin-ui-switch)>.bfields-row__main{flex:1 1 auto}'
             . '.bfields-app .bfields-row.bfields-row--titled:has(.bp3d-admin-ui-switch)>.bfields-row__control{flex:none}'
-            . '#major-publishing-actions .bp3d-admin-ui-row{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid #dcdcde}';
+            . '#major-publishing-actions .bp3d-admin-ui-row{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid #dcdcde}'
+            . '#wpbody-content .notice.bp3d-admin-ui-notice{position:relative;padding-inline-end:44px!important}'
+            . '.bp3d-admin-ui-notice .bp3d-admin-ui-dismiss{text-decoration:none}';
 
         wp_register_style('bp3d-admin-ui', false, [], BP3D_VERSION);
         wp_enqueue_style('bp3d-admin-ui');

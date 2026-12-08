@@ -21,12 +21,15 @@ interface ModelViewerProps {
  * change made after that pass rejects with nothing to catch it. Checking the
  * URL here keeps a broken one from ever reaching the element.
  */
-const useResolvableImage = (url: string): string => {
-    const [resolved, setResolved] = useState('');
+const needsCheck = (url: string): boolean => !!url && url.includes('/');
+
+// null while the first check is pending, so the model can wait for it.
+const useResolvableImage = (url: string): string | null => {
+    const [resolved, setResolved] = useState<string | null>(() => (needsCheck(url) ? null : url));
 
     useEffect(() => {
         // `legacy` and `neutral` are model-viewer keywords, not fetchable URLs.
-        if (!url || !url.includes('/')) {
+        if (!needsCheck(url)) {
             setResolved(url);
             return;
         }
@@ -61,8 +64,12 @@ const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
     const [loadFailed, setLoadFailed] = useState(false);
 
     const modelPoster = matchProtocol(currentModel?.poster)
-    const environmentImage = useResolvableImage(matchProtocol(currentModel?.environmentImage || attributes.environmentImage));
-    const skyboxImage = useResolvableImage(matchProtocol(currentModel?.skyboxImage || attributes.skyboxImage));
+    const checkedEnvironment = useResolvableImage(matchProtocol(currentModel?.environmentImage || attributes.environmentImage));
+    const checkedSkybox = useResolvableImage(matchProtocol(currentModel?.skyboxImage || attributes.skyboxImage));
+    const environmentImage = checkedEnvironment || '';
+    const skyboxImage = checkedSkybox || '';
+    // The model loads once both checks are in: started earlier, it shows on the background color and the skybox arrives after it.
+    const imagesChecked = checkedEnvironment !== null && checkedSkybox !== null;
 
 
     const toggleAttr = (selector: any, condition: boolean, attribute: string, value: string) => {
@@ -211,7 +218,7 @@ const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
 
     return (
         <>
-            <model-viewer loading={loading ? loading : "auto"} camera-controls ref={attachViewer} data-js-focus-visible poster={modelPoster} src={matchProtocol(modelSrc)} alt="A 3D model" environment-image={environmentImage || undefined} skybox-image={skyboxImage || undefined} skybox-height={skyboxImage ? (currentModel?.skyboxHeight || '0m') : undefined} ar={currentModel.arEnabled || false} ar-placement={currentModel.arPlacement || 'floor'} >
+            <model-viewer loading={loading ? loading : "auto"} camera-controls ref={attachViewer} data-js-focus-visible poster={modelPoster} src={imagesChecked ? matchProtocol(modelSrc) : undefined} alt="A 3D model" environment-image={environmentImage || undefined} skybox-image={skyboxImage || undefined} skybox-height={skyboxImage ? (currentModel?.skyboxHeight || '0m') : undefined} ar={currentModel.arEnabled || false} ar-placement={currentModel.arPlacement || 'floor'} >
 
                 <span slot="interaction-prompt" style={{ display: 'none' }}></span>
                 <span slot="ar-button"></span>

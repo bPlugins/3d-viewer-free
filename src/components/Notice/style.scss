@@ -1,0 +1,35 @@
+.bPlNotice {
+	font-size: 12px;
+	line-height: 1.4;
+	font-weight: 400;
+	display: flex;
+	gap: 8px;
+	box-sizing: border-box;
+	padding: 6px 8px 6px 10px;
+	border-left: 3px solid transparent;
+	border-radius: 0;
+
+	&.info {
+		color: #146ef5;
+		background-color: #146ef50a;
+		border-left-color: #146ef5;
+	}
+
+	&.success {
+		color: #047857;
+		background-color: #10b9810d;
+		border-left-color: #10b981;
+	}
+
+	&.warning {
+		color: #92400e;
+		background-color: #f59e0b0d;
+		border-left-color: #f59e0b;
+	}
+
+	&.danger {
+		color: #be123c;
+		background-color: #f43f5e0d;
+		border-left-color: #f43f5e;
+	}
+}

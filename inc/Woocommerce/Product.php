@@ -154,10 +154,11 @@ class Product
     {
         global $product;
 
-        if (!$product || !$product->get_id()) {
+        // Outside the loop WordPress sets this global to the product's slug.
+        if (!is_object($product) || !method_exists($product, 'get_id') || !$product->get_id()) {
             return '';
         }
-        
+
         $meta = Utils::getPostMeta($product->get_id(), '_bp3d_product_');
         $modelData = $meta('all');
 
@@ -194,6 +195,11 @@ class Product
 
         if (($finalData['currentViewer'] ?? '') === 'O3DViewer') {
             wp_enqueue_script('bp3d-lib-o3dviewer');
+        } elseif (self::moduleTooLate()) {
+            if (!wp_script_is('bp3d-lib-model-viewer', 'registered')) {
+                wp_register_script('bp3d-lib-model-viewer', BP3D_DIR . 'public/js/model-viewer.latest.min.js', [], BP3D_VERSION, true);
+            }
+            wp_enqueue_script('bp3d-lib-model-viewer');
         } else {
             wp_enqueue_script_module('bp3d-lib-model-viewer');
             do_action('bp3d_script_module_enqueued');
@@ -207,6 +213,17 @@ class Product
 
         echo wp_kses_post($content);
         return '';
+    }
+
+    /**
+     * Before WordPress 6.9 a block theme prints script modules in wp_head only, so the footer viewer
+     * loads model-viewer through the classic handle (EnqueueAssets::addModuleTypeAttribute() makes it a module tag).
+     */
+    private static function moduleTooLate(): bool
+    {
+        return did_action('wp_head')
+            && function_exists('wp_is_block_theme') && wp_is_block_theme()
+            && version_compare(get_bloginfo('version'), '6.9', '<');
     }
 
 }

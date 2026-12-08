@@ -204,7 +204,7 @@ class ExtendMimeType
             }
 
             // Hardening: markup renamed to a model extension would be sniffed as HTML/SVG when served without a content type.
-            if (self::isMarkup($file, $real_mime)) {
+            if (self::isMarkup($file, $real_mime, $ext)) {
                 return $reject;
             }
 
@@ -231,27 +231,42 @@ class ExtendMimeType
         return false;
     }
 
-    private static function isMarkup(string $file, ?string $real_mime): bool
+    private static function isMarkup(string $file, ?string $real_mime, string $ext = ''): bool
     {
         $markup = ['text/html', 'application/xhtml+xml', 'image/svg+xml', 'application/javascript', 'application/x-javascript', 'text/javascript', 'application/ecmascript'];
         if ($real_mime !== null && in_array(strtolower($real_mime), $markup, true)) {
             return true;
         }
 
-        $head = is_readable($file) ? (string) file_get_contents($file, false, null, 0, 1024) : '';
+        $head = is_readable($file) ? (string) file_get_contents($file, false, null, 0, 4096) : '';
         $utf16 = (bool) preg_match('/^(\xFF\xFE|\xFE\xFF|<\x00|\x00<)/', $head);
         if ($utf16) {
             $head = str_replace("\0", '', $head);
         }
 
-        if (preg_match(self::MARKUP_TAGS, $head)) {
+        if (preg_match(self::MARKUP_TAGS, substr($head, 0, 1024))) {
             return true;
         }
 
-        // Served as XML, a model (DAE) is parsed to the end, so it is checked to the end; binary models only face sniffing, which reads the head.
-        $text = ltrim((string) preg_replace('/^(\xEF\xBB\xBF|\xFF\xFE|\xFE\xFF)/', '', $head));
-        return '' !== $text && '<' === $text[0] && self::xmlHasMarkup($file, $utf16);
+        // Whitespace as a browser skips it before sniffing: PHP's default trim leaves the form feed.
+        $text = ltrim((string) preg_replace('/^(\xEF\xBB\xBF|\xFF\xFE|\xFE\xFF)/', '', $head), " \t\n\r\0\x0B\x0C");
+        if ('' === $text || '<' !== $text[0]) {
+            return false;
+        }
+
+        // Only the XML model formats may open with a tag; anything else that sniffs as HTML is refused outright.
+        if (!in_array($ext, self::XML_MODEL_EXTENSIONS, true) && preg_match(self::SNIFFED_AS_HTML, $text)) {
+            return true;
+        }
+
+        // Served as XML, a model (DAE) is parsed to the end, so it is checked to the end.
+        return self::xmlHasMarkup($file, $utf16);
     }
+
+    private const XML_MODEL_EXTENSIONS = ['dae', 'amf', '3dml'];
+
+    /** The openings a browser's MIME sniffing reads as HTML when the server sends no content type. */
+    private const SNIFFED_AS_HTML = '/^<(?:!--|(?:!doctype\s+html|html|head|script|iframe|h1|div|font|table|a|style|title|b|body|br|p)[\s>])/i';
 
     /** Tags no 3D format uses, with or without a namespace prefix (<h:script>); XML models (DAE) have none of them. */
     private const MARKUP_TAGS = '/<\s*(!doctype\s+html|(?:[\w.-]+:)?(html|body|script|iframe|svg|object|embed|img|div|style|a\s+href))\b/i';

@@ -40,13 +40,18 @@ function bp3d_premium_is_active(): bool
 
 /**
  * Flag a single, explicit activation so the next admin page can open the guided setup once.
- * Bulk, network-wide and WP-CLI activations never redirect; the flag holds the activation time.
+ * Bulk, network-wide, WP-CLI, AJAX and REST activations never redirect; the flag holds the activation time.
  */
 function bp3d_flag_onboarding_redirect($network_wide = false)
 {
-    // phpcs:ignore WordPress.Security.NonceVerification -- Read-only check; WordPress verified the activation request.
-    $bulk = isset($_REQUEST['action']) && in_array($_REQUEST['action'], ['activate-selected', 'activate-multi'], true);
-    if ($network_wide || $bulk || (defined('WP_CLI') && WP_CLI) || wp_doing_ajax() || bp3d_premium_is_active()) {
+    // The bulk menu below the plugins table posts its choice as action2.
+    $bulk = false;
+    foreach (['action', 'action2'] as $bp3d_key) {
+        // phpcs:ignore WordPress.Security.NonceVerification -- Read-only check; WordPress verified the activation request.
+        $bulk = $bulk || (isset($_REQUEST[$bp3d_key]) && in_array(sanitize_key(wp_unslash($_REQUEST[$bp3d_key])), ['activate-selected', 'activate-multi'], true));
+    }
+    $rest = defined('REST_REQUEST') && REST_REQUEST;
+    if ($network_wide || $bulk || $rest || (defined('WP_CLI') && WP_CLI) || wp_doing_ajax() || bp3d_premium_is_active()) {
         return;
     }
     update_option('bp3d_onboarding_redirect', time(), false);
@@ -86,8 +91,8 @@ if (!function_exists('bp3d_fs') && !bp3d_premium_is_active()) {
                 'type' => 'plugin',
                 'public_key' => 'pk_5e6ce3f226c86e3b975b59ed84d6a',
                 'is_premium' => false,
-                // If your plugin is a serviceware, set this option to false.
-                'has_affiliation' => 'selected',
+                // Off: Freemius's affiliate notice shows on every admin page and its page calls api.freemius.com without opt-in.
+                'has_affiliation' => false,
                 'menu' => array(
                     'slug' => 'edit.php?post_type=bp3d-model-viewer',
                     'first-path' => 'edit.php?post_type=bp3d-model-viewer&page=3d-viewer',
@@ -111,6 +116,13 @@ if (!function_exists('bp3d_fs') && !bp3d_premium_is_active()) {
         return admin_url('edit.php?post_type=bp3d-model-viewer&page=3d-viewer#/pricing');
     });
     bp3d_fs()->add_filter('is_pricing_page_visible', '__return_false');
+    // No Freemius promo notices across wp-admin.
+    bp3d_fs()->add_filter('show_affiliate_program_notice', '__return_false');
+    bp3d_fs()->add_filter('show_trial', '__return_false');
+    // Own icon for the opt-in screen: without it Freemius downloads one on localhost sites.
+    bp3d_fs()->add_filter('plugin_icon', function () {
+        return BP3D_PATH . 'admin/images/onboarding/logo-mark.png';
+    });
     // Without opt-in, a submitted deactivation reason is sent on delete (with name and email unless anonymous); ask only opted-in admins.
     bp3d_fs()->add_filter('show_deactivation_feedback_form', function () {
         return bp3d_fs()->is_registered() && !Freemius::is_deactivation_snoozed();

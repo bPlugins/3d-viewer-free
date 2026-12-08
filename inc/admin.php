@@ -165,7 +165,7 @@ class BP3DAdmin
         $this->dashboard_hook = (string) add_submenu_page(
             'edit.php?post_type=bp3d-model-viewer',
             __('Help & Demos - 3D Viewer', '3d-viewer'),
-            '<span style="color: #f18500;">' . __('Help & Demos', '3d-viewer') . '</span>',
+            esc_html__('Help & Demos', '3d-viewer'),
             'edit_posts',
             '3d-viewer',
             [$this, 'render_dashboard_page'],

@@ -1,5 +1,5 @@
 name: Build plugin zip
-description: Production build of 3d-viewer/zip/3d-viewer.zip. Expects 3d-viewer and bpl-tools checked out side by side.
+description: Production build of 3d-viewer/zip/3d-viewer.zip. Expects the plugin checked out in 3d-viewer/.
 
 runs:
   using: composite

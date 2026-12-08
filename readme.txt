@@ -1,5 +1,5 @@
 === 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce ===
-Contributors: bplugins, abuhayat, shehabulislam, freemius, farazi1
+Contributors: bplugins, abuhayat, shehabulislam, farazi1
 Tags: 3d product viewer, 3d model viewer, woocommerce, augmented reality, glb
 Requires at least: 6.5
 Tested up to: 7.1
@@ -255,7 +255,7 @@ Contact us through [bPlugins support](https://bplugins.com/support/) for help, f
 
 == Source Code ==
 
-The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.3`). To build it, clone [bpl-tools](https://github.com/bPlugins/bpl-tools) next to the plugin folder, then run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`, version in `3d-viewer-block/VERSION`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) (tag `v` plus that version), with the same bpl-tools next to its folder, by `npm install` and `npm run build`, then copied in with `npm run embed:free`.
+The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.3`). To build it, run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`, version in `3d-viewer-block/VERSION`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) (tag `v` plus that version), with [bpl-tools](https://github.com/bPlugins/bpl-tools) next to its folder, by `npm install` and `npm run build`, then copied in with `npm run embed:free`.
 
 == External Services ==
 
@@ -339,7 +339,7 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * **Source:** Premium edition from [https://codestarframework.com/](https://codestarframework.com/); readable code ships in this folder. Free edition: [GitHub](https://github.com/Codestar/codestar-framework)
 * **License:** GPLv2 – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
 * **Purpose:** The classic admin interface.
-* **Changes in this copy:** Font Awesome 7.3.1 ships in `assets/fontawesome/` (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; flatpickr is updated to 4.6.13; AJAX, backup and metabox handlers check capability and nonce, and the ajax select runs only the data source its field signed; every output is escaped where it is printed; output CSS goes through wp_add_inline_style(); its assets load only on screens that show its fields. The welcome page, the unused map, typography, code editor, icon and link fields, and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes are left out.
+* **Changes in this copy:** Font Awesome 7.3.1 ships in `assets/fontawesome/` (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; flatpickr is updated to 4.6.13; AJAX, backup and metabox handlers check capability and nonce, and the ajax select runs only the data source its field signed; every output is escaped where it is printed; output CSS goes through wp_add_inline_style(); its assets load only on screens that show its fields. The welcome page, the unused map, typography, code editor, icon and link fields, and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes are left out. `CHANGES.md` in that folder lists every change and the libraries inside it.
 
 = bfields 1.1.5 =
 
@@ -351,7 +351,7 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 
 = bpl-tools =
 
-* **Used in:** `build/blocks/3d-viewer/index.js` (compiled in)
+* **Used in:** `3d-viewer-block/build/` (compiled in)
 * **Source:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools) (commit `4f63ee3`)
 * **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Purpose:** Shared block editor controls.
@@ -400,6 +400,7 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * New: Show Loading Percentage option for classic viewers and WooCommerce products.
 * Fixed: The loading percentage counts up while the model loads (it stayed at 0%).
 * Fixed: The "Merge with first image" position respects the WooCommerce on/off switch.
+* Fixed: Blocks from before 1.8.9 keep their desktop height after a tablet or mobile size edit.
 * Fixed: The Progress bar switch shows or hides the loader.
 * Fixed: Zoom on/off works for the Advanced viewer in the Elementor widget.
 * Update: The unused Decoder and WooCommerce gallery item selector settings are removed; Draco models still load.

@@ -4,6 +4,7 @@ import { version } from 'react-dom' // don't remove this line
 import './style.scss';
 import FrontEnd from './Components/Common/FrontEnd';
 import { safeStyleAttributes } from '../../utils/safeStyles';
+import jsonParse from '../../utils/jsonParse';
 
 //@ts-ignore
 const { createRoot } = window.ReactDOM;
@@ -13,7 +14,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const blocks = document.querySelectorAll('.wp-block-b3dviewer-modelviewer')
 
     blocks.forEach(block => {
-        const attributes = safeStyleAttributes(JSON.parse(block.getAttribute('data-attributes') || '{}'))
+        // A block with unreadable attributes is skipped, so the others on the page still mount.
+        const parsed = jsonParse<Record<string, any>>(block.getAttribute('data-attributes') || '{}');
+        if (!parsed) return;
+        const attributes = safeStyleAttributes(parsed)
 
         createRoot(block).render(<FrontEnd attributes={attributes} />);
 

@@ -38,6 +38,9 @@ class Onboarding
     /** Option set at activation, consumed by the one-time redirect. */
     const REDIRECT_KEY = 'bp3d_onboarding_redirect';
 
+    /** Option recording that the redirect has fired once; a later activation never redirects again. */
+    const REDIRECTED_KEY = 'bp3d_onboarding_redirected';
+
     /** Capability required to reach the wizard. */
     const CAPABILITY = 'manage_options';
 
@@ -258,6 +261,13 @@ class Onboarding
             return;
         }
 
+        // Never hijack a bulk activation — WP.org guideline. Checked first, so a pending opt-in can't keep the flag for a later page.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only presence check; it only drops the redirect.
+        if (isset($_GET['activate-multi'])) {
+            delete_option(self::REDIRECT_KEY);
+            return;
+        }
+
         // Freemius shows its opt-in screen on activation, and the flag outlives
         // the request, so there is no need to race it — leave the flag alone
         // until the user has answered rather than redirecting over the top of
@@ -266,13 +276,12 @@ class Onboarding
             return;
         }
 
-        delete_option(self::REDIRECT_KEY);
-
-        // Never hijack a bulk activation — WP.org guideline.
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only presence check, no state change.
-        if (isset($_GET['activate-multi'])) {
+        // Another user's page load must not use up the flag of the admin who activated.
+        if (!current_user_can(self::CAPABILITY)) {
             return;
         }
+
+        delete_option(self::REDIRECT_KEY);
 
         // WordPress's activation error page (unexpected output, an error): leave its message on screen.
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only presence check, no state change.
@@ -280,7 +289,7 @@ class Onboarding
             return;
         }
 
-        if (!current_user_can(self::CAPABILITY) || self::is_seen()) {
+        if (self::is_seen() || get_option(self::REDIRECTED_KEY)) {
             return;
         }
 
@@ -291,6 +300,7 @@ class Onboarding
             return;
         }
 
+        update_option(self::REDIRECTED_KEY, 1, false);
         wp_safe_redirect(\BP3DAdmin::setupUrl());
         exit;
     }

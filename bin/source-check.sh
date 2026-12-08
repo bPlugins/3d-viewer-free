@@ -79,8 +79,8 @@ echo "== Trialware (Guideline 5: no locks, plan flags or Pro-lock CSS in free)"
 report error "Plan flag" '\b(isPremium|isPro)\b' "${JS[@]}" "${OWN_PHP[@]}"
 report error "Pro lock helper" "bp3d-readonly|'pro'\\s*=>\\s*true|'tier'\\s*=>" "${OWN_PHP[@]}" "${JS[@]}" 'public/*.css' 'src/*.scss' 'src/*.css'
 report error "Pro gallery/slider leftover (no slider ships in free)" '\bslick\b|bp3d_slick|swiper|splide' "${OWN_PHP[@]}" "${JS[@]}" 'public/*.css' 'src/*.scss' 'src/*.css'
-report error "bpl-tools ProControls index import pulls the Pro-lock CSS (import one component: ProControls/PremiumPanel)" \
-	'bpl-tools/ProControls(/index(\.[jt]sx?)?)?["\x27]' "${JS[@]}"
+report error "regression: src/ imports ../bpl-tools again (use the local copies in src/components; the index pulls Pro-lock CSS)" \
+	'["\x27][^"\x27]*bpl-tools/[^"\x27]*["\x27]' "${JS[@]}" 'src/*.scss'
 report error "Post type locked to one block" "'template_lock'\\s*=>|->template_lock\\s*=[^=]" "${OWN_PHP[@]}"
 report error "Block types restricted (core blocks must stay available)" '\ballowed_block_types(_all)?\b' "${OWN_PHP[@]}"
 report error "Editor template or block list locked in JS (core blocks must stay available)" \
@@ -92,6 +92,8 @@ echo "== Viewer runtime"
 report error "Loading percentage truncated (use Math.round(totalProgress * 100))" 'parseInt\s*\([^)]*totalProgress' "${JS[@]}"
 report error "Per-device size falls back to the object itself (use size() from Style.tsx)" \
 	'([A-Za-z_$][\w$.]*)\.desktop\s*\|\|\s*\1(?![\w$.\[])' "${JS[@]}"
+report error "regression: a size edit spreads the saved value unchecked (a pre-1.8.9 string loses its desktop size; spread perDevice())" \
+	'\.\.\.\(?\s*(attributes\.)?styles\??\.(width|height)\b' "${JS[@]}"
 report error "Hardcoded viewer switch in a render path (read the setting)" \
 	"'(isFullscreen|mouseControl|loadingPercentage|progressBar|zoom)'\\s*=>\\s*(true|false)\\s*," "${OWN_PHP[@]}"
 
@@ -179,6 +181,8 @@ fi
 echo "== Regression guards (fixed bugs stay fixed; add one line per fix)"
 # guard file perl-regex message: error when the fix's code is gone from the file
 guard() { [ -f "$1" ] && perl -0777 -ne 'BEGIN { $re = shift } exit(/$re/ ? 0 : 1)' "$2" "$1" || annotate error "$1" 1 "regression: $3"; }
+guard src/utils/safeStyles.ts 'width: repairSize\(styles\.width\), height: repairSize\(styles\.height\)' "render paths no longer repair a size damaged by an old version (desktop height collapses again)"
+guard src/blocks/3d-viewer/Components/Backend/Tabs/Style/Style.tsx "typeof value === 'object'\) return repairSize\(value\)" "the Style tab edits a damaged size without repairing it"
 PORT_SCSS=src/admin/dashboard/dash/port.scss
 guard "$PORT_SCSS" 'a\.bp3d-dash-upgrade:is\(:hover, :focus, :active\)\s*\{\s*color: #fff' "Upgrade label turns dark blue on hover/focus (core a:hover/a:focus colours)"
 guard "$PORT_SCSS" '\.bp3d-dash-billing--3 \.bp3d-dash-billing__opt \{[^}]*padding: 8px 16px' "billing toggle options lost their padding (selected pill hugs its label)"
@@ -222,19 +226,61 @@ done < <(php tests/php/vendor-upload-guard.php . 2>&1)
 while IFS= read -r line; do
 	[ -n "$line" ] && annotate error inc/Integrations/Dokan/VendorModel.php 1 "regression: $line (tests/php/dokan-vendor-model.php)"
 done < <(php tests/php/dokan-vendor-model.php . 2>&1)
+while IFS= read -r line; do
+	[ -n "$line" ] && annotate error inc/Base/ExtendMimeType.php 1 "regression: $line (tests/php/extend-mime-type.php)"
+done < <(php tests/php/extend-mime-type.php . 2>&1)
+report error "regression: Codestar reads the whole \$_POST again (read its own keys one by one)" '[=:?]\s*\$_(POST|GET|REQUEST)\s*;' "$CSF/classes"
+guard inc/Woocommerce/ProductMeta.php 'Marketplace::moduleEnabled\(\) && \\BP3D\\Base\\Marketplace::isMarketplaceVendor\(\)\) \{\s*return;' "Dokan vendors get the wp-admin 3D box again, which skips the vendor rules"
+guard inc/Woocommerce/ProductMeta.php "'id' => 'bp3d_model_src',(?:(?!'id' =>)[\s\S])*?'sanitize' => \[self::class, 'sanitizeUrl'\]" "product model URL is saved without a scheme check"
+guard inc/Woocommerce/ProductMeta.php "'id' => 'bp3d_poster_src',(?:(?!'id' =>)[\s\S])*?'sanitize' => \[self::class, 'sanitizeUrl'\]" "product poster URL is saved without a scheme check"
+guard inc/Woocommerce/ProductMeta.php "\\\$fresh\['viewer_position'\] \?\? ''\), self::FREE_POSITIONS" "a product's first save stores any viewer position"
+guard inc/Woocommerce/Product.php "elseif \(self::moduleTooLate\(\)\) \{[^}]*\}\s*wp_enqueue_script\('bp3d-lib-model-viewer'\);" "footer viewer on a block theme loads no model-viewer before WordPress 6.9"
+guard inc/Woocommerce/Product.php "!is_object\(\\\$product\) \|\| !method_exists\(\\\$product, 'get_id'\)" "get_3d_model_html() calls get_id() on a non-object \$product"
+guard inc/Woocommerce/SingleProduct.php "!in_array\(\\\$meta\('viewer_position'\), \['top', 'bottom', 'replace'\], true\)" "an unlisted viewer position removes WooCommerce's gallery again"
+guard inc/Integrations/FluentCart/Storefront.php "function apply\([^{]*\{(?:(?!\n    \})[\s\S])*?Shortcode::isViewable\(\\\$id\)" "FluentCart viewer shows for a product the visitor may not read"
+guard 3d-viewer.php "\['action', 'action2'\]" "a bulk activation from the lower menu sets the Guided Setup redirect"
+guard 3d-viewer.php "defined\('REST_REQUEST'\) && REST_REQUEST" "a REST activation sets the Guided Setup redirect"
+guard inc/Base/Onboarding.php "isset\(\\\$_GET\['activate-multi'\]\)\) \{\s*delete_option\(self::REDIRECT_KEY\);\s*return;\s*\}[\s\S]*?awaiting_optin\(\)" "bulk activation check runs after the opt-in wait (redirect can fire later)"
+guard inc/Base/EnqueueAssets.php "'post' === \\\$screen->base && !AdminUi::wooOff\(\)" "admin assets load on the product editor with the WooCommerce integration off"
+guard inc/Base/PostTypeModelViewer.php "array_chunk\(\\\$ids, 500\) as \\\$chunk\) \{[^}]*update_meta_cache\('post', \\\$chunk\)" "the _bp3d_is_gutenberg migration queries meta one viewer at a time again"
+guard inc/Woocommerce/ProductMeta.php "sameValue\(\\\$posted, self::sanitizeUrl\(\\\$shown\)\)\) \{\s*continue;" "a product save rewrites an untouched stored model or poster URL through the sanitizer"
+guard inc/Base/PostTypeModelViewer.php "'posts_per_page' => -1,\s*'fields' => 'ids'" "the _bp3d_is_gutenberg migration stops at a fixed number of viewers"
+guard src/blocks/3d-viewer/view.tsx "jsonParse<" "one block with bad data-attributes stops the other blocks from mounting"
+guard src/utils/manageIncompatibleTheme.tsx "try \{\s*found = document\.querySelector" "an invalid gallery selector stops the WooCommerce viewer"
+guard src/admin/index.ts "data\('label'\)" "the shortcode button reads 'Copy Shortcode' after a copy instead of its shortcode"
 report error "regression: the Dokan module reads Pro-saved data or uses lock wording (Guideline 5)" \
 	"bp_model_template|variant_map|multi_rows|product_variant|lockReason|lockMessage|bgLocked|_locked\b|bp3d_locked|several models|per-variation models|or a preset" \
 	'inc/Integrations/Dokan/*.php' 'src/integrations/dokan/*'
 guard src/admin/dashboard/Components/dash/product.ts 'product: Number\(PRODUCT\.id\) === Number\(id\) \? PRODUCT : null' "useProduct no longer returns the bundled PRODUCT"
+guard 3d-viewer.php "'has_affiliation' => false," "Freemius affiliate program is on (site-wide promo notice, undocumented api.freemius.com call)"
+guard 3d-viewer.php "add_filter\('show_affiliate_program_notice', '__return_false'\)" "Freemius affiliate notice is no longer filtered off"
+guard 3d-viewer.php "add_filter\('show_trial', '__return_false'\)" "Freemius trial promo notice is no longer filtered off"
+guard 3d-viewer.php "add_filter\('plugin_icon', function \(\) \{\s*return BP3D_PATH \. 'admin/images/onboarding/logo-mark\.png';" "Freemius opt-in icon is not the bundled one (localhost sites download it)"
+guard admin/images/onboarding/logo-mark.png "PNG" "the bundled Freemius opt-in icon is missing"
+guard 3d-viewer.php "sanitize_key\(wp_unslash\(\\\$_REQUEST\[\\\$bp3d_key\]\)\)" "activation hook reads \$_REQUEST without unslash and sanitize"
+guard inc/Base/PostTypeModelViewer.php "sanitize_key\(wp_unslash\(\\\$_POST\['action'\]\)\)[^;]*sanitize_key\(wp_unslash\(\\\$_POST\['screen'\]\)\)" "isModernList() reads \$_POST without unslash and sanitize"
+guard inc/admin.php "esc_html__\('Help & Demos', '3d-viewer'\),\s*'edit_posts'" "Help & Demos menu title is styled or unescaped again"
+for key in modelUrl poster skyboxImage; do
+	guard inc/Addons/ModelViewer.php "'$key' => \\\\BP3D\\\\Helper\\\\Utils::safeMediaUrl\(" "Elementor widget passes $key without a scheme check"
+done
+guard inc/Base/Onboarding.php "update_option\(self::REDIRECTED_KEY, 1, false\);\s*wp_safe_redirect" "Guided Setup redirect can fire again on a later activation"
+guard inc/Base/Onboarding.php "is_seen\(\) \|\| get_option\(self::REDIRECTED_KEY\)" "Guided Setup redirect ignores that it already fired"
+guard inc/uninstall.php "'bp3d_onboarding_redirected'" "uninstall no longer deletes the bp3d_onboarding_redirected option"
+guard inc/Base/EnqueueAssets.php "new \\\\WP_HTML_Tag_Processor\(\\\$tag\)" "model-viewer script tag is rebuilt by hand (drops inline data attached to the handle)"
+guard composer.json '^(?![\s\S]*"email")' "composer.json ships a personal email address"
+guard "$CSF/LICENSE.txt" "GNU GENERAL PUBLIC LICENSE\s+Version 2" "Codestar ships without its licence text"
+guard "$CSF/CHANGES.md" "Bundled libraries" "Codestar ships without its change list"
+guard "$CSF/classes/setup.class.php" "see CHANGES\.md in the framework folder" "Codestar's notice points to the private bpl-codestar repo"
+guard public/licenses/README.txt "Chosen 1\.8\.7 \(MIT\)" "licence index no longer lists Codestar's bundled libraries"
+guard inc/Base/AdminUi.php 'class="notice-dismiss bp3d-admin-ui-dismiss" href="%s"' "the new-interface notice lost its permanent dismiss link"
+guard src/blocks/3d-viewer/Components/Common/ModelViewer.tsx 'src=\{imagesChecked \? matchProtocol\(modelSrc\) : undefined\}' "the model loads before its skybox check ends (it shows on the background color first, the skybox after)"
+# The embedded block keeps local Notice and ColorControl copies; bpl-tools' own bring upsell code along.
+for f in 3d-viewer-block/build/index.js 3d-viewer-block/build/index.css; do
+	guard "$f" '^(?![\s\S]*(premium|upgradeUrl|global-colors|bPlColorCustomize|bPlColorPalette|labelPro|bplProIdentifier))' "the embedded block ships upsell leftovers again (premium notice, Global Colors or Pro badge code)"
+done
 
-echo "== Pinned bpl-tools commit (workflows and readme agree)"
-pins=$(grep -hoE "ref: [0-9a-f]{40}" .github/workflows/*.yml | sort -u)
-[ "$(echo "$pins" | grep -c .)" -le 1 ] || annotate error ".github/workflows" 1 "bpl-tools is pinned to different commits: $(echo $pins)"
-pin=$(echo "$pins" | head -1 | awk '{print $2}')
-readme_pin=$(grep -oE 'bpl-tools\]\([^)]*\) \(commit `[0-9a-f]+`' readme.txt | grep -oE '[0-9a-f]{7,40}`' | tr -d '`')
-if [ -n "$pin" ] && [ -n "$readme_pin" ]; then
-	case "$pin" in "$readme_pin"*) ;; *) annotate error readme.txt 1 "readme names bpl-tools commit $readme_pin, CI builds $pin" ;; esac
-fi
+echo "== Build needs no sibling repo"
+report error "regression: a workflow checks out bpl-tools again (the plugin builds on its own)" 'repository:\s*bPlugins/bpl-tools' '.github/workflows/*.yml' '.github/actions/*.yml'
 
 if [ -n "$DIFF_BASE" ]; then
 	echo "== Folders built in other repos (changes must come from their own build)"

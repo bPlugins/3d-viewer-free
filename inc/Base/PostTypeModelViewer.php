@@ -50,7 +50,7 @@ class PostTypeModelViewer
         // Quick Edit re-renders the row over AJAX, where there is no current screen.
         if (wp_doing_ajax()) {
             // phpcs:ignore WordPress.Security.NonceVerification.Missing -- read-only check; core verifies the nonce.
-            return isset($_POST['action'], $_POST['screen']) && 'inline-save' === $_POST['action'] && 'edit-bp3d-model-viewer' === $_POST['screen']
+            return isset($_POST['action'], $_POST['screen']) && 'inline-save' === sanitize_key(wp_unslash($_POST['action'])) && 'edit-bp3d-model-viewer' === sanitize_key(wp_unslash($_POST['screen']))
                 && AdminUi::MODERN === AdminUi::mode('viewer');
         }
 
@@ -78,28 +78,33 @@ class PostTypeModelViewer
             return;
         }
 
-        $query = new \WP_Query([
+        // IDs only and every viewer: a cap would leave the rest unmarked once the version below is stored.
+        $ids = get_posts([
             'post_type' => $this->post_type,
             'post_status' => 'any',
-            'posts_per_page' => 500,
+            'posts_per_page' => -1,
+            'fields' => 'ids',
+            'no_found_rows' => true,
+            'update_post_term_cache' => false,
         ]);
 
-        while ($query->have_posts()) {
-            $query->the_post();
-            $id = get_the_ID();
+        foreach (array_chunk($ids, 500) as $chunk) {
+            // One meta query per 500 viewers instead of one or two per viewer.
+            update_meta_cache('post', $chunk);
 
-            $is_gutenberg_meta = get_post_meta($id, '_bp3d_is_gutenberg', true);
-            if ($is_gutenberg_meta === '') {
-                $legacy_meta = get_post_meta($id, 'isGutenberg', true);
-                if ($legacy_meta !== '') {
-                    update_post_meta($id, '_bp3d_is_gutenberg', $legacy_meta);
-                } else {
-                    update_post_meta($id, '_bp3d_is_gutenberg', '0');
+            foreach ($chunk as $id) {
+                $is_gutenberg_meta = get_post_meta($id, '_bp3d_is_gutenberg', true);
+                if ($is_gutenberg_meta === '') {
+                    $legacy_meta = get_post_meta($id, 'isGutenberg', true);
+                    if ($legacy_meta !== '') {
+                        update_post_meta($id, '_bp3d_is_gutenberg', $legacy_meta);
+                    } else {
+                        update_post_meta($id, '_bp3d_is_gutenberg', '0');
+                    }
                 }
             }
         }
 
-        wp_reset_postdata();
         update_option('bp3d_model_viewer_import_ver', $this->import_ver);
         if ($legacy_ver) {
             delete_option('model_viewer_import_ver');
@@ -298,7 +303,8 @@ class PostTypeModelViewer
             <label><?php esc_html_e('Copy and paste this shortcode into your posts, pages and widget', '3d-viewer'); ?></label>
             <div class="shortcode_area">
                 <button type="button" class="button button-bplugins button-large bp3d_shortcode_copy_btn"
-                    data-clipboard-text="<?php echo esc_attr($shortcode); ?>">
+                    data-clipboard-text="<?php echo esc_attr($shortcode); ?>"
+                    data-copied="<?php echo esc_attr__('Copied', '3d-viewer'); ?>">
                     <?php echo esc_html($shortcode); ?>
                 </button>
                 <svg class="bp3d_shortcode_copy_icon"

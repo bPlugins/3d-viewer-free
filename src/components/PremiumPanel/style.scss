@@ -1,0 +1,93 @@
+$secondaryColor: #FF7A00;
+$titleColor: #070127;
+$contentColor: #485781;
+
+.bPlPremiumPanel {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 15px 4px 4px 4px;
+
+	.icon {
+		width: 48px;
+		height: 48px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 2px solid $secondaryColor;
+		border-radius: 7px;
+		margin-bottom: 16px;
+
+		svg {
+			width: 28px;
+			fill: $secondaryColor;
+		}
+	}
+
+	h3 {
+		font-size: 18px;
+		line-height: 1.75;
+		font-weight: 700;
+		text-align: center;
+		text-transform: none;
+		color: $titleColor;
+		margin-bottom: 8px;
+	}
+
+	p {
+		font-size: 14px;
+		line-height: 1.6;
+		text-align: center;
+		color: $contentColor;
+		margin-bottom: 24px;
+	}
+
+	.bPlButton {
+		font-size: 14px;
+		font-weight: 500;
+		text-decoration: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		position: relative;
+		padding: 8px 18px;
+		color: #fff;
+		background: $secondaryColor;
+		border: none;
+		border-radius: .5em;
+		outline: 0;
+		z-index: 0;
+		cursor: pointer;
+		overflow: hidden;
+		transition: all .5s ease-in-out;
+
+		svg {
+			fill: currentColor;
+			width: 1.2em;
+			height: 1.2em;
+		}
+
+		&:hover,
+		&:focus {
+			outline: 0;
+			box-shadow: none;
+		}
+
+		&::before {
+			background: $titleColor;
+			content: '';
+			width: 0;
+			height: 100%;
+			position: absolute;
+			left: 0;
+			top: 0;
+			z-index: -1;
+			transition: all .5s ease-in-out;
+		}
+
+		&:hover::before {
+			width: 100%;
+		}
+	}
+}

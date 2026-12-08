@@ -2,6 +2,7 @@
 body.bfields-notices .notice.bp3d-admin-ui-notice {
     display: flex !important;
     padding: 8px 16px !important;
+    padding-inline-end: 44px !important; // room for the dismiss icon
     margin-block: 12px !important;
     margin-inline: 0 20px !important;
 }

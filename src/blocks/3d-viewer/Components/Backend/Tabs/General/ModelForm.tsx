@@ -1,8 +1,8 @@
 import { SelectControl, PanelBody, ToggleControl } from "@wordpress/components";
 
 import { __, sprintf } from "@wordpress/i18n";
-import BtnGroup from '../../../../../../../../bpl-tools/Components/BtnGroup/BtnGroup'
-import { InlineMediaUpload } from '../../../../../../../../bpl-tools/Components/MediaControl/MediaControl'
+import BtnGroup from '../../../../../../components/BtnGroup/BtnGroup';
+import InlineMediaUpload from '../../../../../../components/InlineMediaUpload/InlineMediaUpload';
 
 
 import { defaultEnvironmentImages, modelViewers } from "../../../../data";
@@ -11,7 +11,7 @@ import Title from "../../../../../../components/Title";
 import BInfoControl from "../../../../../../components/BInfoControl";
 import { MODEL_MEDIA_TYPES } from "../../../../../../utils/modelMediaTypes";
 import { helpText, pricingUrl } from "../../../../../../utils/constant";
-import PremiumPanel from "../../../../../../../../bpl-tools/ProControls/PremiumPanel";
+import PremiumPanel from "../../../../../../components/PremiumPanel/PremiumPanel";
 
 
 interface ModelFormProps {
@@ -52,7 +52,8 @@ const ModelForm = ({ attributes, setAttributes }: ModelFormProps) => {
     const ext = modelUrl.split('.').pop()?.toLowerCase();
     if (ext && supportedMimeTypes.includes(ext) && !allowedMimeTypes.includes(ext)) {
       showNotice = true;
-      noticeMessage = `The uploaded 3D model format (.${ext.toUpperCase()}) is currently disabled. Please enable it in settings.`;
+      /* translators: %s: 3D file extension. */
+      noticeMessage = sprintf(__("The uploaded 3D model format (.%s) is currently disabled. Please enable it in settings.", "3d-viewer"), ext.toUpperCase());
     }
   }
 
@@ -153,7 +154,7 @@ const ModelForm = ({ attributes, setAttributes }: ModelFormProps) => {
           </>
         )}
         <hr />
-        <PremiumPanel title={__('Premium Features', '3d-viewer')} description={__('Multiple models, tone mapping and textures come with 3D Viewer Pro.', '3d-viewer')} pricingUrl={pricingUrl}><></></PremiumPanel>
+        <PremiumPanel title={__('Premium Features', '3d-viewer')} description={__('Multiple models, tone mapping and textures come with 3D Viewer Pro.', '3d-viewer')} pricingUrl={pricingUrl} />
       </>}
 
     </PanelBody>

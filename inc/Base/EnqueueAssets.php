@@ -35,8 +35,15 @@ class EnqueueAssets
             return $tag;
         }
 
-        // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Modifying tag of an already enqueued script.
-        return '<script type="module" id="bp3d-lib-model-viewer-js" src="' . esc_url($src) . '"></script>';
+        // Only the tag with a src: inline scripts attached to the handle stay as they are.
+        $processor = new \WP_HTML_Tag_Processor($tag);
+        while ($processor->next_tag('script')) {
+            if ($processor->get_attribute('src')) {
+                $processor->set_attribute('type', 'module');
+            }
+        }
+
+        return $processor->get_updated_html();
     }
 
 
@@ -53,7 +60,7 @@ class EnqueueAssets
 
         $screen = function_exists('get_current_screen') ? get_current_screen() : null;
         // Every 3D Viewer screen, but for products only the product editor (not the list or its taxonomy screens).
-        $is_editor_screen = 'bp3d-model-viewer' === $post_type || ('product' === $post_type && $screen && 'post' === $screen->base);
+        $is_editor_screen = 'bp3d-model-viewer' === $post_type || ('product' === $post_type && $screen && 'post' === $screen->base && !AdminUi::wooOff());
         $ui = $is_editor_screen ? AdminUi::mode(AdminUi::screenSurface()) : '';
 
         // Admin script & styles
@@ -158,7 +165,7 @@ class EnqueueAssets
     public function printMeshoptDecoder(): void
     {
         $screen = is_admin() && function_exists('get_current_screen') ? get_current_screen() : null;
-        $product_screen = $screen && $screen->base === 'post' && $screen->post_type === 'product';
+        $product_screen = $screen && $screen->base === 'post' && $screen->post_type === 'product' && !AdminUi::wooOff();
 
         if (
             !$product_screen

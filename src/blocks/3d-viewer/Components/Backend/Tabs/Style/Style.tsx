@@ -1,17 +1,14 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { useEffect } from '@wordpress/element';
 import { compose } from '@wordpress/compose';
 import { withSelect } from '@wordpress/data';
 import { PanelBody, PanelRow } from '@wordpress/components';
 import BUnitControl from '../../../../../../components/BUnitControl/BUnitControl';
-import { ColorControl as BplColorControl } from '../../../../../../../../bpl-tools/Components/ColorControl/ColorControl';
-import Device from '../../../../../../../../bpl-tools/Components/Device/Device';
+import ColorControl from '../../../../../../components/ColorControl/ColorControl';
+import Device from '../../../../../../components/Device/Device';
+import { repairSize } from '../../../../../../utils/deviceSize';
 import StyleIcon from '../../../../../../icons/StyleIcon';
 import Title from '../../../../../../components/Title';
-
-// bpl-tools ships this as untyped JS forwardRef, so TS would see no props.
-const ColorControl = BplColorControl as React.ComponentType<any>;
 
 interface ResponsiveValue {
     desktop?: string;
@@ -44,36 +41,19 @@ interface StyleProps {
     setOpen: (open: boolean) => void;
 }
 
-const Style: React.FC<StyleProps> = ({ attributes, setAttributes, device }) => {
-    const { styles, woo } = attributes;
-    const { width, height, bgColor } = styles;
+// Blocks saved before 1.8.9 hold one string for every device; edits always write per-device values.
+const perDevice = (value: ResponsiveValue | string | number | undefined): ResponsiveValue => {
+    if (value && typeof value === 'object') return repairSize(value);
+    const all = typeof value === 'string' || typeof value === 'number' ? String(value) : '';
+    return { desktop: all, tablet: all, mobile: all };
+};
 
-    useEffect(() => {
-        if (typeof height === 'string') {
-            setAttributes({
-                styles: {
-                    ...styles,
-                    height: {
-                        desktop: height,
-                        tablet: height,
-                        mobile: height,
-                    },
-                },
-            });
-        }
-        if (typeof width === 'string') {
-            setAttributes({
-                styles: {
-                    ...styles,
-                    width: {
-                        desktop: width,
-                        tablet: width,
-                        mobile: width,
-                    },
-                },
-            });
-        }
-    }, []);
+const Style: React.FC<StyleProps> = ({ attributes, setAttributes, device = 'desktop' }) => {
+    const { styles, woo } = attributes;
+    const { bgColor } = styles;
+    const width = perDevice(styles.width);
+    const height = perDevice(styles.height);
+    const current = (value: ResponsiveValue) => value[device as keyof ResponsiveValue] || value.desktop || '';
 
     return (
         <PanelBody className="bPlPanelBody" title={<Title title={__('Style', "3d-viewer")} Icon={StyleIcon} /> as unknown as string}>
@@ -86,10 +66,9 @@ const Style: React.FC<StyleProps> = ({ attributes, setAttributes, device }) => {
                                 {__('Width ', "3d-viewer")} <Device />
                             </PanelRow>
                         }
-                        //@ts-ignore
-                        value={(width as ResponsiveValue)[device] || width}
+                        value={current(width)}
                         onChange={(value: string) =>
-                            setAttributes({ styles: { ...styles, width: { ...(styles.width as ResponsiveValue), [device]: value } } })
+                            setAttributes({ styles: { ...styles, width: { ...width, [device]: value } } })
                         }
                         units={[
                             { value: 'px', label: 'px', default: 500 },
@@ -104,11 +83,10 @@ const Style: React.FC<StyleProps> = ({ attributes, setAttributes, device }) => {
                         {__('Height ', "3d-viewer")} <Device />
                     </PanelRow>
                 }
-                //@ts-ignore
-                value={(height as ResponsiveValue)[device] || height}
+                value={current(height)}
                 labelPosition="side"
                 onChange={(value: string) =>
-                    setAttributes({ styles: { ...styles, height: { ...(styles.height as ResponsiveValue), [device]: value } } })
+                    setAttributes({ styles: { ...styles, height: { ...height, [device]: value } } })
                 }
                 units={[
                     { value: 'px', label: 'px', default: 500 },
@@ -128,9 +106,9 @@ const Style: React.FC<StyleProps> = ({ attributes, setAttributes, device }) => {
 
 export default compose(
     withSelect((select: any) => {
-        const { getDeviceType } = select('core/editor');
+        // No core/editor store on the Widgets screen: sizes then edit the desktop value.
         return {
-            device: getDeviceType()?.toLowerCase(),
+            device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
         };
     })
 )(Style);

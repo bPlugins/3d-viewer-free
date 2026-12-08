@@ -1,6 +1,6 @@
 /**
  * Adds the plugin's text domain to __(), _x(), _n() and _nx() calls that have none.
- * Shared code (../bpl-tools) is written without a domain; wp.org needs every string in '3d-viewer'.
+ * wp.org needs every string in '3d-viewer', so a call written without a domain still gets it.
  */
 const ARGS = { __: 1, _x: 2, _n: 3, _nx: 4 };
 

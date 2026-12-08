@@ -35,6 +35,24 @@ class ProductMeta
         'initial_view' => '[]',
     ];
 
+    /** Positions this box offers. */
+    private const FREE_POSITIONS = ['none', 'top', 'bottom', 'replace', 'merge_with_first_image'];
+
+    /**
+     * The model and poster fields: the framework's default clean-up, then http(s) or relative URLs only.
+     *
+     * @param  mixed $value
+     * @return mixed
+     */
+    public static function sanitizeUrl($value)
+    {
+        if (!is_scalar($value)) {
+            return is_array($value) ? wp_kses_post_deep($value) : '';
+        }
+
+        return Utils::safeMediaUrl(wp_kses_post((string) $value));
+    }
+
     /**
      * Register the metabox.
      */
@@ -49,6 +67,11 @@ class ProductMeta
         $settings = get_option('_bp3d_settings_', ['3d_woo_switcher' => '']);
 
         if (($settings['3d_woo_switcher'] ?? '') === '0') {
+            return;
+        }
+
+        // With the Dokan module on, vendors add models from their dashboard, where the vendor rules apply.
+        if (\BP3D\Base\Marketplace::moduleEnabled() && \BP3D\Base\Marketplace::isMarketplaceVendor()) {
             return;
         }
 
@@ -182,6 +205,7 @@ class ProductMeta
                 'desc' => esc_html__('Upload or paste a model URL. Use GLB or glTF with the Lite viewer; the Advanced viewer also opens the other 3D formats.', '3d-viewer'),
                 'placeholder' => __('Paste a URL or upload a file', '3d-viewer'),
                 'default' => $url($models[0]['model_src'] ?? ''),
+                'sanitize' => [self::class, 'sanitizeUrl'],
             ],
             [
                 'id' => 'bp3d_poster_src',
@@ -192,6 +216,7 @@ class ProductMeta
                 'placeholder' => __('Paste a URL or upload an image', '3d-viewer'),
                 'desc' => __('This image will display until the model is either loaded or fails to load.', '3d-viewer'),
                 'default' => $url($models[0]['poster_src'] ?? ''),
+                'sanitize' => [self::class, 'sanitizeUrl'],
             ],
         ]);
 
@@ -290,6 +315,9 @@ class ProductMeta
             if (!in_array($unslash($fresh['currentViewer'] ?? ''), ['modelViewer', 'O3DViewer'], true)) {
                 unset($fresh['currentViewer']);
             }
+            if (!in_array($unslash($fresh['viewer_position'] ?? ''), self::FREE_POSITIONS, true)) {
+                unset($fresh['viewer_position']);
+            }
             return $this->withArRow($fresh, $data, $unslash);
         }
 
@@ -312,7 +340,13 @@ class ProductMeta
 
             // The field showed the stored flat value, or row 0's value when the flat key was unset.
             $shown = isset($stored[$flat]) ? $stored[$flat] : ($row0[$field] ?? '');
-            $changed = !$this->sameValue($unslash($data[$flat]), $shown);
+            $posted = $unslash($data[$flat]);
+            $changed = !$this->sameValue($posted, $shown);
+
+            // An untouched field whose stored URL the sanitizer would alter (saved by an older version): keep what is stored.
+            if ($changed && $this->sameValue($posted, self::sanitizeUrl($shown))) {
+                continue;
+            }
 
             // With row 0, an unchanged flat key stays byte-identical so it keeps matching row 0.
             if ($row0 === null || (array_key_exists($flat, $stored) && $changed)) {
@@ -325,9 +359,8 @@ class ProductMeta
         }
 
         // A listed position always applies; an unlisted stored value (tab, custom_selector) or '' keeps what is stored.
-        $free_positions = ['none', 'top', 'bottom', 'replace', 'merge_with_first_image'];
         $posted_position = $data['viewer_position'] ?? '';
-        if (is_string($posted_position) && in_array($posted_position, $free_positions, true)) {
+        if (is_string($posted_position) && in_array($posted_position, self::FREE_POSITIONS, true)) {
             $merged['viewer_position'] = $posted_position;
         }
 

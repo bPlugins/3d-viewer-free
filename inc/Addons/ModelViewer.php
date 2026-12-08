@@ -463,10 +463,10 @@ class ModelViewer extends \Elementor\Widget_Base
                 'zoom' => ($settings['o3dvZoom'] ?? '') === 'yes',
             ],
             'model' => [
-                'modelUrl' => $settings['modelUrl'] ?? '',
-                'poster' => $settings['poster'] ?? '',
+                'modelUrl' => \BP3D\Helper\Utils::safeMediaUrl($settings['modelUrl'] ?? ''),
+                'poster' => \BP3D\Helper\Utils::safeMediaUrl($settings['poster'] ?? ''),
                 'environmentImage' => $environment_image,
-                'skyboxImage' => $settings['skyboxImage'] ?? '',
+                'skyboxImage' => \BP3D\Helper\Utils::safeMediaUrl($settings['skyboxImage'] ?? ''),
                 'arEnabled' => ($settings['enableAr'] ?? '') === 'yes',
                 'arPlacement' => $settings['arPlacement'] ?? 'floor',
                 'arMode' => $settings['arMode'] ?? 'webxr',

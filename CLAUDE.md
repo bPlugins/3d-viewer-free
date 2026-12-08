@@ -22,7 +22,7 @@ bash tests/wporg/coexist.sh <unzipped-dir> 7.4   # free stays idle beside Premiu
 bash bin/release-tag-check.sh             # versions agree; block + bfields tags public (tag.yml tags main with it)
 ```
 
-`../bpl-tools` must sit next to this folder. CI (`.github/workflows/wporg.yml`) runs on every push:
+The build needs no sibling repo: the block's shared controls are local copies in `src/components/`. CI (`.github/workflows/wporg.yml`) runs on every push:
 - `bin/source-check.sh` on the checkout (no build needed);
 - Plugin Check in strict mode: experimental checks, low-severity errors and warnings, and any warning fails the build;
 - `bin/wporg-check.sh`;
@@ -43,7 +43,7 @@ wp.org closed this plugin on 4 Dec 2026, and closed sibling bPlugins plugins for
 - No Pro leftovers in free:
   - no Pro-only CSS, JS or PHP (hotspot, gallery or slider CSS, for example);
   - no lock helpers (`'pro' => true` fields, `bp3d-readonly`, `'tier'` values) **[check]**.
-- Import bpl-tools ProControls one component at a time (`bpl-tools/ProControls/PremiumPanel`). The index import pulls the Pro-lock CSS into the bundle **[check]**.
+- Never import from `../bpl-tools` **[check]**: its index files pull Pro-lock CSS, Global Colors and premium notice styles into the bundle. Extend the local copies in `src/components/` instead.
 - Upsell notices may name only features whose code is not in free. Never call a free feature "premium", and never use "locked" or "unlock" **[check]**. The readme's Pro list never names a format free supports **[check]**.
 - Translations hold only strings the code still has **[check]**: `npm run i18n` merges each .po into the new .pot (`bin/i18n-po.sh`, needs gettext) and rebuilds every JSON.
 - Free must not read Pro-saved settings to restrict free behaviour (the Dokan case).

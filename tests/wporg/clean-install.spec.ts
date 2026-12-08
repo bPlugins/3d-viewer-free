@@ -48,7 +48,8 @@ test('clean install: silent activation, no remote requests, local decoders', asy
     const problems: Problem[] = [];
     let step = 'login';
 
-    expect(SERVICE_HOSTS, 'hosts read from the readme External Services').toContain('api.bplugins.com');
+    expect(SERVICE_HOSTS, 'hosts read from the readme External Services').toContain('api.wordpress.org');
+    expect(SERVICE_HOSTS, 'the pricing tabs ship their data; api.bplugins.com stays undocumented and blocked').not.toContain('api.bplugins.com');
     const admin = await browser.newContext();
     watch(admin, baseURL!, problems, () => step, SERVICE_HOSTS);
     const page = await admin.newPage();
@@ -82,8 +83,10 @@ test('clean install: silent activation, no remote requests, local decoders', asy
     await page.goto('/wp-admin/edit.php?post_type=bp3d-model-viewer&page=3d-viewer', { waitUntil: 'load' });
     const skip = page.locator('#skip_activation').first();
     if (await skip.isVisible().catch(() => false)) {
-        await skip.click();
-        await page.waitForLoadState('load');
+        // Follow the link itself: headless Chromium can stop painting on this screen, and click() then waits forever for a stable button.
+        const href = await skip.getAttribute('href');
+        expect(href, 'Skip is a link').toBeTruthy();
+        await page.goto(href as string, { waitUntil: 'load' });
     }
 
     const screens: Record<string, string> = {

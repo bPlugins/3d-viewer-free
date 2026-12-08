@@ -1,5 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
-// Modified by bPlugins (2026): see CHANGES.md in bpl-codestar. Based on Codestar Framework 2.3.1, GPLv2.
+// Modified by bPlugins (2026): see CHANGES.md in the framework folder. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Options Class
@@ -216,7 +216,19 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
-      $response  = ( $ajax && ! empty( $_POST['data'] ) && is_string( $_POST['data'] ) ) ? json_decode( trim( wp_unslash( $_POST['data'] ) ), true ) : $_POST; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput, WordPress.Security.NonceVerification.Missing -- nonce verified and fields sanitized below.
+      // phpcs:disable WordPress.Security.ValidatedSanitizedInput, WordPress.Security.NonceVerification.Missing -- nonce verified and fields sanitized below.
+      if ( $ajax && ! empty( $_POST['data'] ) && is_string( $_POST['data'] ) ) {
+        $response = json_decode( trim( wp_unslash( $_POST['data'] ) ), true );
+      } else {
+        // Only the keys this method reads, never the whole request.
+        $response = array();
+        foreach ( array( 'csf_options_nonce'. $this->unique, $this->unique, 'csf_transient', 'csf_import_data' ) as $key ) {
+          if ( isset( $_POST[$key] ) ) {
+            $response[$key] = $_POST[$key];
+          }
+        }
+      }
+      // phpcs:enable
       $response  = is_array( $response ) ? $response : array();
 
       // Set variables.

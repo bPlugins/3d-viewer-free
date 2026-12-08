@@ -1,0 +1,52 @@
+$primaryColor: #146EF5;
+
+.bPlDeviceControl {
+	gap: 5px;
+	align-items: center;
+
+	button {
+		border: 1px solid #ccc;
+		border-radius: 2px;
+		padding: 0;
+		height: 17px !important;
+		width: 17px !important;
+		min-width: 17px !important;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background: #ffffff;
+		cursor: pointer;
+		box-sizing: border-box;
+		line-height: 1;
+		color: #555;
+		transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+
+		&:hover {
+			border-color: $primaryColor;
+			color: $primaryColor;
+
+			.dashicons {
+				color: $primaryColor;
+			}
+		}
+
+		.dashicons {
+			font-size: 13px;
+			width: 13px;
+			height: 13px;
+			line-height: 13px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		&.active {
+			border-color: $primaryColor;
+			background: #ffffff;
+
+			.dashicons {
+				color: $primaryColor;
+			}
+		}
+	}
+}

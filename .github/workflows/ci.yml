@@ -121,17 +121,9 @@ jobs:
       run:
         working-directory: 3d-viewer
     steps:
-      # src/ imports ../bpl-tools, so both repos sit side by side like in wp-content/plugins.
       - uses: actions/checkout@v4
         with:
           path: 3d-viewer
-
-      - uses: actions/checkout@v4
-        with:
-          repository: bPlugins/bpl-tools
-          # Pinned to the commit the local ../bpl-tools builds with (has Admin/DealPage with secondaryBtn). Bump when it moves.
-          ref: 4f63ee38fec0034621560829b70966cdf3fb2592
-          path: bpl-tools
 
       - uses: actions/setup-node@v4
         with:
@@ -162,13 +154,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: 3d-viewer
-
-      - uses: actions/checkout@v4
-        with:
-          repository: bPlugins/bpl-tools
-          # Pinned to the commit the local ../bpl-tools builds with (has Admin/DealPage with secondaryBtn). Bump when it moves.
-          ref: 4f63ee38fec0034621560829b70966cdf3fb2592
-          path: bpl-tools
 
       - uses: ./3d-viewer/.github/actions/build-zip
 
