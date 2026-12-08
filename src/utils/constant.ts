@@ -1,6 +1,5 @@
 import { __ } from '@wordpress/i18n';
 
-export const pricingUrl = window.bp3dBlock?.admin_url + 'edit.php?post_type=bp3d-model-viewer&page=3d-viewer#/pricing'
 
 export const helpText: Record<string, string> = {
     viewerType: __('Choose between Lite and Advanced viewer modes. Lite is optimized for GLB and GLTF files with strong performance and essential features. Advanced supports almost all 3D file types but offers a more streamlined feature set.', '3d-viewer'),

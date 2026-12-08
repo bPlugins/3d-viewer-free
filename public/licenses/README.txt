@@ -19,7 +19,7 @@ public/js/o3dv.min.js                  Online 3D Viewer 0.18.0
 public/js/meshopt_decoder.js           meshoptimizer 1.3.0
     meshoptimizer-LICENSE.txt          MIT
 
-public/js/libs/draco/, draco3d/        Draco 1.5.9
+public/js/libs/draco/                  Draco 1.5.9
     draco-LICENSE.txt                  Apache-2.0
 public/js/libs/basis/                  Basis Universal transcoder 1.50
     basis-universal-LICENSE.txt        Apache-2.0

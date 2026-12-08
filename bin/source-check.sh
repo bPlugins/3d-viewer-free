@@ -77,6 +77,8 @@ report error "Core file include wp.org flags (use the core API that loads it)" '
 
 echo "== Trialware (Guideline 5: no locks, plan flags or Pro-lock CSS in free)"
 report error "Plan flag" '\b(isPremium|isPro)\b' "${JS[@]}" "${OWN_PHP[@]}"
+report error "regression: an upsell card is back in the block editor (Pro marketing stays on Help & Demos)" 'PremiumPanel|bPlPremiumPanel|Get Pro|3D Viewer Pro' 'src/blocks/*.ts' 'src/blocks/*.tsx' 'src/blocks/*.scss' 'src/components/*'
+report error "regression: a JavaScript global without the bp3d prefix (window.bp3d… only)" '(?<![\w.])window(\s+as\s+any\))?\.(?!bp3d|BP3D|location|onload|scroll|dispatchEvent|addEventListener|removeEventListener|open|history|requestAnimationFrame|cancelAnimationFrame|setTimeout|clearTimeout|localStorage|sessionStorage|document|name\b)[A-Za-z_$][\w$]*\s*=(?!=)' 'src/*.ts' 'src/*.tsx'
 report error "Pro lock helper" "bp3d-readonly|'pro'\\s*=>\\s*true|'tier'\\s*=>" "${OWN_PHP[@]}" "${JS[@]}" 'public/*.css' 'src/*.scss' 'src/*.css'
 report error "Pro gallery/slider leftover (no slider ships in free)" '\bslick\b|bp3d_slick|swiper|splide' "${OWN_PHP[@]}" "${JS[@]}" 'public/*.css' 'src/*.scss' 'src/*.css'
 report error "regression: src/ imports ../bpl-tools again (use the local copies in src/components; the index pulls Pro-lock CSS)" \
@@ -196,6 +198,12 @@ guard inc/uninstall.php "_transient_bp3d_ui_dropped_" "uninstall no longer delet
 guard inc/Base/AdminUi.php "get_option\(self::FRESH_OPTION\)" "fresh installs show the 'new interface' notice again after their first viewer"
 guard src/admin/onboarding/screens/StepPublish.tsx "row\.id !== 'elementor' \|\| hasElementor\(\)" "Guided Setup offers Elementor when it is not active"
 guard src/admin/onboarding/lib/config.ts "method === 'gutenberg' \|\| \(method === 'elementor' && hasElementor\(\)\)\) \{\s*return urls\.addPage" "Guided Setup sends the Gutenberg choice to the viewer form instead of a new page"
+guard 3d-viewer-block/build/index.js 'slug:"3d-viewer"[,}]' "the embedded block's Rate Plugin link opens another plugin's review page (sync with npm run embed:free in ../3d-viewer-block)"
+guard public/js/model-viewer.latest.min.js '\A/\*! \@google/model-viewer [0-9.]+ \| Apache-2\.0 \| https://github\.com/google/model-viewer \| Modified by bPlugins' "the modified model-viewer build has no header (name, version, licence, source, changes); re-add it after a library update"
+guard public/js/o3dv.min.js '\A/\*! Online 3D Viewer [0-9.]+ \| MIT \| https://github\.com/kovacsv/Online3DViewer \| Modified by bPlugins' "the modified Online 3D Viewer build has no header (name, version, licence, source, changes); re-add it after a library update"
+guard public/js/o3dv.min.js 'bp3dLibBase\+"draco/draco_wasm_wrapper\.js"' "the Advanced viewer no longer loads Draco from libs/draco/ (libs/draco3d/ was a duplicate and is removed)"
+[ -e public/js/libs/draco3d ] && annotate error public/js/libs/draco3d 1 "regression: the duplicate Draco decoder folder is back (both viewers use public/js/libs/draco/)"
+guard inc/Base/AdminUi.php 'self::CLASSIC === \$mode && self::bfieldsReady\(\) && self::foreignCodestar\(\)\) \{\s*return self::MODERN' "Classic runs on another plugin's Codestar copy again when that copy loads first"
 report error "regression: a whole superglobal is processed (read the keys you need one by one)" '(wp_unslash|map_deep|stripslashes_deep|sanitize_\w+|->\w+|\bsave)\(\s*\$_(POST|GET|REQUEST)\s*[,)]|[=:?]\s*\$_(POST|GET|REQUEST)\s*;' inc 3d-viewer.php
 guard src/admin/dashboard/utils/data.tsx "image: 'mobile'[^}]*pro: false" "the poster-image demo card is badged PRO again (the poster image is free)"
 guard inc/Base/ViewerListModern.php 'wp_verify_nonce\([^;]*self::VIEW_NONCE\)\) \{\s*\$view = [^}]*update_user_meta' "list/grid toggle saves user meta without a nonce"
@@ -285,7 +293,10 @@ guard src/admin/dashboard/Components/dash/Demos.tsx "href=\{pages\.contact\}[^\n
 guard src/admin/dashboard/utils/data.tsx "contact: 'https://bplugins\.com/contact/'" "the dashboard has no contact page link"
 echo "== Dashboard changelog names the current version"
 grep -q "{ version: '$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | tr -d '[:space:]')'," src/admin/dashboard/utils/data.tsx || annotate error src/admin/dashboard/utils/data.tsx 1 "regression: the dashboard's Latest Updates list has no entry for the Stable tag version"
-# The embedded block keeps local Notice and ColorControl copies; bpl-tools' own bring upsell code along.
+# The embedded block builds from local copies of its controls; nothing from bpl-tools ships (its own bring upsell code and unused controls along).
+guard 3d-viewer-block/build/index.js '^(?![\s\S]*(bPlMediaArea|bPlMediaPlaceholder|Fade Down Left|Sunset Orange))' "the embedded block is built against bpl-tools again (unused shared controls and option lists are back)"
+guard 3d-viewer-block/build/index.css '^(?![\s\S]*(bPlMediaArea|bPlMediaPlaceholder|bPlDeviceControlVertical))' "the embedded block's CSS carries unused bpl-tools rules again"
+guard readme.txt '^(?![\s\S]*bpl-tools)' "the readme lists bpl-tools again (nothing in the plugin is built from it)"
 for f in 3d-viewer-block/build/index.js 3d-viewer-block/build/index.css; do
 	guard "$f" '^(?![\s\S]*(premium|upgradeUrl|global-colors|bPlColorCustomize|bPlColorPalette|labelPro|bplProIdentifier))' "the embedded block ships upsell leftovers again (premium notice, Global Colors or Pro badge code)"
 done

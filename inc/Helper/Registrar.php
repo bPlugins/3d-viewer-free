@@ -81,7 +81,7 @@ final class Registrar
                     'show_reset_section' => false,
                     'page' => [
                         // No 'shortcode': the Live Preview card's head draws it (src/admin/preview).
-                        // Update saves without a reload (plan/AJAX-SAVE-PLAN.md); kill switch: bp3d_update_in_place.
+                        // Update saves without a reload; kill switch: bp3d_update_in_place.
                         'update_in_place' => true,
                     ],
                 ];

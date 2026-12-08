@@ -84,7 +84,38 @@ final class AdminUi
             return self::CLASSIC;
         }
 
+        // Another plugin's own Codestar loaded first: Classic would run on that copy, so these screens use New.
+        if (self::CLASSIC === $mode && self::bfieldsReady() && self::foreignCodestar()) {
+            return self::MODERN;
+        }
+
         return $mode;
+    }
+
+    /** Whether the Codestar classes in memory come from another plugin's copy and not from a bPlugins build of the framework. */
+    public static function foreignCodestar(): bool
+    {
+        static $foreign = null;
+
+        if (null !== $foreign) {
+            return $foreign;
+        }
+
+        if (!class_exists('CSF_Setup', false)) {
+            return $foreign = false;
+        }
+
+        $file = (string) (new \ReflectionClass('CSF_Setup'))->getFileName();
+        $own = realpath(BP3D_PATH . 'vendor/codestar-framework');
+
+        if ('' === $file || ($own && 0 === strpos(wp_normalize_path((string) realpath($file)), trailingslashit(wp_normalize_path($own))))) {
+            return $foreign = false;
+        }
+
+        // Another bPlugins plugin ships the same build; its files carry this line.
+        $head = is_readable($file) ? (string) file_get_contents($file, false, null, 0, 400) : '';
+
+        return $foreign = false === strpos($head, 'Modified by bPlugins');
     }
 
     public static function siteMode(): string
@@ -119,6 +150,10 @@ final class AdminUi
     /** Why the on-screen switch cannot change the mode, or '' when it can. */
     public static function lockedBy(): string
     {
+        if (self::bfieldsReady() && self::foreignCodestar()) {
+            return 'codestar';
+        }
+
         if (null !== self::$mode ? self::$filtered : has_filter('bp3d_admin_ui')) {
             return 'filter';
         }
@@ -243,7 +278,9 @@ final class AdminUi
 
         $subtitle = __('Only changes how the screens look. Settings and viewers stay the same.', '3d-viewer');
 
-        if ('' !== $locked) {
+        if ('codestar' === $locked) {
+            $subtitle = __('Another plugin on this site loads its own copy of the Codestar framework, so the classic interface is not available here and the new one is used.', '3d-viewer');
+        } elseif ('' !== $locked) {
             $subtitle = 'constant' === $locked
                 ? __('The interface is set by the BP3D_ADMIN_UI constant in wp-config.php.', '3d-viewer')
                 : __('The interface is set by the bp3d_admin_ui filter.', '3d-viewer');

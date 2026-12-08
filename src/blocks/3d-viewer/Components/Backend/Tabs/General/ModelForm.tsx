@@ -10,8 +10,7 @@ import ThreeDIcons from "../../../../../../icons/ThreeDIcons";
 import Title from "../../../../../../components/Title";
 import BInfoControl from "../../../../../../components/BInfoControl";
 import { MODEL_MEDIA_TYPES } from "../../../../../../utils/modelMediaTypes";
-import { helpText, pricingUrl } from "../../../../../../utils/constant";
-import PremiumPanel from "../../../../../../components/PremiumPanel/PremiumPanel";
+import { helpText } from "../../../../../../utils/constant";
 
 
 interface ModelFormProps {
@@ -153,8 +152,6 @@ const ModelForm = ({ attributes, setAttributes }: ModelFormProps) => {
             />
           </>
         )}
-        <hr />
-        <PremiumPanel title={__('Premium Features', '3d-viewer')} description={__('Multiple models, tone mapping and textures come with 3D Viewer Pro.', '3d-viewer')} pricingUrl={pricingUrl} />
       </>}
 
     </PanelBody>

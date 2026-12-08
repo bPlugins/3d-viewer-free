@@ -67,7 +67,7 @@ const Basic3DViewer = (props: Basic3DViewerProps) => {
         const models = [matchProtocol(modelSrc)];
         instanceRef.current.LoadModelFromUrlList(models);
         viewerRef.current = instanceRef.current;
-        window.VR = instanceRef.current;
+        window.bp3dAdvancedViewer = instanceRef.current;
         setViewerLoaded(true);
 
         // handle zoom functionality
@@ -131,7 +131,7 @@ const Basic3DViewer = (props: Basic3DViewerProps) => {
           viewerRef.current.viewer.Render();
         }
       }, 10);
-      window.viewer = viewerRef.current;
+      window.bp3dViewer = viewerRef.current;
     }
   }, [styles, modelSrc]);
 

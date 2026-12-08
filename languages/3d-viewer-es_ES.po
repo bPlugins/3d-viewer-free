@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer\n"
-"POT-Creation-Date: 2026-12-08T08:39:49+00:00\n"
+"POT-Creation-Date: 2026-12-08T15:23:58+00:00\n"
 "PO-Revision-Date: 2026-11-29 12:00+0000\n"
 "Last-Translator: bPlugins\n"
 "Language-Team: Spanish\n"
@@ -374,107 +374,111 @@ msgstr "Configuración guiada - 3D Viewer"
 msgid "Guided Setup"
 msgstr "Configuración guiada"
 
-#: inc/Base/AdminUi.php:196
+#: inc/Base/AdminUi.php:231
 msgid "Recommended"
 msgstr "Recomendado"
 
-#: inc/Base/AdminUi.php:196
+#: inc/Base/AdminUi.php:231
 msgid "GLB and glTF"
 msgstr "GLB y glTF"
 
-#: inc/Base/AdminUi.php:196 build/dashboard.js:1
+#: inc/Base/AdminUi.php:231 build/dashboard.js:1
 msgid "Augmented reality"
 msgstr "Realidad aumentada"
 
-#: inc/Base/AdminUi.php:197
+#: inc/Base/AdminUi.php:232
 msgid "OBJ, STL, FBX, STEP and more"
 msgstr "OBJ, STL, FBX, STEP y más"
 
-#: inc/Base/AdminUi.php:218
+#: inc/Base/AdminUi.php:253
 msgid "You do not have permission to change the admin interface."
 msgstr "No tienes permiso para cambiar la interfaz de administración."
 
-#: inc/Base/AdminUi.php:224
+#: inc/Base/AdminUi.php:259
 msgid "Unknown admin interface."
 msgstr "Interfaz de administración desconocida."
 
-#: inc/Base/AdminUi.php:244
+#: inc/Base/AdminUi.php:279
 msgid "Only changes how the screens look. Settings and viewers stay the same."
 msgstr "Solo cambia el aspecto de las pantallas. Los ajustes y los visores siguen igual."
 
-#: inc/Base/AdminUi.php:248
+#: inc/Base/AdminUi.php:282
+msgid "Another plugin on this site loads its own copy of the Codestar framework, so the classic interface is not available here and the new one is used."
+msgstr ""
+
+#: inc/Base/AdminUi.php:285
 msgid "The interface is set by the BP3D_ADMIN_UI constant in wp-config.php."
 msgstr "La interfaz se establece mediante la constante BP3D_ADMIN_UI en wp-config.php."
 
-#: inc/Base/AdminUi.php:249
+#: inc/Base/AdminUi.php:286
 msgid "The interface is set by the bp3d_admin_ui filter."
 msgstr "La interfaz se establece mediante el filtro bp3d_admin_ui."
 
-#: inc/Base/AdminUi.php:252
+#: inc/Base/AdminUi.php:289
 msgid "The new interface could not be loaded on this site, so the classic one is used."
 msgstr "No se ha podido cargar la nueva interfaz en este sitio, así que se usa la clásica."
 
-#: inc/Base/AdminUi.php:257 inc/Base/AdminUi.php:318 build/dashboard.js:1
+#: inc/Base/AdminUi.php:294 inc/Base/AdminUi.php:355 build/dashboard.js:1
 msgid "New"
 msgstr "Nueva"
 
-#: inc/Base/AdminUi.php:257
+#: inc/Base/AdminUi.php:294
 msgid "Switch to the new interface"
 msgstr "Cambiar a la nueva interfaz"
 
-#: inc/Base/AdminUi.php:258 inc/Base/AdminUi.php:318
+#: inc/Base/AdminUi.php:295 inc/Base/AdminUi.php:355
 msgid "Classic (legacy)"
 msgstr "Clásica (heredada)"
 
-#: inc/Base/AdminUi.php:258 inc/Base/AdminUi.php:372
+#: inc/Base/AdminUi.php:295 inc/Base/AdminUi.php:409
 msgid "Switch to the classic interface"
 msgstr "Cambiar a la interfaz clásica"
 
-#: inc/Base/AdminUi.php:261
+#: inc/Base/AdminUi.php:298
 msgid "Classic is the older form, kept as a fallback. It lacks the newer tools: the preview beside the form, the redesigned viewer list and saving without a reload. New features come to New only."
 msgstr "«Clásica» es el formulario antiguo, que se mantiene como alternativa. No tiene las herramientas más nuevas: la vista previa junto al formulario, la lista de visores rediseñada y el guardado sin recargar. Las características nuevas solo llegan a «Nueva»."
 
-#: inc/Base/AdminUi.php:278 inc/Base/AdminUi.php:281
+#: inc/Base/AdminUi.php:315 inc/Base/AdminUi.php:318
 msgid "Admin interface"
 msgstr "Interfaz de administración"
 
-#: inc/Base/AdminUi.php:306
+#: inc/Base/AdminUi.php:343
 msgid "Switch to classic"
 msgstr "Cambiar a la interfaz clásica"
 
-#: inc/Base/AdminUi.php:306
+#: inc/Base/AdminUi.php:343
 msgid "Try the new interface"
 msgstr "Probar la nueva interfaz"
 
-#: inc/Base/AdminUi.php:312
+#: inc/Base/AdminUi.php:349
 msgid "No preview beside the form in Classic: use Live Preview or the Preview tab."
 msgstr "La interfaz clásica no tiene vista previa junto al formulario: usa «Vista previa en directo» o la pestaña «Vista previa»."
 
-#: inc/Base/AdminUi.php:317
+#: inc/Base/AdminUi.php:354
 msgid "3D Viewer interface:"
 msgstr "Interfaz de 3D Viewer:"
 
-#: inc/Base/AdminUi.php:365
+#: inc/Base/AdminUi.php:402
 msgid "3D Viewer has a new interface."
 msgstr "3D Viewer tiene una nueva interfaz."
 
-#: inc/Base/AdminUi.php:366
+#: inc/Base/AdminUi.php:403
 msgid "Your settings and viewers have not changed. If you prefer the previous screens, you can switch back now or at any time from 3D Viewer → Settings."
 msgstr "Tus ajustes y visores no han cambiado. Si prefieres las pantallas anteriores, puedes volver a ellas ahora o en cualquier momento desde 3D Viewer → Ajustes."
 
-#: inc/Base/AdminUi.php:368
+#: inc/Base/AdminUi.php:405
 msgid "Learn more"
 msgstr "Más información"
 
-#: inc/Base/AdminUi.php:370
+#: inc/Base/AdminUi.php:407
 msgid "Keep the new interface"
 msgstr "Mantener la nueva interfaz"
 
-#: inc/Base/AdminUi.php:375 inc/Base/AdminUi.php:376
+#: inc/Base/AdminUi.php:412 inc/Base/AdminUi.php:413
 msgid "Dismiss this notice."
 msgstr ""
 
-#: inc/Base/AdminUi.php:425
+#: inc/Base/AdminUi.php:462
 msgid "The 3D Viewer settings on this page were not saved: the admin interface was switched while the page was open. Make those changes again."
 msgstr "Los ajustes de 3D Viewer de esta página no se han guardado: se cambió la interfaz de administración mientras la página estaba abierta. Vuelve a hacer esos cambios."
 
@@ -1260,7 +1264,7 @@ msgid "the file is larger than %s MB."
 msgstr "el archivo supera los %s MB."
 
 #: inc/Integrations/Dokan/VendorPolicy.php:100
-#: inc/Woocommerce/ProductMeta.php:246 3d-viewer-block/build/index.js:1
+#: inc/Woocommerce/ProductMeta.php:246
 msgid "None"
 msgstr "Ninguno"
 
@@ -1420,6 +1424,22 @@ msgid "Awaiting product image"
 msgstr "Esperando la imagen de producto"
 
 #: 3d-viewer-block/build/index.js:1
+msgid "Bottom right"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Bottom left"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Top right"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
+msgid "Top left"
+msgstr ""
+
+#: 3d-viewer-block/build/index.js:1
 msgid "Help"
 msgstr ""
 
@@ -1445,254 +1465,6 @@ msgstr ""
 
 #: 3d-viewer-block/build/index.js:1
 msgid "Edit Image:"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Normal"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Hover"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Solid"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Dashed"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Dotted"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Double"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Groove"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Inset"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Outset"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Ridge"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "All Sides"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Top"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Right"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Bottom"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Top Right"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Top Bottom"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Top Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Top Right Bottom"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Top Right Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Top Bottom Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Right Bottom"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Right Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Right Bottom Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Bottom Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Rose Pink"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Sky Blue"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Sunset Orange"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Emerald Green"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Lavender Red"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Violet Purple"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Gradient"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Default"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Hidden"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Visible"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Scroll"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Fade Up"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Fade Down"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Fade Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Fade Right"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Fade Up Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Fade Up Right"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Fade Down Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Fade Down Right"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Flip Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Flip Right"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Flip Up"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Flip Down"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Zoom In"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Zoom In Up"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Zoom In Down"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Zoom In Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Zoom In Right"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Zoom Out"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Zoom Out Up"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Zoom Out Down"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Zoom Out Right"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Zoom Out Left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Bottom right"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Bottom left"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Top right"
-msgstr ""
-
-#: 3d-viewer-block/build/index.js:1
-msgid "Top left"
 msgstr ""
 
 #: 3d-viewer-block/build/index.js:1
@@ -2024,10 +1796,6 @@ msgid "Delays loading the 3D model until it becomes visible on the screen, impro
 msgstr "Retrasa la carga del modelo 3D hasta que es visible en la pantalla, lo que mejora el rendimiento."
 
 #: build/blocks/3d-viewer/index.js:1
-msgid "Get Pro"
-msgstr ""
-
-#: build/blocks/3d-viewer/index.js:1
 msgid "All 3D file formats are currently disabled for upload. Please enable them in settings."
 msgstr "Todos los formatos de archivo 3D tienen la subida desactivada. Actívalos en los ajustes."
 
@@ -2074,14 +1842,6 @@ msgstr "Modelo 3D para iOS (opcional)"
 #: build/blocks/3d-viewer/index.js:1
 msgid "3D Model (iOS)"
 msgstr "Modelo 3D (iOS)"
-
-#: build/blocks/3d-viewer/index.js:1
-msgid "Premium Features"
-msgstr "Características Premium"
-
-#: build/blocks/3d-viewer/index.js:1
-msgid "Multiple models, tone mapping and textures come with 3D Viewer Pro."
-msgstr ""
 
 #: build/blocks/3d-viewer/index.js:1
 msgid "Color:"

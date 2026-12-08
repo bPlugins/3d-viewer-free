@@ -255,7 +255,7 @@ Contact us through [bPlugins support](https://bplugins.com/support/) for help, f
 
 == Source Code ==
 
-The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.3`). To build it, run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`, version in `3d-viewer-block/VERSION`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) (tag `v` plus that version), with [bpl-tools](https://github.com/bPlugins/bpl-tools) next to its folder, by `npm install` and `npm run build`, then copied in with `npm run embed:free`.
+The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.3`). To build it, run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) by `npm install` and `npm run build`, then copied in with `npm run embed:free`.
 
 == External Services ==
 
@@ -310,7 +310,7 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 = Online 3D Viewer 0.18.0 =
 
-* **File:** `public/js/o3dv.min.js` – `build/engine/o3dv.min.js` of release 0.18.0, plus a zoom on/off switch (`SetZoomStatus()`) for the Zoom setting, and the `occt-import-js`, `rhino3dm`, `web-ifc` and `draco3d` locations changed from jsDelivr to the bundled `public/js/libs/` folder
+* **File:** `public/js/o3dv.min.js` – `build/engine/o3dv.min.js` of release 0.18.0, plus a zoom on/off switch (`SetZoomStatus()`) for the Zoom setting, and the `occt-import-js`, `rhino3dm`, `web-ifc` and Draco decoder locations changed from jsDelivr to the bundled `public/js/libs/` folder; the unpkg defaults of Chevrotain's unused diagram generator are emptied
 * **Source:** [https://github.com/kovacsv/Online3DViewer](https://github.com/kovacsv/Online3DViewer)
 * **License:** MIT – [https://github.com/kovacsv/Online3DViewer/blob/master/LICENSE.md](https://github.com/kovacsv/Online3DViewer/blob/master/LICENSE.md)
 * **Includes:** Three.js r176 – MIT; fflate 0.8.2 – MIT – [https://github.com/101arrowz/fflate](https://github.com/101arrowz/fflate); Chevrotain 9.0.1 – Apache-2.0 – [https://github.com/Chevrotain/chevrotain](https://github.com/Chevrotain/chevrotain)
@@ -327,7 +327,7 @@ The uncompiled source of everything in `build/` is on GitHub, where you can also
 
 Unmodified copies, loaded from your own site only for models that need them. Versions and sources are listed in `public/js/libs/README.txt`.
 
-* Draco decoder 1.5.9 (`draco/`) and draco3d 1.5.9 (`draco3d/`) – Apache-2.0 – [https://github.com/google/draco](https://github.com/google/draco) – Draco-compressed meshes
+* Draco decoder 1.5.9 (`draco/`, used by both viewers) – Apache-2.0 – [https://github.com/google/draco](https://github.com/google/draco) – Draco-compressed meshes
 * Basis Universal transcoder 1.50, as in three.js r183 (`basis/`) – Apache-2.0 – [https://github.com/BinomialLLC/basis_universal](https://github.com/BinomialLLC/basis_universal) – KTX2 textures
 * occt-import-js 0.0.23 (`occt-import-js/`) – LGPL-2.1 – [https://github.com/kovacsv/occt-import-js](https://github.com/kovacsv/occt-import-js) – STEP, IGES and BREP
 * rhino3dm 8.35.0 (`rhino3dm/`) – MIT – [https://github.com/mcneel/rhino3dm](https://github.com/mcneel/rhino3dm) – 3DM
@@ -348,13 +348,6 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Text domain:** `bfields`, with its own translations in `vendor/bfields/languages/`
 * **Purpose:** The settings framework behind the new admin interface.
-
-= bpl-tools =
-
-* **Used in:** `3d-viewer-block/build/` (compiled in)
-* **Source:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools) (commit `4f63ee3`)
-* **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** Shared block editor controls.
 
 = Freemius SDK 2.13.5 =
 
