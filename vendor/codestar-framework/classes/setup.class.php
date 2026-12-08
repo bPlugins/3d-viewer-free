@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in the framework folder. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Setup Class
@@ -41,6 +42,11 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     public static function init( $file = __FILE__, $premium = true ) {
 
+      // The first copy that loads keeps its paths; a later copy must not re-point them.
+      if ( ! is_null( self::$instance ) ) {
+        return self::$instance;
+      }
+
       // Set file constant
       self::$file = $file;
 
@@ -75,16 +81,13 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       add_action( 'switch_theme', array( 'CSF', 'setup' ) );
       add_action( 'admin_enqueue_scripts', array( 'CSF', 'add_admin_enqueue_scripts' ) );
       add_action( 'wp_enqueue_scripts', array( 'CSF', 'add_typography_enqueue_styles' ), 80 );
-      add_action( 'wp_head', array( 'CSF', 'add_custom_css' ), 80 );
+      add_action( 'wp_enqueue_scripts', array( 'CSF', 'add_custom_css' ), 80 );
       add_filter( 'admin_body_class', array( 'CSF', 'add_admin_body_class' ) );
 
     }
 
     // Setup frameworks
     public static function setup() {
-
-      // Welcome
-      self::include_plugin_file( 'views/welcome.php' );
 
       // Setup admin option framework
       $params = array();
@@ -176,7 +179,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       // Setup taxonomy option framework
       $params = array();
       if ( class_exists( 'CSF_Taxonomy_Options' ) && ! empty( self::$args['taxonomy_options'] ) ) {
-        $taxonomy = ( isset( $_GET['taxonomy'] ) ) ? sanitize_text_field( wp_unslash( $_GET['taxonomy'] ) ) : '';
         foreach ( self::$args['taxonomy_options'] as $key => $value ) {
           if ( ! empty( self::$args['sections'][$key] ) && ! isset( self::$inited[$key] ) ) {
 
@@ -306,24 +308,48 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
     // Set directory constants
     public static function constants() {
 
-      // We need this path-finder code for set URL of framework
-      $dirname        = str_replace( '//', '/', wp_normalize_path( dirname( dirname( self::$file ) ) ) );
-      $theme_dir      = str_replace( '//', '/', wp_normalize_path( get_parent_theme_file_path() ) );
-      $plugin_dir     = str_replace( '//', '/', wp_normalize_path( WP_PLUGIN_DIR ) );
-      $plugin_dir     = str_replace( '/opt/bitnami', '/bitnami', $plugin_dir );
-      $located_plugin = ( preg_match( '#'. self::sanitize_dirname( $plugin_dir ) .'#', self::sanitize_dirname( $dirname ) ) ) ? true : false;
-      $directory      = ( $located_plugin ) ? $plugin_dir : $theme_dir;
-      $directory_uri  = ( $located_plugin ) ? WP_PLUGIN_URL : get_parent_theme_file_uri();
-      $foldername     = str_replace( $directory, '', $dirname );
-      $protocol_uri   = ( is_ssl() ) ? 'https' : 'http';
-      $directory_uri  = set_url_scheme( $directory_uri, $protocol_uri );
-
-      self::$dir = $dirname;
-      self::$url = $directory_uri . $foldername;
+      self::$dir = str_replace( '//', '/', wp_normalize_path( dirname( dirname( self::$file ) ) ) );
+      self::$url = untrailingslashit( plugin_dir_url( dirname( self::$file ) ) );
 
     }
 
     // Include file helper
+    /**
+     * Markup a field or screen may print: post HTML plus form controls, with the
+     * attributes Codestar renders. Every output point runs through wp_kses() with it.
+     */
+    public static function allowed_html() {
+
+      static $allowed = null;
+
+      if ( null !== $allowed ) {
+        return $allowed;
+      }
+
+      $common = array(
+        'class' => true, 'id' => true, 'style' => true, 'title' => true, 'name' => true, 'value' => true,
+        'type' => true, 'placeholder' => true, 'checked' => true, 'selected' => true, 'multiple' => true,
+        'disabled' => true, 'readonly' => true, 'required' => true, 'min' => true, 'max' => true, 'step' => true,
+        'rows' => true, 'cols' => true, 'size' => true, 'maxlength' => true, 'autocomplete' => true, 'for' => true,
+        'href' => true, 'target' => true, 'rel' => true, 'src' => true, 'alt' => true, 'width' => true,
+        'height' => true, 'tabindex' => true, 'role' => true, 'label' => true, 'data-*' => true,
+        'aria-label' => true, 'aria-hidden' => true, 'aria-expanded' => true, 'aria-describedby' => true,
+      );
+
+      $allowed = wp_kses_allowed_html( 'post' );
+
+      foreach ( array( 'input', 'select', 'option', 'optgroup', 'textarea', 'button', 'label', 'form', 'fieldset', 'legend' ) as $tag ) {
+        $allowed[ $tag ] = array();
+      }
+
+      foreach ( $allowed as $tag => $attributes ) {
+        $allowed[ $tag ] = array_merge( is_array( $attributes ) ? $attributes : array(), $common );
+      }
+
+      return $allowed;
+
+    }
+
     public static function include_plugin_file( $file, $load = true ) {
 
       $path     = '';
@@ -393,14 +419,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
       // Include premium version classes
       if ( self::$premium ) {
-        self::include_plugin_file( 'classes/customize-options.class.php' );
         self::include_plugin_file( 'classes/metabox-options.class.php'   );
-        self::include_plugin_file( 'classes/nav-menu-options.class.php'  );
-        self::include_plugin_file( 'classes/profile-options.class.php'   );
-        self::include_plugin_file( 'classes/shortcode-options.class.php' );
-        self::include_plugin_file( 'classes/taxonomy-options.class.php'  );
-        self::include_plugin_file( 'classes/widget-options.class.php'    );
-        self::include_plugin_file( 'classes/comment-options.class.php'   );
       }
 
       // Include all framework fields
@@ -412,7 +431,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'button_set',
         'callback',
         'checkbox',
-        'code_editor',
         'color',
         'color_group',
         'content',
@@ -423,11 +441,8 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'gallery',
         'group',
         'heading',
-        'icon',
         'image_select',
-        'link',
         'link_color',
-        'map',
         'media',
         'notice',
         'number',
@@ -446,7 +461,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'tabbed',
         'text',
         'textarea',
-        'typography',
         'upload',
         'wp_editor',
       ) );
@@ -463,7 +477,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     // Setup textdomain
     public static function textdomain() {
-      load_textdomain( 'csf', self::$dir .'/languages/'. get_locale() .'.mo' );
+      load_textdomain( 'csf', self::$dir .'/languages/'. determine_locale() .'.mo' );
     }
 
     // Set all of used fields
@@ -517,7 +531,8 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
         if ( ! empty( self::$args['metabox_options'] ) ) {
           foreach ( self::$args['metabox_options'] as $argument ) {
-            if ( in_array( $wpscreen->post_type, (array) $argument['post_type'] ) ) {
+            // Meta boxes render only on the edit screen, not the list or taxonomy screens of that post type.
+            if ( 'post' === $wpscreen->base && in_array( $wpscreen->post_type, (array) $argument['post_type'] ) ) {
               self::$enqueue = true;
             }
           }
@@ -559,10 +574,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
           self::$enqueue = true;
         }
 
-        if ( $wpscreen->id === 'tools_page_csf-welcome' ) {
-          self::$enqueue = true;
-        }
-
       }
 
       if ( ! apply_filters( 'csf_enqueue_assets', self::$enqueue ) ) {
@@ -576,13 +587,9 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       wp_enqueue_style( 'wp-color-picker' );
       wp_enqueue_script( 'wp-color-picker' );
 
-      // Font awesome 4 and 5 loader
-      if ( apply_filters( 'csf_fa4', false ) ) {
-        wp_enqueue_style( 'csf-fa', 'https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css', array(), '4.7.0', 'all' );
-      } else {
-        wp_enqueue_style( 'csf-fa5', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css', array(), '5.15.5', 'all' );
-        wp_enqueue_style( 'csf-fa5-v4-shims', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/v4-shims.min.css', array(), '5.15.5', 'all' );
-      }
+      // Font Awesome 7 (keeps the v5 class names) ships with the plugin (assets/fontawesome); nothing loads from a CDN.
+      wp_enqueue_style( 'csf-fa5', self::include_plugin_url( 'assets/fontawesome/css/all.min.css' ), array(), '7.3.1', 'all' );
+      wp_enqueue_style( 'csf-fa5-v4-shims', self::include_plugin_url( 'assets/fontawesome/css/v4-shims.min.css' ), array( 'csf-fa5' ), '7.3.1', 'all' );
 
       // Check for developer mode
       $min = ( self::$premium && SCRIPT_DEBUG ) ? '' : '.min';
@@ -596,7 +603,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       }
 
       // Main scripts
-      wp_enqueue_script( 'csf-plugins', self::include_plugin_url( 'assets/js/plugins'. $min .'.js' ), array(), self::$version, true );
+      wp_enqueue_script( 'csf-plugins', self::include_plugin_url( 'assets/js/plugins'. $min .'.js' ), array( 'jquery' ), self::$version, true );
       wp_enqueue_script( 'csf', self::include_plugin_url( 'assets/js/main'. $min .'.js' ), array( 'csf-plugins' ), self::$version, true );
 
       // Main variables
@@ -604,6 +611,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'color_palette'     => apply_filters( 'csf_color_palette', array() ),
         'i18n'              => array(
           'confirm'         => esc_html__( 'Are you sure?', 'csf' ),
+          /* translators: %s: minimum number of characters to type. */
           'typing_text'     => esc_html__( 'Please enter %s or more characters', 'csf' ),
           'searching_text'  => esc_html__( 'Searching...', 'csf' ),
           'no_results_text' => esc_html__( 'No results found.', 'csf' ),
@@ -632,68 +640,23 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     }
 
-    // Add typography enqueue styles to front page
-    public static function add_typography_enqueue_styles() {
-
-      if ( ! empty( self::$webfonts ) ) {
-
-        if ( ! empty( self::$webfonts['enqueue'] ) ) {
-
-          $query = array();
-          $fonts = array();
-
-          foreach ( self::$webfonts['enqueue'] as $family => $styles ) {
-            $fonts[] = $family . ( ( ! empty( $styles ) ) ? ':'. implode( ',', $styles ) : '' );
-          }
-
-          if ( ! empty( $fonts ) ) {
-            $query['family'] = implode( '%7C', $fonts );
-          }
-
-          if ( ! empty( self::$subsets ) ) {
-            $query['subset'] = implode( ',', self::$subsets );
-          }
-
-          $query['display'] = 'swap';
-
-          wp_enqueue_style( 'csf-google-web-fonts', esc_url( add_query_arg( $query, '//fonts.googleapis.com/css' ) ), array(), null );
-
-        }
-
-        if ( ! empty( self::$webfonts['async'] ) ) {
-
-          $fonts = array();
-
-          foreach ( self::$webfonts['async'] as $family => $styles ) {
-            $fonts[] = $family . ( ( ! empty( $styles ) ) ? ':'. implode( ',', $styles ) : '' );
-          }
-
-          wp_enqueue_script( 'csf-google-web-fonts', esc_url( '//ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js' ), array(), null );
-
-          wp_localize_script( 'csf-google-web-fonts', 'WebFontConfig', array( 'google' => array( 'families' => $fonts ) ) );
-
-        }
-
-      }
-
-    }
+    // Remote web fonts are not loaded; the plugin uses no typography field.
+    public static function add_typography_enqueue_styles() {}
 
     // Add admin body class
     public static function add_admin_body_class( $classes ) {
-
-      if ( apply_filters( 'csf_fa4', false ) ) {
-        $classes .= 'csf-fa5-shims';
-      }
 
       return $classes;
 
     }
 
-    // Add custom css to front page
+    // Add custom css to front page, as an inline style (collected on wp_enqueue_scripts at priority 10)
     public static function add_custom_css() {
 
       if ( ! empty( self::$css ) ) {
-        echo '<style type="text/css">'. wp_strip_all_tags( self::$css ) .'</style>';
+        wp_register_style( 'csf-output', false, array(), self::$version );
+        wp_enqueue_style( 'csf-output' );
+        wp_add_inline_style( 'csf-output', wp_strip_all_tags( self::$css ) );
       }
 
     }
@@ -753,14 +716,14 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       }
 
       // These attributes has been sanitized above.
-      echo '<div class="csf-field csf-field-'. $field_type . $is_pseudo . $class . $visible .'"'. $depend .'>';
+      echo wp_kses( '<div class="csf-field csf-field-'. $field_type . $is_pseudo . $class . $visible .'"'. $depend .'>', CSF::allowed_html() );
 
       if ( ! empty( $field_type ) ) {
 
         if ( ! empty( $field['title'] ) ) {
           echo '<div class="csf-title">';
-          echo '<h4>'. $field['title'] .'</h4>';
-          echo ( ! empty( $field['subtitle'] ) ) ? '<div class="csf-subtitle-text">'. $field['subtitle'] .'</div>' : '';
+          echo wp_kses( '<h4>'. $field['title'] .'</h4>', CSF::allowed_html() );
+          echo wp_kses( ( ! empty( $field['subtitle'] ) ) ? '<div class="csf-subtitle-text">'. $field['subtitle'] .'</div>' : '', CSF::allowed_html() );
           echo '</div>';
         }
 

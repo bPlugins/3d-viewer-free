@@ -138,6 +138,6 @@ class BP3DProductModel extends \Elementor\Widget_Base
     {
         Addons::ensureElementorDependencies();
 
-        echo do_shortcode('[3d_viewer_product]');
+        echo wp_kses_post(do_shortcode('[3d_viewer_product]'));
     }
 }

@@ -246,7 +246,7 @@ class ClassicForm
         ?>
         <div class="dokan-form-group">
             <label class="form-label" for="bp3d_dokan_position"><?php esc_html_e('Viewer position', '3d-viewer'); ?></label>
-            <?php if (!empty($state['position_locked'])) : ?>
+            <?php if (!empty($state['position_custom'])) : ?>
                 <p class="bp3d-dokan-help"><?php esc_html_e('Set by the marketplace admin', '3d-viewer'); ?></p>
                 <input type="hidden" name="bp3d_dokan[viewer_position]" value="keep">
             <?php else : ?>
@@ -271,7 +271,7 @@ class ClassicForm
         ?>
         <div class="dokan-form-group bp3d-dokan-background">
             <label class="form-label" for="bp3d_dokan_bg"><?php esc_html_e('Background', '3d-viewer'); ?></label>
-            <?php if (!empty($state['bg_locked'])) : ?>
+            <?php if (!empty($state['bg_custom'])) : ?>
                 <p class="bp3d-dokan-help"><?php esc_html_e('Set by the marketplace admin', '3d-viewer'); ?></p>
             <?php else : ?>
                 <div class="bp3d-dokan-background__controls">

@@ -17,6 +17,7 @@ class ViewerListModern
 {
     const POST_TYPE = 'bp3d-model-viewer';
     const VIEW_META = 'bp3d_list_view';
+    const VIEW_NONCE = 'bp3d_view_nonce';
     const VIEWS = ['list', 'grid'];
 
     /** @var array<int, array{poster: string, format: string, viewer: string, count: int}> */
@@ -96,7 +97,7 @@ class ViewerListModern
         ];
     }
 
-    /** First block, as the shortcode renders it; the free block has one model. */
+    /** The 3D Viewer block, as the shortcode renders it; the free block has one model. */
     private static function fromBlock(int $post_id): array
     {
         $block = Block::getBlock($post_id);
@@ -268,24 +269,24 @@ class ViewerListModern
         return array_diff_key($states, array_flip(['draft', 'pending', 'private', 'scheduled', 'protected']));
     }
 
-    /** A display preference, so like core's `mode` it is taken from the URL without a nonce. */
     public function saveView(): void
     {
-        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- display preference, like core's list `mode`.
-        if (!PostTypeModelViewer::isModernList() || !isset($_GET['bp3d_view'])) {
+        if (!PostTypeModelViewer::isModernList() || !isset($_GET['bp3d_view']) || !current_user_can('edit_posts')) {
             return;
         }
 
-        $view = sanitize_key(wp_unslash($_GET['bp3d_view']));
-        // phpcs:enable WordPress.Security.NonceVerification.Recommended
-        $user_id = get_current_user_id();
+        // A forged or stale link only drops the parameters; nothing is saved.
+        if (isset($_GET[self::VIEW_NONCE]) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET[self::VIEW_NONCE])), self::VIEW_NONCE)) {
+            $view = sanitize_key(wp_unslash($_GET['bp3d_view']));
+            $user_id = get_current_user_id();
 
-        if ($user_id && in_array($view, self::VIEWS, true) && $view !== self::view()) {
-            update_user_meta($user_id, self::VIEW_META, $view);
+            if ($user_id && in_array($view, self::VIEWS, true) && $view !== self::view()) {
+                update_user_meta($user_id, self::VIEW_META, $view);
+            }
         }
 
         // Back to the clean URL, or core stops marking the current status view (All, Published…).
-        wp_safe_redirect(remove_query_arg('bp3d_view'));
+        wp_safe_redirect(remove_query_arg(['bp3d_view', self::VIEW_NONCE]));
         exit;
     }
 
@@ -329,6 +330,7 @@ class ViewerListModern
         }
 
         $current = self::view();
+        $nonce = wp_create_nonce(self::VIEW_NONCE);
         $base = remove_query_arg(wp_removable_query_args());
         $icons = [
             'list' => '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
@@ -346,10 +348,13 @@ class ViewerListModern
             printf(
                 '<a class="bp3d-list-view__btn%1$s" href="%2$s" aria-label="%3$s"%4$s><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%5$s</svg></a>',
                 $active ? ' is-active' : '',
-                esc_url(add_query_arg('bp3d_view', $view, $base)),
+                esc_url(add_query_arg(['bp3d_view' => $view, self::VIEW_NONCE => $nonce], $base)),
                 esc_attr($labels[$view]),
                 $active ? ' aria-current="true"' : '',
-                $icons[$view] // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup above.
+                wp_kses($icons[$view], [
+                    'path' => ['d' => true],
+                    'rect' => ['x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true],
+                ])
             );
         }
 

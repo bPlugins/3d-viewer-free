@@ -40,9 +40,13 @@ jQuery(document).ready(function ($: any) {
             document.execCommand('copy');
             document.body.removeChild(tempInput);
         }
-        $(this).text('Copied!');
+        // Keep the button's own label (the shortcode) to put back; the confirmation text is translated in PHP.
+        if ($(this).data('label') === undefined) {
+            $(this).data('label', $(this).text());
+        }
+        $(this).text($(this).data('copied') || 'Copied!');
         setTimeout(() => {
-            $(this).text('Copy Shortcode');
+            $(this).text($(this).data('label'));
         }, 2000);
     });
 });

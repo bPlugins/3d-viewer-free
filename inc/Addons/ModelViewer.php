@@ -12,8 +12,7 @@ if (!defined('ABSPATH')) {
  * 3D Model Viewer Elementor widget.
  *
  * Provides a full-featured Elementor widget for embedding 3D models
- * with controls for viewer type, rotation, shadows, animations,
- * dimensions, backgrounds, and more.
+ * with controls for viewer type, shadows, dimensions, backgrounds, and more.
  */
 class ModelViewer extends \Elementor\Widget_Base
 {
@@ -146,25 +145,6 @@ class ModelViewer extends \Elementor\Widget_Base
             'placeholder' => esc_html__('Paste Model URL', '3d-viewer'),
         ]);
 
-        $this->add_control('useDecoder', [
-            'label' => esc_html__('Use Decoder', '3d-viewer'),
-            'type' => \Elementor\Controls_Manager::SELECT,
-            'default' => 'none',
-            'options' => [
-                'none' => esc_html__('None', '3d-viewer'),
-                'draco' => esc_html__('Draco', '3d-viewer'),
-            ],
-            'condition' => ['currentViewer' => 'modelViewer'],
-        ]);
-
-        $this->add_control('bin_file', [
-            'label' => esc_html__('Upload bin file', '3d-viewer'),
-            'type' => 'bp3d-select-file',
-            'separator' => 'before',
-            'placeholder' => esc_html__('Paste bin file URL', '3d-viewer'),
-            'condition' => ['useDecoder' => 'draco', 'currentViewer' => 'modelViewer'],
-        ]);
-
         $this->add_control('poster', [
             'label' => esc_html__('Select Poster', '3d-viewer'),
             'type' => 'bp3d-select-file',
@@ -248,6 +228,17 @@ class ModelViewer extends \Elementor\Widget_Base
             'return_value' => 'yes',
             'default' => 'yes',
             'condition' => ['currentViewer' => 'modelViewer'],
+        ]);
+
+        // Advanced widgets saved before this control had zoom off; unset stays off.
+        $this->add_control('o3dvZoom', [
+            'label' => esc_html__('Enable Zoom', '3d-viewer'),
+            'type' => \Elementor\Controls_Manager::SWITCHER,
+            'label_on' => esc_html__('Enable', '3d-viewer'),
+            'label_off' => esc_html__('Disable', '3d-viewer'),
+            'return_value' => 'yes',
+            'default' => '',
+            'condition' => ['currentViewer' => 'O3DViewer'],
         ]);
 
         $this->add_control('zoomInOutBtn', [
@@ -469,17 +460,13 @@ class ModelViewer extends \Elementor\Widget_Base
                 'isFullscreen' => ($settings['fullscreen'] ?? '') === 'yes',
                 'camera' => null,
                 'mouseControl' => ($settings['mouseControls'] ?? '') === 'yes',
-                'zoom' => ($settings['zoom'] ?? '') === 'yes',
+                'zoom' => ($settings['o3dvZoom'] ?? '') === 'yes',
             ],
             'model' => [
-                'modelUrl' => $settings['modelUrl'] ?? '',
-                'poster' => $settings['poster'] ?? '',
+                'modelUrl' => \BP3D\Helper\Utils::safeMediaUrl($settings['modelUrl'] ?? ''),
+                'poster' => \BP3D\Helper\Utils::safeMediaUrl($settings['poster'] ?? ''),
                 'environmentImage' => $environment_image,
-                'skyboxImage' => $settings['skyboxImage'] ?? '',
-                // The frontend renderer reads `model.decoder` and the model-viewer
-                // build expects the "Draco"/"none" spelling used by the block editor,
-                // so map the widget's lowercase `useDecoder` value onto that contract.
-                'decoder' => (($settings['useDecoder'] ?? 'none') === 'draco') ? 'Draco' : 'none',
+                'skyboxImage' => \BP3D\Helper\Utils::safeMediaUrl($settings['skyboxImage'] ?? ''),
                 'arEnabled' => ($settings['enableAr'] ?? '') === 'yes',
                 'arPlacement' => $settings['arPlacement'] ?? 'floor',
                 'arMode' => $settings['arMode'] ?? 'webxr',
@@ -523,7 +510,7 @@ class ModelViewer extends \Elementor\Widget_Base
         Addons::enqueueViewerLibrary($finalData['currentViewer']);
         ?>
 
-        <div class="modelViewerBlock elementor" data-attributes='<?php echo esc_attr(wp_json_encode($finalData)); ?>'></div>
+        <div class="modelViewerBlock elementor" data-attributes='<?php echo esc_attr(wp_json_encode(\BP3D\Helper\Utils::safeStyleAttributes($finalData))); ?>'></div>
 
         <?php
     }

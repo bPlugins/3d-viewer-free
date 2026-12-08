@@ -144,6 +144,11 @@ final class Storefront
             return $html;
         }
 
+        // A block or shortcode can name any product: a draft, private or password-protected one shows only to someone who may read it.
+        if (!\BP3D\Shortcode\Shortcode::isViewable($id)) {
+            return $html;
+        }
+
         $summary = ProductModel::summary(ProductModel::read($id));
         if ($summary['position'] === 'none') {
             return $html;

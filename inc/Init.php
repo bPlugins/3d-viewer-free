@@ -44,7 +44,7 @@ class Init
             Base\Import::class,
             Shortcode\Shortcode::class,
             Base\ExtendMimeType::class,
-            // Dokan vendor guards; every hook early-returns unless the marketplace module is on.
+            // Dokan vendor guards. RestMetaGuard's write guards apply to every vendor, with the marketplace module on or off.
             Base\Marketplace::class,
             Base\RestMetaGuard::class,
             Base\VendorUploadGuard::class,
@@ -55,7 +55,6 @@ class Init
             Woocommerce\SingleProduct::class,
             Addons\Blocks::class,
             Addons\Addons::class,
-            Promo::class,
             Addons\Controls\Controls::class,
             Integrations\FluentCart\FluentCart::class, // Optional FluentCart module; remove this line and inc/Integrations/FluentCart to drop it.
             Integrations\Dokan\Dokan::class, // Optional Dokan module; remove this line and inc/Integrations/Dokan to drop it.

@@ -1,0 +1,22 @@
+$primaryColor: #146EF5;
+
+.bPlInlineMediaUpload {
+	.components-base-control {
+		width: calc(100% - 36px) !important;
+	}
+
+	button {
+		width: 36px;
+		height: 31px;
+		padding: 3px !important;
+		color: #fff !important;
+		background-color: $primaryColor !important;
+		border: none !important;
+		outline: 0;
+
+		&:focus {
+			outline: 0;
+			box-shadow: 0 0 0 0px $primaryColor !important;
+		}
+	}
+}

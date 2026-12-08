@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+// Modified by bPlugins (2026): see CHANGES.md in the framework folder. Based on Codestar Framework 2.3.1, GPLv2.
 /**
  *
  * Abstract Class
@@ -99,6 +100,11 @@ abstract class CSF_Abstract {
 
               }
 
+              // Saved values become CSS: they must not close the rule or add declarations or remote url()s.
+              if ( $field_output ) {
+                $field_value = $this->sanitize_css_value( $field_value );
+              }
+
               $instance = new $field_class( $field, $field_value, $this->unique, 'wp/enqueue', $this );
 
               // typography enqueue and embed google web fonts
@@ -126,6 +132,32 @@ abstract class CSF_Abstract {
       }
 
     }
+
+  }
+
+  public function sanitize_css_value( $value, $key = '' ) {
+
+    if ( is_array( $value ) ) {
+      foreach ( $value as $k => $v ) {
+        $value[ $k ] = $this->sanitize_css_value( $v, (string) $k );
+      }
+      return $value;
+    }
+
+    if ( ! is_scalar( $value ) ) {
+      return '';
+    }
+
+    $value = (string) $value;
+
+    if ( $key === 'url' || substr( $key, -4 ) === '-url' ) {
+      $value = esc_url_raw( $value, array( 'http', 'https' ) );
+      return str_replace( array( '(', ')', ';', "'", '"', '\\', ' ' ), '', $value );
+    }
+
+    $value = str_replace( array( '{', '}', ';', '<', '>', '\\', '"', "'", '`', '/*', '*/', '@' ), '', $value );
+
+    return preg_replace( '/(url|expression|image-set|image)\s*\(/i', '', $value );
 
   }
 

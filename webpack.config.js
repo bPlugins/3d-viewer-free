@@ -22,8 +22,21 @@ const entry = {
     "dokan-vendor": "./src/integrations/dokan/index.ts", // Optional Dokan module
 };
 
+// Fill in the '3d-viewer' text domain on any translation call that has none.
+const textDomainPlugin = require.resolve("./tools/babel-plugin-text-domain.js");
+const rules = defaultConfig.module.rules.map((rule) => {
+    if (!Array.isArray(rule.use)) return rule;
+    return {
+        ...rule,
+        use: rule.use.map((use) => (use && typeof use === "object" && /babel-loader/.test(use.loader || "")
+            ? { ...use, options: { ...use.options, plugins: [...(use.options?.plugins || []), [textDomainPlugin, { domain: "3d-viewer" }]] } }
+            : use)),
+    };
+});
+
 module.exports = {
     ...defaultConfig,
+    module: { ...defaultConfig.module, rules },
     entry,
     plugins: [...plugins, new ESLintPlugin()],
     optimization: {},

@@ -73,7 +73,23 @@ class Utils
         'mtl' => 'model/mtl',
         'hdr' => 'image/vnd.radiance',
         'usdz' => 'model/vnd.pixar.usd',
+        // Advanced viewer formats, plus a .gltf's external buffer (.bin); same mimes as Pro.
+        'bin' => 'application/octet-stream',
+        'ply' => 'application/octet-stream',
+        'off' => 'application/octet-stream',
+        '3dm' => 'application/octet-stream',
+        'amf' => 'application/octet-stream',
+        'ifc' => 'application/octet-stream',
+        'brep' => 'application/octet-stream',
+        'brp' => 'application/octet-stream',
+        'iges' => 'model/iges',
+        'igs' => 'model/iges',
+        'fcstd' => 'application/octet-stream',
+        'bim' => 'application/octet-stream',
     ];
+
+    /** Ticked when nothing is saved yet (as in Pro); later formats start unticked, so don't extend this list. */
+    public const DEFAULT_MIME_TYPES = ['glb', 'gltf', 'obj', '3ds', 'step', 'stl', 'fbx', '3dml', 'dae', 'wrl', '3mf', 'mtl', 'hdr', 'usdz'];
 
     /** Not model files: an environment image and an OBJ material. */
     private const NON_MODEL_EXTENSIONS = ['hdr', 'mtl'];
@@ -244,9 +260,6 @@ class Utils
     /**
      * Every file extension the plugin can register for upload.
      *
-     * Also the out-of-the-box allowed list: every supported format ships
-     * enabled, and a site switches off the ones it does not want.
-     *
      * @return array<int, string>
      */
     public static function getSupportedMimeTypes(): array
@@ -254,13 +267,18 @@ class Utils
         return array_keys(self::SUPPORTED_MIME_TYPES);
     }
 
+    /** @return array<int, string> The allowed list before the setting is saved. */
+    public static function getDefaultMimeTypes(): array
+    {
+        return self::DEFAULT_MIME_TYPES;
+    }
+
     /**
      * Get the list of 3D file extensions allowed for upload.
      *
-     * All supported formats are enabled by default. Once the setting has
-     * been saved the stored list is respected verbatim, so a site that
-     * previously enabled only GLB/GLTF keeps that choice, and an
-     * explicitly empty list disables every format.
+     * The default formats are enabled until the setting is saved. After
+     * that the stored list is respected verbatim, so a site that enabled
+     * only GLB/GLTF keeps that choice, and an empty list disables every format.
      *
      * @return array<int, string>
      */
@@ -269,7 +287,7 @@ class Utils
         $settings = get_option('_bp3d_settings_', []);
 
         if (!is_array($settings) || !isset($settings['allowed_mime_types'])) {
-            return self::getSupportedMimeTypes();
+            return self::getDefaultMimeTypes();
         }
 
         $allowed = $settings['allowed_mime_types'];
@@ -277,21 +295,30 @@ class Utils
         return is_array($allowed) ? $allowed : [];
     }
 
-    /** The formats note under a model picker once any format is switched off; '' while all are on. */
+    /** Escapes a translated admin notice: only <strong> and links survive. */
+    public static function noticeHtml(string $html): string
+    {
+        return wp_kses($html, [
+            'strong' => [],
+            'a' => ['href' => true, 'target' => true, 'rel' => true],
+        ]);
+    }
+
+    /** The formats note under a model picker once any default format is switched off; '' otherwise. */
     public static function enabledFormatsNote(): string
     {
-        $supported = self::getSupportedMimeTypes();
-        $enabled = array_values(array_intersect($supported, self::getAllowedMimeTypes()));
-        if (count($enabled) === count($supported)) {
+        $allowed = self::getAllowedMimeTypes();
+        $enabled = array_values(array_intersect(self::getSupportedMimeTypes(), $allowed));
+        if (!array_diff(self::getDefaultMimeTypes(), $allowed)) {
             return '';
         }
 
-        return sprintf(
+        return self::noticeHtml(sprintf(
             /* translators: 1: comma-separated file extensions, 2: URL to the settings page. */
             __('Enabled for upload: %1$s. You can change this in the <a href="%2$s" target="_blank">3D Viewer Settings</a>.', '3d-viewer'),
             esc_html(strtoupper(implode(', ', $enabled))),
             esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
-        );
+        ));
     }
 
     /** Meshopt decoder script for model-viewer, or '' when it is off (`bp3d_meshopt_decoder_url`) or missing. */
@@ -332,7 +359,7 @@ class Utils
     }
 
     /**
-     * The viewer's model URL. Pro saves a pasted URL in bp_3d_src_link with bp_3d_src_type 'link';
+     * The viewer's model URL: a pasted URL is saved in bp_3d_src_link with bp_3d_src_type 'link';
      * rows without a type are uploads. Always a string, so esc_url() never gets an array.
      */
     public static function viewerModelSrc(\Closure $meta): string
@@ -353,7 +380,7 @@ class Utils
         return self::isWebUrl($link) ? $link : $upload;
     }
 
-    /** Pro's Cycle (multi-model) viewer: free shows its first model, as unlicensed Pro does. */
+    /** A saved multi-model (Cycle) viewer renders its first model, so older data keeps showing. */
     public static function firstCycleModel(\Closure $meta): array
     {
         $models = $meta('bp_3d_model_type', 'msimple') !== 'msimple' ? $meta('bp_3d_models', []) : [];
@@ -362,13 +389,51 @@ class Utils
         return is_array($first) && self::isWebUrl($first['model_link'] ?? null) ? $first : [];
     }
 
-    /** Pro's cloud storage saves paths like "dropbox:/model.glb" that only Pro can sign; free can't load those. */
+    /** Only web URLs load; a cloud-storage path such as "dropbox:/model.glb" is skipped. */
     private static function isWebUrl($url): bool
     {
         return is_string($url) && preg_match('#^(https?:)?//|^/#i', trim($url)) === 1;
     }
 
     /** A http(s) or site-relative media URL, else ''. model-viewer opens `ios-src` as a link on iOS, so other schemes must never reach it. */
+    /**
+     * Viewer attributes with `styles` and `uniqueId` made safe for the inline CSS the front end builds from them.
+     * A style value that could break out of its declaration is dropped; normal colours and sizes pass unchanged.
+     *
+     * @param array<string, mixed> $attributes
+     * @return array<string, mixed>
+     */
+    public static function safeStyleAttributes(array $attributes): array
+    {
+        if (isset($attributes['uniqueId']) && is_string($attributes['uniqueId'])) {
+            $attributes['uniqueId'] = preg_replace('/[^A-Za-z0-9_-]/', '', $attributes['uniqueId']);
+        }
+        if (isset($attributes['styles']) && is_array($attributes['styles'])) {
+            $attributes['styles'] = self::safeStyles($attributes['styles']);
+        }
+
+        return $attributes;
+    }
+
+    /**
+     * @param array<mixed> $styles
+     * @return array<mixed>
+     */
+    private static function safeStyles(array $styles): array
+    {
+        foreach ($styles as $key => $value) {
+            if (is_array($value)) {
+                $styles[$key] = self::safeStyles($value);
+            } elseif ('bgImage' === $key) {
+                $styles[$key] = is_string($value) ? esc_url_raw($value, ['http', 'https']) : '';
+            } elseif (is_string($value) && preg_match('#[^a-zA-Z0-9\#%.,()\s+\-/]|/\*|url\s*\(|expression\s*\(|image(-set)?\s*\(#i', $value)) {
+                $styles[$key] = '';
+            }
+        }
+
+        return $styles;
+    }
+
     public static function safeMediaUrl($url): string
     {
         $url = is_string($url) ? trim($url) : '';
@@ -411,7 +476,7 @@ class Utils
     {
         $modelUrl = self::viewerModelSrc($meta);
 
-        return [
+        return self::safeStyleAttributes([
             'model' => [
                 'modelUrl' => $modelUrl,
                 'poster' => self::viewerPoster($meta),
@@ -440,7 +505,7 @@ class Utils
             'cameraBtn' => $meta('bp_3d_camera_btn', '0', true),
             'downloadBtn' => $meta('bp_3d_download_btn', '0', true),
             'loadingPercentage' => $meta('bp_model_progress_percent', '0', true),
-            'progressBar' => $meta('bp_3d_progressbar', '0', true),
+            'progressBar' => $meta('bp_3d_progressbar', '1', true),
             'environmentImage' => self::resolveEnvironmentImage($meta('bp_3d_environment_image_preset'), $meta('bp_3d_environment_image')),
             'exposure' => $meta('3d_exposure', '1'),
             'shadow' => (float) $meta('3d_shadow_intensity', '1', false),
@@ -451,6 +516,6 @@ class Utils
                 'height' => $meta('bp_3d_height', '100', false, 'height') . $meta('bp_3d_height', '%', false, 'unit'),
                 'bgColor' => $meta('bp_model_bg'),
             ],
-        ];
+        ]);
     }
 }

@@ -72,7 +72,7 @@ class Import
             return;
         }
 
-        $settings['allowed_mime_types'] = \BP3D\Helper\Utils::getSupportedMimeTypes();
+        $settings['allowed_mime_types'] = \BP3D\Helper\Utils::getDefaultMimeTypes();
         update_option('_bp3d_settings_', $settings);
     }
 

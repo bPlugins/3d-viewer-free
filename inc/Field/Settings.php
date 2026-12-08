@@ -42,12 +42,12 @@ class Settings
 
     $merged = $this->overlayDeclared($data, $instance);
 
-    // Pro offers more file types; free can't show their checkboxes, so keep those ticks as stored.
+    // Stored ticks this page has no checkbox for (e.g. .stp saved by another version) are kept as stored.
     $stored = get_option($this->prefix, []);
     $storedTypes = is_array($stored) ? ($stored['allowed_mime_types'] ?? null) : null;
     if (is_array($storedTypes) && is_array($merged['allowed_mime_types'] ?? null)) {
-      $proOnly = array_diff($storedTypes, array_keys(\BP3D\Helper\Utils::SUPPORTED_MIME_TYPES));
-      $merged['allowed_mime_types'] = array_values(array_unique(array_merge($merged['allowed_mime_types'], $proOnly)));
+      $unlisted = array_diff($storedTypes, array_keys(\BP3D\Helper\Utils::SUPPORTED_MIME_TYPES));
+      $merged['allowed_mime_types'] = array_values(array_unique(array_merge($merged['allowed_mime_types'], $unlisted)));
     }
 
     return $merged;
@@ -71,8 +71,9 @@ class Settings
   public function init(): void
   {
     \BP3D\Helper\Registrar::createOptions($this->prefix, array(
-      'menu_title' => 'Settings',
+      'menu_title' => __('Settings', '3d-viewer'),
       'menu_slug' => '3dviewer-settings',
+      'show_bar_menu' => false,
       'menu_type' => 'submenu',
       'menu_parent' => 'edit.php?post_type=bp3d-model-viewer',
       'theme' => 'light',
@@ -99,9 +100,9 @@ class Settings
           'layout' => 'tile-grid',
           'type' => 'checkbox',
           'title' => __('Allowed Mime Types', '3d-viewer'),
-          'desc' => __('Select which 3D model and HDR file types can be uploaded to the media library. All supported formats are enabled by default; uncheck any you want to block.', '3d-viewer'),
+          'desc' => __('Select which 3D model and HDR file types can be uploaded to the media library. The common formats are enabled by default; tick PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD, BIM or BIN to upload those for the Advanced viewer.', '3d-viewer'),
           'options' => $mime_options,
-          'default' => \BP3D\Helper\Utils::getSupportedMimeTypes(),
+          'default' => \BP3D\Helper\Utils::getDefaultMimeTypes(),
         ),
         // Delete data on uninstall
         array(
@@ -109,7 +110,7 @@ class Settings
           'layout' => 'danger',
           'type' => 'switcher',
           'title' => __('Delete data on uninstall', '3d-viewer'),
-          // Matches uninstall.php: keep the two in step.
+          // Matches inc/uninstall.php: keep the two in step.
           'desc' => __('When you delete the plugin from the Plugins screen, this removes all 3D Viewer settings and viewers. Deactivating keeps everything. Nothing is removed while the Pro version is installed.', '3d-viewer'),
           'text_on' => __('Yes', '3d-viewer'),
           'text_off' => __('No', '3d-viewer'),
@@ -168,6 +169,38 @@ class Settings
           'text_width' => 60,
           'default' => true,
         ),
+        array(
+          'id' => 'bp_3d_progressbar',
+          'icon' => 'sliders',
+          'type' => 'switcher',
+          'title' => __('Progress bar', '3d-viewer'),
+          'desc' => __('Shows a loading bar while the model downloads.', '3d-viewer'),
+          'text_on' => __('Yes', '3d-viewer'),
+          'text_off' => __('No', '3d-viewer'),
+          'text_width' => 60,
+          'default' => true,
+        ),
+        array(
+          'id' => 'bp_model_progress_percent',
+          'icon' => 'loader',
+          'type' => 'switcher',
+          'title' => __('Show Loading Percentage', '3d-viewer'),
+          'desc' => __('Shows the loading percentage while the model downloads.', '3d-viewer'),
+          'text_on' => __('Yes', '3d-viewer'),
+          'text_off' => __('No', '3d-viewer'),
+          'text_width' => 60,
+          'default' => false,
+        ),
+        array(
+          'id' => 'bp_3d_fullscreen',
+          'icon' => 'maximize',
+          'type' => 'switcher',
+          'title' => __('Fullscreen', '3d-viewer'),
+          'desc' => __('Adds a fullscreen button to the viewer.', '3d-viewer'),
+          'text_on' => __('Yes', '3d-viewer'),
+          'text_off' => __('No', '3d-viewer'),
+          'default' => true,
+        ),
 
         array(
           'id' => 'bp_3d_loading',
@@ -205,33 +238,6 @@ class Settings
           'title' => __('Gallery Selector', '3d-viewer'),
           'desc' => __('Write here the gallery selector', '3d-viewer'),
           'placeholder' => '.woocommerce-product-gallery',
-        ),
-        array(
-          'id' => 'gallery_item',
-          'icon' => 'image',
-          'layout' => 'selector',
-          'type' => 'text',
-          'title' => __('Gallery Item Selector', '3d-viewer'),
-          'desc' => __('Write here the gallery item selector', '3d-viewer'),
-          'placeholder' => '.woocommerce-product-gallery__image',
-        ),
-        array(
-          'id' => 'gallery_item_active',
-          'icon' => 'check',
-          'layout' => 'selector',
-          'type' => 'text',
-          'title' => __('Gallery Item Active Selector', '3d-viewer'),
-          'desc' => __('Write here the gallery item active selector', '3d-viewer'),
-          'placeholder' => '.woocommerce-product-gallery__image.flex-active-slide',
-        ),
-        array(
-          'id' => 'gallery_thumbnail_item',
-          'icon' => 'grid',
-          'layout' => 'selector',
-          'type' => 'text',
-          'title' => __('Gallery Thumbnail Item Selector', '3d-viewer'),
-          'desc' => __('Write here the gallery thumbnail item selector', '3d-viewer'),
-          'placeholder' => '.flex-control-thumbs li',
         ),
         array(
           'id' => 'gallery_trigger',

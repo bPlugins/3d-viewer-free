@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, develop]
   push:
-    branches: [main, develop]
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
@@ -92,6 +92,24 @@ jobs:
         if: always()
         run: test -f phpcs.xml && cs2pr --graceful-warnings phpcs.xml || true
 
+      # Plugin Check and the ruleset above skip vendor/ and build output, but wp.org reviewers read them.
+      # Every shipped PHP file must escape at output, with no phpcs:ignore (zip-excluded Codestar parts left out).
+      - name: Escaping in all shipped PHP (vendored libraries and the legacy block included)
+        run: |
+          C='*/vendor/codestar-framework'
+          IGN="*/node_modules/*,$C/samples/*,$C/fields/map/*,$C/fields/typography/*,$C/fields/code_editor/*,$C/fields/icon/*,$C/fields/link/*"
+          IGN="$IGN,$C/views/about.php,$C/views/documentation.php,$C/views/free-vs-premium.php,$C/views/quickstart.php,$C/functions/customize.php"
+          for c in comment customize nav-menu profile shortcode taxonomy widget; do IGN="$IGN,$C/classes/$c-options.class.php"; done
+          phpcs -q --no-colors --ignore-annotations --standard=WordPress --sniffs=WordPress.Security.EscapeOutput \
+            --extensions=php --ignore="$IGN" \
+            3d-viewer.php inc public 3d-viewer-block vendor/bfields/php vendor/codestar-framework
+          # Translation calls: literal text, a literal text domain (each library keeps its own), translators comments.
+          i18n() { phpcs -q --no-colors --ignore-annotations --standard=WordPress --sniffs=WordPress.WP.I18n \
+            --runtime-set text_domain "$1" --extensions=php --ignore="$IGN" "${@:2}"; }
+          i18n 3d-viewer 3d-viewer.php inc public 3d-viewer-block
+          i18n bfields vendor/bfields/php
+          i18n csf vendor/codestar-framework
+
   js:
     name: JS lint, types, build (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
@@ -103,17 +121,9 @@ jobs:
       run:
         working-directory: 3d-viewer
     steps:
-      # src/ imports ../bpl-tools, so both repos sit side by side like in wp-content/plugins.
       - uses: actions/checkout@v4
         with:
           path: 3d-viewer
-
-      - uses: actions/checkout@v4
-        with:
-          repository: bPlugins/bpl-tools
-          # Pinned to the commit the local ../bpl-tools builds with (has Admin/DealPage with secondaryBtn). Bump when it moves.
-          ref: 4f63ee38fec0034621560829b70966cdf3fb2592
-          path: bpl-tools
 
       - uses: actions/setup-node@v4
         with:
@@ -144,13 +154,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: 3d-viewer
-
-      - uses: actions/checkout@v4
-        with:
-          repository: bPlugins/bpl-tools
-          # Pinned to the commit the local ../bpl-tools builds with (has Admin/DealPage with secondaryBtn). Bump when it moves.
-          ref: 4f63ee38fec0034621560829b70966cdf3fb2592
-          path: bpl-tools
 
       - uses: ./3d-viewer/.github/actions/build-zip
 

@@ -87,7 +87,7 @@ class Shortcode
         $finalData = Utils::buildViewerAttributes($meta, $id);
 
         /** @var array<string, mixed> $finalData */
-        $finalData = apply_filters('bp3d_classic_model_attribute', $finalData);
+        $finalData = Utils::safeStyleAttributes(apply_filters('bp3d_classic_model_attribute', $finalData));
         $model_url = $finalData['model']['modelUrl'] ?? '';
         $no_model =  '' === trim((string) $model_url);
 
@@ -151,7 +151,7 @@ class Shortcode
 
         $id = absint($attrs['id']);
 
-        if (get_post_type($id) !== 'product' || !function_exists('wc_get_product')) {
+        if (get_post_type($id) !== 'product' || !function_exists('wc_get_product') || !self::isViewable($id)) {
             return false;
         }
 

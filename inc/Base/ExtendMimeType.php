@@ -21,11 +21,8 @@ class ExtendMimeType
         add_filter('wp_handle_sideload_overrides', [$this, 'explainRefusal'], 20, 2);
     }
 
-    /** Formats the Pro build uploads and free doesn't; the Advanced viewer opens all but `bin` from a URL. */
-    private const PRO_ONLY_EXTENSIONS = ['bin', 'ply', 'off', '3dm', 'amf', 'ifc', 'brep', 'brp', 'iges', 'igs', 'fcstd', 'bim'];
-
     /**
-     * Names the format when core refuses a 3D file type: Pro-only, or unticked under Allowed Mime Types. Wraps the
+     * Names the format when core refuses a 3D file type unticked under Allowed Mime Types. Wraps the
      * upload error handler, so the text changes only when core itself refuses the file type.
      *
      * @param  mixed $overrides
@@ -47,8 +44,8 @@ class ExtendMimeType
         }
 
         $previous = $overrides['upload_error_handler'] ?? 'wp_handle_upload_error';
-        // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- Core's own string, compared with core's upload error.
-        $generic = __('Sorry, you are not allowed to upload this file type.');
+        // Core's own message, translated with core's catalogue, to recognise core's upload error.
+        $generic = get_translations_for_domain('default')->translate('Sorry, you are not allowed to upload this file type.');
         $overrides['upload_error_handler'] = static function (&$file, $error) use ($previous, $generic, $message) {
             $error = $error === $generic ? $message : $error;
             // Core defines wp_handle_upload_error() inside _wp_handle_upload(); same result if it is ever missing.
@@ -64,15 +61,6 @@ class ExtendMimeType
         $ext = strtolower((string) pathinfo($name, PATHINFO_EXTENSION));
         if ($ext === '') {
             return '';
-        }
-
-        if (in_array($ext, self::PRO_ONLY_EXTENSIONS, true)) {
-            /* translators: %s: file extension in capitals, e.g. "IGES" */
-            $message = sprintf(__('%s files can be uploaded with 3D Viewer Pro.', '3d-viewer'), strtoupper($ext));
-            if ($ext !== 'bin') {
-                $message .= ' ' . __('In the free plugin, the Advanced viewer can still open one from its URL.', '3d-viewer');
-            }
-            return $message;
         }
 
         // .stp is STEP under another name (no checkbox of its own).
@@ -97,9 +85,8 @@ class ExtendMimeType
      */
     public function restrictModelPickerUploads(): void
     {
-        $extensions = Utils::modelExtensions();
-        // The Advanced viewer's other formats too: the server still decides what may be uploaded, so this never blocks more than it does.
-        $accepted = array_values(array_unique(array_merge($extensions, ['ply', 'off', '3dm', 'amf', 'ifc', 'brep', 'brp', 'iges', 'igs', 'stp', 'fcstd', 'bim'])));
+        // .stp is accepted with STEP; the server still decides what may be uploaded.
+        $accepted = array_values(array_unique(array_merge(Utils::modelExtensions(), ['stp'])));
         $settings = [
             'extensions' => implode(',', $accepted),
             'accept' => '.' . implode(',.', $accepted),
@@ -217,7 +204,7 @@ class ExtendMimeType
             }
 
             // Hardening: markup renamed to a model extension would be sniffed as HTML/SVG when served without a content type.
-            if (self::isMarkup($file, $real_mime)) {
+            if (self::isMarkup($file, $real_mime, $ext)) {
                 return $reject;
             }
 
@@ -244,27 +231,42 @@ class ExtendMimeType
         return false;
     }
 
-    private static function isMarkup(string $file, ?string $real_mime): bool
+    private static function isMarkup(string $file, ?string $real_mime, string $ext = ''): bool
     {
         $markup = ['text/html', 'application/xhtml+xml', 'image/svg+xml', 'application/javascript', 'application/x-javascript', 'text/javascript', 'application/ecmascript'];
         if ($real_mime !== null && in_array(strtolower($real_mime), $markup, true)) {
             return true;
         }
 
-        $head = is_readable($file) ? (string) file_get_contents($file, false, null, 0, 1024) : '';
+        $head = is_readable($file) ? (string) file_get_contents($file, false, null, 0, 4096) : '';
         $utf16 = (bool) preg_match('/^(\xFF\xFE|\xFE\xFF|<\x00|\x00<)/', $head);
         if ($utf16) {
             $head = str_replace("\0", '', $head);
         }
 
-        if (preg_match(self::MARKUP_TAGS, $head)) {
+        if (preg_match(self::MARKUP_TAGS, substr($head, 0, 1024))) {
             return true;
         }
 
-        // Served as XML, a model (DAE) is parsed to the end, so it is checked to the end; binary models only face sniffing, which reads the head.
-        $text = ltrim((string) preg_replace('/^(\xEF\xBB\xBF|\xFF\xFE|\xFE\xFF)/', '', $head));
-        return '' !== $text && '<' === $text[0] && self::xmlHasMarkup($file, $utf16);
+        // Whitespace as a browser skips it before sniffing: PHP's default trim leaves the form feed.
+        $text = ltrim((string) preg_replace('/^(\xEF\xBB\xBF|\xFF\xFE|\xFE\xFF)/', '', $head), " \t\n\r\0\x0B\x0C");
+        if ('' === $text || '<' !== $text[0]) {
+            return false;
+        }
+
+        // Only the XML model formats may open with a tag; anything else that sniffs as HTML is refused outright.
+        if (!in_array($ext, self::XML_MODEL_EXTENSIONS, true) && preg_match(self::SNIFFED_AS_HTML, $text)) {
+            return true;
+        }
+
+        // Served as XML, a model (DAE) is parsed to the end, so it is checked to the end.
+        return self::xmlHasMarkup($file, $utf16);
     }
+
+    private const XML_MODEL_EXTENSIONS = ['dae', 'amf', '3dml'];
+
+    /** The openings a browser's MIME sniffing reads as HTML when the server sends no content type. */
+    private const SNIFFED_AS_HTML = '/^<(?:!--|(?:!doctype\s+html|html|head|script|iframe|h1|div|font|table|a|style|title|b|body|br|p)[\s>])/i';
 
     /** Tags no 3D format uses, with or without a namespace prefix (<h:script>); XML models (DAE) have none of them. */
     private const MARKUP_TAGS = '/<\s*(!doctype\s+html|(?:[\w.-]+:)?(html|body|script|iframe|svg|object|embed|img|div|style|a\s+href))\b/i';

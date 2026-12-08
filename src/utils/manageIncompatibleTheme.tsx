@@ -35,7 +35,13 @@ const FALLBACK_GALLERIES: Array<{ selector: string; images?: string; beside?: bo
 ];
 
 const findGallery = (configured: string): Gallery | null => {
-    const found = document.querySelector<HTMLElement>(configured);
+    // A selector saved in Settings that is not valid CSS throws; fall back to the known galleries.
+    let found: HTMLElement | null = null;
+    try {
+        found = document.querySelector<HTMLElement>(configured);
+    } catch (e) {
+        found = null;
+    }
     if (found) return { el: found, images: found, beside: false, fallback: false };
     for (const { selector, images, beside = false } of FALLBACK_GALLERIES) {
         const el = document.querySelector<HTMLElement>(selector);

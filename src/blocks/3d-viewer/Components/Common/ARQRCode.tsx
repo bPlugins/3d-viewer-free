@@ -33,8 +33,7 @@ const ARQRCode = ({ viewerRef, arLink, placement, uniqueId = 'bp3d' }: ARQRCodeP
     useEffect(() => {
         const generateQR = async (text: string) => {
             try {
-                // @ts-ignore
-                setQrSrc(await QRCode.toDataURL(modifyUrlParams(text, { add: { 'bp3d-action': 'view-ar' } })), { width: 100 })
+                setQrSrc(await QRCode.toDataURL(modifyUrlParams(text, { add: { 'bp3d-action': 'view-ar' } })))
             } catch (err) {
                 console.error(err)
             }

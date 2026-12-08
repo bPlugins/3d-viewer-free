@@ -12,8 +12,7 @@ if (!defined('ABSPATH')) {
 /**
  * Who may author vendor 3D data, which fields, and the limits.
  *
- * Free scope plus a fail-closed reading of restrictions saved by 3D Viewer Pro:
- * a stored restriction is honoured until the owner picks "Use free defaults".
+ * Every enabled vendor may edit every field within the built-in safety limits.
  */
 class VendorPolicy
 {
@@ -36,11 +35,6 @@ class VendorPolicy
         return ($this->settings()['enabled'] ?? '') === '1';
     }
 
-    public function freeScope(): bool
-    {
-        return ($this->settings()['free_scope'] ?? '') === '1';
-    }
-
     public function mayAuthor(int $vendor_id): bool
     {
         if (!$this->isEnabled() || $vendor_id <= 0) {
@@ -55,23 +49,7 @@ class VendorPolicy
             return false;
         }
 
-        if ($this->freeScope()) {
-            return true;
-        }
-
-        $settings = $this->settings();
-        $access = $settings['access'] ?? 'all';
-
-        if ($access === 'all') {
-            return true;
-        }
-
-        if ($access === 'selected') {
-            return in_array($vendor_id, array_map('intval', (array) ($settings['vendors'] ?? [])), true);
-        }
-
-        // Unknown scopes (e.g. Pro "packs" without its adapter) fail closed.
-        return false;
+        return true;
     }
 
     public function currentVendorId(): int
@@ -102,15 +80,7 @@ class VendorPolicy
      */
     public function allowedFields(): array
     {
-        $settings = $this->settings();
-
-        if ($this->freeScope() || !array_key_exists('fields', $settings)) {
-            return self::FIELDS;
-        }
-
-        $stored = array_map('strval', array_filter((array) $settings['fields'], 'is_scalar'));
-
-        return array_values(array_intersect(self::FIELDS, $stored));
+        return self::FIELDS;
     }
 
     /**
@@ -144,12 +114,6 @@ class VendorPolicy
 
     public function defaultPosition(): string
     {
-        $stored = $this->settings()['default_position'] ?? '';
-
-        if (!$this->freeScope() && is_string($stored) && in_array($stored, $this->positions(), true)) {
-            return $stored;
-        }
-
         return 'top';
     }
 
@@ -164,67 +128,6 @@ class VendorPolicy
         $decimals = floor($mb) == $mb ? 0 : 1;
 
         return function_exists('number_format_i18n') ? number_format_i18n($mb, $decimals) : number_format($mb, $decimals);
-    }
-
-    public function quotaBytes(): int
-    {
-        if ($this->freeScope()) {
-            return 0;
-        }
-
-        $mb = $this->settings()['quota_mb'] ?? 0;
-
-        return is_numeric($mb) && (float) $mb > 0 ? (int) round((float) $mb * 1048576) : 0;
-    }
-
-    public function approveLive(): bool
-    {
-        // Restrictions read loosely (any "on" value), permissions strictly: fail closed.
-        return !$this->freeScope() && Marketplace::isOn($this->settings()['approve_live'] ?? '');
-    }
-
-    /**
-     * Pro restrictions that are stored and would apply without "Use free defaults".
-     *
-     * @return array<string, mixed>
-     */
-    public function storedProKeys(): array
-    {
-        $settings = $this->settings();
-        $keys = [];
-
-        $access = $settings['access'] ?? 'all';
-        if ($access !== 'all') {
-            $keys['access'] = $access;
-            if ($access === 'selected') {
-                $keys['vendors'] = array_values(array_filter(array_map('intval', (array) ($settings['vendors'] ?? []))));
-            }
-        }
-
-        if (array_key_exists('fields', $settings)) {
-            $fields = array_values(array_intersect(self::FIELDS, array_map('strval', array_filter((array) $settings['fields'], 'is_scalar'))));
-            if ($fields !== self::FIELDS) {
-                $keys['fields'] = $fields;
-            }
-        }
-
-        foreach (['max_file_mb', 'quota_mb'] as $key) {
-            $value = $settings[$key] ?? 0;
-            if (is_numeric($value) && (float) $value > 0) {
-                $keys[$key] = (float) $value;
-            }
-        }
-
-        if (Marketplace::isOn($settings['approve_live'] ?? '')) {
-            $keys['approve_live'] = true;
-        }
-
-        $position = $settings['default_position'] ?? '';
-        if (is_string($position) && $position !== '' && $position !== 'top' && in_array($position, $this->positions(), true)) {
-            $keys['default_position'] = $position;
-        }
-
-        return $keys;
     }
 
     /**
@@ -243,42 +146,5 @@ class VendorPolicy
             'positions' => $this->positionOptions(),
             'defaultPosition' => $this->defaultPosition(),
         ];
-    }
-
-    /**
-     * Bytes of GLB/USDZ files uploaded by the vendor and their staff.
-     */
-    public function usedBytes(int $vendor_id): int
-    {
-        global $wpdb;
-
-        if ($vendor_id <= 0) {
-            return 0;
-        }
-
-        $authors = [$vendor_id];
-        $staff = get_users(['meta_key' => '_vendor_id', 'meta_value' => $vendor_id, 'fields' => 'ID', 'number' => 1000]); // phpcs:ignore WordPress.DB.SlowDBQuery -- Staff lookup only runs when a Pro quota is stored.
-        foreach ((array) $staff as $staff_id) {
-            if (user_can((int) $staff_id, 'vendor_staff')) {
-                $authors[] = (int) $staff_id;
-            }
-        }
-        $authors = array_values(array_unique($authors));
-
-        $placeholders = implode(',', array_fill(0, count($authors), '%d'));
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Placeholders and values are built above; live value needed for the quota.
-        $ids = $wpdb->get_col($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_author IN ($placeholders) AND (guid LIKE %s OR guid LIKE %s OR post_mime_type LIKE %s)", array_merge($authors, ['%.glb', '%.usdz', 'model/%'])));
-
-        $total = 0;
-        foreach ((array) $ids as $id) {
-            $file = get_attached_file((int) $id);
-            if (!$file || !in_array(strtolower(pathinfo($file, PATHINFO_EXTENSION)), VendorUploadGuard::VENDOR_EXTENSIONS, true)) {
-                continue;
-            }
-            $size = file_exists($file) ? filesize($file) : 0;
-            $total += $size ? (int) $size : 0;
-        }
-
-        return $total;
     }
 }

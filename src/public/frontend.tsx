@@ -5,12 +5,13 @@ import FrontEnd, { FrontEndAttributes } from './Components/FrontEnd';
 import manageIncompatibleTheme from '../utils/manageIncompatibleTheme';
 import './elementor';
 import jsonParse from '../utils/jsonParse';
+import { safeStyleAttributes } from '../utils/safeStyles';
 
 const { createRoot } = (window as any).ReactDOM;
 
 declare global {
     interface Window {
-        domRendered?: boolean;
+        bp3dRendered?: boolean;
     }
 }
 
@@ -32,10 +33,10 @@ setTimeout(() => {
 document.addEventListener('DOMContentLoaded', function () {
     const models = document.querySelectorAll<HTMLElement>('.modelViewerBlock:not(.elementor)');
 
-    if (window.domRendered) {
+    if (window.bp3dRendered) {
         return;
     }
-    window.domRendered = true;
+    window.bp3dRendered = true;
 
     models.forEach((dom) => {
         const dataset = { ...dom.dataset };
@@ -43,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
             Object.keys(dom.dataset).forEach((key) => delete dom.dataset[key]);
         }, 10);
 
-        const attributes = jsonParse<FrontEndAttributes>(dataset.attributes);
+        const attributes = safeStyleAttributes(jsonParse<FrontEndAttributes>(dataset.attributes));
         if (!attributes) return;
 
         const { is_not_compatible, placement } = attributes;

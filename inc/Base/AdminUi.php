@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) {
 final class AdminUi
 {
     const OPTION = 'bp3d_admin_ui';
+    const FRESH_OPTION = 'bp3d_admin_ui_fresh';
     const MODERN = 'modern';
     const CLASSIC = 'classic';
     const ACTION = 'bp3d_switch_admin_ui';
@@ -46,7 +47,7 @@ final class AdminUi
         // The viewer screen hides #misc-publishing-actions, so its line goes above Update.
         add_action('post_submitbox_misc_actions', [$this, 'publishBoxRow']);
         add_action('post_submitbox_start', [$this, 'publishBoxRow']);
-        add_action('admin_head', [$this, 'styles']);
+        add_action('admin_enqueue_scripts', [$this, 'styles']);
         add_action('admin_enqueue_scripts', [$this, 'notices']);
     }
 
@@ -83,7 +84,38 @@ final class AdminUi
             return self::CLASSIC;
         }
 
+        // Another plugin's own Codestar loaded first: Classic would run on that copy, so these screens use New.
+        if (self::CLASSIC === $mode && self::bfieldsReady() && self::foreignCodestar()) {
+            return self::MODERN;
+        }
+
         return $mode;
+    }
+
+    /** Whether the Codestar classes in memory come from another plugin's copy and not from a bPlugins build of the framework. */
+    public static function foreignCodestar(): bool
+    {
+        static $foreign = null;
+
+        if (null !== $foreign) {
+            return $foreign;
+        }
+
+        if (!class_exists('CSF_Setup', false)) {
+            return $foreign = false;
+        }
+
+        $file = (string) (new \ReflectionClass('CSF_Setup'))->getFileName();
+        $own = realpath(BP3D_PATH . 'vendor/codestar-framework');
+
+        if ('' === $file || ($own && 0 === strpos(wp_normalize_path((string) realpath($file)), trailingslashit(wp_normalize_path($own))))) {
+            return $foreign = false;
+        }
+
+        // Another bPlugins plugin ships the same build; its files carry this line.
+        $head = is_readable($file) ? (string) file_get_contents($file, false, null, 0, 400) : '';
+
+        return $foreign = false === strpos($head, 'Modified by bPlugins');
     }
 
     public static function siteMode(): string
@@ -118,6 +150,10 @@ final class AdminUi
     /** Why the on-screen switch cannot change the mode, or '' when it can. */
     public static function lockedBy(): string
     {
+        if (self::bfieldsReady() && self::foreignCodestar()) {
+            return 'codestar';
+        }
+
         if (null !== self::$mode ? self::$filtered : has_filter('bp3d_admin_ui')) {
             return 'filter';
         }
@@ -242,12 +278,14 @@ final class AdminUi
 
         $subtitle = __('Only changes how the screens look. Settings and viewers stay the same.', '3d-viewer');
 
-        if ('' !== $locked) {
+        if ('codestar' === $locked) {
+            $subtitle = __('Another plugin on this site loads its own copy of the Codestar framework, so the classic interface is not available here and the new one is used.', '3d-viewer');
+        } elseif ('' !== $locked) {
             $subtitle = 'constant' === $locked
                 ? __('The interface is set by the BP3D_ADMIN_UI constant in wp-config.php.', '3d-viewer')
                 : __('The interface is set by the bp3d_admin_ui filter.', '3d-viewer');
         } elseif (!$modern && !self::bfieldsReady()) {
-            // lib/bfields/ did not load, so switching would change nothing.
+            // vendor/bfields/ did not load, so switching would change nothing.
             $subtitle = __('The new interface could not be loaded on this site, so the classic one is used.', '3d-viewer');
         }
 
@@ -329,7 +367,14 @@ final class AdminUi
 
         $screen = function_exists('get_current_screen') ? get_current_screen() : null;
 
-        if (!$screen || (!in_array($screen->post_type, ['bp3d-model-viewer', 'product'], true) && false === strpos((string) $screen->id, '3dviewer-settings'))) {
+        if (!$screen) {
+            return;
+        }
+
+        $own_screen = 'bp3d-model-viewer' === $screen->post_type || false !== strpos((string) $screen->id, '3dviewer-settings');
+        $product_editor = 'product' === $screen->post_type && 'post' === $screen->base;
+
+        if (!$own_screen && !$product_editor) {
             return;
         }
 
@@ -342,13 +387,18 @@ final class AdminUi
             return;
         }
 
-        // A fresh install has no previous screens to go back to.
+        // A fresh install has no previous screens to go back to. Remembered, so its first saved viewer doesn't bring the notice.
+        if (get_option(self::FRESH_OPTION)) {
+            return;
+        }
+
         if (!self::hasEarlierData()) {
+            update_option(self::FRESH_OPTION, '1', false);
             return;
         }
 
         printf(
-            '<div class="notice notice-info bp3d-admin-ui-notice"><p><strong>%s</strong> %s <a href="%s" target="_blank" rel="noopener">%s</a></p><p><a class="button button-primary" href="%s">%s</a> <a class="button" href="%s">%s</a></p></div>',
+            '<div class="notice notice-info bp3d-admin-ui-notice"><p><strong>%s</strong> %s <a href="%s" target="_blank" rel="noopener">%s</a></p><p><a class="button button-primary" href="%s">%s</a> <a class="button" href="%s">%s</a></p><a class="notice-dismiss bp3d-admin-ui-dismiss" href="%s" title="%s"><span class="screen-reader-text">%s</span></a></div>',
             esc_html__('3D Viewer has a new interface.', '3d-viewer'),
             esc_html__('Your settings and viewers have not changed. If you prefer the previous screens, you can switch back now or at any time from 3D Viewer → Settings.', '3d-viewer'),
             esc_url(self::DOCS_URL),
@@ -356,7 +406,11 @@ final class AdminUi
             esc_url(self::switchUrl(self::MODERN, self::here())),
             esc_html__('Keep the new interface', '3d-viewer'),
             esc_url(self::switchUrl(self::CLASSIC, self::here())),
-            esc_html__('Switch to the classic interface', '3d-viewer')
+            esc_html__('Switch to the classic interface', '3d-viewer'),
+            // Dismissing records the interface in use, so the notice never returns; a plain link, so it works with no JavaScript.
+            esc_url(self::switchUrl(self::MODERN, self::here())),
+            esc_attr__('Dismiss this notice.', '3d-viewer'),
+            esc_html__('Dismiss this notice.', '3d-viewer')
         );
     }
 
@@ -410,7 +464,7 @@ final class AdminUi
     }
 
     /** Same test as ProductMetaPro: only an explicit '0' turns the Woo integration off. */
-    private static function wooOff(): bool
+    public static function wooOff(): bool
     {
         $settings = get_option('_bp3d_settings_', []);
 
@@ -437,12 +491,18 @@ final class AdminUi
     {
         $screen = function_exists('get_current_screen') ? get_current_screen() : null;
 
-        if (!$screen || (!in_array($screen->post_type, ['bp3d-model-viewer', 'product'], true) && false === strpos((string) $screen->id, '3dviewer-settings'))) {
+        if (!$screen) {
             return;
         }
 
-        echo '<style id="bp3d-admin-ui">'
-            . '.bp3d-admin-ui-switch{display:inline-flex;gap:2px;padding:3px;border-radius:8px;background:#f3f4f6;white-space:nowrap}'
+        $own_screen = 'bp3d-model-viewer' === $screen->post_type || false !== strpos((string) $screen->id, '3dviewer-settings');
+        $product_editor = 'product' === $screen->post_type && 'post' === $screen->base;
+
+        if (!$own_screen && !$product_editor) {
+            return;
+        }
+
+        $css = '.bp3d-admin-ui-switch{display:inline-flex;gap:2px;padding:3px;border-radius:8px;background:#f3f4f6;white-space:nowrap}'
             . '.bp3d-admin-ui-switch__opt{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:500;line-height:1;color:#4b5563;text-decoration:none}'
             . 'a.bp3d-admin-ui-switch__opt:hover,a.bp3d-admin-ui-switch__opt:focus{color:var(--bfields-primary,#2271b1);background:#fff;box-shadow:none}'
             . 'a.bp3d-admin-ui-switch__opt:focus-visible{outline:2px solid var(--bfields-primary,#2271b1);outline-offset:1px}'
@@ -452,6 +512,11 @@ final class AdminUi
             . '.bfields-app .bfields-row.bfields-row--titled:has(.bp3d-admin-ui-switch)>.bfields-row__main{flex:1 1 auto}'
             . '.bfields-app .bfields-row.bfields-row--titled:has(.bp3d-admin-ui-switch)>.bfields-row__control{flex:none}'
             . '#major-publishing-actions .bp3d-admin-ui-row{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid #dcdcde}'
-            . '</style>';
+            . '#wpbody-content .notice.bp3d-admin-ui-notice{position:relative;padding-inline-end:44px!important}'
+            . '.bp3d-admin-ui-notice .bp3d-admin-ui-dismiss{text-decoration:none}';
+
+        wp_register_style('bp3d-admin-ui', false, [], BP3D_VERSION);
+        wp_enqueue_style('bp3d-admin-ui');
+        wp_add_inline_style('bp3d-admin-ui', $css);
     }
 }

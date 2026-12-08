@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Optional FluentCart module bootstrap. Mirrors the Pro module's basic tier: same data, routes and markup.
+ * Optional FluentCart module bootstrap. Same data, routes and markup as the Pro module.
  *
  * Boots only when FluentCart 2.2.0+ is loaded. Prints nothing until a product has a model.
  * Remove the Init line, the two webpack entries and this folder to drop the module.

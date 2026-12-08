@@ -10,7 +10,6 @@ export interface WizardUrls {
 }
 
 export interface WizardConfig {
-    isPremium: boolean;
     ajaxAction: string;
     nonce: string;
     dir: string;
@@ -41,7 +40,6 @@ export const config = (): WizardConfig => {
     }
 
     cached = {
-        isPremium: !!raw.isPremium,
         ajaxAction: raw.ajaxAction || '',
         nonce: raw.nonce || '',
         dir: raw.dir || '',
@@ -53,8 +51,6 @@ export const config = (): WizardConfig => {
     return cached;
 };
 
-export const isPremium = (): boolean => config().isPremium;
-
 export const hasElementor = (): boolean => config().hasElementor;
 
 /** Absolute URL for a file shipped under the plugin's admin/ folder. */
@@ -63,13 +59,14 @@ export const asset = (path: string): string => config().dir + path.replace(/^\//
 export type Method = 'gutenberg' | 'elementor' | 'shortcode';
 
 /**
- * Where "Add Your First 3D Model" goes. Elementor authors get a page, because
- * the widget carries its own fields and needs no CPT entry.
+ * Where "Add Your First 3D Model" goes. Gutenberg and Elementor authors get a
+ * new page: the block and the widget carry their own fields and need no viewer
+ * entry. Shortcode authors get the viewer form.
  */
 export const methodTarget = (method: Method): string => {
     const { urls } = config();
 
-    if (method === 'elementor' && hasElementor()) {
+    if (method === 'gutenberg' || (method === 'elementor' && hasElementor())) {
         return urls.addPage;
     }
 

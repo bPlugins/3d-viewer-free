@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * GET / POST bp3d/v1/fluentcart/product/{id}: the admin form's read and save, the same route as Pro's basic tier.
+ * GET / POST bp3d/v1/fluentcart/product/{id}: the admin form's read and save.
  * Needs `edit_post` on that product and a `fluent-products` ID.
  */
 final class Rest

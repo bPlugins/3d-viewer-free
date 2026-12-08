@@ -14,7 +14,7 @@ const SLUGS = [
     '3d-viewer', 'html5-video-player', 'html5-audio-player', 'pdf-poster', 'document-emberdder', 'advanced-post-block',
     'advance-custom-html', 'b-carousel-block', 'b-blocks', 'embed-lottie-player', 'b-slider',
 ];
-const ORG_API = 'https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[author]=bplugins&request[per_page]=100&request[fields]=title,name,slug,icons,short_description,version,active_installs,rating,ratings,downloaded';
+const ORG_API = 'https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[author]=bplugins&request[per_page]=100&request[fields]=title,name,slug,short_description,version,active_installs,rating,ratings,downloaded';
 
 type Status = 'notfound' | 'installed' | 'activated' | 'installing' | 'activating' | 'success' | 'error';
 
@@ -70,7 +70,6 @@ const PluginCard = ({ plugin, path, initStatus, caps }: { plugin: any; path?: st
     const done = status === 'activated' || status === 'success';
     const busy = status === 'installing' || status === 'activating';
     const name = displayName(plugin.name);
-    const icon = plugin.icons?.['2x'] || plugin.icons?.['1x'] || plugin.icons?.svg || '';
     const rating = (plugin.rating || 0) / 20;
     const ratingLabel = sprintf(/* translators: %s: average rating out of 5, e.g. 4.8. */ __('Rated %s out of 5', '3d-viewer'), rating.toFixed(1));
     const downloads = sprintf(/* translators: %s: download count, e.g. 1.2M. */ __('%s downloads', '3d-viewer'), compact(plugin.downloaded));
@@ -79,16 +78,14 @@ const PluginCard = ({ plugin, path, initStatus, caps }: { plugin: any; path?: st
 
     return <article className='bp3d-dash-extcard'>
         <div className='bp3d-dash-extcard__shot'>
-            {icon && <img src={icon} alt='' />}
+            {/* Bundled glyph: WordPress.org icons live on ps.w.org, and nothing remote loads in wp-admin. */}
+            <Puzzle size={44} weight={1.25} />
             {done && <Tag className='bp3d-dash-tag--active'>{__('Active', '3d-viewer')}</Tag>}
         </div>
 
         <div className='bp3d-dash-extcard__body'>
             <div className='bp3d-dash-extcard__head'>
-                {/* The plugin's own icon; the 3D cube only when WordPress.org has none. */}
-                <span className={icon ? 'bp3d-dash-extcard__icon bp3d-dash-extcard__icon--img' : 'bp3d-dash-extcard__icon'}>
-                    {icon ? <img src={icon} alt='' /> : <Box size={20} weight={1.75} />}
-                </span>
+                <span className='bp3d-dash-extcard__icon'><Box size={20} weight={1.75} /></span>
                 <div>
                     <h3 className='bp3d-dash-title'>{name}</h3>
                     <div className='bp3d-dash-extcard__by'>
@@ -249,19 +246,15 @@ const OurPlugins = ({ slug, links, pages, extensions, canManageOptions, canInsta
                     <div>
                         <h3 className='bp3d-dash-title'>{__('Looking for 3D Viewer extensions?', '3d-viewer')}</h3>
                         <p className='bp3d-dash-text'>
-                            {__('Premium add-ons for 3D Viewer, each with its own license.', '3d-viewer')}{' '}
+                            {__('Add-ons for 3D Viewer are separate plugins, available from bplugins.com.', '3d-viewer')}{' '}
                             <a href={pages.docs} {...openInNewTab}>{__('Read the documentation', '3d-viewer')}</a>
                         </p>
                     </div>
                 </div>
-                {extensions ? (
+                {extensions && (
                     <Link to='/extensions' className='bp3d-dash-btn bp3d-dash-btn--ghost'>
                         <span className='bp3d-dash-title'>{__('Open Extensions', '3d-viewer')}</span> <ArrowRight size={14} weight={1.5} />
                     </Link>
-                ) : canManageOptions && (
-                    <a href={links.extensions} className='bp3d-dash-btn bp3d-dash-btn--ghost'>
-                        <span className='bp3d-dash-title'>{__('Open Extensions', '3d-viewer')}</span> <ArrowRight size={14} weight={1.5} />
-                    </a>
                 )}
             </aside>
         </div>

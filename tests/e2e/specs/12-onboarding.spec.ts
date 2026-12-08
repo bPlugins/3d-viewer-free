@@ -73,16 +73,14 @@ test.describe('Guided setup wizard', () => {
         await expect(page.locator('#bp3dOnboarding').getByRole('link', { name: 'Upgrade to Pro' })).toHaveAttribute('href', /page=3d-viewer#\/pricing/);
     });
 
-    test('Need help opens the tutorial in a modal', async ({ page, admin }) => {
+    test('Need help links to the tutorial in a new tab, with no embed', async ({ page, admin }) => {
         await admin.visitAdminPage('edit.php', SETUP_QUERY);
-        const dialog = page.locator('dialog.bp3d-ob-video');
+        const help = page.locator('.bp3d-ob-help');
 
-        await page.locator('.bp3d-ob-help').click();
-        await expect(dialog).toBeVisible();
-        await expect(dialog.locator('iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/Tno8LiebxaI/);
-
-        await page.locator('.bp3d-ob-video__close').click();
-        await expect(dialog).toHaveCount(0);
+        await expect(help).toHaveAttribute('href', 'https://youtu.be/Tno8LiebxaI');
+        await expect(help).toHaveAttribute('target', '_blank');
+        await expect(help).toHaveAttribute('rel', /noopener/);
+        await expect(page.locator('#bp3dOnboarding iframe')).toHaveCount(0);
     });
 
     test('walking the whole wizard leaves plugin settings untouched', async ({ page, admin }) => {

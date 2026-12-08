@@ -49,7 +49,7 @@ To embed in a theme template: `<?php echo do_shortcode('YOUR_SHORTCODE'); ?>`
 ### From source
 
 ```bash
-git clone https://github.com/bPlugins/3d-viewer-wp.git 3d-viewer
+git clone https://github.com/bPlugins/3d-viewer-free.git 3d-viewer
 cd 3d-viewer
 composer install   # PHP dependencies (Freemius SDK)
 npm install        # JS/TS dependencies
@@ -78,7 +78,7 @@ npm start          # wp-scripts dev build with file watching
 
 ## Contributing
 
-Issues and pull requests are welcome at https://github.com/bPlugins/3d-viewer-wp.
+Issues and pull requests are welcome at https://github.com/bPlugins/3d-viewer-free.
 
 Before submitting a PR, run `npm run check-types` and `npm test`.
 

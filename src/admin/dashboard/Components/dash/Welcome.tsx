@@ -27,10 +27,10 @@ const formatDate = (iso: string) => {
     }
 };
 
-const Hero = ({ isPremium, links }: any) => (
+const Hero = ({ links }: any) => (
     <section className='bp3d-dash-hero'>
         <div className='bp3d-dash-hero__copy'>
-            <PlanTags isPremium={isPremium} />
+            <PlanTags />
 
             <div className='bp3d-dash-hero__lede'>
                 <h1>{__('Welcome to 3D Viewer 👋', '3d-viewer')}</h1>
@@ -84,14 +84,14 @@ interface QuickCard {
 }
 
 const QuickAccess = ({ links, pages, extensions, canManageOptions }: any) => {
-    // Help & Demos opens for edit_posts; Settings and the BPEM page need manage_options.
+    // Help & Demos opens for edit_posts; Settings needs manage_options.
     const cards = ([
         { title: __('Create 3D Viewer', '3d-viewer'), desc: __('Build a new 3D viewer for your product or model.', '3d-viewer'), href: links.newViewer, Icon: Rotate3d, bg: '#ece4ff', color: '#8b5cf6' },
         { title: __('View Demos', '3d-viewer'), desc: __('Explore ready-made demos and templates.', '3d-viewer'), to: '/demos', Icon: CursorSelect, bg: '#f2f6ff', color: '#1e60f2', descWidth: 194 },
         { title: __('Shortcodes', '3d-viewer'), desc: __("Copy any viewer's shortcode from the 3D Viewer list.", '3d-viewer'), href: links.viewers, Icon: CodeBrackets, bg: '#b5ffe7', color: '#046143', descWidth: 208 },
         canManageOptions && { title: __('Settings', '3d-viewer'), desc: __('Configure general settings and preferences.', '3d-viewer'), href: links.settings, Icon: Settings02, bg: '#f2f6ff', color: '#1e60f2', descWidth: 197 },
         { title: __('Help & Documentation', '3d-viewer'), desc: __('Get support and find helpful guides.', '3d-viewer'), href: pages.docs, external: true, Icon: File01, bg: '#ece4ff', color: '#8b5cf6', descWidth: 184 },
-        (extensions || canManageOptions) && { title: __('Extensions', '3d-viewer'), desc: __('Explore more features with premium extensions.', '3d-viewer'), ...(extensions ? { to: '/extensions' } : { href: links.extensions }), Icon: Plug01, bg: '#ffefe4', color: '#fd6700', isNew: true },
+        extensions && { title: __('Extensions', '3d-viewer'), desc: __('Explore add-ons that extend 3D Viewer.', '3d-viewer'), to: '/extensions', Icon: Plug01, bg: '#ffefe4', color: '#fd6700', isNew: true },
     ] as (QuickCard | false)[]).filter(Boolean) as QuickCard[];
 
     return <section className='bp3d-dash-quick'>
@@ -223,7 +223,7 @@ const ProCard = ({ proFeatures }: any) => (
             <h2 className='bp3d-dash-title'>{__('Go 3D Viewer Pro!', '3d-viewer')}</h2>
             <Crown />
         </header>
-        <p className='bp3d-dash-pro__sub'>{__('Unlock advanced rendering & custom features.', '3d-viewer')}</p>
+        <p className='bp3d-dash-pro__sub'>{__('Hotspots, galleries, variation models and more.', '3d-viewer')}</p>
         <ul className='bp3d-dash-pro__list'>
             {proFeatures.map((f: string) => (
                 <li key={f} className='bp3d-dash-text'>
@@ -237,7 +237,7 @@ const ProCard = ({ proFeatures }: any) => (
 
 const Support = ({ pages }: any) => {
     const cols = [
-        { title: __('Need Any Assistance?', '3d-viewer'), desc: __('Our Expert Support Team is always ready to help you out promptly.', '3d-viewer'), cta: __('Contact Support', '3d-viewer'), href: pages.support, icon: <MessageCircle size={20} weight={1.5} />, descWidth: 255 },
+        { title: __('Need Any Assistance?', '3d-viewer'), desc: __('Our Expert Support Team is always ready to help you out promptly.', '3d-viewer'), cta: __('Contact Support', '3d-viewer'), href: pages.contact, icon: <MessageCircle size={20} weight={1.5} />, descWidth: 255 },
         { title: __('Join Our Community', '3d-viewer'), desc: __('Get tutorials, plugin updates, and share thoughts with other creators.', '3d-viewer'), cta: __('Join Community', '3d-viewer'), href: pages.community, icon: <Users size={20} weight={1.5} />, descWidth: 245 },
         { title: __('Request a Feature', '3d-viewer'), desc: __('Have an idea that would make this plugin better? Let us know!', '3d-viewer'), cta: __('Submit Idea', '3d-viewer'), href: pages.support, icon: <Lightbulb size={20} weight={1.5} />, descWidth: 221 },
         { title: __('Loving This Plugin?', '3d-viewer'), desc: __("We're a small team pouring our heart and soul into this plugin.", '3d-viewer'), cta: __('Leave a Review', '3d-viewer'), href: pages.review, icon: <Heart size={20.98} weight={1.5} color='#f97316' />, descWidth: 226 },
@@ -258,8 +258,6 @@ const Support = ({ pages }: any) => {
 };
 
 const Welcome = (props: any) => {
-    const { isPremium } = props;
-
     return <>
         <div className='bp3d-dash-home'>
             <div className='bp3d-dash-home__main'>
@@ -270,7 +268,7 @@ const Welcome = (props: any) => {
             <aside className='bp3d-dash-home__side'>
                 <GettingStarted {...props} />
                 <DocsCard {...props} />
-                {!isPremium && <ProCard {...props} />}
+                <ProCard {...props} />
             </aside>
         </div>
         <Support {...props} />

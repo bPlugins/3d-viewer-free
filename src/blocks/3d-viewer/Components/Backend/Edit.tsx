@@ -9,6 +9,7 @@ import Settings from "./settings";
 import Viewer from "../Common/Viewer";
 import ThreeDIcons from "../../../../icons/ThreeDIcons";
 import { MODEL_MEDIA_TYPES } from "../../../../utils/modelMediaTypes";
+import { repairSize } from "../../../../utils/deviceSize";
 import { BlockAttributes } from "../../types";
 
 interface EditProps {
@@ -76,7 +77,7 @@ const Edit = ({ clientId, attributes, setAttributes, isSelected, postType }: Edi
   const containerRef = useRef();
 
   // Old saves store height as a plain string instead of per-device values.
-  const height = attributes.styles?.height as any;
+  const height = repairSize(attributes.styles?.height) as any;
   const heightFor = (device: string) => (typeof height === "string" ? height : height?.[device]);
   const uploadStyle = {
     "--bp3d-upload-h-desktop": heightFor("desktop"),
