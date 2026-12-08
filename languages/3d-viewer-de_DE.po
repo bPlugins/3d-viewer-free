@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer\n"
-"POT-Creation-Date: 2026-12-08T06:45:22+00:00\n"
+"POT-Creation-Date: 2026-12-08T08:39:49+00:00\n"
 "PO-Revision-Date: 2026-11-29 11:58+0000\n"
 "Last-Translator: bPlugins\n"
 "Language-Team: German\n"
@@ -3190,28 +3190,28 @@ msgid "Paste the shortcode into any post, page, or widget, then update to view y
 msgstr "Füge den Shortcode in einen beliebigen Beitrag, eine Seite oder ein Widget ein und aktualisiere dann, um dein interaktives 3D-Modell zu sehen."
 
 #: build/dashboard.js:1
+msgid "Lite or Advanced viewer choice for WooCommerce products"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "All decoders ship with the plugin; nothing loads from a CDN"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Zoom In/Out buttons work with zoom or mouse control off"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "AR on WooCommerce product pages in the free version"
+msgstr ""
+
+#: build/dashboard.js:1
 msgid "Round viewer buttons with outline icons and a larger touch area"
 msgstr "Runde Viewer-Buttons mit Kontur-Icons und größerer Touch-Fläche"
 
 #: build/dashboard.js:1
-msgid "Larger AR QR code card, titled View in AR"
-msgstr "Größere AR-QR-Code-Karte mit dem Titel „In AR ansehen“"
-
-#: build/dashboard.js:1
 msgid "FluentCart integration: show 3D models on FluentCart product pages"
 msgstr "FluentCart-Integration: 3D-Modelle auf FluentCart-Produktseiten anzeigen"
-
-#: build/dashboard.js:1
-msgid "Dokan integration: vendors can add 3D models to their own products"
-msgstr "Dokan-Integration: Anbieter können ihren eigenen Produkten 3D-Modelle hinzufügen"
-
-#: build/dashboard.js:1
-msgid "New admin interface, with a switch back to Classic in Settings"
-msgstr "Neue Admin-Oberfläche, mit Rückwechsel zu Klassisch in den Einstellungen"
-
-#: build/dashboard.js:1
-msgid "Redesigned Help & Demos dashboard"
-msgstr "Überarbeitetes Dashboard „Hilfe & Demos“"
 
 #: build/dashboard.js:1
 msgid "Interactive hotspots and annotations"

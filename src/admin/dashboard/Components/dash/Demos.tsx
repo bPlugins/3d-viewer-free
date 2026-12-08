@@ -103,7 +103,7 @@ const NeedHelp = ({ pages }: any) => (
                 <a href={pages.docs} {...openInNewTab} className='bp3d-dash-btn bp3d-dash-btn--primary'>
                     {__('View Docs', '3d-viewer')} <ExternalLink size={12.96} weight={1.85} />
                 </a>
-                <a href={pages.support} {...openInNewTab} className='bp3d-dash-btn bp3d-dash-btn--ghost'>
+                <a href={pages.contact} {...openInNewTab} className='bp3d-dash-btn bp3d-dash-btn--ghost'>
                     <Mail size={12.96} weight={1.85} /> {__('Contact Support', '3d-viewer')}
                 </a>
             </div>

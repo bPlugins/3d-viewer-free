@@ -237,7 +237,7 @@ const ProCard = ({ proFeatures }: any) => (
 
 const Support = ({ pages }: any) => {
     const cols = [
-        { title: __('Need Any Assistance?', '3d-viewer'), desc: __('Our Expert Support Team is always ready to help you out promptly.', '3d-viewer'), cta: __('Contact Support', '3d-viewer'), href: pages.support, icon: <MessageCircle size={20} weight={1.5} />, descWidth: 255 },
+        { title: __('Need Any Assistance?', '3d-viewer'), desc: __('Our Expert Support Team is always ready to help you out promptly.', '3d-viewer'), cta: __('Contact Support', '3d-viewer'), href: pages.contact, icon: <MessageCircle size={20} weight={1.5} />, descWidth: 255 },
         { title: __('Join Our Community', '3d-viewer'), desc: __('Get tutorials, plugin updates, and share thoughts with other creators.', '3d-viewer'), cta: __('Join Community', '3d-viewer'), href: pages.community, icon: <Users size={20} weight={1.5} />, descWidth: 245 },
         { title: __('Request a Feature', '3d-viewer'), desc: __('Have an idea that would make this plugin better? Let us know!', '3d-viewer'), cta: __('Submit Idea', '3d-viewer'), href: pages.support, icon: <Lightbulb size={20} weight={1.5} />, descWidth: 221 },
         { title: __('Loving This Plugin?', '3d-viewer'), desc: __("We're a small team pouring our heart and soul into this plugin.", '3d-viewer'), cta: __('Leave a Review', '3d-viewer'), href: pages.review, icon: <Heart size={20.98} weight={1.5} color='#f97316' />, descWidth: 226 },

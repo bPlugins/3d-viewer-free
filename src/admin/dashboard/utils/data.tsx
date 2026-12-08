@@ -46,6 +46,7 @@ export interface DashboardInfo {
     pages: {
         docs: string;
         support: string;
+        contact: string;
         community: string;
         review: string;
     };
@@ -76,7 +77,7 @@ export const dashboardInfo = (info: DashboardInfoInput): DashboardInfo => {
         version,
         pages: {
             docs: `https://bplugins.com/docs/${slug}/`,
-            // support: 'https://bplugins.com/support/',
+            contact: 'https://bplugins.com/contact/',
             community: 'https://facebook.com/groups/1828495198556137',
             review: `https://wordpress.org/support/plugin/${slug}/reviews/#new-post`,
             support: 'https://bplugins.com/products/3d-viewer/roadmap-and-ideas/'
@@ -136,12 +137,12 @@ export const welcomeInfo = (cleanAdminUrl: string) => {
         },
         // Newest first; the Welcome tab shows these rows as they are.
         changelogs: [
+            { version: '2.1.3', date: '2026-12-08', tag: 'plugin', text: __('Lite or Advanced viewer choice for WooCommerce products', '3d-viewer') },
+            { version: '2.1.3', date: '2026-12-08', tag: 'plugin', text: __('All decoders ship with the plugin; nothing loads from a CDN', '3d-viewer') },
+            { version: '2.1.3', date: '2026-12-08', tag: 'viewer', text: __('Zoom In/Out buttons work with zoom or mouse control off', '3d-viewer') },
+            { version: '2.1.2', date: '2026-12-02', tag: 'viewer', text: __('AR on WooCommerce product pages in the free version', '3d-viewer') },
             { version: '2.1.1', date: '2026-11-14', tag: 'viewer', text: __('Round viewer buttons with outline icons and a larger touch area', '3d-viewer') },
-            { version: '2.1.1', date: '2026-11-14', tag: 'viewer', text: __('Larger AR QR code card, titled View in AR', '3d-viewer') },
-            { version: '2.1.0', date: '2026-11-02', tag: 'plugin', text: __('FluentCart integration: show 3D models on FluentCart product pages', '3d-viewer') },
-            { version: '2.1.0', date: '2026-11-02', tag: 'plugin', text: __('Dokan integration: vendors can add 3D models to their own products', '3d-viewer') },
-            { version: '2.0.0', date: '2026-10-15', tag: 'plugin', text: __('New admin interface, with a switch back to Classic in Settings', '3d-viewer') },
-            { version: '2.0.0', date: '2026-10-15', tag: 'plugin', text: __('Redesigned Help & Demos dashboard', '3d-viewer') }
+            { version: '2.1.0', date: '2026-11-02', tag: 'plugin', text: __('FluentCart integration: show 3D models on FluentCart product pages', '3d-viewer') }
         ],
         changelogsUrl: `https://wordpress.org/plugins/${slug}/#developers`,
         // Pro-only in source (hotspots, galleries, per-variation models); AR and lighting are free.

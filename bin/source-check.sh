@@ -195,6 +195,7 @@ guard inc/uninstall.php '_bp3d_product_[^\]]*\] as \$bp3d_meta_key\) \{\s*delete
 guard inc/uninstall.php "_transient_bp3d_ui_dropped_" "uninstall no longer deletes the bp3d_ui_dropped_ transients"
 guard inc/Base/AdminUi.php "get_option\(self::FRESH_OPTION\)" "fresh installs show the 'new interface' notice again after their first viewer"
 guard src/admin/onboarding/screens/StepPublish.tsx "row\.id !== 'elementor' \|\| hasElementor\(\)" "Guided Setup offers Elementor when it is not active"
+guard src/admin/onboarding/lib/config.ts "method === 'gutenberg' \|\| \(method === 'elementor' && hasElementor\(\)\)\) \{\s*return urls\.addPage" "Guided Setup sends the Gutenberg choice to the viewer form instead of a new page"
 report error "regression: a whole superglobal is processed (read the keys you need one by one)" '(wp_unslash|map_deep|stripslashes_deep|sanitize_\w+|->\w+|\bsave)\(\s*\$_(POST|GET|REQUEST)\s*[,)]|[=:?]\s*\$_(POST|GET|REQUEST)\s*;' inc 3d-viewer.php
 guard src/admin/dashboard/utils/data.tsx "image: 'mobile'[^}]*pro: false" "the poster-image demo card is badged PRO again (the poster image is free)"
 guard inc/Base/ViewerListModern.php 'wp_verify_nonce\([^;]*self::VIEW_NONCE\)\) \{\s*\$view = [^}]*update_user_meta' "list/grid toggle saves user meta without a nonce"
@@ -279,6 +280,11 @@ guard src/utils/zoomViewer.ts "await viewer\.updateComplete;\s*viewer\.zoom\(by\
 guard src/blocks/3d-viewer/Components/Common/Basic3DViewer.tsx 'addEventListener\(ADVANCED_ZOOM_EVENT, onZoom\)' "the Advanced viewer no longer answers the zoom buttons with Enable Zoom off"
 guard src/admin/preview/index.tsx 'zoomModelViewer\(viewerRef\.current, by\)' "the edit-screen preview's zoom buttons use wheel zoom again (dead with Enable Zoom off)"
 guard inc/Field/Viewer.php "'capShadowIntensity'\], 5, 2\)" "Shadow Intensity is no longer capped at 1 on save (Classic's number box accepts 2, the Modern slider stops at 1)"
+guard src/admin/dashboard/Components/dash/Welcome.tsx "Need Any Assistance\?[^\n]*href: pages\.contact" "the dashboard's 'Need Any Assistance?' card no longer opens the contact page (it went to the roadmap)"
+guard src/admin/dashboard/Components/dash/Demos.tsx "href=\{pages\.contact\}[^\n]*\n[^\n]*Contact Support" "the Demos tab's Contact Support button no longer opens the contact page"
+guard src/admin/dashboard/utils/data.tsx "contact: 'https://bplugins\.com/contact/'" "the dashboard has no contact page link"
+echo "== Dashboard changelog names the current version"
+grep -q "{ version: '$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | tr -d '[:space:]')'," src/admin/dashboard/utils/data.tsx || annotate error src/admin/dashboard/utils/data.tsx 1 "regression: the dashboard's Latest Updates list has no entry for the Stable tag version"
 # The embedded block keeps local Notice and ColorControl copies; bpl-tools' own bring upsell code along.
 for f in 3d-viewer-block/build/index.js 3d-viewer-block/build/index.css; do
 	guard "$f" '^(?![\s\S]*(premium|upgradeUrl|global-colors|bPlColorCustomize|bPlColorPalette|labelPro|bplProIdentifier))' "the embedded block ships upsell leftovers again (premium notice, Global Colors or Pro badge code)"

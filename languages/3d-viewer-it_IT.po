@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer\n"
-"POT-Creation-Date: 2026-12-08T06:45:22+00:00\n"
+"POT-Creation-Date: 2026-12-08T08:39:49+00:00\n"
 "PO-Revision-Date: 2026-11-30 03:18+0000\n"
 "Last-Translator: bPlugins\n"
 "Language-Team: Italian\n"
@@ -3190,28 +3190,28 @@ msgid "Paste the shortcode into any post, page, or widget, then update to view y
 msgstr "Incolla lo shortcode in un articolo, una pagina o un widget qualsiasi, poi aggiorna per vedere il tuo modello 3D interattivo."
 
 #: build/dashboard.js:1
+msgid "Lite or Advanced viewer choice for WooCommerce products"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "All decoders ship with the plugin; nothing loads from a CDN"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Zoom In/Out buttons work with zoom or mouse control off"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "AR on WooCommerce product pages in the free version"
+msgstr ""
+
+#: build/dashboard.js:1
 msgid "Round viewer buttons with outline icons and a larger touch area"
 msgstr "Pulsanti del visualizzatore rotondi con icone a contorno e un'area di tocco più ampia"
 
 #: build/dashboard.js:1
-msgid "Larger AR QR code card, titled View in AR"
-msgstr "Riquadro del codice QR per l'AR più grande, con il titolo Visualizza in AR"
-
-#: build/dashboard.js:1
 msgid "FluentCart integration: show 3D models on FluentCart product pages"
 msgstr "Integrazione con FluentCart: mostra modelli 3D nelle pagine prodotto di FluentCart"
-
-#: build/dashboard.js:1
-msgid "Dokan integration: vendors can add 3D models to their own products"
-msgstr "Integrazione con Dokan: i venditori possono aggiungere modelli 3D ai propri prodotti"
-
-#: build/dashboard.js:1
-msgid "New admin interface, with a switch back to Classic in Settings"
-msgstr "Nuova interfaccia di amministrazione, con la possibilità di tornare a Classica nelle Impostazioni"
-
-#: build/dashboard.js:1
-msgid "Redesigned Help & Demos dashboard"
-msgstr "Bacheca Aiuto e demo ridisegnata"
 
 #: build/dashboard.js:1
 msgid "Interactive hotspots and annotations"

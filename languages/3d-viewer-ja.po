@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer\n"
-"POT-Creation-Date: 2026-12-08T06:45:22+00:00\n"
+"POT-Creation-Date: 2026-12-08T08:39:49+00:00\n"
 "PO-Revision-Date: 2026-11-29 11:58+0000\n"
 "Last-Translator: bPlugins\n"
 "Language-Team: Japanese\n"
@@ -3184,28 +3184,28 @@ msgid "Paste the shortcode into any post, page, or widget, then update to view y
 msgstr "ショートコードを任意の投稿、固定ページ、ウィジェットに貼り付けて更新すると、インタラクティブな 3D モデルが表示されます。"
 
 #: build/dashboard.js:1
+msgid "Lite or Advanced viewer choice for WooCommerce products"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "All decoders ship with the plugin; nothing loads from a CDN"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Zoom In/Out buttons work with zoom or mouse control off"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "AR on WooCommerce product pages in the free version"
+msgstr ""
+
+#: build/dashboard.js:1
 msgid "Round viewer buttons with outline icons and a larger touch area"
 msgstr "アウトラインアイコンと広いタッチエリアを備えた丸いビューアーボタン"
 
 #: build/dashboard.js:1
-msgid "Larger AR QR code card, titled View in AR"
-msgstr "「AR で見る」というタイトル付きの、より大きな AR QR コードカード"
-
-#: build/dashboard.js:1
 msgid "FluentCart integration: show 3D models on FluentCart product pages"
 msgstr "FluentCart 連携: FluentCart の商品ページに 3D モデルを表示"
-
-#: build/dashboard.js:1
-msgid "Dokan integration: vendors can add 3D models to their own products"
-msgstr "Dokan 連携: ベンダーが自分の商品に 3D モデルを追加できます"
-
-#: build/dashboard.js:1
-msgid "New admin interface, with a switch back to Classic in Settings"
-msgstr "新しい管理画面インターフェース (設定でクラシックに戻すことも可能)"
-
-#: build/dashboard.js:1
-msgid "Redesigned Help & Demos dashboard"
-msgstr "リニューアルされたヘルプとデモのダッシュボード"
 
 #: build/dashboard.js:1
 msgid "Interactive hotspots and annotations"
