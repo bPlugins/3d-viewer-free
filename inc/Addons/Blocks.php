@@ -31,6 +31,50 @@ class Blocks
         add_action('enqueue_block_editor_assets', [$this, 'enqueueEditorAssets']);
         add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
         add_filter('render_block_tdvb/td-viewer', [$this, 'flagScriptModule']);
+        // Before the head scripts print (priority 9) and before the footer scripts (priority 10).
+        add_action('wp_head', [$this, 'deferViewerScripts'], 8);
+        add_action('wp_print_footer_scripts', [$this, 'deferViewerScripts'], 8);
+    }
+
+    /**
+     * The viewer bundles run on DOMContentLoaded, so they and React load deferred instead of blocking the first paint.
+     * WordPress keeps React blocking when another plugin's blocking script needs it. `bp3d_defer_viewer_scripts` (bool).
+     */
+    public function deferViewerScripts(): void
+    {
+        if (!EnqueueAssets::deferLibrary() || !apply_filters('bp3d_defer_viewer_scripts', true)) {
+            return;
+        }
+
+        $block = \WP_Block_Type_Registry::get_instance()->get_registered('b3dviewer/modelviewer');
+        $handles = ['bp3d-public'];
+        foreach ($block ? (array) $block->view_script_handles : [] as $handle) {
+            if (strpos((string) $handle, 'b3dviewer-modelviewer-') === 0) {
+                $handles[] = $handle;
+            }
+        }
+
+        $scripts = wp_scripts();
+        $deferred = false;
+        foreach ($handles as $handle) {
+            $script = $scripts->query($handle, 'registered');
+            if (!$script || !wp_script_is($handle, 'enqueued')) {
+                continue;
+            }
+            // The bundle reads window.ReactDOM when it runs, so ReactDOM must come first once both are deferred.
+            if (!in_array('react-dom', $script->deps, true)) {
+                $script->deps[] = 'react-dom';
+            }
+            wp_script_add_data($handle, 'strategy', 'defer');
+            $deferred = true;
+        }
+
+        if ($deferred) {
+            wp_script_add_data('react', 'strategy', 'defer');
+            wp_script_add_data('react-dom', 'strategy', 'defer');
+            // The viewers read window.OV only once mounted, after every deferred script has run.
+            wp_script_add_data('bp3d-lib-o3dviewer', 'strategy', 'defer');
+        }
     }
 
     /** The tdvb/td-viewer block loads model-viewer through its block.json viewScriptModule, so flag it for OptimizerCompat. */

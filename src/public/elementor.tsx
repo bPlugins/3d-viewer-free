@@ -77,7 +77,8 @@ const initializeAddon = (dom: HTMLElement | null): void => {
         !!customElements.get('model-viewer') ||
         !!document.querySelector('script[src*="model-viewer"]');
 
-    if (!alreadyLoaded) {
+    // The page's deferred loader (EnqueueAssets::printLibraryLoader) fetches it once the viewer is near the screen.
+    if (!alreadyLoaded && typeof (window as any).bp3dLoadModelViewer !== 'function') {
         const src = libraryUrl('modelViewerSrc', 'model-viewer.latest.min.js');
 
         if (src) {

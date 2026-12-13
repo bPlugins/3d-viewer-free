@@ -24,7 +24,7 @@ class OptimizerCompat
     const DEFER_HANDLES = ['bp3d-lib-o3dviewer'];
     // Plugin-specific only: never a generic global such as `var assetsUrl` (bp3dBlock and assetsUrl print in one tag).
     // bp3d-meshopt-decoder-js (the tag id) must run before model-viewer starts a model; deferred, meshopt GLBs fail.
-    const INLINE_NEEDLES = ['var bp3dBlock =', 'bp3d_backup_view', 'bp3d-meshopt-decoder-js'];
+    const INLINE_NEEDLES = ['var bp3dBlock =', 'bp3d_backup_view', 'bp3d-meshopt-decoder-js', 'bp3dLoadModelViewer'];
 
     const PRIORITY = 999;
 
