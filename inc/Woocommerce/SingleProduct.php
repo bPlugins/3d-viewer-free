@@ -149,6 +149,7 @@ class SingleProduct
         global $product;
 
         wp_enqueue_script('bp3d-public');
+        \BP3D\Base\EnqueueAssets::keepViewerScripts();
 
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WooCommerce hook, must keep its name for compatibility.
         $columns = apply_filters('woocommerce_product_thumbnails_columns', 4);
