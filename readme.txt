@@ -255,7 +255,7 @@ Contact us through [bPlugins support](https://bplugins.com/support/) for help, f
 
 == Source Code ==
 
-The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.3`). To build it, run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) by `npm install` and `npm run build`, then copied in with `npm run embed:free`.
+The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.3`). To build it, run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) (tag `v1.2.4`) by `npm install` and `npm run build`, then copied in with `npm run embed:free`.
 
 == External Services ==
 

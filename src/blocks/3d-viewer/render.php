@@ -23,11 +23,12 @@ if (!isset($bp3d_attributes['loading'])) {
 }
 
 $bp3d_class = trim('wp-block-b3dviewer-modelviewer ' . ($attributes['className'] ?? ''));
+$bp3d_reserve = \BP3D\Helper\Utils::reservedHeightStyle($bp3d_attributes['styles']['height'] ?? '');
 
 ?>
 
 <div id="<?php echo esc_attr($bp3d_id) ?>" data-attributes="<?php echo esc_attr(wp_json_encode($bp3d_attributes)) ?>"
-    class="<?php echo esc_attr($bp3d_class) ?>">
+    class="<?php echo esc_attr($bp3d_class) ?>"<?php if ($bp3d_reserve !== '') : ?> style="<?php echo esc_attr($bp3d_reserve) ?>"<?php endif; ?>>
     <div class="bp3d_backup_view" style="display: none;height:350px;">
         <model-viewer camera-controls src="<?php echo esc_url($bp3d_attributes['model']['modelUrl'] ?? '') ?>"
             style="height: 350px;"></model-viewer>

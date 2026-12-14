@@ -98,7 +98,8 @@ class Shortcode
         }
         ?>
 
-        <div class="modelViewerBlock" data-attributes='<?php echo esc_attr(wp_json_encode($finalData)); ?>'>
+        <?php $reserve = Utils::reservedHeightStyle($finalData['styles']['height'] ?? ''); ?>
+        <div class="modelViewerBlock" data-attributes='<?php echo esc_attr(wp_json_encode($finalData)); ?>'<?php if ($reserve !== '') : ?> style="<?php echo esc_attr($reserve); ?>"<?php endif; ?>>
             <div class="bp3d_backup_view" style="display: none;height:350px;">
                 <model-viewer camera-controls src="<?php echo esc_url($model_url); ?>" style="height: 350px;"></model-viewer>
             </div>

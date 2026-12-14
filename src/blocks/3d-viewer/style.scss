@@ -36,6 +36,36 @@
   position: relative;
 }
 
+// The viewer's height (set in PHP), held until React mounts it, so nothing below it moves.
+.wp-block-b3dviewer-modelviewer:has(> .bp3d_backup_view),
+.modelViewerBlock:has(> .bp3d_backup_view) {
+  min-height: var(--bp3d-h, 0);
+
+  @media screen and (max-width: 1024px) {
+    min-height: var(--bp3d-h-tablet, var(--bp3d-h, 0));
+  }
+
+  @media screen and (max-width: 640px) {
+    min-height: var(--bp3d-h-mobile, var(--bp3d-h-tablet, var(--bp3d-h, 0)));
+  }
+}
+
+// model-viewer loads once the viewer is near the screen: until then, lay out the poster and loader as its slots will.
+.b3dviewer-wrapper model-viewer:not(:defined) {
+  display: block;
+
+  > [slot="poster"],
+  > [slot="progress-bar"] {
+    position: absolute;
+    inset: 0;
+  }
+
+  > [slot="ar-button"],
+  > [slot="interaction-prompt"] {
+    display: none;
+  }
+}
+
 .b3dviewer-wrapper * {
   box-sizing: border-box;
 }

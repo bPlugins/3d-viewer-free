@@ -15,6 +15,23 @@ if (!defined('ABSPATH')) {
  */
 class EnqueueAssets
 {
+    const LIBRARY = 'bp3d-lib-model-viewer';
+
+    /** Type of a viewer script tag the loader runs later; no `src`, so optimizers leave it alone. */
+    const LAZY_TYPE = 'text/bp3d-lazy';
+
+    /** @var bool Set by front-end screens whose own scripts need model-viewer at once (the Dokan vendor editor). */
+    private static $eagerLibrary = false;
+
+    /** @var bool The page asked for model-viewer and the loader fetches it. */
+    private static $libraryDeferred = false;
+
+    /** @var bool Set by gallery integrations (WooCommerce, FluentCart): their viewers mount as the page loads. */
+    private static $keepScripts = false;
+
+    /** @var string[] Handles whose tags the loader runs later. */
+    private static $lazyHandles = [];
+
     /**
      * Register WordPress hooks for asset enqueuing.
      */
@@ -22,8 +39,290 @@ class EnqueueAssets
     {
         add_action('admin_enqueue_scripts', [$this, 'enqueueBackendFiles']);
         add_filter('script_loader_tag', [$this, 'addModuleTypeAttribute'], 10, 3);
+        add_filter('script_loader_tag', [$this, 'lazyScriptTag'], 20, 2);
         add_action('wp_print_footer_scripts', [$this, 'printMeshoptDecoder'], 9);
         add_action('admin_print_footer_scripts', [$this, 'printMeshoptDecoder'], 9);
+        // Every enqueue fires bp3d_script_module_enqueued; the legacy block's block.json module is caught before
+        // script modules print (priority 10 of wp_head on block themes, or of wp_footer).
+        add_action('bp3d_script_module_enqueued', [$this, 'deferLibraryModule'], 20);
+        add_action('wp_head', [$this, 'deferLibraryModule'], 9);
+        add_action('wp_footer', [$this, 'deferLibraryModule'], 9);
+        // Before the head scripts print (priority 9) and before the footer scripts (priority 10).
+        add_action('wp_head', [$this, 'deferViewerScripts'], 8);
+        add_action('wp_print_footer_scripts', [$this, 'deferViewerScripts'], 8);
+        add_action('wp_print_footer_scripts', [$this, 'printLibraryLoader'], 9);
+    }
+
+    public static function keepLibraryEager(): void
+    {
+        self::$eagerLibrary = true;
+    }
+
+    public static function keepViewerScripts(): void
+    {
+        self::$keepScripts = true;
+    }
+
+    /**
+     * Front-end pages fetch model-viewer from a small loader rather than a module tag, so its 1 MB does not compete
+     * with the page: once the page has loaded and a viewer is near the screen, or at once for a viewer with Lazy Load
+     * off. Editors, previews and AJAX keep the tag. `bp3d_defer_model_viewer` (bool) switches it off.
+     */
+    public static function deferLibrary(): bool
+    {
+        $defer = !self::$eagerLibrary && !is_admin() && !wp_doing_ajax() && !wp_is_serving_rest_request()
+            && !is_customize_preview() && !self::elementorPreview();
+
+        return (bool) apply_filters('bp3d_defer_model_viewer', $defer);
+    }
+
+    private static function elementorPreview(): bool
+    {
+        if (!class_exists('\Elementor\Plugin') || empty(\Elementor\Plugin::$instance)) {
+            return false;
+        }
+        $elementor = \Elementor\Plugin::$instance;
+
+        return (isset($elementor->preview) && $elementor->preview->is_preview_mode())
+            || (isset($elementor->editor) && $elementor->editor->is_edit_mode());
+    }
+
+    public function deferLibraryModule(): void
+    {
+        if (!did_action('bp3d_script_module_enqueued') || !function_exists('wp_dequeue_script_module') || !self::deferLibrary()) {
+            return;
+        }
+
+        wp_dequeue_script_module(self::LIBRARY);
+        self::$libraryDeferred = true;
+    }
+
+    /** @return string[] Our enqueued viewer bundles: the block's view script and the public bundle. */
+    private static function viewerBundles(): array
+    {
+        $block = class_exists('\WP_Block_Type_Registry') ? \WP_Block_Type_Registry::get_instance()->get_registered('b3dviewer/modelviewer') : null;
+        $handles = ['bp3d-public'];
+        foreach ($block ? (array) $block->view_script_handles : [] as $handle) {
+            if (strpos((string) $handle, 'b3dviewer-modelviewer-') === 0) {
+                $handles[] = (string) $handle;
+            }
+        }
+
+        return array_values(array_filter($handles, static function ($handle) {
+            return wp_script_is($handle, 'registered') && wp_script_is($handle, 'enqueued');
+        }));
+    }
+
+    /**
+     * The viewer bundles run on DOMContentLoaded, so they, React and the O3DV library load deferred instead of
+     * blocking the first paint; WordPress keeps React blocking when another plugin's blocking script needs it.
+     * Where nothing else needs them, the loader runs them after the page has loaded, once a viewer is near the
+     * screen (or at once with Lazy Load off). `bp3d_defer_viewer_scripts` / `bp3d_lazy_viewer_scripts` (bool).
+     */
+    public function deferViewerScripts(): void
+    {
+        if (!self::deferLibrary() || !apply_filters('bp3d_defer_viewer_scripts', true)) {
+            return;
+        }
+
+        $bundles = self::viewerBundles();
+        if (!$bundles) {
+            return;
+        }
+
+        $scripts = wp_scripts();
+        foreach ($bundles as $handle) {
+            $script = $scripts->query($handle, 'registered');
+            // The bundle reads window.ReactDOM when it runs, so ReactDOM must come first once both are deferred.
+            if ($script && !in_array('react-dom', $script->deps, true)) {
+                $script->deps[] = 'react-dom';
+            }
+            wp_script_add_data($handle, 'strategy', 'defer');
+        }
+        wp_script_add_data('react', 'strategy', 'defer');
+        wp_script_add_data('react-dom', 'strategy', 'defer');
+        // The viewers read window.OV only once mounted, after every deferred script has run.
+        wp_script_add_data('bp3d-lib-o3dviewer', 'strategy', 'defer');
+
+        if (self::$keepScripts || !apply_filters('bp3d_lazy_viewer_scripts', true)) {
+            return;
+        }
+
+        if (doing_action('wp_head')) {
+            // Footer group: a script printed in the head that needs one of them still pulls it back up.
+            foreach (array_merge($bundles, ['react', 'react-dom', 'bp3d-lib-o3dviewer']) as $handle) {
+                if (wp_script_is($handle, 'registered') && !wp_script_is($handle, 'done')) {
+                    wp_script_add_data($handle, 'group', 1);
+                }
+            }
+            return;
+        }
+
+        // Footer: the queue is final. Ours run later only if nothing else on the page needs them.
+        $ours = $bundles;
+        if (wp_script_is('bp3d-lib-o3dviewer', 'enqueued') && !wp_script_is('bp3d-lib-o3dviewer', 'done')) {
+            $ours[] = 'bp3d-lib-o3dviewer';
+        }
+        foreach ($ours as $handle) {
+            if (wp_script_is($handle, 'done') || !self::onlyNeededBy($handle, $ours)) {
+                return;
+            }
+        }
+        foreach (['react', 'react-dom'] as $handle) {
+            if (!wp_script_is($handle, 'done') && self::onlyNeededBy($handle, array_merge($ours, ['react', 'react-dom']))) {
+                $ours[] = $handle;
+            }
+        }
+
+        self::$lazyHandles = $ours;
+    }
+
+    /**
+     * Whether no script on the page outside $allowed depends on $handle.
+     *
+     * @param string[] $allowed
+     */
+    private static function onlyNeededBy(string $handle, array $allowed): bool
+    {
+        $scripts = wp_scripts();
+        $seen = [];
+        $stack = array_merge($scripts->queue, $scripts->done);
+        while ($stack) {
+            $current = (string) array_pop($stack);
+            if (isset($seen[$current]) || !isset($scripts->registered[$current])) {
+                continue;
+            }
+            $seen[$current] = true;
+            $deps = (array) $scripts->registered[$current]->deps;
+            if ($current !== $handle && !in_array($current, $allowed, true) && in_array($handle, $deps, true)) {
+                return false;
+            }
+            foreach ($deps as $dep) {
+                $stack[] = $dep;
+            }
+        }
+
+        return true;
+    }
+
+    /** A deferred viewer script prints inert (no src); its inline translations and data still run in place. */
+    public function lazyScriptTag($tag, $handle)
+    {
+        if (!self::$lazyHandles || !in_array($handle, self::$lazyHandles, true) || !is_string($tag)) {
+            return $tag;
+        }
+
+        $processor = new \WP_HTML_Tag_Processor($tag);
+        while ($processor->next_tag('script')) {
+            $src = $processor->get_attribute('src');
+            if (!is_string($src) || $src === '') {
+                continue;
+            }
+            $processor->set_attribute('type', self::LAZY_TYPE);
+            $processor->set_attribute('data-bp3d-url', $src);
+            foreach (['src', 'defer', 'async', 'data-wp-strategy'] as $attribute) {
+                $processor->remove_attribute($attribute);
+            }
+        }
+
+        return $processor->get_updated_html();
+    }
+
+    /** Prints the loader in place of the library tag (module or classic handle) and of the deferred viewer scripts. */
+    public function printLibraryLoader(): void
+    {
+        if (!self::deferLibrary()) {
+            return;
+        }
+
+        if (wp_script_is(self::LIBRARY, 'enqueued')) {
+            wp_dequeue_script(self::LIBRARY);
+            self::$libraryDeferred = true;
+        }
+
+        if (!self::$libraryDeferred && !self::$lazyHandles) {
+            return;
+        }
+
+        $src = self::$libraryDeferred ? esc_url_raw(add_query_arg('ver', BP3D_VERSION, BP3D_DIR . 'public/js/model-viewer.latest.min.js')) : '';
+
+        wp_print_inline_script_tag(
+            '(function (src, lazy) {'
+            . 'var w = window, d = document, ready = false, near = false, queued = false, done = false, libStarted = false, jsStarted = false, io, mo;'
+            . 'if (lazy) w.bp3dLazyScripts = true;'
+            // model-viewer, as a module.
+            . 'function loadLibrary() {'
+            . 'if (libStarted || !src) return;'
+            . 'libStarted = true;'
+            . 'if (w.customElements && w.customElements.get("model-viewer")) return;'
+            . 'var s = d.createElement("script");'
+            . 's.type = "module";'
+            . 's.src = src;'
+            . 's.id = "bp3d-lib-model-viewer-js-module";'
+            . 'd.head.appendChild(s);'
+            . '}'
+            // The deferred viewer scripts, run in page order; the bundles mount on bp3d:scripts-loaded.
+            . 'function finish() { w.bp3dLazyDone = true; w.dispatchEvent(new Event("bp3d:scripts-loaded")); }'
+            . 'function loadScripts() {'
+            . 'if (jsStarted || !lazy) return;'
+            . 'if (d.readyState === "loading") { d.addEventListener("DOMContentLoaded", loadScripts); return; }'
+            . 'jsStarted = true;'
+            . 'var tags = d.querySelectorAll("script[type=\"' . self::LAZY_TYPE . '\"]"), left = tags.length;'
+            . 'if (!left) { finish(); return; }'
+            . 'function one() { if (--left === 0) finish(); }'
+            . 'for (var i = 0; i < tags.length; i++) {'
+            . 'var s = d.createElement("script");'
+            . 's.src = tags[i].getAttribute("data-bp3d-url");'
+            . 'if (tags[i].id) { s.id = tags[i].id; tags[i].removeAttribute("id"); }'
+            . 's.async = false;'
+            . 's.onload = s.onerror = one;'
+            . 'tags[i].parentNode.insertBefore(s, tags[i].nextSibling);'
+            . '}'
+            . '}'
+            . 'function start() {'
+            . 'if (done) return;'
+            . 'done = true;'
+            . 'if (io) io.disconnect();'
+            . 'if (mo) mo.disconnect();'
+            . 'loadScripts();'
+            . 'loadLibrary();'
+            . '}'
+            . 'w.bp3dLoadModelViewer = start;'
+            . 'if (!("IntersectionObserver" in w) || !("MutationObserver" in w)) { start(); return; }'
+            . 'function kick() { if (ready && near) start(); }'
+            . 'io = new IntersectionObserver(function (entries) {'
+            . 'for (var i = 0; i < entries.length; i++) { if (entries[i].isIntersecting) { near = true; kick(); return; } }'
+            . '}, { rootMargin: "300px" });'
+            // Viewers, before and after React draws them; Lazy Load off starts at once.
+            . 'function eager(el) {'
+            . 'if (el.getAttribute("loading") === "eager") return true;'
+            . 'var a = el.getAttribute("data-attributes");'
+            . 'if (!a || a.indexOf("eager") < 0) return false;'
+            . 'try { return JSON.parse(a).loading === "eager"; } catch (e) { return false; }'
+            . '}'
+            . 'function scan() {'
+            . 'queued = false;'
+            . 'if (done) return;'
+            . 'var list = d.querySelectorAll("model-viewer, .wp-block-b3dviewer-modelviewer, .modelViewerBlock");'
+            . 'for (var i = 0; i < list.length; i++) {'
+            . 'if (eager(list[i])) { start(); return; }'
+            . 'if (!list[i].bp3dWatched) { list[i].bp3dWatched = true; io.observe(list[i]); }'
+            . '}'
+            . '}'
+            . 'mo = new MutationObserver(function () { if (!queued) { queued = true; setTimeout(scan, 50); } });'
+            . 'mo.observe(d.documentElement, { childList: true, subtree: true });'
+            . 'scan();'
+            . 'function go() { ready = true; kick(); }'
+            // After the load event and a painted frame, once the browser is idle (the page's own paint comes first).
+            . 'function idle() {'
+            . 'var later = function () { if (w.requestIdleCallback) { w.requestIdleCallback(go, { timeout: 1500 }); } else { setTimeout(go, 200); } };'
+            . 'if (w.requestAnimationFrame && !d.hidden) { w.requestAnimationFrame(function () { w.requestAnimationFrame(later); }); } else { later(); }'
+            . '}'
+            . 'if (d.readyState === "complete") { idle(); } else { w.addEventListener("load", idle); setTimeout(go, 5000); }'
+            . '["pointerdown", "keydown", "touchstart", "wheel"].forEach(function (e) { w.addEventListener(e, go, { once: true, passive: true }); });'
+            . '})(' . wp_json_encode($src) . ', ' . (self::$lazyHandles ? 'true' : 'false') . ');',
+            ['id' => 'bp3d-model-viewer-loader-js']
+        );
     }
 
     /**
