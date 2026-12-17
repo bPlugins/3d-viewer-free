@@ -341,10 +341,10 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * **Purpose:** The classic admin interface.
 * **Changes in this copy:** Font Awesome 7.3.1 ships in `assets/fontawesome/` (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; flatpickr is updated to 4.6.13; AJAX, backup and metabox handlers check capability and nonce, and the ajax select runs only the data source its field signed; every output is escaped where it is printed; output CSS goes through wp_add_inline_style(); its assets load only on screens that show its fields. The welcome page, the unused map, typography, code editor, icon and link fields, and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes are left out. `CHANGES.md` in that folder lists every change and the libraries inside it.
 
-= bfields 1.1.6 =
+= bfields 1.1.7 =
 
 * **Folder:** `vendor/bfields/`, unchanged from the release
-* **Source:** included – `vendor/bfields/build/` is compiled from `vendor/bfields/ui/` with `npm install && npm run build` in that folder. Project: [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields) (tag `v1.1.6`)
+* **Source:** included – `vendor/bfields/build/` is compiled from `vendor/bfields/ui/` with `npm install && npm run build` in that folder. Project: [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields) (tag `v1.1.7`)
 * **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Text domain:** `bfields`, with its own translations in `vendor/bfields/languages/`
 * **Purpose:** The settings framework behind the new admin interface.

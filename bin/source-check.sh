@@ -343,7 +343,7 @@ guard "$PORT_SCSS" 'a\.bp3d-dash-demo__preview:is\(:hover, :focus, :active\)' "H
 guard vendor/bfields/ui/fields/ColorPanel.tsx 'onChange=\{\(event\) => type\(event\.target\.value\)\}' "a typed colour applies only on blur/Enter again (no debounced apply)"
 guard vendor/bfields/ui/fields/ColorPanel.tsx 'useEffect\(\(\) => \(\) => flush\(\), \[\]\)' "closing the colour panel drops a colour still waiting for the debounce"
 guard vendor/bfields/ui/fields/Media.tsx 'className="bfields-clearable__clear"' "the media URL field lost its clear (x) button"
-guard vendor/bfields/ui/fields/Number.tsx 'type="number"\s*className="bfields-slider__value"' "the slider value is read-only again (cannot type a value)"
+guard vendor/bfields/ui/fields/Number.tsx 'type="number"[^>]{0,300}className="bfields-slider__value"' "the slider value is read-only again (cannot type a value)"
 guard vendor/bfields/ui/fields/Number.tsx 'Math\.round\(Number\(\(\(Math\.min\(hi, Math\.max\(lo, n\)\) - lo\) / size\)' "a typed slider value commits a different number than the slider shows (2.55 shows 2.6, saves 2.5)"
 guard vendor/bfields/ui/fields/MediaInline.tsx 'className="bfields-clearable__clear"' "the inline media URL row (e.g. 3D Source for iOS) lost its clear (x) button"
 guard inc/Field/Viewer.php "\\\$numeric \? rtrim" "a non-numeric exposure or shadow intensity is stored as typed again"
@@ -356,6 +356,8 @@ guard inc/Helper/Utils.php '\(px\|pt\|em\|rem\|vh\|svh\|dvh\)\$' "a viewer heigh
 guard src/blocks/3d-viewer/Components/Backend/Edit.tsx 'const woo = postType === "product";' "a block outside a product (Widgets editor) is treated as WooCommerce again and collapses to 0px"
 guard src/blocks/3d-viewer/Components/Backend/Edit.tsx 'getCurrentPostType\(\) \|\| null;' "a missing post type defaults to product again (block collapses in widget areas)"
 guard src/blocks/3d-viewer/index.ts 'querySelector\(.iframe\[name="editor-canvas"\].\)\) return unsubscribe\(\);' "the legacy-block listener runs for the whole session in the iframed editor again"
+guard vendor/bfields/ui/fields/Number.tsx 'type="number"\s*//[^\n]*\n\s*form="bfields-no-form"\s*className="bfields-slider__value"' "the slider value box joins the post form again: an old exposure/shadow off min/max/step blocks Update"
+guard vendor/bfields/build/index.js 'form:"bfields-no-form"' "the shipped bfields bundle lost the slider value box's form detach (old values block Update)"
 for f in 3d-viewer-block/build/index.js 3d-viewer-block/build/index.css; do
 	guard "$f" '^(?![\s\S]*(premium|upgradeUrl|global-colors|bPlColorCustomize|bPlColorPalette|labelPro|bplProIdentifier))' "the embedded block ships upsell leftovers again (premium notice, Global Colors or Pro badge code)"
 done

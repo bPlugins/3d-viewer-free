@@ -13,7 +13,7 @@ section numbers in the source comments refer to it.
 bfields is not installed on its own. Plugins vendor it: **3D Viewer**
 (`3d-viewer` on WordPress.org) at `vendor/bfields/`, and 3D Viewer Premium at
 `lib/bfields/`. This repository is the human-readable source of that copy. Each vendored
-release is tagged here (`v1.1.6`, …); the version is `const VERSION` in
+release is tagged here (`v1.1.7`, …); the version is `const VERSION` in
 `php/includes/load.php`, so you can check out the matching tag.
 
 **Download:** [`bfields.zip`](https://github.com/bPlugins/bfields/releases/latest/download/bfields.zip)
@@ -21,7 +21,7 @@ release is tagged here (`v1.1.6`, …); the version is `const VERSION` in
 `build/`, `languages/`, `README.md`, `LICENSE` and `composer.json`. Every
 version, with its source archive and checksum, is on the
 [Releases](https://github.com/bPlugins/bfields/releases) page; a specific one is
-`https://github.com/bPlugins/bfields/releases/download/v1.1.6/bfields.zip`.
+`https://github.com/bPlugins/bfields/releases/download/v1.1.7/bfields.zip`.
 
 | Shipped in the plugin's bfields folder | Built from |
 | --- | --- |
@@ -34,7 +34,7 @@ version, with its source archive and checksum, is on the
 To rebuild the compiled files (Node 20 or later):
 
 ```bash
-git checkout v1.1.6        # the version the plugin ships
+git checkout v1.1.7        # the version the plugin ships
 npm ci
 npm run build              # wp-scripts (webpack) → build/
 ```

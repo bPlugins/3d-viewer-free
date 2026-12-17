@@ -81,6 +81,8 @@ function Slider({ field, value, onChange, id }: FieldComponentProps) {
 			/>
 			<input
 				type="number"
+				// No form owner: an old stored value off min/max/step must not block the host form's submit.
+				form="bfields-no-form"
 				className="bfields-slider__value"
 				value={draft ?? text}
 				min={lo}
