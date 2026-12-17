@@ -19,8 +19,9 @@
  * eight inputs, and the form posts exactly those).
  */
 
+import { useRef } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { Image as ImageIcon, UploadCloud } from '../core/icons';
+import { Image as ImageIcon, UploadCloud, X } from '../core/icons';
 import type { FieldComponentProps } from '../core/registry';
 import { placeholderText } from '../core/responsive';
 import type { FieldValue, MediaValue } from '../core/types';
@@ -63,6 +64,7 @@ export function thumbnailOf(attachment: Attachment): string {
 
 export default function Media({ field, value, onChange, card, id }: FieldComponentProps) {
 	const isUrlShape = field.type === 'upload';
+	const urlInput = useRef<HTMLInputElement>(null);
 
 	const current: MediaValue = isUrlShape
 		? { ...EMPTY, url: typeof value === 'string' ? value : '' }
@@ -126,17 +128,36 @@ export default function Media({ field, value, onChange, card, id }: FieldCompone
 	if (card && (isUrlShape || field.props.urlInput)) {
 		return (
 			<div className="bfields-field-row">
-				<input
-					id={id}
-					type="text"
-					className="bfields-input"
-					value={current.url}
-					placeholder={placeholderText(field.props.placeholder) ?? 'https://'}
-					onChange={(event) => {
-						const url = event.target.value;
-						emit(isUrlShape ? { ...current, url } : { ...EMPTY, url, thumbnail: url });
-					}}
-				/>
+				<span className={`bfields-clearable${hasValue ? ' has-value' : ''}`}>
+					<input
+						ref={urlInput}
+						id={id}
+						type="text"
+						className="bfields-input"
+						value={current.url}
+						placeholder={placeholderText(field.props.placeholder) ?? 'https://'}
+						onChange={(event) => {
+							const url = event.target.value;
+							emit(isUrlShape ? { ...current, url } : { ...EMPTY, url, thumbnail: url });
+						}}
+					/>
+					{hasValue ? (
+						<button
+							type="button"
+							className="bfields-clearable__clear"
+							/* translators: %s: field title, e.g. "3D Source". */
+							aria-label={sprintf(__('Clear %s', 'bfields'), field.title || __('file', 'bfields'))}
+							title={__('Clear', 'bfields')}
+							onClick={() => {
+								// Same value Remove writes, so the stored shape is unchanged.
+								onChange(removedValue(isUrlShape));
+								urlInput.current?.focus();
+							}}
+						>
+							<X size={16} />
+						</button>
+					) : null}
+				</span>
 
 				<button
 					type="button"

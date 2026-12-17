@@ -83,6 +83,10 @@ final class Registrar
                         // No 'shortcode': the Live Preview card's head draws it (src/admin/preview).
                         // Update saves without a reload; kill switch: bp3d_update_in_place.
                         'update_in_place' => true,
+                        // #102: Publish is the only save on a new viewer; Save Change stays once published.
+                        'save_change' => 'published',
+                        // #99: Settings links open here, so ask before leaving with unsaved changes.
+                        'warn_unsaved' => true,
                     ],
                 ];
                 self::inPlaceSwitch();

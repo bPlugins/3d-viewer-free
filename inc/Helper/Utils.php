@@ -296,16 +296,19 @@ class Utils
     }
 
     /** Escapes a translated admin notice: only <strong> and links survive. */
-    public static function noticeHtml(string $html): string
+    public static function noticeHtml(string $html, bool $new_tab = true): string
     {
-        return wp_kses($html, [
+        $html = wp_kses($html, [
             'strong' => [],
             'a' => ['href' => true, 'target' => true, 'rel' => true],
         ]);
+
+        // Same-tab links keep the shared translations: only the printed attribute goes.
+        return $new_tab ? $html : str_replace(' target="_blank"', '', $html);
     }
 
     /** The formats note under a model picker once any default format is switched off; '' otherwise. */
-    public static function enabledFormatsNote(): string
+    public static function enabledFormatsNote(bool $new_tab = true): string
     {
         $allowed = self::getAllowedMimeTypes();
         $enabled = array_values(array_intersect(self::getSupportedMimeTypes(), $allowed));
@@ -318,7 +321,7 @@ class Utils
             __('Enabled for upload: %1$s. You can change this in the <a href="%2$s" target="_blank">3D Viewer Settings</a>.', '3d-viewer'),
             esc_html(strtoupper(implode(', ', $enabled))),
             esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
-        ));
+        ), $new_tab);
     }
 
     /** Meshopt decoder script for model-viewer, or '' when it is off (`bp3d_meshopt_decoder_url`) or missing. */
@@ -447,8 +450,11 @@ class Utils
             // As Style.tsx: an empty device falls back to desktop.
             $value = is_array($height) ? (($height[$device] ?? '') ?: ($height['desktop'] ?? '')) : $height;
             $value = is_scalar($value) ? trim((string) $value) : '';
-            if (preg_match('/^\d{1,4}(\.\d{1,2})?(px|em|rem|vh|svh|dvh)$/', $value)) {
+            if (preg_match('/^\d{1,4}(\.\d{1,2})?(px|pt|em|rem|vh|svh|dvh)$/', $value)) {
                 $style .= $property . ':' . $value . ';';
+            } elseif ($value !== '') {
+                // A height that can't be reserved (e.g. 50%) reserves nothing, not the CSS fallback to another device's height.
+                $style .= $property . ':0px;';
             }
         }
 

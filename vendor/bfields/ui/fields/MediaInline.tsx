@@ -15,7 +15,7 @@
 
 import { useRef } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { Image as ImageIcon, UploadCloud } from '../core/icons';
+import { Image as ImageIcon, UploadCloud, X } from '../core/icons';
 import type { MediaValue } from '../core/types';
 
 type Props = {
@@ -56,6 +56,7 @@ export default function MediaInline({
 	onRemove,
 }: Props) {
 	const upload = useRef<HTMLButtonElement>(null);
+	const urlInput = useRef<HTMLInputElement>(null);
 	const hasValue = current.url !== '';
 	const isImage = IMAGE.test(current.url);
 	const nameId = `${id}-name`;
@@ -88,16 +89,34 @@ export default function MediaInline({
 					</span>
 				) : null}
 
-				<input
-					id={id}
-					type="text"
-					className="bfields-input bfields-media__input"
-					value={current.url}
-					placeholder={placeholder ?? __('Not selected', 'bfields')}
-					spellCheck={false}
-					aria-label={label || undefined}
-					onChange={(event) => onUrl(event.target.value)}
-				/>
+				<span className={`bfields-clearable${hasValue ? ' has-value' : ''}`}>
+					<input
+						ref={urlInput}
+						id={id}
+						type="text"
+						className="bfields-input bfields-media__input"
+						value={current.url}
+						placeholder={placeholder ?? __('Not selected', 'bfields')}
+						spellCheck={false}
+						aria-label={label || undefined}
+						onChange={(event) => onUrl(event.target.value)}
+					/>
+					{hasValue ? (
+						<button
+							type="button"
+							className="bfields-clearable__clear"
+							/* translators: %s: field title, e.g. "3D Source for iOS". */
+							aria-label={sprintf(__('Clear %s', 'bfields'), what)}
+							title={__('Clear', 'bfields')}
+							onClick={() => {
+								onRemove();
+								urlInput.current?.focus();
+							}}
+						>
+							<X size={16} />
+						</button>
+					) : null}
+				</span>
 
 				<button
 					ref={upload}
@@ -108,8 +127,6 @@ export default function MediaInline({
 					<UploadCloud size={16} />
 					{buttonTitle ?? __('Upload', 'bfields')}
 				</button>
-
-				{removeButton}
 			</div>
 		);
 	}

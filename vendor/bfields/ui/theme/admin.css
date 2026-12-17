@@ -903,6 +903,34 @@
 	color: var(--bfields-row-title);
 }
 
+/* The readout is a typeable number box: centred, no spinner arrows. */
+.bfields-app input.bfields-slider__value {
+	box-sizing: border-box;
+	width: 56px;
+	margin: 0;
+	background: #fff;
+	box-shadow: none;
+	font-family: inherit;
+	line-height: normal;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+	appearance: textfield;
+	-moz-appearance: textfield;
+}
+
+.bfields-app input.bfields-slider__value::-webkit-outer-spin-button,
+.bfields-app input.bfields-slider__value::-webkit-inner-spin-button {
+	margin: 0;
+	appearance: none;
+}
+
+.bfields-app .bfields-slider input.bfields-slider__value:focus {
+	border-color: var(--bfields-border);
+	box-shadow: none;
+	outline: 2px solid var(--bfields-primary);
+	outline-offset: -1px;
+}
+
 /* ---- dimensions ---- */
 
 .bfields-app .bfields-dim {
@@ -1520,6 +1548,50 @@
 .bfields-app .bfields-field-row .bfields-input {
 	flex: 1;
 	height: 44px;
+}
+
+/* The URL input with an × inside its end edge that clears the field. */
+.bfields-app .bfields-clearable {
+	position: relative;
+	display: flex;
+	flex: 1;
+	min-width: 0;
+}
+
+.bfields-app .bfields-clearable .bfields-input {
+	width: 100%;
+	min-width: 0;
+}
+
+.bfields-app .bfields-clearable.has-value .bfields-input {
+	padding-inline-end: 40px;
+}
+
+.bfields-app .bfields-clearable__clear {
+	position: absolute;
+	top: 50%;
+	inset-inline-end: 8px;
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: #64748b;
+	cursor: pointer;
+	transform: translateY(-50%);
+}
+
+.bfields-app .bfields-clearable__clear:hover {
+	background: #f1f5f9;
+	color: #dc2626;
+}
+
+.bfields-app .bfields-clearable__clear:focus-visible {
+	outline: 2px solid var(--bfields-primary);
+	outline-offset: 0;
 }
 
 .bfields-app .bfields-btn--soft {
@@ -3751,6 +3823,25 @@ body.bfields-resizing * {
 .bfields-app .bfields-editor-page .bfields-row--media > .bfields-row__control > .bfields-media--url .bfields-media__input {
 	flex: 1 1 auto;
 	inline-size: auto;
+}
+
+/* The row's URL input sits in a .bfields-clearable wrapper (the × clear button): size the wrapper as the input was. */
+.bfields-app .bfields-media--url .bfields-clearable {
+	flex: 0 1 auto;
+}
+
+.bfields-app .bfields-media--url .bfields-clearable .bfields-media__input {
+	inline-size: 280px;
+}
+
+.bfields-app .bfields-row--wide > .bfields-row__control > .bfields-media .bfields-clearable,
+.bfields-app .bfields-editor-page .bfields-row--media > .bfields-row__control > .bfields-media--url .bfields-clearable {
+	flex: 1 1 auto;
+}
+
+.bfields-app .bfields-row--wide > .bfields-row__control > .bfields-media .bfields-clearable .bfields-media__input,
+.bfields-app .bfields-editor-page .bfields-row--media > .bfields-row__control > .bfields-media--url .bfields-clearable .bfields-media__input {
+	inline-size: 100%;
 }
 
 /* A host's button in an adornment slot stands at the row's 40px, beside Upload. */

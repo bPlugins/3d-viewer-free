@@ -2,9 +2,9 @@
 Contributors: bplugins, abuhayat, shehabulislam, farazi1
 Tags: 3d product viewer, 3d model viewer, woocommerce, augmented reality, glb
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.3
+Stable tag: 2.1.4
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -255,7 +255,7 @@ Contact us through [bPlugins support](https://bplugins.com/support/) for help, f
 
 == Source Code ==
 
-The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.3`). To build it, run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) (tag `v1.2.4`) by `npm install` and `npm run build`, then copied in with `npm run embed:free`.
+The uncompiled source of everything in `build/` is on GitHub, where you can also report bugs and contribute: [**3D Viewer on GitHub**](https://github.com/bPlugins/3d-viewer-free) (this release is tag `v2.1.4`). To build it, run `npm install --legacy-peer-deps` and `npx wp-scripts build --webpack-copy-php`. The 3D Viewer Block in `3d-viewer-block/` (block `tdvb/td-viewer`) is built from [3D Viewer Block on GitHub](https://github.com/bPlugins/3d-viewer-block) (tag `v1.2.4`) by `npm install` and `npm run build`, then copied in with `npm run embed:free`.
 
 == External Services ==
 
@@ -341,10 +341,10 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * **Purpose:** The classic admin interface.
 * **Changes in this copy:** Font Awesome 7.3.1 ships in `assets/fontawesome/` (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)) instead of loading from a CDN; remote web fonts are not loaded; flatpickr is updated to 4.6.13; AJAX, backup and metabox handlers check capability and nonce, and the ajax select runs only the data source its field signed; every output is escaped where it is printed; output CSS goes through wp_add_inline_style(); its assets load only on screens that show its fields. The welcome page, the unused map, typography, code editor, icon and link fields, and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes are left out. `CHANGES.md` in that folder lists every change and the libraries inside it.
 
-= bfields 1.1.5 =
+= bfields 1.1.6 =
 
 * **Folder:** `vendor/bfields/`, unchanged from the release
-* **Source:** included – `vendor/bfields/build/` is compiled from `vendor/bfields/ui/` with `npm install && npm run build` in that folder. Project: [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields) (tag `v1.1.5`)
+* **Source:** included – `vendor/bfields/build/` is compiled from `vendor/bfields/ui/` with `npm install && npm run build` in that folder. Project: [https://github.com/bPlugins/bfields](https://github.com/bPlugins/bfields) (tag `v1.1.6`)
 * **License:** GPLv2 or later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Text domain:** `bfields`, with its own translations in `vendor/bfields/languages/`
 * **Purpose:** The settings framework behind the new admin interface.
@@ -377,6 +377,17 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * Lucide icons (lucide-static 1.88.0) – ISC – [https://github.com/lucide-icons/lucide](https://github.com/lucide-icons/lucide) – icon paths in `build/dashboard.js`, `build/onboarding.js` and `vendor/bfields/build/index.js`
 
 == Changelog ==
+
+= 2.1.4 - 19 December, 2026 =
+* New: WooCommerce Merge shows a labelled "View 3D" button.
+* Improvement: Faster pages: viewer scripts load after the page, once a viewer is near the screen. The `bp3d_defer_model_viewer`, `bp3d_defer_viewer_scripts` and `bp3d_lazy_viewer_scripts` filters turn this off.
+* Improvement: Viewers placed with the block or shortcode keep their height free while they load, so the page no longer jumps.
+* Improvement: Viewer settings: slider values can be typed, colours apply as you pick, and a × clears a file URL.
+* Improvement: The viewer editor asks before you leave with unsaved changes.
+* Fixed: Pages with a Lite viewer can use the browser's back/forward cache again (with AR off).
+* Fixed: The 3D Model Viewer block shows at its set height in widget areas (it was 0px tall).
+* Fixed: Help & Demos buttons kept their text colour on hover.
+* Fixed: The core Math block renders again in the block editor (Firefox) while 3D Viewer is active.
 
 = 2.1.3 - 8 December, 2026 =
 * New: Lite or Advanced viewer choice for WooCommerce products.

@@ -4,12 +4,14 @@ const { withSelect } = wp.data;
 import { useSelect } from "@wordpress/data";
 import { useBlockProps, MediaUpload } from "@wordpress/block-editor";
 import { Button, PanelRow, TextControl } from "@wordpress/components";
+import { useRefEffect } from "@wordpress/compose";
 
 import Settings from "./settings";
 import Viewer from "../Common/Viewer";
 import ThreeDIcons from "../../../../icons/ThreeDIcons";
 import { MODEL_MEDIA_TYPES } from "../../../../utils/modelMediaTypes";
 import { repairSize } from "../../../../utils/deviceSize";
+import { ensureModelViewer } from "../../../../utils/ensureModelViewer";
 import { BlockAttributes } from "../../types";
 
 interface EditProps {
@@ -42,7 +44,8 @@ const Edit = ({ clientId, attributes, setAttributes, isSelected, postType }: Edi
   }, [uniqueId, isDuplicateId]);
 
   useEffect(() => {
-    const woo = ["product", null].includes(postType);
+    // No post type (Widgets editor, Customizer) is not a product: woo would collapse the viewer to 0px there.
+    const woo = postType === "product";
     if (attributes.woo !== woo) {
       setAttributes({ woo });
     }
@@ -69,7 +72,9 @@ const Edit = ({ clientId, attributes, setAttributes, isSelected, postType }: Edi
 
   const modelSrc = model?.modelUrl;
 
-  const blockProps = useBlockProps({ draggable: false });
+  // model-viewer is defined in the document the block renders in (canvas iframe or editor page).
+  const documentRef = useRefEffect((node: HTMLElement) => ensureModelViewer(node.ownerDocument), []);
+  const blockProps = useBlockProps({ draggable: false, ref: documentRef });
   blockProps.className = blockProps.className
     ?.replace(/\balign\w+\b/g, '') // removes alignwide, alignfull, alignleft, etc.
     .trim();
@@ -128,7 +133,7 @@ const Edit = ({ clientId, attributes, setAttributes, isSelected, postType }: Edi
 };
 
 export default withSelect((select: any) => {
-  const postType = select("core/editor")?.getCurrentPostType() || "product";
+  const postType = select("core/editor")?.getCurrentPostType() || null;
   return {
     postType,
   };

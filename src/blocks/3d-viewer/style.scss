@@ -548,6 +548,37 @@ div#st-primary-content .product.type-product .woocommerce-product-gallery.images
   border-radius: 999px;
 }
 
+// Merge position: "View 3D" is a labelled pill; "View image" stays a round icon chip.
+// `display` stays with the merge rules that show and hide them.
+.modelViewerBlock button.control-btn.view_3d {
+  width: auto !important;
+  max-width: none !important;
+  padding: 6px 14px 6px 10px !important;
+  line-height: 21px;
+  white-space: nowrap;
+
+  svg {
+    display: inline-block;
+    width: 20px !important;
+    height: 20px !important;
+    vertical-align: middle;
+  }
+}
+
+.modelViewerBlock .bp3d-view-toggle__label {
+  display: inline-block;
+  margin-inline-start: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  vertical-align: middle;
+}
+
+// The pill is wider than the round chips stacked with it; keep the column's right edge straight.
+.modelViewerBlock .position-bottom-right {
+  align-items: flex-end;
+}
+
 // Hover and press feedback: 120 ms scale only, so the control colours stay as set.
 .modelViewerBlock .control-btn {
   transition: transform 120ms cubic-bezier(0.2, 0.7, 0.2, 1);

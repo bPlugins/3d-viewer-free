@@ -32,13 +32,10 @@ const Stepper: React.FC<StepperProps> = ({ current = 1, onExit }) => {
             })}
 
             {onExit && (
-                <>
-                    <span className="bp3d-ob-stepper__spacer" />
-                    <button type="button" className="bp3d-ob-exit" onClick={onExit}>
-                        {__('Exit Setup', '3d-viewer')}
-                        <CircleXIcon />
-                    </button>
-                </>
+                <button type="button" className="bp3d-ob-exit" onClick={onExit} aria-label={__('Exit setup', '3d-viewer')}>
+                    {__('Exit', '3d-viewer')}
+                    <CircleXIcon />
+                </button>
             )}
         </nav>
     );

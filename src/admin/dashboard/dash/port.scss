@@ -147,6 +147,18 @@ a.bp3d-dash-upgrade:is(:hover, :focus, :active) {
 
 a.bp3d-dash-upgrade:hover { filter: brightness(1.08); }
 
+/* Same for the link buttons: "Create 3D Viewer" went dark blue on blue on hover. */
+a.bp3d-dash-btn--primary:is(:hover, :focus, :active) { color: #fff; }
+.bp3d-dash-hero__actions a.bp3d-dash-btn--ghost:is(:hover, :focus, :active) { color: var(--bp3d-dash-slate); }
+.bp3d-dash-help__actions a.bp3d-dash-btn--ghost:is(:hover, :focus, :active) { color: var(--bp3d-dash-ink); }
+.bp3d-dash-support__col a.bp3d-dash-btn:is(:hover, :focus, :active) { color: var(--bp3d-dash-body); }
+.bp3d-dash-extcard__actions a.bp3d-dash-btn--ghost:is(:hover, :focus, :active) { color: var(--bp3d-dash-ink); }
+.bp3d-dash-exthelp a.bp3d-dash-btn:is(:hover, :focus, :active) { color: var(--bp3d-dash-heading); }
+a.bp3d-dash-updates__all:is(:hover, :focus, :active),
+a.bp3d-dash-step__link:is(:hover, :focus, :active) { color: var(--bp3d-dash-blue); }
+a.bp3d-dash-demo__preview:is(:hover, :focus, :active) { color: var(--bp3d-dash-blue-2); }
+.bp3d-dash-tab.bp3d-dash-tab:not(.bp3d-dash-tab--current):is(:focus, :active) { color: var(--bp3d-dash-title); }
+
 .bp3d-dash-plan__buy:disabled,
 .bp3d-dash-extcard__cta:disabled {
   cursor: default;

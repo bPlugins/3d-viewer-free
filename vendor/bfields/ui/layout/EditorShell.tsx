@@ -68,6 +68,10 @@ export type EditorBoot = {
 	updatedNotice?: string;
 	/** `page.update_in_place_boxes`: extra POST names that may travel in place. */
 	inPlaceNames?: string[];
+	/** `page.save_change`: when Save Change shows once the form is dirty. Older boots lack it: always. */
+	saveChange?: 'always' | 'published' | 'never';
+	/** `page.warn_unsaved`: the browser asks before leaving with unsaved changes. */
+	warnUnsaved?: boolean;
 };
 
 /** The detail of the `bfields:stage-status` event a host dispatches from inside the stage. */
@@ -290,6 +294,37 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [store, input]);
 
+	// `page.warn_unsaved`: a submit (Publish, Update, Save Draft) leaves on purpose, as core's post.js does.
+	useEffect(() => {
+		if (!dirty || !editor.warnUnsaved) {
+			return undefined;
+		}
+
+		const form = page.current?.closest('form') ?? document.getElementById('post');
+		let submitting = false;
+
+		const onSubmit = (): void => {
+			submitting = true;
+		};
+
+		const onBeforeUnload = (event: BeforeUnloadEvent): void => {
+			if (submitting) {
+				return;
+			}
+
+			event.preventDefault();
+			event.returnValue = '';
+		};
+
+		form?.addEventListener('submit', onSubmit);
+		window.addEventListener('beforeunload', onBeforeUnload);
+
+		return () => {
+			form?.removeEventListener('submit', onSubmit);
+			window.removeEventListener('beforeunload', onBeforeUnload);
+		};
+	}, [dirty, editor.warnUnsaved]);
+
 	// Save Change unmounts once the store is clean: its focus moves to Update.
 	useEffect(() => {
 		if (!busy && !dirty && focusPrimary.current) {
@@ -430,6 +465,8 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 
 	const showReset = schema.args.showResetSection;
 	const labels = submitLabels(editor);
+	const saveChangeMode = editor.saveChange ?? 'always';
+	const showSave = dirty && ('always' === saveChangeMode || ('published' === saveChangeMode && editor.published));
 
 	const actions = (
 		<>
@@ -438,7 +475,7 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 					{__('Reset to Default', 'bfields')}
 				</button>
 			) : null}
-			{dirty ? (
+			{showSave ? (
 				<button
 					type="submit"
 					name="save"
@@ -596,7 +633,7 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 				) : null}
 			</div>
 
-			{showReset || dirty ? <div className="bfields-stagecard__actions">{actions}</div> : null}
+			{showReset || showSave ? <div className="bfields-stagecard__actions">{actions}</div> : null}
 		</div>
 	);
 
@@ -728,7 +765,7 @@ export default function EditorShell({ boot, store, input, editor, errors }: Prop
 									</div>
 								)}
 
-								{showReset || dirty ? <div className="bfields-editor__actions">{actions}</div> : null}
+								{showReset || showSave ? <div className="bfields-editor__actions">{actions}</div> : null}
 							</>
 						)}
 					</div>
