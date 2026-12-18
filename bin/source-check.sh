@@ -205,7 +205,6 @@ guard public/js/o3dv.min.js 'bp3dLibBase\+"draco/draco_wasm_wrapper\.js"' "the A
 [ -e public/js/libs/draco3d ] && annotate error public/js/libs/draco3d 1 "regression: the duplicate Draco decoder folder is back (both viewers use public/js/libs/draco/)"
 guard inc/Base/AdminUi.php 'self::CLASSIC === \$mode && self::bfieldsReady\(\) && self::foreignCodestar\(\)\) \{\s*return self::MODERN' "Classic runs on another plugin's Codestar copy again when that copy loads first"
 report error "regression: a whole superglobal is processed (read the keys you need one by one)" '(wp_unslash|map_deep|stripslashes_deep|sanitize_\w+|->\w+|\bsave)\(\s*\$_(POST|GET|REQUEST)\s*[,)]|[=:?]\s*\$_(POST|GET|REQUEST)\s*;' inc 3d-viewer.php
-guard src/admin/dashboard/utils/data.tsx "image: 'mobile'[^}]*pro: false" "the poster-image demo card is badged PRO again (the poster image is free)"
 guard inc/Base/ViewerListModern.php 'wp_verify_nonce\([^;]*self::VIEW_NONCE\)\) \{\s*\$view = [^}]*update_user_meta' "list/grid toggle saves user meta without a nonce"
 CSF=vendor/codestar-framework
 guard "$CSF/functions/actions.php" 'hash_equals\( csf_chosen_sign\( \$type, \$args \), \$sig \)' "Codestar csf-chosen runs a function named by the request (signature check gone)"
@@ -358,6 +357,14 @@ guard src/blocks/3d-viewer/Components/Backend/Edit.tsx 'getCurrentPostType\(\) \
 guard src/blocks/3d-viewer/index.ts 'querySelector\(.iframe\[name="editor-canvas"\].\)\) return unsubscribe\(\);' "the legacy-block listener runs for the whole session in the iframed editor again"
 guard vendor/bfields/ui/fields/Number.tsx 'type="number"\s*//[^\n]*\n\s*form="bfields-no-form"\s*className="bfields-slider__value"' "the slider value box joins the post form again: an old exposure/shadow off min/max/step blocks Update"
 guard vendor/bfields/build/index.js 'form:"bfields-no-form"' "the shipped bfields bundle lost the slider value box's form detach (old values block Update)"
+report error "regression: Our Plugins installs or activates plugins itself again (wp.org: link to core's screens instead)" '(wp/v2/plugins[^\n]{0,80}method:\s*.POST|method:\s*.POST.[^\n]{0,80}wp/v2/plugins)' 'src/admin/*.ts' 'src/admin/*.tsx' 'build/dashboard.js'
+report error "regression: Our Plugins offers Install or Activate again (link to WordPress.org only)" "(plugin-install\.php|plugins\.php\?|__\('(Install|Activate|Install & Activate)', '3d-viewer'\))" 'src/admin/dashboard/Components/dash/OurPlugins.tsx'
+report error "regression: a path climbs out of the plugin folder (use WP_PLUGIN_DIR)" 'dirname\(\s*__DIR__\s*(,\s*[2-9]\s*)?\)\s*\.\s*.\/' '3d-viewer.php'
+report error "regression: a path climbs out of the plugin folder (use WP_PLUGIN_DIR)" 'dirname\(\s*__DIR__\s*,\s*[2-9]\s*\)|dirname\(\s*dirname\(\s*__DIR__' 'inc/*.php' 'public/*.php' 'src/*.php'
+guard inc/uninstall.php "basename\(\\\$bp3d_plugin_file\) === '3d-viewer-premium\.php'\) \{\s*return;" "uninstall no longer keeps the shared data when Premium is installed (get_plugins lookup)"
+report error "regression: a hardcoded directory constant (wp.org: file locations)" '\b(WP_CONTENT_DIR|WP_PLUGIN_DIR|WPMU_PLUGIN_DIR)\b' '3d-viewer.php' 'inc/*.php' 'public/*.php' 'src/*.php'
+guard src/admin/dashboard/utils/data.tsx "demoUrl\('3d-models-on-mobile'\)[^}]*pro: true" "the poster-on-mobile demo (a Pro feature) shows without its PRO badge again"
+report error "regression: the readme says WooCommerce uses only the Lite viewer (free offers both)" '^WooCommerce product pages use the Lite viewer' 'readme.txt'
 for f in 3d-viewer-block/build/index.js 3d-viewer-block/build/index.css; do
 	guard "$f" '^(?![\s\S]*(premium|upgradeUrl|global-colors|bPlColorCustomize|bPlColorPalette|labelPro|bplProIdentifier))' "the embedded block ships upsell leftovers again (premium notice, Global Colors or Pro badge code)"
 done

@@ -31,7 +31,8 @@ function bp3d_premium_is_active(): bool
         $plugins = array_merge($plugins, array_keys((array) get_site_option('active_sitewide_plugins', [])));
     }
     foreach ($plugins as $plugin) {
-        if (is_string($plugin) && basename($plugin) === '3d-viewer-premium.php' && file_exists(dirname(__DIR__) . '/' . $plugin)) {
+        // The active list only, like is_plugin_active(): no path outside this plugin's folder.
+        if (is_string($plugin) && basename($plugin) === '3d-viewer-premium.php') {
             return true;
         }
     }

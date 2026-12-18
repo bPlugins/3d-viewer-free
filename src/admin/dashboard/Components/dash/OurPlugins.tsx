@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useState } from '@wordpress/element';
 import { Link } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { dispatch, useSelect } from '@wordpress/data';
-import apiFetch from '@wordpress/api-fetch';
+import { useSelect } from '@wordpress/data';
 import { HeroArt, SearchField, Tag, openInNewTab } from './shared';
-import { Cuboid, Zap, CircleCheck, Box, ExternalLink, ArrowRight, Lightbulb, Puzzle, Star, Blocks } from './icons';
+import { Cuboid, CircleCheck, Box, ExternalLink, ArrowRight, Lightbulb, Puzzle, Star, Blocks } from './icons';
 
 /*
- * The design's Extensions tab, filled with what Our Plugins has always listed: bPlugins'
- * WordPress.org plugins, with the same one-click install/activate through the REST API.
+ * bPlugins' WordPress.org plugins, each linking to its WordPress.org page only:
+ * wp.org does not allow a plugin to install or activate other plugins.
  */
 const SLUGS = [
     '3d-viewer', 'html5-video-player', 'html5-audio-player', 'pdf-poster', 'document-emberdder', 'advanced-post-block',
@@ -16,7 +15,7 @@ const SLUGS = [
 ];
 const ORG_API = 'https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[author]=bplugins&request[per_page]=100&request[fields]=title,name,slug,short_description,version,active_installs,rating,ratings,downloaded';
 
-type Status = 'notfound' | 'installed' | 'activated' | 'installing' | 'activating' | 'success' | 'error';
+type Status = 'notfound' | 'installed' | 'activated';
 
 const decode = (html = '') => {
     const el = document.createElement('textarea');
@@ -33,48 +32,12 @@ const compact = (n = 0) => {
     return String(n);
 };
 
-interface PluginCaps { canInstall: boolean; canActivate: boolean }
-
-const PluginCard = ({ plugin, path, initStatus, caps }: { plugin: any; path?: string; initStatus: Status; caps: PluginCaps }) => {
-    const [status, setStatus] = useState<Status>(initStatus);
-    useEffect(() => setStatus(initStatus), [initStatus]);
-
-    const install = async () => {
-        const wasInstalled = status === 'installed';
-        setStatus(wasInstalled ? 'activating' : 'installing');
-        try {
-            if (wasInstalled && path) {
-                await apiFetch({ path: `/wp/v2/plugins/${path}`, method: 'POST', data: { status: 'active' } });
-            } else {
-                await apiFetch({ path: '/wp/v2/plugins', method: 'POST', data: { slug: plugin.slug, status: 'active' } });
-            }
-            setStatus('success');
-            setTimeout(() => setStatus('activated'), 1000);
-            // A return visit to this tab must not start from the cached pre-install list.
-            (dispatch('core') as any)?.invalidateResolutionForStoreSelector?.('getEntityRecords');
-        } catch (_e) {
-            setStatus('error');
-            setTimeout(() => setStatus(wasInstalled ? 'installed' : 'notfound'), 1400);
-        }
-    };
-
-    const label = {
-        activated: __('Activated', '3d-viewer'),
-        success: __('Activated', '3d-viewer'),
-        installed: __('Activate', '3d-viewer'),
-        activating: __('Activating…', '3d-viewer'),
-        installing: __('Installing…', '3d-viewer'),
-        error: __('Failed', '3d-viewer'),
-        notfound: __('Install & Activate', '3d-viewer'),
-    }[status];
-    const done = status === 'activated' || status === 'success';
-    const busy = status === 'installing' || status === 'activating';
+const PluginCard = ({ plugin, status }: { plugin: any; status: Status }) => {
+    const done = status === 'activated';
     const name = displayName(plugin.name);
     const rating = (plugin.rating || 0) / 20;
     const ratingLabel = sprintf(/* translators: %s: average rating out of 5, e.g. 4.8. */ __('Rated %s out of 5', '3d-viewer'), rating.toFixed(1));
     const downloads = sprintf(/* translators: %s: download count, e.g. 1.2M. */ __('%s downloads', '3d-viewer'), compact(plugin.downloaded));
-    // A fresh install is activated in the same request, so it needs both capabilities.
-    const allowed = done || busy || (status === 'installed' ? caps.canActivate : caps.canInstall && caps.canActivate);
 
     return <article className='bp3d-dash-extcard'>
         <div className='bp3d-dash-extcard__shot'>
@@ -102,16 +65,12 @@ const PluginCard = ({ plugin, path, initStatus, caps }: { plugin: any; path?: st
                 <a href={`https://wordpress.org/plugins/${plugin.slug}/`} {...openInNewTab} className='bp3d-dash-btn bp3d-dash-btn--ghost'>
                     <ExternalLink size={14} weight={1.75} /> {__('Learn More', '3d-viewer')}
                 </a>
-                {allowed && <button type='button' className={`bp3d-dash-btn bp3d-dash-btn--primary bp3d-dash-extcard__cta is-${status}`} disabled={done || busy} onClick={install}>
-                    {label} {!done && !busy && <ArrowRight size={14} weight={1.75} />}
-                </button>}
             </div>
         </div>
     </article>;
 };
 
-const OurPlugins = ({ slug, links, pages, extensions, canManageOptions, canInstallPlugins = false, canActivatePlugins = false }: any) => {
-    const caps: PluginCaps = { canInstall: canInstallPlugins, canActivate: canActivatePlugins };
+const OurPlugins = ({ slug, pages, extensions, canActivatePlugins = false }: any) => {
     // GET /wp/v2/plugins needs activate_plugins; without it nothing can be known about installed plugins.
     const installed = useSelect((select: any) => (canActivatePlugins ? select('core').getEntityRecords('root', 'plugin') : null), [canActivatePlugins]) as any[] | null | undefined;
     const [plugins, setPlugins] = useState<any[]>([]);
@@ -135,7 +94,7 @@ const OurPlugins = ({ slug, links, pages, extensions, canManageOptions, canInsta
     const withStatus = useMemo(() => plugins.map((p) => {
         const found = installed?.find((i) => typeof i?.plugin === 'string' && i.plugin.split('/')[0] === p.slug);
         const status: Status = found ? (found.status === 'active' ? 'activated' : 'installed') : 'notfound';
-        return { plugin: p, path: found?.plugin as string | undefined, status };
+        return { plugin: p, status };
     }), [plugins, installed]);
 
     const counts = {
@@ -179,11 +138,10 @@ const OurPlugins = ({ slug, links, pages, extensions, canManageOptions, canInsta
                     <h1>{__('Discover more plugins from our team', '3d-viewer')}</h1>
                     <div>
                         <p className='bp3d-dash-text'>
-                            {__('Hand-crafted WordPress plugins built with the same care and quality. Install any of them with a single click.', '3d-viewer')}
+                            {__('Hand-crafted WordPress plugins built with the same care and quality. Install any of them from WordPress.org.', '3d-viewer')}
                         </p>
                         <div className='bp3d-dash-chips'>
                             <span className='bp3d-dash-chip' style={{ minWidth: 128 }}><Cuboid size={14} weight={1.5} /> {countChip}</span>
-                            <span className='bp3d-dash-chip' style={{ minWidth: 122.5 }}><Zap size={14} weight={1.5} /> {__('One-Click Install', '3d-viewer')}</span>
                             <span className='bp3d-dash-chip' style={{ minWidth: 138.67 }}><CircleCheck size={14} weight={1.5} /> {__('On WordPress.org', '3d-viewer')}</span>
                         </div>
                     </div>
@@ -236,7 +194,7 @@ const OurPlugins = ({ slug, links, pages, extensions, canManageOptions, canInsta
                 <div className='bp3d-dash-shelf__grid'>
                     {loading && <p className='bp3d-dash-text bp3d-dash-loading' role='status'>{__('Fetching plugins from the WordPress directory…', '3d-viewer')}</p>}
                     {!loading && !list.length && <p className='bp3d-dash-text bp3d-dash-loading'>{__('No plugins match. Try a different keyword.', '3d-viewer')}</p>}
-                    {list.map(({ plugin, path, status }) => <PluginCard key={plugin.slug} plugin={plugin} path={path} initStatus={status} caps={caps} />)}
+                    {list.map(({ plugin, status }) => <PluginCard key={plugin.slug} plugin={plugin} status={status} />)}
                 </div>
             </section>
 
