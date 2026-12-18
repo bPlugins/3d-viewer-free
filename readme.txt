@@ -113,7 +113,7 @@ Upload from the Media Library or paste a model URL.
 * **Advanced viewer, once ticked under Settings, Allowed Mime Types:** PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD, BIM
 * **Also accepted:** USDZ for iPhone and iPad AR, and HDR for skybox and environment images
 
-WooCommerce product pages use the Lite viewer.
+WooCommerce product pages can use either viewer; AR needs the Lite viewer.
 
 ### What Users Say
 
@@ -388,6 +388,7 @@ Unmodified copies, loaded from your own site only for models that need them. Ver
 * Fixed: The 3D Model Viewer block shows at its set height in widget areas (it was 0px tall).
 * Fixed: Help & Demos buttons kept their text colour on hover.
 * Fixed: The core Math block renders again in the block editor (Firefox) while 3D Viewer is active.
+* Fixed: Our Plugins links to each plugin's WordPress.org page instead of installing it.
 
 = 2.1.3 - 8 December, 2026 =
 * New: Lite or Advanced viewer choice for WooCommerce products.

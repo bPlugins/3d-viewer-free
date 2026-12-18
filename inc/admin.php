@@ -224,8 +224,7 @@ class BP3DAdmin
                 ? \BP3D\Base\Onboarding::state()
                 : ['completed' => true, 'percent' => 100],
             'canManageOptions' => current_user_can('manage_options'),
-            // Our Plugins hides Install/Activate for users the REST plugins route would refuse.
-            'canInstallPlugins' => current_user_can('install_plugins'),
+            // Our Plugins shows which plugins are active only to users who may list plugins.
             'canActivatePlugins' => current_user_can('activate_plugins'),
             'extensions' => $this->extensions_data(),
         ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
