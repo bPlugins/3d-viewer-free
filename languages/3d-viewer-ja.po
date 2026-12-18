@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer\n"
-"POT-Creation-Date: 2026-12-14T13:55:05+00:00\n"
+"POT-Creation-Date: 2026-12-18T04:54:51+00:00\n"
 "PO-Revision-Date: 2026-11-29 11:58+0000\n"
 "Last-Translator: bPlugins\n"
 "Language-Team: Japanese\n"
@@ -2553,30 +2553,6 @@ msgid "No features match your search."
 msgstr "検索に一致する機能はありません。"
 
 #: build/dashboard.js:1
-msgid "Activated"
-msgstr "有効化済み"
-
-#: build/dashboard.js:1
-msgid "Activate"
-msgstr "有効化"
-
-#: build/dashboard.js:1
-msgid "Activating…"
-msgstr "有効化中…"
-
-#: build/dashboard.js:1
-msgid "Installing…"
-msgstr "インストール中…"
-
-#: build/dashboard.js:1
-msgid "Failed"
-msgstr "失敗"
-
-#: build/dashboard.js:1
-msgid "Install & Activate"
-msgstr "インストールと有効化"
-
-#: build/dashboard.js:1
 msgid "Rated %s out of 5"
 msgstr "5段階中%sの評価"
 
@@ -2626,12 +2602,8 @@ msgid "Discover more plugins from our team"
 msgstr "私たちのチームのその他のプラグイン"
 
 #: build/dashboard.js:1
-msgid "Hand-crafted WordPress plugins built with the same care and quality. Install any of them with a single click."
-msgstr "同じこだわりと品質で丁寧に作られた WordPress プラグインです。どれもワンクリックでインストールできます。"
-
-#: build/dashboard.js:1
-msgid "One-Click Install"
-msgstr "ワンクリックでインストール"
+msgid "Hand-crafted WordPress plugins built with the same care and quality. Install any of them from WordPress.org."
+msgstr ""
 
 #: build/dashboard.js:1
 msgid "On WordPress.org"

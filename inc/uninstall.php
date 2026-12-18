@@ -14,8 +14,13 @@ if (!defined('WP_FS__UNINSTALL_MODE')) {
 }
 
 // Premium shares this data, so keep it while premium is installed (any folder name), even inactive.
-if (glob(dirname(__DIR__, 2) . '/*/3d-viewer-premium.php')) {
-    return;
+if (!function_exists('get_plugins')) {
+    require_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+foreach (array_keys((array) get_plugins()) as $bp3d_plugin_file) {
+    if (basename($bp3d_plugin_file) === '3d-viewer-premium.php') {
+        return;
+    }
 }
 
 // Bail early if the user hasn't opted in to data removal.
