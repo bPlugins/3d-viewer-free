@@ -114,13 +114,15 @@ class Blocks
         wp_localize_script('b3dviewer-modelviewer-editor-script', 'bp3dBlock', [
             'admin_url' => admin_url(),
             'allowedMimeTypes' => Utils::getAllowedMimeTypes(),
-            'supportedMimes' => Utils::SUPPORTED_MIME_TYPES
+            'supportedMimes' => Utils::SUPPORTED_MIME_TYPES,
+            'modelViewerSrc' => add_query_arg('ver', BP3D_VERSION, BP3D_DIR . 'public/js/model-viewer.latest.min.js'),
         ]);
 
-        wp_enqueue_script_module('bp3d-lib-model-viewer');
+        // No model-viewer module on the editor page: one printed before the import map breaks core's Math block.
+        // The canvas iframe gets it (enqueueBlockAssets), a non-iframed editor from the block (ensureModelViewer).
         do_action('bp3d_script_module_enqueued');
-
     }
+
     public function enqueueBlockAssets()
     {
         wp_register_script('bp3d-lib-model-viewer', BP3D_DIR . 'public/js/model-viewer.latest.min.js', [], BP3D_VERSION, true);
@@ -128,7 +130,8 @@ class Blocks
 
         wp_register_script_module('bp3d-lib-model-viewer', BP3D_DIR . 'public/js/model-viewer.latest.min.js', [], BP3D_VERSION);
 
-        if (is_admin()) {
+        // In wp-admin this hook runs with block editor assets off only while WordPress collects the canvas iframe's assets.
+        if (is_admin() && !wp_should_load_block_editor_scripts_and_styles()) {
             wp_enqueue_script('bp3d-lib-model-viewer');
         }
     }

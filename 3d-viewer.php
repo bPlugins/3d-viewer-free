@@ -5,7 +5,7 @@
  * Plugin Name: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce
  * Plugin URI:  https://bplugins.com/products/3d-viewer/
  * Description: Display interactive 3D models. Upload GLB, glTF, OBJ, 3DS, STL, FBX, DAE, WRL, 3MF and STEP (.step, .stp); the Advanced viewer also opens PLY, OFF, 3DM, AMF, IFC, BREP, IGES, FCSTD and BIM from a URL.
- * Version: 2.1.3
+ * Version: 2.1.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Requires PHP: 7.4
@@ -69,7 +69,7 @@ if (!function_exists('bp3d_fs') && !bp3d_premium_is_active()) {
     }
 
     // Fixed even with WP_DEBUG: asset versions add the file's mtime or build hash, so a changed file still busts the cache.
-    define('BP3D_VERSION', '2.1.3');
+    define('BP3D_VERSION', '2.1.4');
 
     defined('BP3D_DIR') or define('BP3D_DIR', plugin_dir_url(__FILE__));
     defined('BP3D_PATH') or define('BP3D_PATH', plugin_dir_path(__FILE__));

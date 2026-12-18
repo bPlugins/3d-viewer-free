@@ -62,6 +62,7 @@ body.wp-admin:has(.bp3d-ob-page) #wpwrap {
 
 /* ---- card ---- */
 .bp3d-ob-card {
+  position: relative;
   width: var(--bp3d-ob-card-w);
   max-width: 100%;
   padding: var(--bp3d-ob-card-pad);
@@ -123,17 +124,24 @@ body.wp-admin:has(.bp3d-ob-page) #wpwrap {
   flex: none;
 }
 
-.bp3d-ob-stepper__spacer {
-  flex: 1;
-}
-
+/* #97: top-right corner of the card, inside its padding, clear of the steps. */
 .bp3d-ob-exit {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  padding: 4px 6px;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   font-size: var(--bp3d-ob-step-label-size);
   font-weight: 500;
   color: var(--bp3d-ob-step-idle-label);
+}
+
+.bp3d-ob-exit:hover,
+.bp3d-ob-exit:focus-visible {
+  background: #f1f5f9;
 }
 
 /* A single stroked circle-x glyph, ring and X the same flat colour. */

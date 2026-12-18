@@ -23,6 +23,8 @@ remote_tag() { git ls-remote --exit-code --tags "https://github.com/bPlugins/$1.
 block=$(tr -d '[:space:]' < 3d-viewer-block/VERSION)
 echo "3d-viewer-block=$block"
 remote_tag 3d-viewer-block "v$block" || fail 3d-viewer-block/VERSION "bPlugins/3d-viewer-block has no public tag v$block"
+block_named=$(grep -oE '3d-viewer-block\) \(tag `v[^`]+`\)' readme.txt | sed -E 's/.*`(v[^`]+)`.*/\1/')
+[ "$block_named" = "v$block" ] || fail readme.txt "Source Code names 3d-viewer-block tag ${block_named:-none}, 3d-viewer-block/VERSION is $block"
 
 bf_readme=$(sed -nE 's/^= bfields ([0-9][^ ]*) =$/\1/p' readme.txt | head -1)
 bf_const=$(grep -oE "const VERSION = '[^']+'" vendor/bfields/php/includes/load.php | sed -E "s/.*'([^']+)'/\1/")

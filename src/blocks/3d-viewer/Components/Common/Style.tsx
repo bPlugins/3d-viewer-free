@@ -1,5 +1,5 @@
 //@ts-nocheck
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import { safeStyleAttributes } from "../../../../utils/safeStyles";
 
 // Per-device size as a CSS string; a missing device falls back to desktop, never to the whole object.
@@ -11,12 +11,11 @@ const size = (value: any, device: string): string => {
 const Style = ({ attributes }: { attributes: any }) => {
     const { woo, progressBar } = attributes;
 
-    const [CSS, setCSS] = useState(null);
-
-    useEffect(() => {
+    // Computed during render, not in an effect: the first paint already has the viewer's height (no layout shift).
+    const CSS = useMemo(() => {
         const { styles = {}, uniqueId } = safeStyleAttributes({ styles: attributes.styles, uniqueId: attributes.uniqueId });
         const { progressBarColor = '#666' } = styles;
-        const CSS = `
+        return `
         #${uniqueId} {
             width: 100%;
         }
@@ -58,7 +57,6 @@ const Style = ({ attributes }: { attributes: any }) => {
             background: ${progressBarColor};
         }
     `.replaceAll(/\n?\s\s/g, "");
-        setCSS(CSS);
     }, [attributes.uniqueId, attributes.styles, progressBar, woo]);
 
     return <style>{CSS}</style>;

@@ -359,6 +359,17 @@ final class Metabox
 			'trashLabel'  => EMPTY_TRASH_DAYS ? __('Move to Trash', 'bfields') : __('Delete permanently', 'bfields'),
 		);
 
+		$page_args = isset($screen['args']['page']) && is_array($screen['args']['page']) ? $screen['args']['page'] : array();
+
+		// 'always' (default), 'published' or 'never'.
+		if (isset($page_args['save_change']) && in_array($page_args['save_change'], array('published', 'never'), true)) {
+			$editor['saveChange'] = $page_args['save_change'];
+		}
+
+		if (!empty($page_args['warn_unsaved'])) {
+			$editor['warnUnsaved'] = true;
+		}
+
 		if (self::in_place_arg($screen)) {
 			$editor['updateInPlace'] = in_array($post->post_status, array('publish', 'private'), true) && self::in_place_allowed((int) $post->ID, $unique);
 			$editor['postId']        = (int) $post->ID;

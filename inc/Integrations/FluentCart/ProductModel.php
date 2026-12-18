@@ -289,6 +289,8 @@ final class ProductModel
 
         wp_enqueue_script('bp3d-public');
         wp_enqueue_style('bp3d-frontend');
+        // Its gallery slot is wired as the page loads.
+        \BP3D\Base\EnqueueAssets::keepViewerScripts();
         \BP3D\Addons\Addons::enqueueViewerLibrary(($attributes['currentViewer'] ?? '') === 'O3DViewer' ? 'O3DViewer' : 'modelViewer');
 
         return '<div class="modelViewerBlock bp3d-fluentcart" data-attributes="' . esc_attr((string) wp_json_encode($attributes)) . '"></div>';
