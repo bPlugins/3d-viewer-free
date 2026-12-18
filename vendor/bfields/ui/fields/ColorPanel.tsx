@@ -12,6 +12,10 @@
  * not, `transparent`, or '' (use the default). Nothing is written until the
  * user changes something, so opening the panel on an `rgba(…)` or a named
  * colour leaves it byte for byte as it was.
+ *
+ * Typing, the OS picker and the opacity slider apply after a short debounce,
+ * so the host's preview follows without a write per keystroke or drag step;
+ * the panel's own swatch updates at once. Blur, Enter and closing apply now.
  */
 
 import { useEffect, useRef, useState } from '@wordpress/element';
@@ -81,6 +85,7 @@ export function normaliseTyped(typed: string): string | null {
 }
 
 const FOCUSABLE = 'input:not(:disabled), button:not(:disabled)';
+const DEBOUNCE_MS = 200;
 
 type Props = Pick<FieldComponentProps, 'field' | 'onChange'> & {
 	id: string;
@@ -109,7 +114,14 @@ export const hasDefaultColour = (fallback: string): boolean => fallback !== '' &
 export default function ColorPanel({ id, field, onChange, text, onClose }: Props) {
 	const panel = useRef<HTMLDivElement>(null);
 	const valueInput = useRef<HTMLInputElement>(null);
-	const parsed = parseColor(text);
+	// A colour waiting for the debounce: shown in the panel before it is written.
+	const [pending, setPending] = useState<string | null>(null);
+	const queued = useRef<string | null>(null);
+	const timer = useRef<number | undefined>(undefined);
+	const latest = useRef({ text, onChange });
+	latest.current = { text, onChange };
+	const shown = pending ?? text;
+	const parsed = parseColor(shown);
 	// null until the user types, so a write elsewhere never meets a stale draft.
 	const [draft, setDraftState] = useState<string | null>(null);
 	// Read by commit(), which can run in the same event as the change that set it.
@@ -120,6 +132,35 @@ export default function ColorPanel({ id, field, onChange, text, onClose }: Props
 	};
 	const fallback = typeof field.default === 'string' ? field.default : '';
 	const title = field.title || __('Colour', 'bfields');
+
+	const cancel = (): void => {
+		window.clearTimeout(timer.current);
+		queued.current = null;
+		setPending(null);
+	};
+
+	const flush = (): void => {
+		window.clearTimeout(timer.current);
+		const next = queued.current;
+		queued.current = null;
+		if (next === null) {
+			return;
+		}
+		setPending(null);
+		if (next !== latest.current.text) {
+			latest.current.onChange(next);
+		}
+	};
+
+	const schedule = (next: string): void => {
+		queued.current = next;
+		setPending(next);
+		window.clearTimeout(timer.current);
+		timer.current = window.setTimeout(flush, DEBOUNCE_MS);
+	};
+
+	// Closing the panel writes whatever is still waiting.
+	useEffect(() => () => flush(), []); // eslint-disable-line react-hooks/exhaustive-deps
 
 	useEffect(() => {
 		(valueInput.current ?? panel.current?.querySelector<HTMLElement>(FOCUSABLE))?.focus();
@@ -147,6 +188,7 @@ export default function ColorPanel({ id, field, onChange, text, onClose }: Props
 	}, [onClose]);
 
 	const act = (next: string): void => {
+		cancel();
 		setDraft(null);
 		onChange(next);
 		valueInput.current?.focus();
@@ -161,11 +203,26 @@ export default function ColorPanel({ id, field, onChange, text, onClose }: Props
 		}
 
 		const next = normaliseTyped(typed);
+		const stored = latest.current.text;
 
+		window.clearTimeout(timer.current);
+		queued.current = null;
+		setPending(null);
 		setDraft(null);
 
-		if (next !== null && typed.trim() !== text && next !== text) {
+		if (next !== null && typed.trim() !== stored && next !== stored) {
 			onChange(next);
+		}
+	};
+
+	const type = (typed: string): void => {
+		setDraft(typed);
+		const next = normaliseTyped(typed);
+		// '' (use the default) waits for blur, so clearing the box to retype does not reset the colour.
+		if (next !== null && next !== '') {
+			schedule(next);
+		} else {
+			cancel();
 		}
 	};
 
@@ -199,7 +256,7 @@ export default function ColorPanel({ id, field, onChange, text, onClose }: Props
 	};
 
 	const alpha = parsed ? Math.round(parsed.a * 100) : 100;
-	const swatch = swatchFor(text, fallback);
+	const swatch = swatchFor(shown, fallback);
 
 	return (
 		<div
@@ -223,7 +280,8 @@ export default function ColorPanel({ id, field, onChange, text, onClose }: Props
 						onChange={(event) => {
 							const picked = parseColor(event.target.value);
 							if (picked) {
-								onChange(formatColor({ ...picked, a: parsed ? parsed.a : 1 }));
+								setDraft(null);
+								schedule(formatColor({ ...picked, a: parsed ? parsed.a : 1 }));
 							}
 						}}
 					/>
@@ -232,12 +290,12 @@ export default function ColorPanel({ id, field, onChange, text, onClose }: Props
 					ref={valueInput}
 					type="text"
 					className="bfields-input bfields-colorpanel__text"
-					value={draft ?? text}
+					value={draft ?? shown}
 					placeholder={fallback || __('Default', 'bfields')}
 					aria-label={__('Colour value', 'bfields')}
 					spellCheck={false}
 					autoComplete="off"
-					onChange={(event) => setDraft(event.target.value)}
+					onChange={(event) => type(event.target.value)}
 					onBlur={commit}
 					onKeyDown={(event) => {
 						if (event.key === 'Enter') {
@@ -245,6 +303,7 @@ export default function ColorPanel({ id, field, onChange, text, onClose }: Props
 							commit();
 						}
 						if (event.key === 'Escape') {
+							cancel();
 							setDraft(null);
 						}
 					}}
@@ -261,7 +320,12 @@ export default function ColorPanel({ id, field, onChange, text, onClose }: Props
 					disabled={!parsed}
 					style={{ '--bfields-range-pct': `${parsed ? alpha : 0}%` } as Record<string, string>}
 					aria-valuetext={parsed ? `${alpha}%` : __('Not available', 'bfields')}
-					onChange={(event) => parsed && onChange(formatColor({ ...parsed, a: Number(event.target.value) / 100 }))}
+					onChange={(event) => {
+						if (parsed) {
+							setDraft(null);
+							schedule(formatColor({ ...parsed, a: Number(event.target.value) / 100 }));
+						}
+					}}
 				/>
 				<output className="bfields-colorpanel__output">{parsed ? `${alpha}%` : '—'}</output>
 			</label>
@@ -270,7 +334,7 @@ export default function ColorPanel({ id, field, onChange, text, onClose }: Props
 				<button
 					type="button"
 					className="bfields-colorpanel__action"
-					disabled={text === 'transparent'}
+					disabled={shown === 'transparent'}
 					onClick={() => act('transparent')}
 				>
 					{__('Transparent', 'bfields')}
@@ -279,7 +343,7 @@ export default function ColorPanel({ id, field, onChange, text, onClose }: Props
 					<button
 						type="button"
 						className="bfields-colorpanel__action"
-						disabled={text === fallback}
+						disabled={shown === fallback}
 						title={sprintf(
 							/* translators: %s: the field's default colour, e.g. "#ffffff". */
 							__('Back to %s', 'bfields'),
@@ -293,7 +357,7 @@ export default function ColorPanel({ id, field, onChange, text, onClose }: Props
 				<button
 					type="button"
 					className="bfields-colorpanel__action"
-					disabled={text === ''}
+					disabled={shown === ''}
 					onClick={() => act('')}
 				>
 					{__('Clear', 'bfields')}

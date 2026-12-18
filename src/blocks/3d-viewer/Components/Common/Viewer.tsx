@@ -57,6 +57,13 @@ const Viewer = ({ attributes, __, setAttributes, viewerRef, containerRef }: View
       zoomAdvancedViewer(containerRef.current, by);
     }
   }
+  // model-viewer may still be downloading (it loads after the page); its toDataURL exists only once upgraded.
+  const takeScreenshot = () => {
+    const viewer = viewerRef.current;
+    if (typeof viewer?.toDataURL === 'function') {
+      downloadImageFromDataUrl(viewer.toDataURL(), 'model.png');
+    }
+  };
   const zoomIn = () => zoomBy(2);
   const zoomOut = () => zoomBy(-2);
 
@@ -108,7 +115,7 @@ const Viewer = ({ attributes, __, setAttributes, viewerRef, containerRef }: View
 
         <div className="position-bottom-left">
           {currentViewer === 'modelViewer' && <>
-            {cameraBtn && <ControlButton className="cameraBtn" label={t("Take screenshot", "3d-viewer")} onClick={() => downloadImageFromDataUrl(viewerRef.current.toDataURL(), 'model.png')}><Camera /></ControlButton>}
+            {cameraBtn && <ControlButton className="cameraBtn" label={t("Take screenshot", "3d-viewer")} onClick={takeScreenshot}><Camera /></ControlButton>}
             {currentModel?.arEnabled && (
               <ARQRCode {...{ viewerRef, arLink, placement, uniqueId }} />
             )}

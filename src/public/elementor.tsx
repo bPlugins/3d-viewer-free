@@ -77,7 +77,8 @@ const initializeAddon = (dom: HTMLElement | null): void => {
         !!customElements.get('model-viewer') ||
         !!document.querySelector('script[src*="model-viewer"]');
 
-    if (!alreadyLoaded) {
+    // The page's deferred loader (EnqueueAssets::printLibraryLoader) fetches it once the viewer is near the screen.
+    if (!alreadyLoaded && typeof (window as any).bp3dLoadModelViewer !== 'function') {
         const src = libraryUrl('modelViewerSrc', 'model-viewer.latest.min.js');
 
         if (src) {
@@ -119,13 +120,22 @@ const bootstrap = (): void => {
 // `elementorFrontend.init()`. A listener attached after that would never run,
 // so check whether Elementor is already initialized first — `hooks` is created
 // in the same method, right before the event goes out.
-if ((window as any).elementorFrontend?.hooks) {
-    bootstrap();
-} else {
-    window.addEventListener('elementor/frontend/init', bootstrap);
-}
+const start = (): void => {
+    if ((window as any).elementorFrontend?.hooks) {
+        bootstrap();
+    } else {
+        window.addEventListener('elementor/frontend/init', bootstrap);
+    }
 
-// Backups, deliberately outside the listener above so that a missed
-// `elementor/frontend/init` can still recover. No-ops on pages without widgets.
-setTimeout(initializeAll, 1000);
-setTimeout(initializeAll, 3000);
+    // Backups, deliberately outside the listener above so that a missed
+    // `elementor/frontend/init` can still recover. No-ops on pages without widgets.
+    setTimeout(initializeAll, 1000);
+    setTimeout(initializeAll, 3000);
+};
+
+// Run later by the page's loader: wait until the other viewer scripts (React, O3DV) have run too.
+if ((window as any).bp3dLazyScripts && !(window as any).bp3dLazyDone) {
+    window.addEventListener('bp3d:scripts-loaded', start, { once: true });
+} else {
+    start();
+}

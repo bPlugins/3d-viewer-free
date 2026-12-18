@@ -95,22 +95,33 @@ class Viewer
     return ['url' => $url, 'id' => '', 'width' => '', 'height' => '', 'thumbnail' => '', 'alt' => '', 'title' => '', 'description' => ''];
   }
 
-  /** Shadow Intensity runs 0 to 1 on both screens (Classic's number box took more). A stored value posted back unchanged is kept. */
+  /**
+   * Shadow Intensity (0 to 1) and Exposure (0.1 to 5) stay in range on save: Classic's number box and the
+   * typeable Modern slider take more; text that isn't a number saves ''. A stored value posted back unchanged is kept.
+   */
   public function capShadowIntensity($data, $post_id = 0)
   {
-    $key = '3d_shadow_intensity';
-    if (!is_array($data) || !isset($data[$key]) || !is_numeric($data[$key])) {
+    if (!is_array($data)) {
       return $data;
     }
-    $value = (float) $data[$key];
-    if ($value >= 0 && $value <= 1) {
-      return $data;
+    $stored = null;
+    foreach (['3d_shadow_intensity' => [0.0, 1.0], '3d_exposure' => [0.1, 5.0]] as $key => [$min, $max]) {
+      if (!isset($data[$key]) || $data[$key] === '') {
+        continue;
+      }
+      $numeric = is_scalar($data[$key]) && is_numeric(trim((string) $data[$key]));
+      if ($numeric && (float) $data[$key] >= $min && (float) $data[$key] <= $max) {
+        continue;
+      }
+      if ($stored === null) {
+        $stored = get_post_meta((int) $post_id, $this->prefix, true);
+      }
+      if (is_array($stored) && isset($stored[$key]) && is_scalar($stored[$key]) && is_scalar($data[$key]) && (string) $stored[$key] === (string) $data[$key]) {
+        continue;
+      }
+      // Not a number saves '' (the default). %F keeps a dot decimal under a comma locale on PHP 7.4.
+      $data[$key] = $numeric ? rtrim(rtrim(sprintf('%.2F', min($max, max($min, (float) $data[$key]))), '0'), '.') : '';
     }
-    $stored = get_post_meta((int) $post_id, $this->prefix, true);
-    if (is_array($stored) && isset($stored[$key]) && (string) $stored[$key] === (string) $data[$key]) {
-      return $data;
-    }
-    $data[$key] = (string) min(1, max(0, $value));
     return $data;
   }
 
@@ -206,6 +217,8 @@ class Viewer
 
     $show_notice = false;
     $notice_content = '';
+    // The modern page asks before leaving (bfields warn_unsaved), so its Settings links stay in this tab.
+    $new_tab = !\BP3D\Helper\Registrar::modern($this->prefix);
 
     if (empty($allowed_mimes)) {
       $show_notice = true;
@@ -213,7 +226,7 @@ class Viewer
         /* translators: %s: URL to the settings page. */
         __('<strong>Notice:</strong> All 3D file formats are currently disabled for upload. Please enable the formats you need in the <a href="%s" target="_blank">3D Viewer Settings</a>.', '3d-viewer'),
         esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
-      ));
+      ), $new_tab);
     } elseif (!empty($model_url)) {
       $ext = strtolower(pathinfo($model_url, PATHINFO_EXTENSION));
       $supported = \BP3D\Helper\Utils::getSupportedMimeTypes();
@@ -224,7 +237,7 @@ class Viewer
           __('<strong>Warning:</strong> The uploaded 3D model format (.%1$s) is currently disabled. Please enable it in the <a href="%2$s" target="_blank">3D Viewer Settings</a> to ensure it loads properly.', '3d-viewer'),
           esc_html(strtoupper($ext)),
           esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
-        ));
+        ), $new_tab);
       }
     }
 
@@ -238,11 +251,11 @@ class Viewer
       $fields[] = array(
         'type' => 'notice',
         'style' => 'info',
-        'content' => \BP3D\Helper\Utils::enabledFormatsNote() ?: \BP3D\Helper\Utils::noticeHtml(sprintf(
+        'content' => \BP3D\Helper\Utils::enabledFormatsNote($new_tab) ?: \BP3D\Helper\Utils::noticeHtml(sprintf(
           /* translators: %s: URL to the settings page. */
           __('All supported 3D formats (GLB, GLTF, OBJ, STL, FBX, HDR, etc.) are enabled for upload by default. You can turn any of them off in the <a href="%s" target="_blank">3D Viewer Settings</a>.', '3d-viewer'),
           esc_url(admin_url('edit.php?post_type=bp3d-model-viewer&page=3dviewer-settings'))
-        )),
+        ), $new_tab),
       );
     }
 
@@ -255,7 +268,7 @@ class Viewer
         'type' => 'button_set',
         'title' => __('Viewer', '3d-viewer'),
         'subtitle' => __('Choose Viewer', '3d-viewer'),
-        'desc' => __("Choose between Lite and Advanced viewer modes. Lite is optimized for GLB and GLTF files with strong performance and essential features. Advanced supports almost all 3D file types but offers a more streamlined feature set.", "3d-viewer"),
+        'desc' => __("Lite loads fastest and supports AR, for GLB and glTF files. Advanced opens OBJ, STL, FBX, STEP and 13 more formats, without AR.", "3d-viewer"),
         'multiple' => false,
         'options' => array(
           'modelViewer' => 'Lite',

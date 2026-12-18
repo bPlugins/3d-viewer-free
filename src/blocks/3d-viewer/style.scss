@@ -36,6 +36,36 @@
   position: relative;
 }
 
+// The viewer's height (set in PHP), held until React mounts it, so nothing below it moves.
+.wp-block-b3dviewer-modelviewer:has(> .bp3d_backup_view),
+.modelViewerBlock:has(> .bp3d_backup_view) {
+  min-height: var(--bp3d-h, 0);
+
+  @media screen and (max-width: 1024px) {
+    min-height: var(--bp3d-h-tablet, var(--bp3d-h, 0));
+  }
+
+  @media screen and (max-width: 640px) {
+    min-height: var(--bp3d-h-mobile, var(--bp3d-h-tablet, var(--bp3d-h, 0)));
+  }
+}
+
+// model-viewer loads once the viewer is near the screen: until then, lay out the poster and loader as its slots will.
+.b3dviewer-wrapper model-viewer:not(:defined) {
+  display: block;
+
+  > [slot="poster"],
+  > [slot="progress-bar"] {
+    position: absolute;
+    inset: 0;
+  }
+
+  > [slot="ar-button"],
+  > [slot="interaction-prompt"] {
+    display: none;
+  }
+}
+
 .b3dviewer-wrapper * {
   box-sizing: border-box;
 }
@@ -516,6 +546,37 @@ div#st-primary-content .product.type-product .woocommerce-product-gallery.images
   height: max(100%, 44px);
   transform: translate(-50%, -50%);
   border-radius: 999px;
+}
+
+// Merge position: "View 3D" is a labelled pill; "View image" stays a round icon chip.
+// `display` stays with the merge rules that show and hide them.
+.modelViewerBlock button.control-btn.view_3d {
+  width: auto !important;
+  max-width: none !important;
+  padding: 6px 14px 6px 10px !important;
+  line-height: 21px;
+  white-space: nowrap;
+
+  svg {
+    display: inline-block;
+    width: 20px !important;
+    height: 20px !important;
+    vertical-align: middle;
+  }
+}
+
+.modelViewerBlock .bp3d-view-toggle__label {
+  display: inline-block;
+  margin-inline-start: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  vertical-align: middle;
+}
+
+// The pill is wider than the round chips stacked with it; keep the column's right edge straight.
+.modelViewerBlock .position-bottom-right {
+  align-items: flex-end;
 }
 
 // Hover and press feedback: 120 ms scale only, so the control colours stay as set.

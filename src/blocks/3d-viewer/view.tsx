@@ -5,12 +5,13 @@ import './style.scss';
 import FrontEnd from './Components/Common/FrontEnd';
 import { safeStyleAttributes } from '../../utils/safeStyles';
 import jsonParse from '../../utils/jsonParse';
+import onViewerReady from '../../utils/onViewerReady';
 
 //@ts-ignore
 const { createRoot } = window.ReactDOM;
 
 
-document.addEventListener('DOMContentLoaded', () => {
+onViewerReady(() => {
     const blocks = document.querySelectorAll('.wp-block-b3dviewer-modelviewer')
 
     blocks.forEach(block => {

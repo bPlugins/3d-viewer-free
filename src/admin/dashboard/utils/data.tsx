@@ -137,6 +137,8 @@ export const welcomeInfo = (cleanAdminUrl: string) => {
         },
         // Newest first; the Welcome tab shows these rows as they are.
         changelogs: [
+            { version: '2.1.4', date: '2026-12-19', tag: 'viewer', text: __('Faster pages: viewer scripts load once a viewer is near the screen', '3d-viewer') },
+            { version: '2.1.4', date: '2026-12-19', tag: 'plugin', text: __('Labelled "View 3D" button on WooCommerce Merge', '3d-viewer') },
             { version: '2.1.3', date: '2026-12-08', tag: 'plugin', text: __('Lite or Advanced viewer choice for WooCommerce products', '3d-viewer') },
             { version: '2.1.3', date: '2026-12-08', tag: 'plugin', text: __('All decoders ship with the plugin; nothing loads from a CDN', '3d-viewer') },
             { version: '2.1.3', date: '2026-12-08', tag: 'viewer', text: __('Zoom In/Out buttons work with zoom or mouse control off', '3d-viewer') },

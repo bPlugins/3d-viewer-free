@@ -218,7 +218,7 @@ const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
 
     return (
         <>
-            <model-viewer loading={loading ? loading : "auto"} camera-controls ref={attachViewer} data-js-focus-visible poster={modelPoster} src={imagesChecked ? matchProtocol(modelSrc) : undefined} alt="A 3D model" environment-image={environmentImage || undefined} skybox-image={skyboxImage || undefined} skybox-height={skyboxImage ? (currentModel?.skyboxHeight || '0m') : undefined} ar={currentModel.arEnabled || false} ar-placement={currentModel.arPlacement || 'floor'} >
+            <model-viewer loading={loading ? loading : "auto"} camera-controls ref={attachViewer} data-js-focus-visible poster={modelPoster} src={imagesChecked ? matchProtocol(modelSrc) : undefined} alt="A 3D model" environment-image={environmentImage || undefined} skybox-image={skyboxImage || undefined} skybox-height={skyboxImage ? (currentModel?.skyboxHeight || '0m') : undefined} ar={currentModel.arEnabled ? true : undefined} ar-placement={currentModel.arPlacement || 'floor'} >
 
                 <span slot="interaction-prompt" style={{ display: 'none' }}></span>
                 <span slot="ar-button"></span>
@@ -235,7 +235,7 @@ const ModelViewer = ({ attributes, modelSrc, viewerRef }: ModelViewerProps) => {
                     )}
                 {progressBar && !viewerRef.current?.loaded && !loadingPercentage && !loadFailed && <div className="bp3d_loader" slot="progress-bar">
                     <div className="overlay"></div>
-                    <img style={{ width: '100px', background: 'white', borderRadius: '5px', height: 'auto' }} src={loadingImgSrc} />
+                    <img width="100" height="100" alt="" style={{ width: '100px', background: 'white', borderRadius: '5px', height: 'auto' }} src={loadingImgSrc} />
                 </div>}
 
                 {loadFailed && <div className="bp3d_load_error" slot="progress-bar">

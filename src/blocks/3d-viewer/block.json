@@ -154,7 +154,6 @@
   ],
   "editorScript": [
     "file:./index.js",
-    "bp3d-lib-model-viewer",
     "bp3d-lib-o3dviewer",
     "wp-components",
     "wp-block-editor",

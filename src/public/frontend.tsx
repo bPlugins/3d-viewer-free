@@ -6,6 +6,7 @@ import manageIncompatibleTheme from '../utils/manageIncompatibleTheme';
 import './elementor';
 import jsonParse from '../utils/jsonParse';
 import { safeStyleAttributes } from '../utils/safeStyles';
+import onViewerReady from '../utils/onViewerReady';
 
 const { createRoot } = (window as any).ReactDOM;
 
@@ -30,7 +31,7 @@ setTimeout(() => {
  * Frontend entry point.
  * Renders all 3D viewer blocks on the page based on their placement type.
  */
-document.addEventListener('DOMContentLoaded', function () {
+onViewerReady(function () {
     const models = document.querySelectorAll<HTMLElement>('.modelViewerBlock:not(.elementor)');
 
     if (window.bp3dRendered) {

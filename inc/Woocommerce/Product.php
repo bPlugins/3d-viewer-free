@@ -192,6 +192,8 @@ class Product
 
         wp_enqueue_script('bp3d-public');
         wp_enqueue_style('bp3d-frontend');
+        // Galleries and sliders set up as the page loads, so the viewer mounts with them.
+        \BP3D\Base\EnqueueAssets::keepViewerScripts();
 
         if (($finalData['currentViewer'] ?? '') === 'O3DViewer') {
             wp_enqueue_script('bp3d-lib-o3dviewer');
