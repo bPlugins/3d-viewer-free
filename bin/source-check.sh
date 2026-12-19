@@ -190,6 +190,8 @@ guard "$PORT_SCSS" 'a\.bp3d-dash-upgrade:is\(:hover, :focus, :active\)\s*\{\s*co
 guard "$PORT_SCSS" '\.bp3d-dash-billing--3 \.bp3d-dash-billing__opt \{[^}]*padding: 8px 16px' "billing toggle options lost their padding (selected pill hugs its label)"
 guard inc/Field/Settings.php "'menu_slug' => '3dviewer-settings',\s*'show_bar_menu' => false" "Codestar's generic 'Settings' toolbar item is back (show_bar_menu)"
 guard inc/Field/Settings.php "'menu_title' => __\('Settings', '3d-viewer'\)" "Settings menu title is not translatable"
+guard 3d-viewer.php "if \(get_option\('bp3d_fs_activation_redirected'\)\) \{\s*return false;" "Freemius opt-in redirect fires on every reactivation again"
+guard 3d-viewer.php "bp3d_fs\(\)->skip_connection\(\);" "reactivation forgets the admin's opt-in Skip again (menus hidden, Settings 404)"
 for key in _bp3d_settings_ bp3d_admin_ui bp3d_admin_ui_fresh bp3d_import_offset bp3d_model_viewer_import_ver bp3d_dokan_settings; do
 	guard inc/uninstall.php "'$key'" "uninstall no longer deletes the $key option"
 done
