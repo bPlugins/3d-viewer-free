@@ -175,8 +175,8 @@ class BP3DAdmin
         // A link, not a page: opens the Pricing tab of Help & Demos (Freemius's own pricing page is off).
         add_submenu_page(
             'edit.php?post_type=bp3d-model-viewer',
-            __('Pricing - 3D Viewer', '3d-viewer'),
-            __('Pricing', '3d-viewer'),
+            __('Upgrade To Pro - 3D Viewer', '3d-viewer'),
+            __('Upgrade To Pro', '3d-viewer'),
             'edit_posts',
             'edit.php?post_type=bp3d-model-viewer&page=3d-viewer#/pricing'
         );

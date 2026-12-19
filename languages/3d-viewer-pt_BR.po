@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 3D Viewer - 3D Model Viewer & 3D Product Viewer with AR for WooCommerce 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer\n"
-"POT-Creation-Date: 2026-12-18T04:54:51+00:00\n"
+"POT-Creation-Date: 2026-12-19T08:23:07+00:00\n"
 "PO-Revision-Date: 2026-11-29 12:01+0000\n"
 "Last-Translator: bPlugins\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -359,12 +359,12 @@ msgid "Help & Demos"
 msgstr "Ajuda e demos"
 
 #: inc/admin.php:178
-msgid "Pricing - 3D Viewer"
+msgid "Upgrade To Pro - 3D Viewer"
 msgstr ""
 
-#: inc/admin.php:179 build/dashboard.js:1
-msgid "Pricing"
-msgstr "Preços"
+#: inc/admin.php:179
+msgid "Upgrade To Pro"
+msgstr ""
 
 #: inc/admin.php:193 inc/admin.php:207
 msgid "Guided Setup - 3D Viewer"
@@ -1905,6 +1905,10 @@ msgstr "Boas-vindas"
 #: build/dashboard.js:1
 msgid "Demos"
 msgstr "Demos"
+
+#: build/dashboard.js:1
+msgid "Pricing"
+msgstr "Preços"
 
 #: build/dashboard.js:1
 msgid "Feature Comparison"

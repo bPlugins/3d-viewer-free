@@ -130,10 +130,32 @@ if (!function_exists('bp3d_fs') && !bp3d_premium_is_active()) {
     });
     bp3d_fs()->add_filter('default_to_anonymous_feedback', '__return_true');
     // Activation output or errors land on plugins.php?error=…; redirecting to the opt-in would hide that message.
+    // Freemius redirects on every activation; ours redirects on the first one only.
     bp3d_fs()->add_filter('redirect_on_activation', function ($redirect) {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check of the page WordPress redirected to.
-        return isset($_GET['error']) && 'plugins.php' === ($GLOBALS['pagenow'] ?? '') ? false : $redirect;
+        if (isset($_GET['error']) && 'plugins.php' === ($GLOBALS['pagenow'] ?? '')) {
+            return false;
+        }
+        if (get_option('bp3d_fs_activation_redirected')) {
+            return false;
+        }
+        update_option('bp3d_fs_activation_redirected', 1, false);
+        return $redirect;
     });
+    // Freemius forgets "Skip" when the same version is reactivated; keep the admin's earlier answer.
+    $bp3d_activate_hook = 'activate_' . plugin_basename(__FILE__);
+    add_action($bp3d_activate_hook, function ($network_wide = false) {
+        $GLOBALS['bp3d_fs_skipped_before'] = !$network_wide && bp3d_fs()->is_anonymous();
+        // An install that already answered the opt-in counts as activated before.
+        if (bp3d_fs()->is_registered() || bp3d_fs()->is_anonymous()) {
+            update_option('bp3d_fs_activation_redirected', 1, false);
+        }
+    }, 5);
+    add_action($bp3d_activate_hook, function () {
+        if (!empty($GLOBALS['bp3d_fs_skipped_before']) && !bp3d_fs()->is_registered() && !bp3d_fs()->is_anonymous()) {
+            bp3d_fs()->skip_connection();
+        }
+    }, 20);
     // Signal that SDK was initiated.
     do_action('bp3d_fs_loaded');
 
